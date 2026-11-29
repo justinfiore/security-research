@@ -2,6 +2,10 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-11-29 03:04 EST (UTC−05:00) — HyperSpy
+
+- **HyperSpy:** The floor stays [2.6.0](black-october/details/hyperspy.md#remediation). A sixth advisory, published November 27, rates a notebook display flaw CVSS 3.1 8.6: a title or component name stored in the file is HTML, and a classic Jupyter notebook runs it. The advisory says that script can then run Python on the kernel. JupyterLab shows the same file as text. GitHub scores the same advisory CVSS 4.0 8.4. No CVE is assigned. 1.7.0 and later are inside this one, and 1.x still gets no fix. It is not in KEV. Restart the kernel after the upgrade.
+
 ## 2026-11-28 23:10 EST (UTC−05:00) — HyperSpy
 
 - **HyperSpy:** Upgrade to [2.6.0](black-october/details/hyperspy.md#remediation) and RosettaSciIO to 0.16.0, then restart the kernel. The project rates three flaws CVSS 3.1 7.8: opening an `.hspy` or `.zspy` file runs Python. The file reader is a fourth at the same score. No CVE is assigned. HyperSpy 1.x gets no fix. It is not in KEV. Installing HyperSpy alone leaves the reader.

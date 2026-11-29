@@ -1,14 +1,14 @@
 # HyperSpy: opening a data file runs Python
 
-**Last updated:** 2026-11-28 (America/New_York)
+**Last updated:** 2026-11-29 (America/New_York)
 
 [Main HyperSpy summary](../black-october-2026.md#hyperspy-opening-a-data-file-runs-python) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
-**The HyperSpy project rates three flaws CVSS 3.1 7.8 High, and the file reader it depends on a fourth at the same score.** All four run Python as the person who opens the file. No CVE is assigned. [GHSA-632c-gw75-99r3][expr] evaluates a mathematical expression stored in an `.hspy` or `.zspy` file with `sympy.sympify()`, which uses Python `eval()`. Opening the file with `hs.load()` is enough, including with lazy loading. [GHSA-j975-x368-3hrr][pickle] unpickles a stored model with `cloudpickle` when that model is restored. [GHSA-9wjw-mpmw-qph4][npz] loads a learning-results `.npz` with NumPy pickle support on. [GHSA-98rv-6jxj-5fxr][zspy], in RosettaSciIO, runs a Pickle codec declared inside a ZSPY file during an ordinary `file_reader()` call. A fifth advisory, [GHSA-5p52-6h39-38rr][dos], is Medium, CVSS 3.1 5.5: a crafted file can replace an attribute method and break the process until it restarts. That one does not run code.
+**The HyperSpy project rates three flaws CVSS 3.1 7.8 High, and the file reader it depends on a fourth at the same score.** All four run Python as the person who opens the file. A sixth, [GHSA-mrrq-95vq-f2hv][xss], is higher: the project rates it **CVSS 3.1 8.6**, and GitHub's score on the same advisory is **CVSS 4.0 8.4**. A component name or a signal title stored in the file is written into the notebook page as HTML. Displaying that file in a Jupyter notebook that renders the current session's HTML as live markup runs the script, and the advisory says that script can then run Python on the kernel. JupyterLab sanitizes the same output and shows it as text. No CVE is assigned. [GHSA-632c-gw75-99r3][expr] evaluates a mathematical expression stored in an `.hspy` or `.zspy` file with `sympy.sympify()`, which uses Python `eval()`. Opening the file with `hs.load()` is enough, including with lazy loading. [GHSA-j975-x368-3hrr][pickle] unpickles a stored model with `cloudpickle` when that model is restored. [GHSA-9wjw-mpmw-qph4][npz] loads a learning-results `.npz` with NumPy pickle support on. [GHSA-98rv-6jxj-5fxr][zspy], in RosettaSciIO, runs a Pickle codec declared inside a ZSPY file during an ordinary `file_reader()` call. A fifth advisory, [GHSA-5p52-6h39-38rr][dos], is Medium, CVSS 3.1 5.5: a crafted file can replace an attribute method and break the process until it restarts. That one does not run code.
 
-**2.6.0 is on PyPI.** The project published it at 15:18 UTC on November 27, and PyPI lists 2.6.0 as the current release. The four code-execution advisories say 2.6.0 is the patched release. RosettaSciIO **0.16.0**, published November 26, is the reader fix, and the expression advisory says upgrading HyperSpy alone does not close that path. HyperSpy 1.x is end of life and gets no backport.
+**2.6.0 is on PyPI.** The project published it at 15:18 UTC on November 27, and PyPI lists 2.6.0 as the current release. The code-execution advisories, including the HTML display flaw, say 2.6.0 is the patched release. RosettaSciIO **0.16.0**, published November 26, is the reader fix, and the expression advisory says upgrading HyperSpy alone does not close that path. HyperSpy 1.x is end of life and gets no backport.
 
-**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. None of the five advisories reports exploitation. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. None of the advisories reports exploitation. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
 ## Table of contents
 
@@ -27,10 +27,12 @@
 | Functional-axis route reported | 2026-11-13; time/TZ unknown | Public issue 3699. Same advisory. |
 | Cloudpickle sinks reported | 2026-11-13 and 2026-11-18; time/TZ unknown | [GHSA-j975-x368-3hrr][pickle] |
 | RosettaSciIO advisory | 2026-11-25 16:59:43 UTC | ZSPY Pickle codec. Fixed in 0.16.0. [GHSA-98rv-6jxj-5fxr][zspy] |
+| HTML display reported privately | 2026-11-26; time/TZ unknown | Component name and signal title. [GHSA-mrrq-95vq-f2hv][xss] |
+| HTML display advisory | 2026-11-27 11:50:29 UTC | CVSS 3.1 8.6, GitHub CVSS 4.0 8.4. No CVE. Same advisory. |
 | Four HyperSpy advisories | 2026-11-27 16:31 UTC | Three High, one Medium. [Expression][expr], [cloudpickle][pickle], [NPZ][npz], [attribute pollution][dos] |
 | HyperSpy 2.6.0 | 2026-11-27 15:18:53 UTC | GitHub release. PyPI lists 2.6.0 as current. [Release][rel] |
 | CVE records | None | VulnCheck published CVE-2026-138117 and CVE-2026-138118 on 2026-11-28. The project's advisories still say no CVE. |
-| **Last updated** | **2026-11-28 (America/New_York)** | New item. |
+| **Last updated** | **2026-11-29 (America/New_York)** | HTML display advisory added. |
 
 ## Detection
 
@@ -42,8 +44,8 @@
 
 1. Upgrade `hyperspy` to **2.6.0 or later** and `rosettasciio` to **0.16.0 or later**, then restart every notebook kernel and worker that imported them. Installing HyperSpy alone leaves the ZSPY reader on the old release.
 2. HyperSpy 1.x gets no fix. Move it to 2.6.0. 2.6.0 requires Python 3.11 or newer and RosettaSciIO 0.16.0 or newer.
-3. Until that restart, do not open `.hspy`, `.zspy`, or learning-results `.npz` files, and do not restore stored models, unless you wrote the file yourself. Lazy loading is not a workaround: the expression advisory says axis construction still runs.
-4. [GHSA-5p52-6h39-38rr][dos] is fixed in the same 2.6.0 release. It is Medium and does not run code.
+3. Until that restart, do not open `.hspy`, `.zspy`, or learning-results `.npz` files, and do not restore stored models, unless you wrote the file yourself. Lazy loading is not a workaround: the expression advisory says axis construction still runs. Displaying the file is a separate path: [GHSA-mrrq-95vq-f2hv][xss] runs when a notebook renders the stored title or component name as HTML. JupyterLab sanitizes that output. The classic notebook does not.
+4. [GHSA-5p52-6h39-38rr][dos] is fixed in the same 2.6.0 release. It is Medium and does not run code. The HTML display flaw is fixed in that same release. HyperSpy 1.7.0 and later are inside its lazy-signal range, and 1.x still gets no backport.
 
 ## Verification
 
@@ -66,9 +68,11 @@
 - [GHSA-98rv-6jxj-5fxr][zspy] — RosettaSciIO, published 2026-11-25 16:59:43 UTC. CVSS 3.1 7.8. ZSPY Pickle codec, through 0.15.0, fixed in 0.16.0.
 - [HyperSpy 2.6.0][rel] — published 2026-11-27 15:18:53 UTC. [PyPI][pypi] lists 2.6.0 as current.
 - [RosettaSciIO 0.16.0 on PyPI][rspypi] — uploaded 2026-11-26 12:44:42 UTC.
+- [GHSA-mrrq-95vq-f2hv][xss] — HyperSpy, published 2026-11-27 11:50:29 UTC. CVSS 3.1 8.6 (the advisory's own score) and CVSS 4.0 8.4 (GitHub's). Stored HTML in a component name or signal title. 1.7.0 through 2.5.0. Fixed in 2.6.0. No CVE.
 - [CVE-2026-138117](https://www.cve.org/CVERecord?id=CVE-2026-138117) and [CVE-2026-138118](https://www.cve.org/CVERecord?id=CVE-2026-138118) — VulnCheck, published 2026-11-28. The project's own advisories still say no CVE is assigned.
 
 [expr]: https://github.com/hyperspy/hyperspy/security/advisories/GHSA-632c-gw75-99r3
+[xss]: https://github.com/hyperspy/hyperspy/security/advisories/GHSA-mrrq-95vq-f2hv
 [pickle]: https://github.com/hyperspy/hyperspy/security/advisories/GHSA-j975-x368-3hrr
 [npz]: https://github.com/hyperspy/hyperspy/security/advisories/GHSA-9wjw-mpmw-qph4
 [dos]: https://github.com/hyperspy/hyperspy/security/advisories/GHSA-5p52-6h39-38rr

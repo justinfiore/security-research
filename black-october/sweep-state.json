@@ -548,6 +548,10 @@
       "last_checked": "2026-11-28T15:56:27Z",
       "hold": "awaiting-fix"
     },
+    "hyperspy.md": {
+      "last_checked": "2026-11-29T07:56:01Z",
+      "hold": "none"
+    },
     "ibm-api-connect.md": {
       "last_checked": "2026-11-28T15:56:27Z",
       "hold": "none"
@@ -797,7 +801,7 @@
       "hold": "none"
     },
     "n8n-sandbox.md": {
-      "last_checked": "2026-11-28T07:55:56Z",
+      "last_checked": "2026-11-29T07:56:01Z",
       "hold": "none"
     },
     "nable-mail.md": {
