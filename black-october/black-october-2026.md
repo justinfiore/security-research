@@ -15,6 +15,7 @@ This report covers the major disclosures most relevant to developers and operato
 - [The short version](#the-short-version)
   - [How to use the impact checks](#how-to-use-the-impact-checks)
   - [What CISA KEV means](#what-cisa-kev-means)
+- [Exim: a header write runs as root](#exim-a-header-write-runs-as-root)
 - [WordPress: WP Rocket writes a PHP file from a beacon report](#wordpress-wp-rocket-writes-a-php-file-from-a-beacon-report)
 - [FOG Project: a host token returns the domain-join password](#fog-project-a-host-token-returns-the-domain-join-password)
 - [MONEO: a public ping forges a session](#moneo-a-public-ping-forges-a-session)
@@ -701,6 +702,33 @@ The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited V
 
 ---
 
+## Exim: a header write runs as root
+
+<a id="exim-a-header-write-runs-as-root"></a>
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/exim.md):** [Detection](details/exim.md#detection) · [Remediation](details/exim.md#remediation) · [Verification](details/exim.md#verification) · [Timeline](details/exim.md#timeline)
+
+**CVEs:** [CVE-2026-137702](https://www.cve.org/CVERecord?id=CVE-2026-137702)
+
+**MITRE rates [CVE-2026-137702](https://www.cve.org/CVERecord?id=CVE-2026-137702) CVSS 3.1 8.1 High.** The vector is `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H`. Exim's advisory, announced 2026-11-25 at 13:00 UTC, gives no number and calls it High. A sender triggers a heap write in expansion code that runs as root, during SMTP reception. Exim names **4.100 and 4.100.1**. The CVE record says anything before **4.100.2**. There is no mitigation. cPanel says it reproduced code execution with no login and has seen no exploitation. Debian 13 is `exim4` **4.98.2-1+deb13u6** and Debian 12 is **4.96-15+deb12u11**. Debian testing and unstable are fixed at **4.100.1-5**.
+
+**CISA KEV:** Not listed (catalog 2026.11.27, checked 2026-11-28). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Public announcement and fix** | **2026-11-25 13:00 UTC** | Exim 4.100.2. Severity High, no score. |
+| Debian 13 | 2026-11-25 15:03:02 UTC | DSA-6659-1. The advisory said a CVE was not yet available. |
+| Debian 12 | 2026-11-26; time unknown | DLA-4940-1. Also fixes five older CVEs. |
+| CVE record | 2026-11-27 01:32:54 UTC | MITRE. CVSS 3.1 8.1. |
+| cPanel | 2026-11-27 19:22 UTC | The patched builds ship Exim 4.100.2. |
+| **Last updated** | **2026-11-28 19:30 EST (UTC−05:00)** | New item. |
+
+**Patch:** Install **Exim 4.100.2** or later and restart the daemon. On Debian 13, install `exim4` **4.98.2-1+deb13u6**. On Debian 12, install **4.96-15+deb12u11**. On cPanel, run `/scripts/upcp --security` and confirm `cpanel-exim` is **4.100.2-2** or later. The patched builds are 11.138.0.29, 11.136.0.55, 11.134.0.78, and 11.110.0.165. There is no workaround. Ubuntu and SUSE had no package when checked.
+
+Sources: [Exim advisory](https://www.exim.org/static/doc/security/EXIM-Security-2026-11-19.1/EXIM-Security-2026-11-19.1.txt), [CVE-2026-137702](https://www.cve.org/CVERecord?id=CVE-2026-137702), [detailed guide](details/exim.md).
+
+---
+
 ## FOG Project: a host token returns the domain-join password
 
 <a id="fog-project-a-host-token-returns-the-domain-join-password"></a>
@@ -757,7 +785,7 @@ Sources: [OffSeq](https://offseq.com/en/research/moneo-cve-2026-59103/), [NVD](h
 
 **CVEs:** [CVE-2026-125812](https://www.cve.org/CVERecord?id=CVE-2026-125812)
 
-**Patchstack rates [CVE-2026-125812](https://www.cve.org/CVERecord?id=CVE-2026-125812) CVSS 3.1 9.8 Critical.** Patchstack is the CNA. NVD repeats that score and has not scored it itself. The vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`. The record classifies it as CWE-22. WP Rocket says the same flaw runs code with no login, on **3.15 through 3.24.1**, and only when LazyLoad for CSS background images or Self-host Google Fonts is on. The CVE record says anything before **3.24.2**. WP Rocket says 3.24.2, released November 19, fixes it. The changelog, read November 28, still lists 3.24.2 as the newest release, and the security line is "Improve validation of cached CSS, font and preconnect files." Patchstack's November 27 post says the first exploitation attempt was November 25 at 15:27:11 UTC. The public CVE.org page still said Reserved on November 28; NVD already carries the record. This is not [W3 Total Cache](#wordpress-w3-total-cache-deletes-any-file-and-a-cache-key-runs-code).
+**Patchstack rates [CVE-2026-125812](https://www.cve.org/CVERecord?id=CVE-2026-125812) CVSS 3.1 9.8 Critical.** Patchstack is the CNA. NVD repeats that score and has not scored it itself. The vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`. The record classifies it as CWE-22. WP Rocket says the same flaw runs code with no login, on **3.15 through 3.24.1**, and only when LazyLoad for CSS background images or Self-host Google Fonts is on. The CVE record says anything before **3.24.2**. WP Rocket says 3.24.2, released November 19, fixes it. The changelog, read November 28, lists 3.24.3, dated November 26, as the newest release. That entry does not name this CVE. The security line on 3.24.2 is "Improve validation of cached CSS, font and preconnect files." Patchstack's November 27 post says the first exploitation attempt was November 25 at 15:27:11 UTC. The public CVE.org page still said Reserved on November 28; NVD already carries the record. This is not [W3 Total Cache](#wordpress-w3-total-cache-deletes-any-file-and-a-cache-key-runs-code).
 
 **CISA KEV:** Not listed (catalog 2026.11.27, checked 2026-11-28). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
@@ -956,7 +984,7 @@ Sources: [hitachi-sec-2026-216](https://www.hitachi.co.jp/products/it/server/sec
 | Record updated | 2026-11-27 11:04:21 UTC | Same 9.8 score. |
 | RHEL 8 fix | 2026-11-26; time unknown | RHSA-2026:103817. `kernel-4.18.0-553.190.1.el8_10`. |
 | Debian bookworm fix | 2026-11-26; time unknown | `linux` 6.1.192-3, DLA-4942-1. |
-| **Last updated** | **2026-11-27 15:07 EST (UTC−05:00)** | New item. Reboot an NFS server. |
+| **Last updated** | **2026-11-28 19:30 EST (UTC−05:00)** | Rocky 8 realtime has an erratum. The floors are unchanged. |
 
 **Patch:** Reboot into a kernel whose changelog names CVE-2026-99362. Upstream the fixed releases are **5.10.275**, **5.15.226**, **6.1.193**, **6.6.163**, **6.12.117**, **6.18.61**, and **7.3.2**. On RHEL 8, install `kernel-4.18.0-553.190.1.el8_10` (RHSA-2026:103817) or the matching `kernel-rt` (RHSA-2026:103838). RHEL 10.0 EUS is `kernel-6.12.0-55.121.1.el10_0` and RHEL 10.2 EUS is `kernel-6.12.0-211.78.1.el10_2`. RHEL 9 has no erratum. Debian bookworm security is `linux` 6.1.192-3, trixie is 6.12.117-1, and sid is 7.3.6-1. Amazon Linux 2023 is `kernel-6.1.190-237.446.amzn2023`. Ubuntu has no released package. AlmaLinux 8 and Rocky Linux 8 republish the RHEL 8 kernel. Installing the package does not fix a running host. Until the reboot, stop `nfs-server` on a host that does not need to share files, or allow TCP port 2049 only from clients you mean to serve. The reboot does not show whether a client already wrote past the buffer.
 
@@ -2237,7 +2265,7 @@ Sources: [BleepingComputer](https://www.bleepingcomputer.com/news/security/micro
 
 **CVEs:** No CVE is assigned.
 
-**No vendor or CNA has published a CVSS score.** OpenRouter's announcement, dated November 22, says Dragos found inference providers whose data was compromised or whose data policies were not kept. OpenRouter took three providers off the platform, removed 125 endpoints from Zero Data Retention eligibility, and notified potentially affected customers. It says the testing did not show a breach of OpenRouter. Dragos, on November 19, says that from July through November it sent about two million prompts with unique credentials, that attackers copied requests at three hosting providers (the earliest in mid-July, and two of them included Zero Data Retention requests), and that it has not named those three. Together AI's November 21 notice is a stored-sample download: a credential for a private Hugging Face repository reached a public repository, and the party downloaded samples from MiniMax M3, GLM-5.2, and Kimi K2.6, primarily on June 24, July 4, July 8, and July 14. Phala's November 23 report supersedes its November 10 report and shortens the window: DeepSeek V4 Flash 0731 requests OpenRouter routed to Phala from October 21 at 02:25 UTC through November 1 at 02:03 UTC, 152,092 requests. The last recorded canary misuse is November 7. Phala also says the legacy KMS root key was taken on November 5. Novita's November 22 blog says MiniMax requests through Novita from May 28 through November 11 may have been retained, including requests OpenRouter routed there. MiniMax's November 24 notice says it found no disclosure of prompt content and deleted the recorded URLs. Atlas Cloud's notice is now dated November 23, and the action is unchanged. GMI Cloud's November 24 notice adds a sixth: a logging system that kept prompts and responses was reached on October 21 and 22 and from October 27, and requests from October 18 through November 18 may be included. OpenRouter's page, read November 25, lists six notices and still says three providers were off-boarded.
+**No vendor or CNA has published a CVSS score.** OpenRouter's announcement, dated November 22, says Dragos found inference providers whose data was compromised or whose data policies were not kept. OpenRouter took three providers off the platform, removed 125 endpoints from Zero Data Retention eligibility, and notified potentially affected customers. It says the testing did not show a breach of OpenRouter. Dragos, on November 19, says that from July through November it sent about two million prompts with unique credentials, that attackers copied requests at three hosting providers (the earliest in mid-July, and two of them included Zero Data Retention requests), and that it has not named those three. Together AI's November 21 notice is a stored-sample download: a credential for a private Hugging Face repository reached a public repository, and the party downloaded samples from MiniMax M3, GLM-5.2, and Kimi K2.6, primarily on June 24, July 4, July 8, and July 14. Phala's November 23 report supersedes its November 10 report and shortens the window: DeepSeek V4 Flash 0731 requests OpenRouter routed to Phala from October 21 at 02:25 UTC through November 1 at 02:03 UTC, 152,092 requests. The last recorded canary misuse is November 7. Phala also says the legacy KMS root key was taken on November 5. Novita's November 22 blog says MiniMax requests through Novita from May 28 through November 11 may have been retained, including requests OpenRouter routed there. MiniMax's November 24 notice says it found no disclosure of prompt content and deleted the recorded URLs. Atlas Cloud's notice is now dated November 23, and the action is unchanged. GMI Cloud's November 24 notice adds a sixth: a logging system that kept prompts and responses was reached on October 21 and 22 and from October 27, and requests from October 18 through November 18 may be included. OpenRouter's page, read November 28, lists seven notices. The new one is Prime Intellect, published November 19: from November 8 at 01:24 UTC through November 10 at 06:35 UTC an abliterated model answered deepseek/deepseek-v4.1-flash, and Prime Intellect says the prompts were not recorded. The Phala link on that page now points at the November 10 preliminary report; the November 23 report still supersedes it. OpenRouter still says three providers were off-boarded.
 
 **CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. [What KEV means](#what-cisa-kev-means)
 
@@ -2250,9 +2278,10 @@ Sources: [BleepingComputer](https://www.bleepingcomputer.com/news/security/micro
 | Phala detailed report | 2026-11-23; time unknown | The window is now October 21 02:25 UTC through November 1 02:03 UTC. |
 | MiniMax notice | 2026-11-24; time unknown | No evidence of prompt disclosure. |
 | **GMI Cloud notice** | **2026-11-24 16:00 UTC** | Prompts and responses from October 18 through November 18 may have been retained. |
-| **Last updated** | **2026-11-25 15:15 EST (UTC−05:00)** | GMI Cloud is the sixth notice. |
+| Prime Intellect notice | 2026-11-19; time unknown | An abliterated model answered one endpoint from November 8 through November 10. Prime Intellect says prompts were not recorded. |
+| **Last updated** | **2026-11-28 19:30 EST (UTC−05:00)** | OpenRouter's list is now seven notices. |
 
-**Patch:** There is nothing to install. Rotate a secret that was inside a prompt in those windows, including a MiniMax prompt sent through Novita from May 28 through November 11, and a prompt sent to a GMI Cloud endpoint from October 18 through November 18. On Phala, move anything protected by a key an application derived with `getKey()` before November 6 at 05:02 UTC. On Together AI, turn on Zero Data Retention for an account that sends sensitive prompts; Together says that is now the default for new accounts only. OpenRouter removing an endpoint does not expire a key that already left, and it has not published the list of 125.
+**Patch:** There is nothing to install. Rotate a secret that was inside a prompt in those windows, including a MiniMax prompt sent through Novita from May 28 through November 11, and a prompt sent to a GMI Cloud endpoint from October 18 through November 18. On Phala, move anything protected by a key an application derived with `getKey()` before November 6 at 05:02 UTC. On Together AI, turn on Zero Data Retention for an account that sends sensitive prompts; Together says that is now the default for new accounts only. For a request to Prime Intellect's deepseek/deepseek-v4.1-flash from November 8 at 01:24 UTC through November 10 at 06:35 UTC, review the answer if the use depended on the model refusing. OpenRouter removing an endpoint does not expire a key that already left, and it has not published the list of 125.
 
 Sources: [OpenRouter](https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers), [Dragos](https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens), [Atlas Cloud](https://www.atlascloud.ai/blog/ai-updates/security-and-privacy-commitment), [detailed guide](details/openrouter.md).
 
@@ -2467,20 +2496,21 @@ Sources: [TR-26-1588](https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/t
 
 **CVEs:** [CVE-2026-129975](https://www.cve.org/CVERecord?id=CVE-2026-129975)
 
-**GnuPG calls [CVE-2026-129975](https://www.cve.org/CVERecord?id=CVE-2026-129975) a critical security bug. The CVE record is still reserved, so no CNA has published a CVSS score.** Werner Koch announced GPGME 2.3.1 on 2026-11-20 at 19:01:51 CET. An OpenPGP key with a crafted, very long user ID triggers a double free in the status-line reader and the key-listing reader. GnuPG says that can exfiltrate data from an application, for example by sending signed data, and that remote code execution cannot be ruled out. Every GPGME before 2.3.0 is affected, whether it is a shared library, a Windows DLL, or linked into the program. 2.3.0 was never published. The advisory names Gpg4win, GnuPG Desktop, GnuPG VS-Desktop, most mail clients, many XMPP clients, Samba, and Flatpak. Johan Carlsson found it, and GitLab reported it on November 12. GnuPG does not report exploitation. Debian says the same flaw can disclose information, deny service, and potentially run code: trixie is fixed in `gpgme1.0` **1.24.2-3+deb13u1** (DSA-6646-1) and bookworm in **1.18.0-3+deb12u1** (DLA-4924-1). Sid is fixed at **2.3.1-1**. Forky is vulnerable again at **2.2.0-2**. The tracker, read 2026-11-26, lists it vulnerable; on 2026-11-25 it had listed forky at 2.3.1-1, fixed.
+**GnuPG calls [CVE-2026-129975](https://www.cve.org/CVERecord?id=CVE-2026-129975) a critical security bug. Red Hat, the CNA, rates it CVSS 3.1 8.1.** The record was published 2026-11-23. GnuPG's announcement still prints no score. Werner Koch announced GPGME 2.3.1 on 2026-11-20 at 19:01:51 CET. An OpenPGP key with a crafted, very long user ID triggers a double free in the status-line reader and the key-listing reader. GnuPG says that can exfiltrate data from an application, for example by sending signed data, and that remote code execution cannot be ruled out. Every GPGME before 2.3.0 is affected, whether it is a shared library, a Windows DLL, or linked into the program. 2.3.0 was never published. The advisory names Gpg4win, GnuPG Desktop, GnuPG VS-Desktop, most mail clients, many XMPP clients, Samba, and Flatpak. Johan Carlsson found it, and GitLab reported it on November 12. GnuPG does not report exploitation. Debian says the same flaw can disclose information, deny service, and potentially run code: trixie is fixed in `gpgme1.0` **1.24.2-3+deb13u1** (DSA-6646-1) and bookworm in **1.18.0-3+deb12u1** (DLA-4924-1). Sid and forky are fixed at **2.3.1-1**. The tracker, read 2026-11-27, lists forky fixed again; on 2026-11-26 it had listed forky at 2.2.0-2, vulnerable. SUSE lists SLES 15 SP7, 16.0, and 16.1 as In progress, with no released package. RHSA-2026:102781 fixes the library in Red Hat Hardened Images only, not on RHEL.
 
 **CISA KEV:** Not listed (catalog 2026.11.20, checked 2026-11-21). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | Reported to GnuPG | 2026-11-12; time/TZ unknown | Johan Carlsson, through GitLab. |
-| **Public announcement** | **2026-11-20 19:01:51 CET (UTC+01:00)** | GPGME 2.3.1 and Gpg4win 5.1.2. The record is still reserved. |
+| **Public announcement** | **2026-11-20 19:01:51 CET (UTC+01:00)** | GPGME 2.3.1 and Gpg4win 5.1.2. Red Hat published the record on 2026-11-23 at CVSS 3.1 8.1. |
 | Debian | 2026-11-20 | DSA-6646-1 at 21:36:59 UTC. DLA-4924-1 the same day. |
 | Debian testing fixed | 2026-11-25; time/TZ unknown | The tracker listed forky at `2.3.1-1`, fixed, with sid. |
-| Debian testing vulnerable again | Tracker read 2026-11-26 | Forky is `2.2.0-2`, vulnerable. Sid stays `2.3.1-1`. |
-| **Last updated** | **2026-11-26 15:56 EST (UTC−05:00)** | Debian testing is vulnerable again. Red Hat, Ubuntu, SUSE, and Amazon still have no package. |
+| Debian testing vulnerable again | Tracker read 2026-11-26 | Forky was `2.2.0-2`, vulnerable. Sid stayed `2.3.1-1`. |
+| Debian testing fixed again | Tracker read 2026-11-27 | Forky is `2.3.1-1`, fixed, with sid. |
+| **Last updated** | **2026-11-28 19:30 EST (UTC−05:00)** | The CVE record is published at 8.1. SUSE is In progress. RHEL still has no package. |
 
-**Patch:** Update the shared library to **GPGME 2.3.1**, or install **Gpg4win 5.1.2**. On Debian 13 install `1.24.2-3+deb13u1`; on Debian 12 install `1.18.0-3+deb12u1`. Restart what had the library loaded. Rebuild a program that links GPGME statically. The legacy line is **1.24.4**, and GnuPG says that line may not get every later patch. Debian testing is vulnerable again at `2.2.0-2`. Sid stays `2.3.1-1`. Red Hat, Ubuntu, SUSE, and Amazon Linux list the CVE and have shipped no package; Red Hat, SUSE, and Amazon score it CVSS 3.1 8.1, which is not GnuPG's word. There is no configuration workaround. The update does not show whether an application already sent data it should not have.
+**Patch:** Update the shared library to **GPGME 2.3.1**, or install **Gpg4win 5.1.2**. On Debian 13 install `1.24.2-3+deb13u1`; on Debian 12 install `1.18.0-3+deb12u1`. Restart what had the library loaded. Rebuild a program that links GPGME statically. The legacy line is **1.24.4**, and GnuPG says that line may not get every later patch. Debian testing is fixed again at `2.3.1-1`, with sid. Red Hat, Ubuntu, and Amazon Linux list the CVE and have shipped no RHEL or Ubuntu package. SUSE lists the supported lines as In progress. Red Hat's 8.1 is the CNA score. RHSA-2026:102781 covers Red Hat Hardened Images only. There is no configuration workaround. The update does not show whether an application already sent data it should not have.
 
 Sources: [GnuPG announcement](https://lists.gnupg.org/pipermail/gnupg-announce/2026q4/000517.html), [DSA-6646-1](https://www.debian.org/security/2026/dsa-6646), [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2026-129975), [detailed guide](details/gpgme.md).
 
@@ -3727,9 +3757,9 @@ Sources: [CVE-2026-99270](https://www.cve.org/CVERecord?id=CVE-2026-99270), [Deb
 | Red Hat and AlmaLinux | 2026-11-23; time/TZ unknown | RHSA-2026:102168, 102167, 102218, and 102219. AlmaLinux published the same four. |
 | Rocky 10 and RHEL 9 kernel-rt | 2026-11-23 and 2026-11-24 | Rocky 10 `kernel-6.12.0-264.20.1.el10_3`. RHSA-2026:102167 ships the realtime kernel. |
 | Rocky 8 and 9 | Package directories dated 2026-11-20, read 2026-11-26 | Rocky 9 is `kernel-5.14.0-741.27.1.el9_9`. Rocky 8 is `kernel-4.18.0-553.189.1.el8_10`. Both changelogs name the CVE. |
-| **Last updated** | **2026-11-26 15:56 EST (UTC−05:00)** | Rocky 8 and 9 now name the CVE. Ubuntu and SUSE still have none. |
+| **Last updated** | **2026-11-28 19:30 EST (UTC−05:00)** | Oracle Linux 9 and 10 now have a Red Hat-compatible kernel. |
 
-**Patch:** Install the distribution kernel that names CVE-2026-99288 and reboot into it. Red Hat Enterprise Linux 10 is `kernel-6.12.0-264.19.1.el10_3` (RHSA-2026:102168, November 23), RHEL 9 is `kernel-5.14.0-741.26.1.el9_9` and `kernel-rt-5.14.0-741.26.1.el9_9` (RHSA-2026:102167), and RHEL 8 is `kernel-4.18.0-553.189.1.el8_10` (RHSA-2026:102218). AlmaLinux shipped the same advisories. Rocky Linux 10 is `kernel-6.12.0-264.20.1.el10_3`, and there is no RLSA. Debian bookworm is fixed at 6.1.192-1 (DLA-4906-1), trixie at 6.12.117-1 (DSA-6628-1), forky at 7.3.4-1, and sid at 7.3.5-1. Amazon Linux 2 is fixed at 4.14.355-287.769, and the 5.10 extra at `kernel-5.10.273-275.1133`. Amazon Linux 2023's `kernel6.18` is 6.18.62-127.179. Oracle Linux UEK is fixed on 7, 8, 9, and 10, and Oracle Linux 8's Red Hat-compatible kernel is `kernel-4.18.0-553.189.1.el8_10` (ELSA-2026-102218, November 23). Oracle Linux 9 and 10 have no RHCK erratum. Ubuntu 16.04 through 26.10 is still Vulnerable, with no package. SUSE lists SLES 15 SP7, 16.0, and 16.1 as affected, with no announcement. Rocky Linux 9 is `kernel-5.14.0-741.27.1.el9_9` and Rocky Linux 8 is `kernel-4.18.0-553.189.1.el8_10`. Both changelogs name the CVE, and there is no RLSA. See the [distribution table](details/linux-noisytcp.md#detection).
+**Patch:** Install the distribution kernel that names CVE-2026-99288 and reboot into it. Red Hat Enterprise Linux 10 is `kernel-6.12.0-264.19.1.el10_3` (RHSA-2026:102168, November 23), RHEL 9 is `kernel-5.14.0-741.26.1.el9_9` and `kernel-rt-5.14.0-741.26.1.el9_9` (RHSA-2026:102167), and RHEL 8 is `kernel-4.18.0-553.189.1.el8_10` (RHSA-2026:102218). AlmaLinux shipped the same advisories. Rocky Linux 10 is `kernel-6.12.0-264.20.1.el10_3`, and there is no RLSA. Debian bookworm is fixed at 6.1.192-1 (DLA-4906-1), trixie at 6.12.117-1 (DSA-6628-1), forky at 7.3.4-1, and sid at 7.3.5-1. Amazon Linux 2 is fixed at 4.14.355-287.769, and the 5.10 extra at `kernel-5.10.273-275.1133`. Amazon Linux 2023's `kernel6.18` is 6.18.62-127.179. Oracle Linux UEK is fixed on 7, 8, 9, and 10, and Oracle Linux 8's Red Hat-compatible kernel is `kernel-4.18.0-553.189.1.el8_10` (ELSA-2026-102218, November 23). Oracle Linux 9's Red Hat-compatible kernel is `kernel-5.14.0-741.26.1.el9_9` (ELSA-2026-102167) and Oracle Linux 10's is `kernel-6.12.0-264.19.1.el10_3` (ELSA-2026-102168), both November 23. Ubuntu 16.04 through 26.10 is still Vulnerable, with no package. SUSE lists SLES 15 SP7, 16.0, and 16.1 as affected, with no announcement. Rocky Linux 9 is `kernel-5.14.0-741.27.1.el9_9` and Rocky Linux 8 is `kernel-4.18.0-553.189.1.el8_10`. Both changelogs name the CVE, and there is no RLSA. See the [distribution table](details/linux-noisytcp.md#detection).
 
 Sources: [oss-security](https://www.openwall.com/lists/oss-security/2026/11/15/2), [CVE-2026-99288](https://www.cve.org/CVERecord?id=CVE-2026-99288), [Red Hat](https://access.redhat.com/security/cve/CVE-2026-99288), [detailed guide](details/linux-noisytcp.md).
 
@@ -3861,9 +3891,9 @@ Sources: [GHSA-gmhr-r4mc-w935](https://github.com/fastify/fastify-multipart/secu
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | **Public announcement** | **2026-11-16; NVD published 08:16 UTC** | The Qt Group's advisory shows the date and no time. |
-| **Last updated** | **2026-11-22 15:30 EST (UTC−05:00)** | Distributions list the CVE and still ship no package. |
+| **Last updated** | **2026-11-28 19:30 EST (UTC−05:00)** | Debian sid is now `qt6-5compat` 6.11.2-6. The other lines are unchanged. |
 
-**Patch:** Update to Qt **6.8.10, 6.11.3, or 6.12.1** or later and ship that build. On Qt 5, stop parsing untrusted documents with `QXmlSimpleReader`. Debian sid `qt6-5compat` **6.11.2-5**, published November 21, carries the fix. Debian bookworm, trixie, and forky, and Ubuntu, SUSE, and Red Hat, still have no package. SUSE and Red Hat rescore it CVSS 3.1 5.5; the Qt Group's 8.2 is the score above.
+**Patch:** Update to Qt **6.8.10, 6.11.3, or 6.12.1** or later and ship that build. On Qt 5, stop parsing untrusted documents with `QXmlSimpleReader`. On Debian sid, `qt6-5compat` **6.11.2-6** entered unstable on November 28; its changelog names CVE-2026-97845, and the tracker still lists it fixed for this flaw. Debian testing stays **6.11.2-5**. Debian bookworm and trixie, and Ubuntu, SUSE, and Red Hat, still have no package. SUSE and Red Hat rescore it CVSS 3.1 5.5; the Qt Group's 8.2 is the score above.
 
 Sources: [Qt advisory](https://www.qt.io/blog/security-advisory-cve-2026-105925), [CVE-2026-105925](https://www.cve.org/CVERecord?id=CVE-2026-105925), [detailed guide](details/qt-qxml.md).
 
@@ -4522,7 +4552,7 @@ Sources: [CVE-2026-121653](https://www.cve.org/CVERecord?id=CVE-2026-121653), [E
 
 **CVEs:** [CVE-2026-120382](https://www.cve.org/CVERecord?id=CVE-2026-120382), [CVE-2026-76954](https://www.cve.org/CVERecord?id=CVE-2026-76954), [CVE-2026-85101](https://www.cve.org/CVERecord?id=CVE-2026-85101)
 
-**Synology rates [CVE-2026-120382](https://www.cve.org/CVERecord?id=CVE-2026-120382) and CVE-2026-76954 CVSS 3.1 9.8 Critical, and CVE-2026-85101 CVSS 3.1 8.6 Important.** The new 9.8 flaw is in the OAuth API: a remote attacker who is not logged in reads or writes arbitrary files. Synology-SA-26:21 revision 4, dated November 26, marks every listed product available: DSM 7.4 **7.4.1-90080-2**, DSM 7.3 **7.3.2-86009-6**, DSM 7.2.2 **7.2.2-72806-11**, DSM 7.2.1 **7.2.1-69057-14**, DSM 7.1 **7.1.1-42962-10**, and BeeStation OS 1.5 **1.5.6-68000**. The advisory status is still Ongoing. Deactivate the OAuth Service package until the build is installed. The November 10 floors leave it in place. The other 9.8 flaw is SQL injection in the Auth API, and the 8.6 flaw is an authentication bypass in rsync. This is not the September pair, CVE-2026-13639 and CVE-2026-13684.
+**Synology rates [CVE-2026-120382](https://www.cve.org/CVERecord?id=CVE-2026-120382) and CVE-2026-76954 CVSS 3.1 9.8 Critical, and CVE-2026-85101 CVSS 3.1 8.6 Important.** The new 9.8 flaw is in the OAuth API: a remote attacker who is not logged in reads or writes arbitrary files. Synology-SA-26:21 revision 4, dated November 26, marks every listed product available: DSM 7.4 **7.4.1-90080-2**, DSM 7.3 **7.3.2-86009-6**, DSM 7.2.2 **7.2.2-72806-11**, DSM 7.2.1 **7.2.1-69057-14**, DSM 7.1 **7.1.1-42962-10**, and BeeStation OS 1.5 **1.5.6-68000**. The live page, read November 28, says the status is Resolved. The floors are unchanged. Deactivate the OAuth Service package until the build is installed. The November 10 floors leave it in place. The other 9.8 flaw is SQL injection in the Auth API, and the 8.6 flaw is an authentication bypass in rsync. This is not the September pair, CVE-2026-13639 and CVE-2026-13684.
 
 **CISA KEV:** Not listed (catalog 2026.11.25, checked 2026-11-26) for any of the three. CVE-2024-10441 is a different flaw and is listed under the September guide. Synology does not report exploitation of these three. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
@@ -4533,8 +4563,9 @@ Sources: [CVE-2026-121653](https://www.cve.org/CVERecord?id=CVE-2026-121653), [E
 | **OAuth advisory** | **2026-11-19 15:47:20 UTC+8** | Synology-SA-26:21. Builds for 7.4 and 7.3 were scheduled. |
 | OAuth builds available | 2026-11-20 16:25:36 UTC+8 | Revision 2. DSM 7.4 and 7.3 now say upgrade to those builds. |
 | **OAuth builds on 7.2 and 7.1** | **2026-11-24; time unknown** | Revision 3. The table names the three builds. BeeStation stays Ongoing. |
-| **BeeStation OS 1.5 build** | **2026-11-26 12:03:00 UTC+8** | Revision 4. Upgrade to 1.5.6-68000 or above. Status still Ongoing. |
-| **Last updated** | **2026-11-26 07:56 EST (UTC−05:00)** | BeeStation OS 1.5 has a build. |
+| **BeeStation OS 1.5 build** | **2026-11-26 12:03:00 UTC+8** | Revision 4. Upgrade to 1.5.6-68000 or above. |
+| **Advisory status** | **2026-11-28; time unknown** | The live page says Resolved. The revision stamp is still November 26. |
+| **Last updated** | **2026-11-28 19:30 EST (UTC−05:00)** | The status moved from Ongoing to Resolved. |
 
 **Patch:** Install **7.4.1-90080-2**, **7.3.2-86009-6**, **7.2.2-72806-11**, **7.2.1-69057-14**, **7.1.1-42962-10**, or BeeStation OS **1.5.6-68000** or above, and reboot. Until that build is running, deactivate the OAuth Service package. The November 10 builds close only the Auth and rsync flaws. The upgrade does not show whether a file was already written.
 
@@ -10027,6 +10058,7 @@ flowchart TD
 
 | Your stack | Minimum action |
 |---|---|
+| **Exim 4.100 or 4.100.1, or a Debian package below the security build** | Install Exim **4.100.2** or later and restart. MITRE rates CVE-2026-137702 8.1: a header write runs as root during SMTP reception. Debian 13 is `exim4` 4.98.2-1+deb13u6 and Debian 12 is 4.96-15+deb12u11. On cPanel, `cpanel-exim` 4.100.2-2 or later. There is no workaround. [Guide](details/exim.md#remediation). |
 | **Self-hosted n8n below the November 26 floor** | Upgrade and restart. GitHub rates GHSA-w6f8-8qh4-h3j4 7.7: a workflow expression runs code in the n8n process. Stable is 2.49.7, beta is 2.50.2, v3 is 3.4.1, and v1 is 1.123.102. The advisory's own floors are lower, npm 2.49.2 and Docker 3.4.0. n8n Cloud is already patched. This is not the credential-guard bypass. [Guide](details/n8n-sandbox.md#remediation). |
 | **Mitel OpenScape 4000 or OpenScape 4000 Manager below V11 R2.14** | Upgrade to V11 R2.14 or later. Mitel rates CVE-2026-137724 and CVE-2026-137721 10.0: a request with no login reaches the platform, and a second runs commands. CVE-2026-137723 is 9.6 and needs the adjacent network. V11 R1.26 takes PLT HF5. The notes are in KB000129263, which needs a Mitel login. This is not MiCollab. [Guide](details/mitel-openscape.md#remediation). |
 | **Mendix app with the OIDC Provider module before V6.0.0, or before V4.3.0 on Mendix 9** | Update the module and deploy the app again. Siemens rates CVE-2026-124981 8.7 and, on CVSS 4.0, 9.4: the introspection endpoint matches a token from its identifier alone. Mendix 10 and 11 go to V6.0.0. Mendix 9 goes to V4.3.0. Until then, a resource server should check the JWT signature itself. [Guide](details/mendix-oidc.md#remediation). |

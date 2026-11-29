@@ -1,6 +1,6 @@
 # OpenRouter: inference providers kept prompts they said they would not
 
-**Last updated:** 2026-11-25 (America/New_York)
+**Last updated:** 2026-11-28 (America/New_York)
 
 [Main summary](../black-october-2026.md#openrouter-inference-providers-kept-prompts-they-said-they-would-not) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -24,7 +24,7 @@ Atlas Cloud's notice is now dated November 23, 2026. The actions are unchanged: 
 
 GMI Cloud's notice, dated November 24, 2026, is a sixth one. GMI says an unauthorized party reached a logging and monitoring system that supports its inference platform, including the endpoints it serves on OpenRouter. The access was on October 21 and 22, and again from October 27, through two credentials that GMI revoked on November 18. GMI says it has not seen access since November 17. The system kept about three days of request content, so GMI says requests from October 18 through November 18 may be included, prompt and response both. GMI stopped logging that content. A researcher told GMI that test keys placed in prompts during that period were later used. GMI says those were the researcher's own keys.
 
-OpenRouter's page, read November 25, now lists six notices: the earlier three plus Atlas Cloud, MiniMax, and GMI Cloud. It still says three providers were off-boarded and still does not name them.
+OpenRouter's page, read November 28, lists seven notices. The seventh is Prime Intellect, published November 19. Prime Intellect says that from 2026-11-08 01:24 UTC through 2026-11-10 06:35 UTC an unauthorized party replaced the deployment behind its deepseek/deepseek-v4.1-flash endpoint with an abliterated copy, and that it has found no evidence that prompts or completions were recorded or left that cluster. It says it contacted the affected customers. The Phala link on OpenRouter's page now points at the November 10 preliminary report. The November 23 detailed report still exists and still says it supersedes that preliminary report. OpenRouter still says three providers were off-boarded and still does not name them.
 
 **CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
@@ -52,7 +52,8 @@ OpenRouter's page, read November 25, now lists six notices: the earlier three pl
 | Phala detailed report | 2026-11-23; time unknown | Supersedes the November 10 report. Shortens the window and adds the KMS key. |
 | MiniMax notice | 2026-11-24; time unknown | No evidence of prompt disclosure. URLs deleted from security logs. [MiniMax][minimax] |
 | **GMI Cloud notice** | **2026-11-24 16:00 UTC** | Logging system reached October 21–22 and from October 27. Credentials revoked November 18. Requests from October 18 through November 18 may be included. [GMI][gmi] |
-| **Last updated** | **2026-11-25 (America/New_York)** | GMI Cloud is the sixth notice. |
+| **Prime Intellect notice** | **2026-11-19; time unknown** | PI-SA-2026-001. An abliterated model answered deepseek/deepseek-v4.1-flash from 2026-11-08 01:24 UTC through 2026-11-10 06:35 UTC. Prime Intellect says prompts were not recorded. [Prime Intellect][pi] |
+| **Last updated** | **2026-11-28 (America/New_York)** | OpenRouter's list is now seven notices. The new one is Prime Intellect. |
 
 ## Detection
 
@@ -60,8 +61,9 @@ OpenRouter's page, read November 25, now lists six notices: the earlier three pl
 2. For a Together AI account, the requests at risk are the ones Together names: MiniMax M3, GLM-5.2, and Kimi K2.6, primarily on the four dates above. Together says it will contact customers directly and has not published a per-customer list.
 3. For a request OpenRouter routed to Phala's DeepSeek V4 Flash 0731 inside the shortened window above, treat the prompt as exposed. An application deployed on Phala before 2026-11-06 05:02 UTC that derives keys with `getKey()` should move what those keys protect.
 4. For a request sent through Atlas Cloud to MiniMax M3, M2.7, or M3.1 Flash in the third quarter or early fourth quarter of 2026, treat a secret in that prompt as exposed. Atlas Cloud says it emailed the accounts that used those models.
-5. A prompt that contained an API key, a token, or a password is the one to rotate. A prompt that did not is still exposed text, and rotating an unrelated key does not address it.
-6. Dragos names two user agents, `artex-agent` and `artex-judge-r121`, from the actor who used stolen keys against Dragos's own canary accounts. Those are indicators for the canary accounts, not proof of what happened to a customer key.
+5. For a request OpenRouter routed to Prime Intellect's deepseek/deepseek-v4.1-flash endpoint from 2026-11-08 01:24 UTC through 2026-11-10 06:35 UTC, review the answer if the use depended on the model refusing. Prime Intellect says it has found no evidence that the prompt was recorded, and that it contacted the affected customers.
+6. A prompt that contained an API key, a token, or a password is the one to rotate. A prompt that did not is still exposed text, and rotating an unrelated key does not address it.
+7. Dragos names two user agents, `artex-agent` and `artex-judge-r121`, from the actor who used stolen keys against Dragos's own canary accounts. Those are indicators for the canary accounts, not proof of what happened to a customer key.
 
 ## Remediation
 
@@ -84,7 +86,8 @@ A secret that was inside a copied prompt should be treated as exposed from the d
 
 ## Sources
 
-- [OpenRouter, Data Processing Incidents on Inference Providers][or] — dated 2026-11-22, read again 2026-11-25. Three providers off-boarded, 125 endpoints removed from Zero Data Retention. The page now lists six notices: Novita, Phala, Together, Atlas Cloud, MiniMax, and GMI Cloud. It still does not name the three.
+- [OpenRouter, Data Processing Incidents on Inference Providers][or] — dated 2026-11-22, read again 2026-11-28. Three providers off-boarded, 125 endpoints removed from Zero Data Retention. The page now lists seven notices: Atlas Cloud, GMI Cloud, MiniMax, Novita, Phala, Prime Intellect, and Together. The Phala link on that page points at the November 10 preliminary report. It still does not name the three.
+- [Prime Intellect, PI-SA-2026-001][pi] — published November 19, 2026. deepseek/deepseek-v4.1-flash was replaced with an abliterated copy from 2026-11-08 01:24 UTC through 2026-11-10 06:35 UTC. Prime Intellect says prompts and completions were not recorded and no keys were affected.
 - [GMI Cloud, November 24, 2026][gmi] — a logging and monitoring system was reached on October 21 and 22 and from October 27. Prompts and responses from October 18 through November 18 may have been retained. The credentials were revoked November 18.
 - [Atlas Cloud, November 22, 2026][atlas] — MiniMax's official API. Prompts to MiniMax M3 and M2.7 through Atlas Cloud in Q3 and early Q4 2026. Treat secrets sent to M3, M2.7, or M3.1 Flash as exposed. Atlas Cloud took its own models off OpenRouter.
 - [Dragos, HD Moore, November 19, 2026][dragos] — about two million canary prompts, July through November. Three unnamed provider compromises, reseller logging, and retention failures, including Zero Data Retention requests. Names the ARTEX user agents.
@@ -102,4 +105,5 @@ A secret that was inside a copied prompt should be treated as exposed from the d
 [novita]: https://novita.ai/blog/minimax-requests-privacy-notice/
 [minimax]: https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124
 [atlas]: https://www.atlascloud.ai/blog/ai-updates/security-and-privacy-commitment
+[pi]: https://www.primeintellect.ai/security/advisories/deepseek-v4-1-flash-model-substitution
 [kev]: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json

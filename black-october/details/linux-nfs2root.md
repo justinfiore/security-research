@@ -1,6 +1,6 @@
 # Linux kernel: NFS2ROOT - an NFS client writes past a kernel buffer
 
-**Last updated:** 2026-11-27 (America/New_York)
+**Last updated:** 2026-11-28 (America/New_York)
 
 [Main NFS summary](../black-october-2026.md#linux-kernel-nfs2root---an-nfs-client-writes-past-a-kernel-buffer) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -29,7 +29,7 @@ Red Hat says a default install does not run `nfsd`. Only a host configured to ex
 | **Public announcement** | **2026-11-19 14:22:44 UTC** | kernel.org published the record. [CVE][cve] |
 | Record updated | 2026-11-27 11:04:21 UTC | Same 9.8 score. The unaffected list is unchanged. [CVE][cve] |
 | Distribution fixes | 2026-11-26 and 2026-11-27 | Red Hat, Debian, Amazon Linux, Rocky, Alma, and Oracle. See the table. |
-| **Last updated** | **2026-11-27 (America/New_York)** | New item. |
+| **Last updated** | **2026-11-28 (America/New_York)** | Rocky 8 realtime has an erratum. |
 
 ## Detection
 
@@ -59,7 +59,7 @@ Reboot into a kernel whose changelog names CVE-2026-99362. Drain clients first. 
 | Amazon Linux 2023 | Fixed. ALAS2023-2026-3540 (2026-11-27) is `kernel-6.1.190-237.446.amzn2023`. ALAS2023-2026-3539 is `kernel6.12-6.12.115-140.213.amzn2023`. ALAS2023-2026-3538 is `kernel6.18-6.18.62-127.179.amzn2023`. Amazon scores it 9.4. | [ALAS][alas] |
 | Amazon Linux 2 | Pending fix. ALAS2-2026-4166 (2026-11-27) lists `kernel-4.14.355-287.771.amzn2`, and the 5.4, 5.10, and 5.15 kernel topics each have an advisory dated the same day. The feed still marks all four PendingFix. | [ALAS][alas] |
 | AlmaLinux 8 | Fixed. ALSA-2026:103817 (2026-11-26) is `kernel-4.18.0-553.190.1.el8_10`. AlmaLinux 9 and 10 had no erratum in the sources read. | [Alma][alma] |
-| Rocky Linux 8 | Fixed. RLSA-2026:103817, published 2026-11-27, is `kernel-4.18.0-553.190.1.el8_10`. Rocky 9 and 10 had no erratum in the sources read. | [Rocky][rocky] |
+| Rocky Linux 8 | Fixed. RLSA-2026:103817, published 2026-11-27, is `kernel-4.18.0-553.190.1.el8_10`. RLSA-2026:103838, published 2026-11-28, is `kernel-rt` 4.18.0-553.190.1.rt7.531.el8_10 and names CVE-2026-99362. Rocky 9 and 10 had no erratum in the sources read. | [Rocky][rocky] |
 | Oracle Linux | The RHEL-compatible kernel on Oracle Linux 8 is fixed by ELSA-2026-103817, `kernel-4.18.0-553.190.1.el8_10`. UEK is fixed by ELSA-2026-500697 (OL9 and OL10), ELSA-2026-500698 (OL8 and OL9), and ELSA-2026-500699 (OL7 and OL8). Oracle's page gives no UEK package version. | [Oracle][oracle] |
 
 Red Hat's page also lists OpenShift `ose-rhel-coreos-8` and `ose-rhel-coreos-9` on platform 4, and `ose-rhel-coreos-9` and `ose-rhel-coreos-10` on platform 5, as Affected. A live-patch package is relevant only when the vendor names this flaw. Amazon's AL2023 advisory lists a live-patch package for the 6.1 kernel; the page does not say it covers this CVE on its own.
@@ -83,7 +83,7 @@ The kernel record publishes no indicator: no address, no file, and no log line. 
 - [SUSE][suse] — critical, CVSS 3.1 9.8 and CVSS 4.0 9.0. Overall state Pending. SLES 15 SP7 In progress. SLES 16.0 and 16.1 Affected.
 - [Amazon Linux][alas] — severity Critical, CVSS 3.1 9.4. AL2023 fixed 2026-11-27. AL2 pending the same day.
 - [AlmaLinux][alma] — ALSA-2026:103817, 2026-11-26, `kernel-4.18.0-553.190.1.el8_10`.
-- [Rocky Linux][rocky] — RLSA-2026:103817, published 2026-11-27, Rocky Linux 8, same kernel version.
+- [Rocky Linux][rocky] — RLSA-2026:103817, published 2026-11-27, Rocky Linux 8, same kernel version. RLSA-2026:103838, published 2026-11-28, is the Rocky 8 realtime kernel and names CVE-2026-99362.
 - [Oracle][oracle] — ELSA-2026-103817 for the Oracle Linux 8 kernel, and ELSA-2026-500697, ELSA-2026-500698, and ELSA-2026-500699 for UEK.
 - [CISA KEV JSON][kev] — catalog 2026.11.27, released 2026-11-27T18:03:12.5733Z, checked 2026-11-27. Not listed.
 

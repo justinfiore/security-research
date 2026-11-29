@@ -2,6 +2,15 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-11-28 19:30 EST (UTC−05:00) — Exim; OpenRouter; Qt; Synology; Oracle Linux
+
+- **Exim:** Install [4.100.2](black-october/details/exim.md#remediation) and restart. MITRE rates CVE-2026-137702 CVSS 3.1 8.1: a header write runs as root during SMTP reception. Exim names 4.100 and 4.100.1, and the record says anything before 4.100.2. Debian 13 is `exim4` 4.98.2-1+deb13u6 and Debian 12 is 4.96-15+deb12u11. On cPanel, `cpanel-exim` is 4.100.2-2 or later. There is no workaround. It is not in KEV.
+- **OpenRouter:** [Prime Intellect](black-october/details/openrouter.md#detection) is now on the provider list. From November 8 at 01:24 UTC through November 10 at 06:35 UTC an abliterated model answered deepseek/deepseek-v4.1-flash. Prime Intellect says the prompts were not recorded. Review an answer from that window if the use depended on the model refusing. The other six notices are unchanged.
+- **Qt:** On Debian sid, [qt6-5compat 6.11.2-6](black-october/details/qt-qxml.md#remediation) entered unstable on November 28. Its changelog names CVE-2026-97845, and the tracker still lists it fixed for CVE-2026-105925. Debian testing stays 6.11.2-5. The Qt floors are unchanged.
+- **Synology:** [SA-26:21](black-october/details/synology-dsm-nov11.md#remediation) now says Resolved. The floors are unchanged, including BeeStation OS 1.5.6-68000. Deactivate the OAuth Service package until that build is installed. It is not in KEV.
+- **Linux kernel:** On Oracle Linux 9 and 10, the [Red Hat-compatible kernel](black-october/details/linux-noisytcp.md#remediation) for NoisyTCP is now out: `kernel-5.14.0-741.26.1.el9_9` and `kernel-6.12.0-264.19.1.el10_3`, both November 23. Reboot into it. On Rocky Linux 8, the realtime kernel for NFS2ROOT is `kernel-rt` 4.18.0-553.190.1.rt7.531.el8_10. Ubuntu and SUSE still have no NoisyTCP package. Neither is in KEV.
+- **GPGME:** Red Hat published [CVE-2026-129975](black-october/details/gpgme.md) at CVSS 3.1 8.1. Debian testing is fixed again at 2.3.1-1. SUSE lists the supported lines as In progress, and RHEL still has no package. The library to install is still 2.3.1.
+
 ## 2026-11-28 11:05 EST (UTC−05:00) — WP Rocket; FOG; MONEO; Incus; SEPPmail
 
 - **WordPress:** Update [WP Rocket to 3.24.2](black-october/details/wordpress-wp-rocket.md#remediation). Patchstack rates CVE-2026-125812 CVSS 3.1 9.8: a beacon report writes a PHP file, and the request needs no login. WP Rocket says 3.15 through 3.24.1 are affected, and only when LazyLoad for CSS background images or Self-host Google Fonts is on. The record says anything before 3.24.2. The fix shipped November 19. Patchstack says attempts started November 25 at 15:27 UTC. It is not in KEV. Turning both settings off is the workaround. The update does not remove a file already written. An expired license does not receive the update.
