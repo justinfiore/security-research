@@ -2,6 +2,10 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-11-28 23:10 EST (UTC−05:00) — HyperSpy
+
+- **HyperSpy:** Upgrade to [2.6.0](black-october/details/hyperspy.md#remediation) and RosettaSciIO to 0.16.0, then restart the kernel. The project rates three flaws CVSS 3.1 7.8: opening an `.hspy` or `.zspy` file runs Python. The file reader is a fourth at the same score. No CVE is assigned. HyperSpy 1.x gets no fix. It is not in KEV. Installing HyperSpy alone leaves the reader.
+
 ## 2026-11-28 19:30 EST (UTC−05:00) — Exim; OpenRouter; Qt; Synology; Oracle Linux
 
 - **Exim:** Install [4.100.2](black-october/details/exim.md#remediation) and restart. MITRE rates CVE-2026-137702 CVSS 3.1 8.1: a header write runs as root during SMTP reception. Exim names 4.100 and 4.100.1, and the record says anything before 4.100.2. Debian 13 is `exim4` 4.98.2-1+deb13u6 and Debian 12 is 4.96-15+deb12u11. On cPanel, `cpanel-exim` is 4.100.2-2 or later. There is no workaround. It is not in KEV.

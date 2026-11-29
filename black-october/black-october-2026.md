@@ -15,6 +15,7 @@ This report covers the major disclosures most relevant to developers and operato
 - [The short version](#the-short-version)
   - [How to use the impact checks](#how-to-use-the-impact-checks)
   - [What CISA KEV means](#what-cisa-kev-means)
+- [HyperSpy: opening a data file runs Python](#hyperspy-opening-a-data-file-runs-python)
 - [Exim: a header write runs as root](#exim-a-header-write-runs-as-root)
 - [WordPress: WP Rocket writes a PHP file from a beacon report](#wordpress-wp-rocket-writes-a-php-file-from-a-beacon-report)
 - [FOG Project: a host token returns the domain-join password](#fog-project-a-host-token-returns-the-domain-join-password)
@@ -380,6 +381,7 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## The short version
 
+- **New this update:** Upgrade [HyperSpy](#hyperspy-opening-a-data-file-runs-python) to **2.6.0 or later** and RosettaSciIO to **0.16.0 or later**, then restart the kernel. The project rates three flaws CVSS 3.1 7.8 High, and the file reader a fourth at the same score: opening an `.hspy` or `.zspy` file runs Python. No CVE is assigned. HyperSpy 1.x gets no fix. It is not in KEV.
 - **New this update:** Update [FOG Project](#fog-project-a-host-token-returns-the-domain-join-password) to **1.6.0.158 or later**. The project rates [GHSA-666x-5fjv-v8j9](https://github.com/FOGProject/fogproject/security/advisories/GHSA-666x-5fjv-v8j9) CVSS 3.1 7.4 High: a host's MAC address, while that host has a task, returns a token, and the token returns the Active Directory join password. Through 1.6.0.118 is affected. VulnCheck's [CVE-2026-137995](https://www.cve.org/CVERecord?id=CVE-2026-137995) scores the same flaw CVSS 4.0 7.0 and CVSS 3.1 6.1. The advisory is November 27. It is not in KEV. Rotate the join account if a task ran while the web interface was reachable.
 - **New this update:** Update the [MONEO](#moneo-a-public-ping-forges-a-session) server to the **August 3, 2026 release or later**. ENISA scores [CVE-2026-59103](https://www.cve.org/CVERecord?id=CVE-2026-59103) CVSS 4.0 9.3 Critical: a public ping writes a session for any user, in any company on that server. OffSeq confirmed it on 1.8.45.6 and names no build number for the fix. The record is November 27. It is not in KEV.
 - **New this update:** Update [WP Rocket](#wordpress-wp-rocket-writes-a-php-file-from-a-beacon-report) to **3.24.2 or later**. Patchstack rates [CVE-2026-125812](https://www.cve.org/CVERecord?id=CVE-2026-125812) CVSS 3.1 9.8 Critical: a beacon report writes a PHP file, and the request needs no login. WP Rocket says 3.15 through 3.24.1 are affected, and only when LazyLoad for CSS background images or Self-host Google Fonts is on. The record says anything before 3.24.2. The fix shipped November 19. Patchstack says attempts started November 25. It is not in KEV. Turning both settings off is the workaround, not the fix.
@@ -684,7 +686,7 @@ Interpret results in three steps: **is the component present; does its exact bui
 | File | Purpose | Requirements |
 |---|---|---|
 | [stack-inventory.sh](stack-inventory.sh) | PHP settings, Node/Bun/Ruby versions, GitLab information, Nextcloud app list, or Go binary build metadata | POSIX shell and the selected product's tool |
-| [python-package-inventory.py](python-package-inventory.py) | Brotli, brotlicffi, Pillow, olefile, LiteLLM, SAP Cloud SDK for Python (`sap-cloud-sdk`) and Prefab UI (`prefab-ui`) package metadata without importing them | Trusted Python 3.8+; no third-party dependencies |
+| [python-package-inventory.py](python-package-inventory.py) | Brotli, brotlicffi, Pillow, olefile, LiteLLM, SAP Cloud SDK for Python (`sap-cloud-sdk`), Prefab UI (`prefab-ui`), HyperSpy (`hyperspy`) and RosettaSciIO (`rosettasciio`) package metadata without importing them | Trusted Python 3.8+; no third-party dependencies |
 | [linux-service-inventory.sh](linux-service-inventory.sh) | KSMBD presence, SMB/Plex listeners, and visible RDMA devices | Linux; `ss` for listener inspection |
 | [check_brotli.py](check_brotli.py) | Response-header compression inventory; **not a vulnerability verdict**. [Usage and limits](details/brotli.md#response-header-inventory-script) | Python 3.9+; standard library; authorized HTTP(S) GET requests |
 | [rankmath-ioc-check.sh](rankmath-ioc-check.sh) | Offline Rank Math PRO 3.0.123 incident indicators in a WordPress copy (fake core file, installed PRO version, vendor-named strings, `.cache`/`.htaccess` patterns) and in operator-supplied SQL/crontab exports (option names, `wpsupport_`/`@wp-mail.net` admins, `#ms6v46`). Exit 0 is **not** proof of a clean site. [Usage and limits](details/rankmath-pro.md#offline-indicator-script) | POSIX shell, `find`, `grep`, `sed`; read access only; does not run PHP, WordPress or WP-CLI |
@@ -699,6 +701,29 @@ Each item links to a detailed operational guide. **Last updated** changes only w
 ### What CISA KEV means
 
 The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) lists CVEs with reliable evidence of active exploitation. Each item states its KEV status. **Listed** means CISA has evidence of in-the-wild exploitation; the “added” date is when CISA listed it, not when attacks began, and the due date binds U.S. federal civilian agencies only, though it is a useful urgency signal for everyone. **Not listed** does not mean safe or unexploited: CISA may not have evidence yet, other sources may report exploitation, and issues without a CVE cannot be listed. Statuses reflect the catalog version noted on each item.
+
+---
+
+## HyperSpy: opening a data file runs Python
+
+<a id="hyperspy-opening-a-data-file-runs-python"></a>
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/hyperspy.md):** [Detection](details/hyperspy.md#detection) · [Remediation](details/hyperspy.md#remediation) · [Verification](details/hyperspy.md#verification) · [Timeline](details/hyperspy.md#timeline)
+
+**No CVE is assigned.** The HyperSpy project rates three flaws **CVSS 3.1 7.8 High**, and RosettaSciIO, the file reader HyperSpy uses, rates a fourth the same. Each runs Python as the person who opens the file. [GHSA-632c-gw75-99r3](https://github.com/hyperspy/hyperspy/security/advisories/GHSA-632c-gw75-99r3) evaluates a formula stored in an `.hspy` or `.zspy` file, and `hs.load()` is enough. [GHSA-j975-x368-3hrr](https://github.com/hyperspy/hyperspy/security/advisories/GHSA-j975-x368-3hrr) unpickles a stored model. [GHSA-9wjw-mpmw-qph4](https://github.com/hyperspy/hyperspy/security/advisories/GHSA-9wjw-mpmw-qph4) loads a learning-results `.npz` with pickle on. [GHSA-98rv-6jxj-5fxr](https://github.com/hyperspy/rosettasciio/security/advisories/GHSA-98rv-6jxj-5fxr) runs a Pickle codec declared inside a ZSPY file. A fifth, [GHSA-5p52-6h39-38rr](https://github.com/hyperspy/hyperspy/security/advisories/GHSA-5p52-6h39-38rr), is Medium at 5.5 and only breaks the process. VulnCheck published [CVE-2026-138117](https://www.cve.org/CVERecord?id=CVE-2026-138117) and [CVE-2026-138118](https://www.cve.org/CVERecord?id=CVE-2026-138118) on November 28 for the first two. The project's advisories still say no CVE.
+
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. None of the advisories reports exploitation. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Advisories** | **2026-11-27 16:31 UTC** | Three High, one Medium. |
+| HyperSpy 2.6.0 | 2026-11-27 15:18:53 UTC | The patched release. |
+| RosettaSciIO 0.16.0 | 2026-11-26 12:44 UTC | The reader fix. |
+| **Last updated** | **2026-11-28 23:10 EST (UTC−05:00)** | New item. |
+
+**Patch:** Upgrade `hyperspy` to **2.6.0 or later** and `rosettasciio` to **0.16.0 or later**, then restart the kernel. HyperSpy 1.x gets no fix. Installing HyperSpy alone leaves the ZSPY reader. Until then, do not open a file you did not write.
+
+Sources: [GHSA-632c-gw75-99r3](https://github.com/hyperspy/hyperspy/security/advisories/GHSA-632c-gw75-99r3), [HyperSpy 2.6.0](https://github.com/hyperspy/hyperspy/releases/tag/v2.6.0), [detailed guide](details/hyperspy.md).
 
 ---
 
@@ -10108,6 +10133,7 @@ flowchart TD
 | **CIRCUTOR PowerStudio SCADA WAVE 24.8.0 before 24.11.17.0** | Install 24.11.17.0 or later. CIRCUTOR rates CVE-2026-120387 10.0: an unsigned token is any user. Keep the service ports off untrusted networks until then. [Guide](details/circutor-powerstudio.md#remediation). |
 | **Zyxel DSL/Ethernet CPE, fiber ONT, or wireless extender in the November 17 advisory** | Install the fixed build the advisory names for that model. Zyxel rates CVE-2026-79614 9.8, and WAN access is off by default. The file comes from Zyxel or the ISP, not a public download. [Guide](details/zyxel-cpe-nov17.md#remediation). |
 | **zenoh-pico 0.7.2-rc before 1.10.2** | Upgrade to 1.10.2 or later and restart. Eclipse rates CVE-2026-130603 9.3: a crafted timestamp writes past a buffer. The full Zenoh library is not this flaw. [Guide](details/zenoh-pico.md#remediation). |
+| **HyperSpy before 2.6.0, or RosettaSciIO before 0.16.0** | Upgrade both and restart the kernel. The project rates three flaws 7.8: opening an `.hspy` or `.zspy` file runs Python. HyperSpy 1.x gets no fix. [Guide](details/hyperspy.md#remediation). |
 | **Python `agent-framework` 1.26.1 or 1.26.2** | Pin 1.26.0, delete cached wheels, and rebuild. GitHub lists both as critical malware: a `.pth` file steals cloud and CI credentials at every Python start. Rotate credentials that environment could read. `agent-framework-core` is not this package. [Guide](details/agent-framework.md#remediation). |
 | **NVIDIA Linux GPU driver before 615.71.09** | Install 615.71.09 or later and reboot. NVIDIA rates two flaws 7.8: an unprivileged GPU container can reach root on the host. 610.57.04 fixes only the first, on Stealthium's account. Do not pass `/dev/nvidia*` to an untrusted tenant until the reboot. [Guide](details/nvidia-linux-driver.md#remediation). |
 | **Java 17, 21, 25, or 27, or the Java 8 performance pack, on x86-64** | Install Oracle JDK 17.0.21.1, 21.0.13.1, 25.0.5.1, 27.0.1.1, or 8u513, and restart. Corretto is 17.0.21.1.2, 21.0.13.1.2, 25.0.5.1.2, or 27.0.1.1.4. On Red Hat Enterprise Linux, install the November 18 OpenJDK erratum. Oracle rates CVE-2026-114938 8.1; Calif rates it 9.2 and calls it Java4Shell. A CPU without AVX-512 VBMI, and ARM64, are outside this one flaw. A bundled JVM does not move with the system JDK. [Guide](details/java4shell.md#remediation). |
