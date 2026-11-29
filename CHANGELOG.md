@@ -2,6 +2,14 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-11-29 07:20 EST (UTC−05:00) — Cacti; Twenty; SUSE; RHEL 8; ChromeOS LTS
+
+- **Cacti:** Apply the [maintenance patch](black-october/details/cacti.md#remediation), or install 1.2.32 when it ships. Cacti rates GHSA-5x85-g4vc-gq53 CVSS 3.1 8.8: a Normal User stores a profile value that runs SQL, then a command. Through 1.2.31 is affected. No CVE is assigned. The releases page still lists 1.2.31. The fix on that tag is commit `8910e2a`. Set Guest User to No User. That blocks the public chain and leaves the scored path. It is not in KEV. A poller command already stored stays.
+- **Twenty:** [2.65.0](black-october/details/twenty.md#remediation), published November 27, still returns the invitation token. 2.64.1 does too. There is still no fixed release. Revoke pending invitations on a multi-workspace install. It is not in KEV.
+- **OpenJDK:** On SUSE Linux Enterprise 16.0 and 16.1, install the [Java 17, 21, and 25 packages](black-october/details/java4shell.md#remediation) and restart. SUSE marked them Released on November 28. The 15 SP7 builds are unchanged.
+- **Linux kernel:** On RHEL 8, AlmaLinux 8, Rocky Linux 8, and Oracle Linux 8, reboot into `kernel` [4.18.0-553.190.1.el8_10](black-october/details/linux-november-batch.md#remediation) for CVE-2026-99236. RHEL 9 and 10 still have none. It does not fix CVE-2026-99270. It is not in KEV.
+- **ChromeOS:** On LTS-150, update to [150.0.7871.290](black-october/details/chrome-156.md#remediation). That November 27 post is the first LTS-150 build that lists CVE-2026-125350. The desktop floor is unchanged. It is already in KEV.
+
 ## 2026-11-29 03:04 EST (UTC−05:00) — HyperSpy
 
 - **HyperSpy:** The floor stays [2.6.0](black-october/details/hyperspy.md#remediation). A sixth advisory, published November 27, rates a notebook display flaw CVSS 3.1 8.6: a title or component name stored in the file is HTML, and a classic Jupyter notebook runs it. The advisory says that script can then run Python on the kernel. JupyterLab shows the same file as text. GitHub scores the same advisory CVSS 4.0 8.4. No CVE is assigned. 1.7.0 and later are inside this one, and 1.x still gets no fix. It is not in KEV. Restart the kernel after the upgrade.

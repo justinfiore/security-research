@@ -1,6 +1,6 @@
 # Google Chrome 156: Critical browser memory-safety fixes
 
-**Last updated:** 2026-11-25 (America/New_York)
+**Last updated:** 2026-11-29 (America/New_York)
 
 [Main summary](../black-october-2026.md#google-chrome-critical-browser-security-fixes) · [Main TOC](../black-october-2026.md#table-of-contents)
 
@@ -45,10 +45,11 @@ On 2026-11-18 Google updated ChromeOS Stable to OS **16868.24.0**, browser **158
 | CVE record | 2026-11-10 17:20 UTC | Published. Chromium severity High. No CNA numeric score. [CVE-2026-125350](https://www.cve.org/CVERecord?id=CVE-2026-125350) |
 | **CISA KEV** | **2026-11-10; time/TZ unknown** | CVE-2026-125350 added. Federal due date 2026-11-24. CISA-ADP CVSS 3.1 8.8. [KEV][kev] |
 | **Stable update** | **2026-11-23; time/TZ unknown** | 158.0.8127.88/.89 for Windows and Mac and 158.0.8127.88 for Linux. One fix, Critical CVE-2026-134401. Extended Stable 156.0.8078.114. No exploitation reported. [Release][chrome158b] |
+| **ChromeOS LTS-150** | **2026-11-27; time/TZ unknown** | 150.0.7871.290, platform 16700.71.0. The selected fixes include High CVE-2026-125350. The November 11 LTS build, 150.0.7871.289, does not list it. [LTS][lts150] |
 
 ## Detection
 
-Use Chrome's **About Google Chrome** page or managed-browser inventory to identify the installed full version on every desktop. Do not treat the major version alone as fixed: a browser can be on Chrome 158 before 158.0.8127.88 has installed. On Android, the Play listing is **158.0.8127.42**. ChromeOS Stable of November 18 is OS **16868.24.0** and browser **158.0.8127.65**. iOS is a separate channel. The iOS post of November 12 is Chrome Stable 158 (**158.0.8127.35**) and lists no security fixes.
+Use Chrome's **About Google Chrome** page or managed-browser inventory to identify the installed full version on every desktop. Do not treat the major version alone as fixed: a browser can be on Chrome 158 before 158.0.8127.88 has installed. On Android, the Play listing is **158.0.8127.42**. ChromeOS Stable of November 18 is OS **16868.24.0** and browser **158.0.8127.65**. ChromeOS LTS-150 of November 27 is **150.0.7871.290** (platform 16700.71.0) and is the first LTS-150 post that lists CVE-2026-125350. iOS is a separate channel. The iOS post of November 12 is Chrome Stable 158 (**158.0.8127.35**) and lists no security fixes.
 
 ## Remediation
 
@@ -77,6 +78,7 @@ If browser compromise is suspected, preserve relevant endpoint/browser telemetry
 - [Google Chrome for Android, November 17][chrome158a] — 158.0.8127.42. Same security fixes as the desktop release unless otherwise noted.
 - [Google Chrome Extended Stable, November 17][chrome156d] — 156.0.8078.108/.109 for Windows and Mac. 79 fixes, including CVE-2026-118331, CVE-2026-118344, and CVE-2026-118348.
 - [ChromeOS Stable, November 18][chromeos158] — posted 2026-11-18 21:16 PST. OS 16868.24.0, browser 158.0.8127.65. Twelve Critical browser fixes. CVE-2026-130963 is not in that list. CVE-2026-125350 is, as High. The post does not report an exploit.
+- [ChromeOS LTS-150, November 27][lts150] — 150.0.7871.290, platform 16700.71.0. Selected fixes include High CVE-2026-125350. The November 11 LTS build does not list it.
 - [Google Chrome desktop stable release, November 23][chrome158b] — 158.0.8127.88/.89 for Windows and Mac and 158.0.8127.88 for Linux. One fix: Critical CVE-2026-134401, improper input validation in Variations. The post does not report exploitation.
 - [Google Chrome Extended Stable, November 23](https://chromereleases.googleblog.com/2026/11/extended-stable-update-for-desktop_01590513949.html) — 156.0.8078.114 for Windows and Mac. The one fix is CVE-2026-134401.
 - [CVE-2026-134401](https://www.cve.org/CVERecord?id=CVE-2026-134401) — published 2026-11-23. Chromium severity Critical. A crafted page runs code outside the sandbox, before 158.0.8127.88. Google publishes no numeric score. CISA-ADP scores it CVSS 3.1 9.6 and marks exploitation none.
@@ -92,4 +94,5 @@ If browser compromise is suspected, preserve relevant endpoint/browser telemetry
 [chrome156d]: https://chromereleases.googleblog.com/2026/11/extended-stable-update-for-desktop_01061812727.html
 [chromeos158]: https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-chromeos_01891834105.html
 [chrome158b]: https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_01734282054.html
+[lts150]: https://chromereleases.googleblog.com/2026/11/long-term-support-channel-update-for_01009121915.html
 [kev]: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
