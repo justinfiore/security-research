@@ -4,7 +4,7 @@
 
 [Main Y Soft SAFEQ summary](../black-october-2026.md#y-soft-safeq-a-client-reads-another-workstations-files) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
-**MITRE rates [CVE-2026-138346](https://www.cve.org/CVERecord?id=CVE-2026-138346) CVSS 3.1 8.7 High.** The vector is `CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:N`. Y Soft's advisory, last updated November 25, 2026, prints the same score and says a CVE was requested. The record published November 29. Someone who already has access to a workstation running the SAFEQ Cloud PC Client, and who knows the customer's environment and the targeted workstation, can read files on another workstation running that client in the same organization. Print jobs stored on the workstation, in local or hybrid mode, are the most exposed. Y Soft says the issue is not limited to those modes, that normal use of the client does not trigger it, and that access from outside the organization is not possible. A server-side safeguard deployed October 21 blocks the ways Y Soft knows of exploiting it. Y Soft says that check cannot fully protect a workstation that is still on a vulnerable client. The client fix is **2026.09.03.4**.
+**MITRE rates [CVE-2026-138346](https://www.cve.org/CVERecord?id=CVE-2026-138346) CVSS 3.1 8.7 High.** The vector is `CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:N`. Y Soft's advisory, last updated November 29, 2026, prints the same score and now names the CVE. The record published November 29. Someone who already has access to a workstation running the SAFEQ Cloud PC Client, and who knows the customer's environment and the targeted workstation, can read files on another workstation running that client in the same organization. Print jobs stored on the workstation, in local or hybrid mode, are the most exposed. Y Soft says the issue is not limited to those modes, that normal use of the client does not trigger it, and that access from outside the organization is not possible. A server-side safeguard deployed October 21 blocks the ways Y Soft knows of exploiting it. Y Soft says that check cannot fully protect a workstation that is still on a vulnerable client. The client fix is **2026.09.03.4**.
 
 **MITRE rates [CVE-2026-138345](https://www.cve.org/CVERecord?id=CVE-2026-138345) CVSS 3.1 7.1 High.** The vector is `CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N`. The same advisory prints that score. On Windows, an install or reinstall that used `/USESERVICEACCOUNT` or `/RESETCONFIG` left the client's data folder under `C:\ProgramData` readable and writable by every local user. On a shared workstation or a Remote Desktop Session Host server, another user of that machine can read or change print jobs, the client configuration, and files the client downloaded for updates. A single-user workstation has no second user to do that. An install that did not use either option is outside this flaw. The same **2026.09.03.4** build applies the restrictive permissions. Y Soft says that with the reset-configuration option, the next client update already restored the correct permissions.
 
@@ -24,9 +24,10 @@
 | Event | Date and time (timezone) | Notes and source |
 |---|---|---|
 | Server-side safeguard | 2026-10-21; time/TZ unknown | Y Soft says this blocks the known ways of exploiting the cross-workstation flaw, including clients not yet updated. It does not fully protect a vulnerable client. [Advisory][adv] |
-| Advisory last updated | 2026-11-25; time/TZ unknown | Both issues, both scores, client **2026.09.03.4**. The page said a CVE was requested. [Advisory][adv] |
+| Advisory | 2026-11-25; time/TZ unknown | Both issues, both scores, client **2026.09.03.4**. The page then said a CVE was requested. [Advisory][adv] |
 | **Public announcement** | **2026-11-29 05:50:11 UTC and 06:01:53 UTC** | MITRE published [CVE-2026-138345][cve345] at 05:50:11 UTC and [CVE-2026-138346][cve346] at 06:01:53 UTC. The scores match the advisory. |
-| **Last updated** | **2026-11-29 (America/New_York)** | New item. |
+| Advisory names the CVEs | 2026-11-29; time/TZ unknown | The page now says "Last updated: November 29, 2026 (CVEs added)" and prints both IDs. Scores and the client floor are unchanged. [Advisory][adv] |
+| **Last updated** | **2026-11-29 (America/New_York)** | The advisory now prints the CVE IDs. |
 
 ## Detection
 
@@ -64,7 +65,7 @@ Reading the version and the install options changes no state.
 
 ## Sources
 
-- [Y Soft advisory][adv] — last updated November 25, 2026. Both issues. Client **2026.09.03.4**. Server-side safeguard on October 21. The page said a CVE was requested and did not print the CVE IDs.
+- [Y Soft advisory][adv] — last updated November 29, 2026, with the note "CVEs added". Both issues, now headed with the CVE IDs. Client **2026.09.03.4**. Server-side safeguard on October 21. Scores unchanged from the November 25 text.
 - [CVE-2026-138346][cve346] — MITRE, published 2026-11-29 06:01:53 UTC. CVSS 3.1 8.7 High (`CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:N`). SAFEQ Cloud PC Client for Windows and macOS before 2026.09.03.4.
 - [CVE-2026-138345][cve345] — MITRE, published 2026-11-29 05:50:11 UTC. CVSS 3.1 7.1 High (`CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N`). Windows only, and only with `/USESERVICEACCOUNT` or `/RESETCONFIG`.
 - [CISA KEV JSON feed][kev] — neither CVE is listed (catalog 2026.11.27, checked 2026-11-29).

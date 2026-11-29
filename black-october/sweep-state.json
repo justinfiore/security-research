@@ -417,7 +417,7 @@
       "hold": "none"
     },
     "fastify-multipart.md": {
-      "last_checked": "2026-11-26T19:56:03Z",
+      "last_checked": "2026-11-29T19:55:53Z",
       "hold": "none"
     },
     "fincen.md": {
@@ -861,7 +861,7 @@
       "hold": "none"
     },
     "octopus-deploy.md": {
-      "last_checked": "2026-11-26T19:56:03Z",
+      "last_checked": "2026-11-29T19:55:53Z",
       "hold": "none"
     },
     "oorexx.md": {
@@ -1402,6 +1402,10 @@
     },
     "yootheme-pro.md": {
       "last_checked": "2026-11-26T15:56:20Z",
+      "hold": "none"
+    },
+    "ysoft-safeq.md": {
+      "last_checked": "2026-11-29T19:55:53Z",
       "hold": "none"
     },
     "zammad.md": {

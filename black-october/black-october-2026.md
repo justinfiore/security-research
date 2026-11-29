@@ -15,6 +15,8 @@ This report covers the major disclosures most relevant to developers and operato
 - [The short version](#the-short-version)
   - [How to use the impact checks](#how-to-use-the-impact-checks)
   - [What CISA KEV means](#what-cisa-kev-means)
+- [React Native: an unsigned token is accepted as verified](#react-native-an-unsigned-token-is-accepted-as-verified)
+- [Smb4K: the mount helper still allows SMB1](#smb4k-the-mount-helper-still-allows-smb1)
 - [Y Soft SAFEQ: a client reads another workstation's files](#y-soft-safeq-a-client-reads-another-workstations-files)
 - [Cacti: a profile setting runs SQL, then a command](#cacti-a-profile-setting-runs-sql-then-a-command)
 - [HyperSpy: opening a data file runs Python](#hyperspy-opening-a-data-file-runs-python)
@@ -383,6 +385,8 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## The short version
 
+- **New this update:** Update [react-native-pure-jwt](#react-native-an-unsigned-token-is-accepted-as-verified) to **3.1.1 or later** and ship a new Android build. VulnCheck rates [CVE-2026-138378](https://www.cve.org/CVERecord?id=CVE-2026-138378) CVSS 4.0 9.1 Critical and CVSS 3.1 7.4 High: on Android, `decode()` accepted a token with no signature. The project says iOS is not affected. 3.1.1 shipped November 28. The record is November 29. It is not in KEV. A session the old build already stored stays.
+- **New this update:** Install [Smb4K](#smb4k-the-mount-helper-still-allows-smb1) **4.0.7 or later**. MITRE rates [CVE-2026-138341](https://www.cve.org/CVERecord?id=CVE-2026-138341) CVSS 3.1 7.0 High: the mount helper still allows SMB1. The record calls it an incomplete fix for CVE-2025-66003. Debian trixie is still vulnerable. Forky and sid are fixed at 4.0.8-1. The record is November 29. It is not in KEV.
 - **New this update:** Update the [Y Soft SAFEQ Cloud PC Client](#y-soft-safeq-a-client-reads-another-workstations-files) to **2026.09.03.4 or later** on every Windows and macOS workstation, and rebuild a golden image that still contains an older client. MITRE rates [CVE-2026-138346](https://www.cve.org/CVERecord?id=CVE-2026-138346) CVSS 3.1 8.7 High: someone who already has a workstation running the client can read files, including stored print jobs, on another workstation in the same organization. [CVE-2026-138345](https://www.cve.org/CVERecord?id=CVE-2026-138345) is 7.1: a Windows install that used `/USESERVICEACCOUNT` or `/RESETCONFIG` left the data folder readable by every local user. The records are November 29. Y Soft's October 21 server-side safeguard does not replace the client update. Neither is in KEV.
 - **New this update:** Apply the [Cacti](#cacti-a-profile-setting-runs-sql-then-a-command) maintenance patch, or install **1.2.32** when it exists. Cacti rates [GHSA-5x85-g4vc-gq53](https://github.com/Cacti/cacti/security/advisories/GHSA-5x85-g4vc-gq53) CVSS 3.1 8.8 High: a Normal User stores a profile value that runs SQL, and from there a command. Through 1.2.31 is affected. No CVE is assigned. The releases page still lists 1.2.31. The fix on that tag is commit `8910e2a`. Set Guest User to No User. That blocks the public 4HTTP2ROOT chain and leaves the scored path. It is not in KEV. A poller command already stored stays.
 - **New this update:** [HyperSpy](#hyperspy-opening-a-data-file-runs-python) 2.6.0 also closes a notebook display flaw the project rates CVSS 3.1 8.6. A stored title runs as HTML in a classic Jupyter notebook, and the advisory says that reaches the kernel. JupyterLab shows the same file as text. The floor is unchanged: **2.6.0** and RosettaSciIO **0.16.0**. No CVE is assigned. It is not in KEV.
@@ -523,7 +527,7 @@ This report covers the major disclosures most relevant to developers and operato
 - **New this update:** Take a public [Tensei](#tensei-a-missing-secret-signs-in-as-any-user) offline. VulnCheck rates [CVE-2026-129552](https://www.cve.org/CVERecord?id=CVE-2026-129552) CVSS 3.1 9.8 Critical: when `JWT_SECRET` is unset, `@tensei/auth` through 0.11.5 signs tokens with `auth-secret-key`, and anyone can sign in as any user. [CVE-2026-129550](https://www.cve.org/CVERecord?id=CVE-2026-129550) is 9.1: a registration can grant itself administrator. 0.11.5, from 2022, is the newest release. Neither is in KEV.
 - **New this update:** Upgrade [`@fastify/multipart`](#fastify-an-upload-writes-a-file-and-the-parser-hangs) to **10.1.9 or later** and `@fastify/busboy` to **3.2.6 or later**, and restart. OpenJS rates four flaws CVSS 3.1 7.5 High. [CVE-2026-124289](https://www.cve.org/CVERecord?id=CVE-2026-124289) writes a file from a JSON body when `attachFieldsToBody` is on, through 10.1.8. [CVE-2026-110710](https://www.cve.org/CVERecord?id=CVE-2026-110710) leaves files on disk through 10.1.3. The parser hangs or exits before 3.2.6. None is in KEV. 10.1.4 fixes only the leftover files.
 - **New this update:** Update [Qt](#qt-a-document-parsed-by-qxmlsimplereader-exhausts-memory) to **6.8.10, 6.11.3, or 6.12.1** or later. The Qt Group rates [CVE-2026-105925](https://www.cve.org/CVERecord?id=CVE-2026-105925) CVSS 4.0 8.2 High: a document parsed by `QXmlSimpleReader` can exhaust memory. Qt 5 has no release named. It is not in KEV.
-- **New this update:** Upgrade self-hosted [Octopus Server](#octopus-deploy-a-role-editor-grants-itself-a-deployment) to **2026.3.16117**. Octopus rates [CVE-2026-116288](https://www.cve.org/CVERecord?id=CVE-2026-116288) CVSS 4.0 8.6 High: a user who can edit team-scoped roles can grant themselves a deployment. The patch shipped October 9; the advisory is November 16. Octopus Cloud is already updated. It is not in KEV. The upgrade does not remove a permission already granted.
+- **New this update:** Upgrade self-hosted [Octopus Server](#octopus-deploy-a-role-editor-grants-itself-a-deployment) to **2026.3.16249**. The downloads archive labels that November 26 build Recommended. The November 16 advisory still names 2026.3.16117. Octopus rates [CVE-2026-116288](https://www.cve.org/CVERecord?id=CVE-2026-116288) CVSS 4.0 8.6 High: a user who can edit team-scoped roles can grant themselves a deployment. The patch shipped October 9. Octopus Cloud is already updated. It is not in KEV. The upgrade does not remove a permission already granted.
 - **New this update:** Upgrade the Ruby [`httpx`](#ruby-httpx-a-json-response-builds-an-object) gem to **1.9.1 or later**. JFrog rates [CVE-2026-129784](https://www.cve.org/CVERecord?id=CVE-2026-129784) CVSS 3.1 8.5 High: with the `oj` gem loaded and `multi_json` absent, a JSON response can build a Ruby object, and JFrog says a gadget chain can run code. Only 1.9.0 is affected. It is not in KEV.
 - **New this update:** Take a public [Batflat](#batflat-the-contact-form-runs-php) offline. CERT Polska rates [CVE-2026-111559](https://www.cve.org/CVERecord?id=CVE-2026-111559) CVSS 4.0 9.3 Critical: the contact form runs PHP with no login, on 1.2.0 through 1.3.6. The project is unmaintained and there is no fix. It is not in KEV.
 - **New this update:** Take a public [VoAPI](#voapi-a-logged-in-user-forges-the-administrator-token) offline. VulnCheck rates [CVE-2026-129540](https://www.cve.org/CVERecord?id=CVE-2026-129540) CVSS 3.1 8.8 High: a logged-in user injects SQL through a search filter, reads the JWT signing secret, and forges a manager token. 1.0.0 through 1.2.0 are affected, v1.2.0 is the newest release, and the project says the public edition is unmaintained. It is not in KEV. Rotate the signing secret. Closing the report is not a fix.
@@ -708,6 +712,54 @@ The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited V
 
 ---
 
+## React Native: an unsigned token is accepted as verified
+
+<a id="react-native-an-unsigned-token-is-accepted-as-verified"></a>
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/react-native-pure-jwt.md):** [Detection](details/react-native-pure-jwt.md#detection) · [Remediation](details/react-native-pure-jwt.md#remediation) · [Verification](details/react-native-pure-jwt.md#verification) · [Timeline](details/react-native-pure-jwt.md#timeline)
+
+**CVEs:** [CVE-2026-138378](https://www.cve.org/CVERecord?id=CVE-2026-138378)
+
+**VulnCheck rates [CVE-2026-138378](https://www.cve.org/CVERecord?id=CVE-2026-138378) CVSS 4.0 9.1 Critical and CVSS 3.1 7.4 High.** VulnCheck is the CNA. The CVSS 4.0 vector is `CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N`. On Android, `decode()` in `react-native-pure-jwt` accepted a token whose header said `alg: none` and whose signature was empty. A caller without the secret could forge the claims. The project's release notes say iOS was not affected. Versions before **3.1.1** are affected on Android. **3.1.1**, published November 28, rejects every token that is not signed. `skipValidation: true` still skips the check, and the release notes say that is unchanged and documented.
+
+**CISA KEV:** Not listed (catalog 2026.11.27, checked 2026-11-29). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Fix released | 2026-11-28 12:01:58 UTC | v3.1.1. Android only. |
+| **Public announcement** | **2026-11-29 13:24:17 UTC** | CVE-2026-138378. CVSS 4.0 9.1 and CVSS 3.1 7.4. |
+| **Last updated** | **2026-11-29 15:20 EST (UTC−05:00)** | New item. |
+
+**Patch:** Update `react-native-pure-jwt` to **3.1.1 or later** and ship a new Android build. An iOS-only build is outside it. Sign out a session the old build already stored. Do not turn on `skipValidation` to get past a failing token.
+
+Sources: [v3.1.1 release notes](https://github.com/zaguiini/react-native-pure-jwt/releases/tag/v3.1.1), [CVE-2026-138378](https://www.cve.org/CVERecord?id=CVE-2026-138378), [detailed guide](details/react-native-pure-jwt.md).
+
+---
+
+## Smb4K: the mount helper still allows SMB1
+
+<a id="smb4k-the-mount-helper-still-allows-smb1"></a>
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/smb4k.md):** [Detection](details/smb4k.md#detection) · [Remediation](details/smb4k.md#remediation) · [Verification](details/smb4k.md#verification) · [Timeline](details/smb4k.md#timeline)
+
+**CVEs:** [CVE-2026-138341](https://www.cve.org/CVERecord?id=CVE-2026-138341)
+
+**MITRE rates [CVE-2026-138341](https://www.cve.org/CVERecord?id=CVE-2026-138341) CVSS 3.1 7.0 High.** The vector is `CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H`. In KDE Smb4K before **4.0.7**, the mount helper still accepts SMB1. The record says this is an incomplete fix for [CVE-2025-66003](https://www.cve.org/CVERecord?id=CVE-2025-66003). Commit `9cf2419f` drops the `vers` option and says version 2.1 or newer is negotiated during the connection. Debian forky and sid are fixed at `smb4k` **4.0.8-1**. Trixie is **4.0.0-1+deb13u1** and is still vulnerable. Bookworm is not in the tracker entry.
+
+**CISA KEV:** Not listed (catalog 2026.11.27, checked 2026-11-29). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Fixing commit | date not established | `9cf2419f`. The 4.0.7 tag page prints no calendar date. |
+| **Public announcement** | **2026-11-29; time/TZ unknown** | CVE-2026-138341. CVSS 3.1 7.0. |
+| **Last updated** | **2026-11-29 15:20 EST (UTC−05:00)** | New item. Trixie has no fixed package. |
+
+**Patch:** Install Smb4K **4.0.7 or later**. On Debian forky or sid, `smb4k` **4.0.8-1** already contains it. Trixie has no fixed package. The update does not unmount a share already mounted with SMB1.
+
+Sources: [CVE-2026-138341](https://www.cve.org/CVERecord?id=CVE-2026-138341), [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2026-138341), [detailed guide](details/smb4k.md).
+
+---
+
 ## Y Soft SAFEQ: a client reads another workstation's files
 
 <a id="y-soft-safeq-a-client-reads-another-workstations-files"></a>
@@ -716,7 +768,7 @@ The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited V
 
 **CVEs:** [CVE-2026-138346](https://www.cve.org/CVERecord?id=CVE-2026-138346), [CVE-2026-138345](https://www.cve.org/CVERecord?id=CVE-2026-138345)
 
-**MITRE rates [CVE-2026-138346](https://www.cve.org/CVERecord?id=CVE-2026-138346) CVSS 3.1 8.7 High.** The vector is `CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:N`. Y Soft's advisory, last updated November 25, prints the same score. Someone who already has access to a workstation running the SAFEQ Cloud PC Client, and who knows the environment and the targeted workstation, can read files on another workstation running that client in the same organization. Stored print jobs, in local or hybrid mode, are the most exposed. Y Soft says normal use does not trigger it, and that access from outside the organization is not possible. A safeguard deployed on SAFEQ Cloud on October 21 blocks the ways Y Soft knows of exploiting it. Y Soft says that check cannot fully protect a client that is still vulnerable. The client fix is **2026.09.03.4**. [CVE-2026-138345](https://www.cve.org/CVERecord?id=CVE-2026-138345) is CVSS 3.1 7.1 High, vector `CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N`: a Windows install or reinstall that used `/USESERVICEACCOUNT` or `/RESETCONFIG` left `C:\ProgramData` for the client readable and writable by every local user. A single-user workstation, an install without those options, and macOS are outside that second flaw. The same build fixes it. NVD has not scored either. The records published November 29.
+**MITRE rates [CVE-2026-138346](https://www.cve.org/CVERecord?id=CVE-2026-138346) CVSS 3.1 8.7 High.** The vector is `CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:N`. Y Soft's advisory, last updated November 29, prints the same score and now names both CVEs. Someone who already has access to a workstation running the SAFEQ Cloud PC Client, and who knows the environment and the targeted workstation, can read files on another workstation running that client in the same organization. Stored print jobs, in local or hybrid mode, are the most exposed. Y Soft says normal use does not trigger it, and that access from outside the organization is not possible. A safeguard deployed on SAFEQ Cloud on October 21 blocks the ways Y Soft knows of exploiting it. Y Soft says that check cannot fully protect a client that is still vulnerable. The client fix is **2026.09.03.4**. [CVE-2026-138345](https://www.cve.org/CVERecord?id=CVE-2026-138345) is CVSS 3.1 7.1 High, vector `CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N`: a Windows install or reinstall that used `/USESERVICEACCOUNT` or `/RESETCONFIG` left `C:\ProgramData` for the client readable and writable by every local user. A single-user workstation, an install without those options, and macOS are outside that second flaw. The same build fixes it. NVD has not scored either. The records published November 29.
 
 **CISA KEV:** Not listed (catalog 2026.11.27, checked 2026-11-29). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
@@ -725,7 +777,8 @@ The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited V
 | Server-side safeguard | 2026-10-21; time/TZ unknown | Blocks the known cross-workstation paths. Not a full fix. |
 | Advisory | 2026-11-25; time/TZ unknown | Both scores. Client 2026.09.03.4. CVE requested, IDs not printed. |
 | **Public announcement** | **2026-11-29 05:50:11 UTC** | CVE-2026-138345 at 05:50:11 UTC. CVE-2026-138346 at 06:01:53 UTC. |
-| **Last updated** | **2026-11-29 11:05 EST (UTC−05:00)** | New item. |
+| Advisory names the CVEs | 2026-11-29; time/TZ unknown | "Last updated: November 29, 2026 (CVEs added)." Scores and the client floor unchanged. |
+| **Last updated** | **2026-11-29 15:20 EST (UTC−05:00)** | The advisory now prints the CVE IDs. |
 
 **Patch:** Update the SAFEQ Cloud PC Client to **2026.09.03.4 or later** on every Windows and macOS workstation. Rebuild a golden image or a packaged installer that still contains an older client, then redeploy it. Nothing to change on the SAFEQ Cloud service. The update does not show whether a print job was already read.
 
@@ -3988,18 +4041,19 @@ Sources: [Qt advisory](https://www.qt.io/blog/security-advisory-cve-2026-105925)
 
 **CVEs:** [CVE-2026-116288](https://www.cve.org/CVERecord?id=CVE-2026-116288)
 
-**Octopus Deploy rates [CVE-2026-116288](https://www.cve.org/CVERecord?id=CVE-2026-116288) CVSS 4.0 8.6 High.** Octopus is the CNA. The vector is `CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N`. A user who can edit team-scoped roles can grant themselves permission to deploy to projects and environments they were not given. Affected: every 2019 through 2025 release, every 2026 release before **2026.2.13526**, and every 2026.3 release before **2026.3.15909**. The patch shipped on October 9. Octopus recommends **2026.3.16117**. Octopus Cloud is already updated. There is no workaround. Octopus says it knows of no malicious use.
+**Octopus Deploy rates [CVE-2026-116288](https://www.cve.org/CVERecord?id=CVE-2026-116288) CVSS 4.0 8.6 High.** Octopus is the CNA. The vector is `CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N`. A user who can edit team-scoped roles can grant themselves permission to deploy to projects and environments they were not given. Affected: every 2019 through 2025 release, every 2026 release before **2026.2.13526**, and every 2026.3 release before **2026.3.15909**. The patch shipped on October 9. The November 16 advisory recommends **2026.3.16117**. The downloads archive, read November 29, labels **2026.3.16249** Recommended, dated November 26. Octopus Cloud is already updated. There is no workaround. Octopus says it knows of no malicious use.
 
-**CISA KEV:** Not listed (catalog 2026.11.13, checked 2026-11-16). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+**CISA KEV:** Not listed (catalog 2026.11.27, checked 2026-11-29). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | Reported | 2026-10-02; time/TZ unknown | OriGabriel, through Bugcrowd. |
 | Patch released | 2026-10-09; time/TZ unknown | 2026.2.13526 and 2026.3.15909. |
 | **Public announcement** | **2026-11-16; time/TZ unknown** | Security Advisory 2026-28. The page shows the date and no time. |
-| **Last updated** | **2026-11-16 12:10 EST (UTC−05:00)** | New item. Upgrade a self-hosted server. |
+| Recommended build | 2026-11-26; time/TZ unknown | Downloads archive labels 2026.3.16249 Recommended. The advisory still names 2026.3.16117. |
+| **Last updated** | **2026-11-29 15:20 EST (UTC−05:00)** | Recommended self-hosted build is 2026.3.16249. |
 
-**Patch:** Upgrade a self-hosted Octopus Server to **2026.3.16117**. A server that cannot move that far goes to **2026.2.13526** or later, and a 2026.3 server goes to **2026.3.15909** or later. Octopus Cloud needs nothing. The upgrade does not remove a permission already granted.
+**Patch:** Upgrade a self-hosted Octopus Server to **2026.3.16249**. A server that cannot move that far goes to **2026.2.13526** or later, and a 2026.3 server goes to **2026.3.15909** or later. Octopus Cloud needs nothing. The upgrade does not remove a permission already granted.
 
 Sources: [Octopus advisory 2026-28](https://advisories.octopus.com/post/2026/sa2026-28/), [CVE-2026-116288](https://www.cve.org/CVERecord?id=CVE-2026-116288), [detailed guide](details/octopus-deploy.md).
 
@@ -10174,6 +10228,8 @@ flowchart TD
 | **Node.js `@sigstore/oci` before 0.8.0** | Upgrade to 0.8.0 or later. The maintainers rate GHSA-9mj6-f434-pgcg 7.5: a redirecting token service receives the registry password. Only identity-token credentials take this path. [Guide](details/sigstore-oci.md#remediation). |
 | **Node.js `simple-git` before 4.1.0** | Upgrade to 4.1.0 or later and set `strict: true` or `unsafe.recommended: true`. VulnCheck rates CVE-2026-134815 9.2: an argument runs a command. The check is off unless one of those options is on. [Guide](details/simple-git.md#remediation). |
 | **Node.js `binary-parser` 2.3.0 or earlier** | Upgrade to 2.3.1 or later. The maintainer rates GHSA-xmxc-6c22-m377 8.1, and VulnCheck scores CVE-2026-134814 9.2: a parser definition from outside runs JavaScript. [Guide](details/binary-parser.md#remediation). |
+| **React Native `react-native-pure-jwt` before 3.1.1 on Android** | Update to 3.1.1 or later and ship a new build. VulnCheck rates CVE-2026-138378 9.1: `decode()` accepted a token with no signature. iOS is outside it. [Guide](details/react-native-pure-jwt.md#remediation). |
+| **KDE Smb4K before 4.0.7** | Install 4.0.7 or later. MITRE rates CVE-2026-138341 7.0: the mount helper still allows SMB1. Debian trixie has no fixed package. Forky and sid are 4.0.8-1. [Guide](details/smb4k.md#remediation). |
 | **WordPress Simple Shopping Cart through 5.3.3, or APCu Manager through 4.6.1** | Update Simple Shopping Cart to 5.3.4 or later and APCu Manager to 4.7.0 or later. Patchstack rates CVE-2026-131782 and CVE-2026-131754 9.8: each deserializes a request with no login. [Guide](details/wordpress-nov23.md#remediation). |
 | **GPGME before 2.3.1, or Gpg4win before 5.1.2** | Update the shared library to 2.3.1, or install Gpg4win 5.1.2, and restart what had it loaded. GnuPG calls CVE-2026-129975 critical: a long OpenPGP user ID frees memory twice. Debian 13 is `gpgme1.0` 1.24.2-3+deb13u1 and Debian 12 is 1.18.0-3+deb12u1. Debian testing is vulnerable again at 2.2.0-2. Rebuild a program that links its own copy. [Guide](details/gpgme.md#remediation). |
 | **Mitel MiCollab 10.3.0.18 or earlier** | Apply the patch in KB000129195, or upgrade past 10.3.0.18. Mitel rates CVE-2026-133323 10.0: a conferencing request runs commands with no login. Build 10.3.0.18 still needs the patch. Until then, keep the conferencing component off the internet. [Guide](details/micollab.md#remediation). |
@@ -10212,7 +10268,7 @@ flowchart TD
 | **Tensei (`@tensei/auth`) through 0.11.5** | No fixed release. Take it offline and set `JWT_SECRET`. VulnCheck rates CVE-2026-129552 9.8: the fallback key signs in as any user. CVE-2026-129550 is 9.1 and lets a registration grant itself administrator. [Guide](details/tensei.md#remediation). |
 | **Node.js with `@fastify/multipart` through 10.1.8** | Upgrade `@fastify/multipart` to 10.1.9 or later and `@fastify/busboy` to 3.2.6 or later, and restart. OpenJS rates four flaws 7.5, including a file write from a JSON body. 10.1.4 fixes only the leftover files. This is not the http-proxy path rewrite. [Guide](details/fastify-multipart.md#remediation). |
 | **Qt 5.0.0 through 6.12.0** | Update to 6.8.10, 6.11.3, or 6.12.1 or later. The Qt Group rates CVE-2026-105925 8.2: `QXmlSimpleReader` can exhaust memory. Qt 5 has no release named. [Guide](details/qt-qxml.md#remediation). |
-| **Self-hosted Octopus Server before 2026.2.13526, or 2026.3 before 2026.3.15909** | Upgrade to 2026.3.16117. Octopus rates CVE-2026-116288 8.6: a role editor can grant itself a deployment. Octopus Cloud is already updated. [Guide](details/octopus-deploy.md#remediation). |
+| **Self-hosted Octopus Server before 2026.2.13526, or 2026.3 before 2026.3.15909** | Upgrade to 2026.3.16249. Octopus rates CVE-2026-116288 8.6: a role editor can grant itself a deployment. Octopus Cloud is already updated. [Guide](details/octopus-deploy.md#remediation). |
 | **Ruby before 4.0.10, 3.4.13, or 3.3.14** | Upgrade the interpreter to one of those and restart every process. Ruby's repository rates three of seven November 19 flaws Critical. MITRE rates CVE-2026-132825 7.4, and Ruby's advisory for it still says Critical. Updating gems does not replace the interpreter. 3.2 and earlier get no fix. This is not the October regex set and not the `httpx` gem. [Guide](details/ruby-november.md#remediation). |
 | **Ruby `httpx` 1.9.0 with `oj` and without `multi_json`** | Upgrade `httpx` to 1.9.1 or later. JFrog rates CVE-2026-129784 8.5: a JSON response can build a Ruby object. Only 1.9.0 is affected. [Guide](details/ruby-httpx.md#remediation). |
 | **Batflat 1.2.0 through 1.3.7** | No fix. Take it offline. CERT Polska rates CVE-2026-111559 9.3: the contact form runs PHP. The project is unmaintained. The CVE record says through 1.3.7; CERT Polska's page, read November 18, says through 1.3.6. [Guide](details/batflat.md#remediation). |

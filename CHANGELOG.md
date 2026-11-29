@@ -2,6 +2,13 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-11-29 15:20 EST (UTC−05:00) — React Native; Smb4K; Octopus; Y Soft
+
+- **React Native:** Update [react-native-pure-jwt to 3.1.1](black-october/details/react-native-pure-jwt.md#remediation) and ship a new Android build. VulnCheck rates CVE-2026-138378 CVSS 4.0 9.1: on Android, `decode()` accepted a token with no signature. The project says iOS is not affected. 3.1.1 shipped November 28. The record is November 29. It is not in KEV. A session the old build already stored stays.
+- **Smb4K:** Install [4.0.7 or later](black-october/details/smb4k.md#remediation). MITRE rates CVE-2026-138341 CVSS 3.1 7.0: the mount helper still allows SMB1. The record calls it an incomplete fix for CVE-2025-66003. On Debian, forky and sid are `smb4k` 4.0.8-1. Trixie is still 4.0.0-1+deb13u1. The record is November 29. It is not in KEV.
+- **Octopus Deploy:** Upgrade a self-hosted server to [2026.3.16249](black-october/details/octopus-deploy.md#remediation). The downloads archive, read November 29, labels that November 26 build Recommended. The November 16 advisory still names 2026.3.16117, which is also past the fixed floor. The floors stay 2026.2.13526 and 2026.3.15909. It is not in KEV.
+- **Y Soft:** The [advisory](black-october/details/ysoft-safeq.md) now prints CVE-2026-138345 and CVE-2026-138346. It says "Last updated: November 29, 2026 (CVEs added)." The client floor stays 2026.09.03.4, and the scores are unchanged.
+
 ## 2026-11-29 11:05 EST (UTC−05:00) — Y Soft; SUSE nginx; RHEL 9; Qubes; binary-parser
 
 - **Y Soft:** Update the [SAFEQ Cloud PC Client](black-october/details/ysoft-safeq.md#remediation) to 2026.09.03.4 on every Windows and macOS workstation, and rebuild a golden image that still has an older client. MITRE rates CVE-2026-138346 CVSS 3.1 8.7: someone who already has a workstation running the client can read files, including stored print jobs, on another workstation in the same organization. CVE-2026-138345 is 7.1: a Windows install that used `/USESERVICEACCOUNT` or `/RESETCONFIG` left the data folder readable by every local user. The records are November 29. The October 21 server-side safeguard does not replace the client update. Neither is in KEV.
