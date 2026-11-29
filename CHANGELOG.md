@@ -2,6 +2,17 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-11-29 11:05 EST (UTC−05:00) — Y Soft; SUSE nginx; RHEL 9; Qubes; binary-parser
+
+- **Y Soft:** Update the [SAFEQ Cloud PC Client](black-october/details/ysoft-safeq.md#remediation) to 2026.09.03.4 on every Windows and macOS workstation, and rebuild a golden image that still has an older client. MITRE rates CVE-2026-138346 CVSS 3.1 8.7: someone who already has a workstation running the client can read files, including stored print jobs, on another workstation in the same organization. CVE-2026-138345 is 7.1: a Windows install that used `/USESERVICEACCOUNT` or `/RESETCONFIG` left the data folder readable by every local user. The records are November 29. The October 21 server-side safeguard does not replace the client update. Neither is in KEV.
+- **NGINX:** On SUSE Linux Enterprise Server 16.0 and 16.1, install [nginx 1.27.2](black-october/details/nginx.md#remediation) and restart. SUSE-SU-2026:24927-1 and SUSE-SU-2026:24956-1, both November 24, name CVE-2026-123007. openSUSE Leap 16.0 and 16.1 are still Affected. The nginx.org floors are unchanged.
+- **Linux kernel:** On RHEL 9, reboot a realtime host into [kernel-rt 5.14.0-741.22.1.el9_9](black-october/details/pwnescape.md#remediation). RHSA-2026:99135, issued November 11, lists CVE-2026-99999. OpenShift Container Platform 5 still has none. It is not in KEV.
+- **Xen:** On Qubes OS 4.3, install dom0 Xen [4.19.6-5](black-october/details/xen.md#remediation) and restart dom0. The current repo, read November 29, has that build. 4.19.6-3 was the XSA-523 build. It is not in KEV.
+- **Node.js:** [binary-parser 3.0.0](black-october/details/binary-parser.md#remediation), published November 22, includes the same fix as 2.3.1 and is ESM-only. A project that cannot take that break stays on 2.3.1. It is not in KEV.
+- **Incus:** On Debian sid, [incus 7.0.2-4](black-october/details/incus.md#remediation), accepted November 29, cherry-picks GHSA-9m5m-cr24-m367. Forky is still 7.0.2-3. The upstream floor stays 7.7.0. It is not in KEV.
+- **FortiOS:** [CVE-2026-126259](black-october/details/fortinet-october.md#remediation) also covers FGCP active-passive and active-active clusters, and only from the HA segment. Fortinet added that on November 16. The floors are unchanged. On a fixed build whose HA segment is not fully trusted, set the HA password, encryption, and authentication. It is not in KEV.
+- **Linux kernel:** On RHEL 9, reboot a realtime host into [kernel-rt 5.14.0-741.20.1.el9_9](black-october/details/linux-tcp-options.md#remediation) for the IPv4 TCP options flaw. RHSA-2026:97873, issued November 10, names CVE-2026-98432. The earlier RHEL 9 kernel does not cover that realtime package. It is not in KEV.
+
 ## 2026-11-29 07:20 EST (UTC−05:00) — Cacti; Twenty; SUSE; RHEL 8; ChromeOS LTS
 
 - **Cacti:** Apply the [maintenance patch](black-october/details/cacti.md#remediation), or install 1.2.32 when it ships. Cacti rates GHSA-5x85-g4vc-gq53 CVSS 3.1 8.8: a Normal User stores a profile value that runs SQL, then a command. Through 1.2.31 is affected. No CVE is assigned. The releases page still lists 1.2.31. The fix on that tag is commit `8910e2a`. Set Guest User to No User. That blocks the public chain and leaves the scored path. It is not in KEV. A poller command already stored stays.

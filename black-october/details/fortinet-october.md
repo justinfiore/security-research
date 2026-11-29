@@ -1,6 +1,6 @@
 # Fortinet FortiOS, FortiManager, FortiAnalyzer, FortiMail and FortiAuthenticator: October 2026 hardening release and SQL injection fixes
 
-**Last updated:** 2026-11-13 (America/New_York)
+**Last updated:** 2026-11-29 (America/New_York)
 
 [Main Fortinet October summary](../black-october-2026.md#fortinet-fortios-fortimanager-fortianalyzer-fortimail-and-fortiauthenticator-october-2026-hardening-release-and-sql-injection-fixes) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -30,7 +30,7 @@ This guide groups three related Fortinet October 2026 fix sets. They have differ
 | [FG-IR-26-275](https://www.fortiguard.com/psirt/FG-IR-26-275) | [CVE-2026-126261](https://www.cve.org/CVERecord?id=CVE-2026-126261) | 9.0 Critical | Unauthenticated code execution on the FGFM port of FortiManager | FortiManager 8.0.1, 7.6.8, 7.4.6, and 7.2.9 |
 | [FG-IR-26-276](https://www.fortiguard.com/psirt/FG-IR-26-276) | [CVE-2026-126262](https://www.cve.org/CVERecord?id=CVE-2026-126262) | 9.3 Critical | Unauthenticated code execution on the OFTP port | FortiAnalyzer 8.0.2, 7.6.8, 7.4.12, 7.2.13. FortiManager 8.0.1, 7.6.8, 7.4.12, 7.2.13 |
 | [FG-IR-26-219](https://www.fortiguard.com/psirt/FG-IR-26-219) | [CVE-2026-126170](https://www.cve.org/CVERecord?id=CVE-2026-126170) | 9.8 Critical | Unauthenticated code execution through a crafted HTTP request, only when the JSON API is enabled. It is disabled by default | FortiManager, FortiAnalyzer, and their Cloud editions: 7.6.8 or later. 8.0.0 through 8.0.2: upgrade to upcoming 8.0.3, or set `rpc-permit none`. 7.4 and 7.2 are not affected. FortiAnalyzer-BigData 7.6.3 is upcoming. FortiSASE-Sovereign 25, 25.3, and 25.4: migrate |
-| [FG-IR-26-273](https://www.fortiguard.com/psirt/FG-IR-26-273) | [CVE-2026-126259](https://www.cve.org/CVERecord?id=CVE-2026-126259) | 9.0 Critical | Unauthenticated command execution as super admin through HA packets, only with HA FGSP plus standalone-config-sync, or autoscale | FortiOS 8.0.1, 7.6.8, 7.4.13, 7.2.14 |
+| [FG-IR-26-273](https://www.fortiguard.com/psirt/FG-IR-26-273) | [CVE-2026-126259](https://www.cve.org/CVERecord?id=CVE-2026-126259) | 9.0 Critical | Unauthenticated command execution as super admin through HA packets. The original scope is HA FGSP plus standalone-config-sync, or autoscale. The November 16 update also includes FGCP active-passive and active-active, and only from the HA L2 segment | FortiOS 8.0.1, 7.6.8, 7.4.13, 7.2.14 |
 
 [FG-IR-26-199](https://fortiguard.fortinet.com/psirt/FG-IR-26-199), [CVE-2026-126147](https://www.cve.org/CVERecord?id=CVE-2026-126147), is the FortiMail one. Fortinet rates it CVSS 3.1 **9.8 Critical**: a path traversal in the API lets an unauthenticated attacker run code or commands. FortiMail **8.0.0 through 8.0.1** upgrades to **8.0.2**, **7.6.0 through 7.6.6** to **7.6.7**, and **7.4.0 through 7.4.8** to **7.4.9**. Every **7.2** release has to move to one of those. Fortinet says it already moved FortiMail Cloud to 7.6.7 or 8.0.2 on October 5, so cloud customers do nothing. There is no virtual patch. Fortinet marks it Known Exploited No. This is not the exploited FortiMail file write in [fortimail.md](fortimail.md), and it is not the authenticated webmail SQL injection in part C.
 

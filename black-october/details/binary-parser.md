@@ -1,6 +1,6 @@
 # Node.js: binary-parser runs code from a parser option
 
-**Last updated:** 2026-11-23 (America/New_York)
+**Last updated:** 2026-11-29 (America/New_York)
 
 [Main plugin summary](../black-october-2026.md#nodejs-binary-parser-runs-code-from-a-parser-option) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -34,13 +34,13 @@ Read `binary-parser` from the lockfile. **2.3.0 and earlier** are inside the ran
 
 ## Remediation
 
-1. Upgrade `binary-parser` to **2.3.1 or later**.
+1. Upgrade `binary-parser` to **2.3.1 or later**. **3.0.0**, published 2026-11-22, includes the same fix and is ESM-only, requiring Node.js 22.12 or later. A project that cannot take that break stays on 2.3.1.
 2. A parser definition that used an expression such as `"len - 1"` for `length` has to become a function. 2.3.1 rejects that string.
 3. The upgrade does not show whether a parser definition already ran code.
 
 ## Verification
 
-- The installed `binary-parser` is **2.3.1 or later**.
+- The installed `binary-parser` is **2.3.1 or later**, including 3.0.0.
 - Do not load a crafted parser definition to test it.
 
 ## Compromise response
