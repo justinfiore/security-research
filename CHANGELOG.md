@@ -2,6 +2,10 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-11-30 15:40 EST (UTC−05:00) — Tinyauth
+
+- **Tinyauth:** Upgrade to [5.2.0 or later](black-october/details/tinyauth.md#remediation) and restart. GitHub rates CVE-2026-137182 CVSS 3.1 9.1: the Nginx forward-auth check trusts a URL the client sends, so a request with no login reaches an application. 5.0.5 through 5.1.3 are affected. The fix shipped September 7. The record is November 30. It is not in KEV. Until then, clear `X-Original-URL` in Nginx.
+
 ## 2026-11-30 11:06 EST (UTC−05:00) — RabbitMQ; RubyGems.org; Silverstripe; Wiki.js
 
 - **RabbitMQ:** Upgrade to [4.4.1 or 4.3.8](black-october/details/rabbitmq.md#remediation) and restart. The project rates GHSA-cfvg-5q96-8mhm CVSS 4.0 9.1: the management login mints a token for a caller who never authenticated, when OAuth 2 is on and a client secret is set. The token is also accepted on AMQP. No CVE is assigned. 4.2 has no community fix; move it. The builds shipped November 16. The advisory is November 27. It is not in KEV. Delete an administrator the old proxy already created.

@@ -15,6 +15,7 @@ This report covers the major disclosures most relevant to developers and operato
 - [The short version](#the-short-version)
   - [How to use the impact checks](#how-to-use-the-impact-checks)
   - [What CISA KEV means](#what-cisa-kev-means)
+- [Tinyauth: a forwarded URL skips the login](#tinyauth-a-forwarded-url-skips-the-login)
 - [RabbitMQ: the management login mints a token for anyone who asks](#rabbitmq-the-management-login-mints-a-token-for-anyone-who-asks)
 - [RubyGems.org: a gem push compiles a pattern the publisher chose](#rubygemsorg-a-gem-push-compiles-a-pattern-the-publisher-chose)
 - [Erlang/OTP: a TLS 1.2 client accepts a server with no certificate](#erlangotp-a-tls-12-client-accepts-a-server-with-no-certificate)
@@ -391,6 +392,7 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## The short version
 
+- **New this update:** Upgrade [Tinyauth](#tinyauth-a-forwarded-url-skips-the-login) to **5.2.0 or later** and restart. GitHub rates [CVE-2026-137182](https://www.cve.org/CVERecord?id=CVE-2026-137182) CVSS 3.1 9.1 Critical: the Nginx forward-auth check trusts a URL the client sends, so a request with no login reaches an application. **5.0.5 through 5.1.3** are affected. The fix shipped September 7. The record is November 30. It is not in KEV. Until then, clear `X-Original-URL` in Nginx.
 - **New this update:** Upgrade [RabbitMQ](#rabbitmq-the-management-login-mints-a-token-for-anyone-who-asks) to **4.4.1 or 4.3.8**, and restart. The project rates [GHSA-cfvg-5q96-8mhm](https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm) CVSS 4.0 9.1 Critical: the management login mints a token for a caller who never authenticated, when OAuth 2 is on and a client secret is set. The token is also accepted on AMQP. No CVE is assigned. 4.2 has no community fix. The builds shipped November 16. The advisory is November 27. It is not in KEV. Delete an administrator the old proxy already created.
 - **New this update:** On [RubyGems.org](#rubygemsorg-a-gem-push-compiles-a-pattern-the-publisher-chose), gem users have nothing to install. The maintainers rate [GHSA-7h7w-m82c-x2xg](https://github.com/rubygems/rubygems.org/security/advisories/GHSA-7h7w-m82c-x2xg) CVSS 4.0 9.0 Critical: a push-capable API key compiled a pattern of the publisher's choosing on the registry, and on Ruby 4.0.9 that reached code execution in local testing. No CVE is assigned. The hosted registry was fixed before the November 26 advisory. A self-hosted checkout needs commit `8b6fbba`. It is not in KEV.
 - **New this update:** Upgrade [Erlang/OTP](#erlangotp-a-tls-12-client-accepts-a-server-with-no-certificate) to **27.3.4.14, 28.5.0.9, or 29.0.3**, or later, and restart. The Erlang Ecosystem Foundation rates [CVE-2026-124286](https://www.cve.org/CVERecord?id=CVE-2026-124286) CVSS 4.0 9.1 Critical: a TLS 1.2 client accepts a server that sends no certificate. TLS 1.3 is not affected, and servers are not affected. OTP 26 gets no patch. The advisory is November 24. It is not in KEV.
@@ -723,6 +725,30 @@ Each item links to a detailed operational guide. **Last updated** changes only w
 The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) lists CVEs with reliable evidence of active exploitation. Each item states its KEV status. **Listed** means CISA has evidence of in-the-wild exploitation; the “added” date is when CISA listed it, not when attacks began, and the due date binds U.S. federal civilian agencies only, though it is a useful urgency signal for everyone. **Not listed** does not mean safe or unexploited: CISA may not have evidence yet, other sources may report exploitation, and issues without a CVE cannot be listed. Statuses reflect the catalog version noted on each item.
 
 ---
+
+## Tinyauth: a forwarded URL skips the login
+
+<a id="tinyauth-a-forwarded-url-skips-the-login"></a>
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/tinyauth.md):** [Detection](details/tinyauth.md#detection) · [Remediation](details/tinyauth.md#remediation) · [Verification](details/tinyauth.md#verification) · [Timeline](details/tinyauth.md#timeline)
+
+**CVEs:** [CVE-2026-137182](https://www.cve.org/CVERecord?id=CVE-2026-137182)
+
+**GitHub rates [CVE-2026-137182](https://www.cve.org/CVERecord?id=CVE-2026-137182) CVSS 3.1 9.1 Critical.** GitHub is the CNA. The vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N`. Tinyauth answers Nginx's forward-auth request at `/api/auth/nginx`, and that endpoint used the `X-Original-URL` header the client sent when it picked which application's rules to apply. A request with no login can name another application's public path and be let through. A signed-in user can name an application they are allowed into and reach one they are not. The advisory says this applies to Nginx and Nginx Proxy Manager configurations that do not overwrite or remove the header. The record says **5.0.5 until 5.2.0**. The advisory does not report exploitation.
+
+**CISA KEV:** Not listed (catalog 2026.11.27, checked 2026-11-30). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Fix committed | 2026-08-25; time unknown | Commit `847d832`. The endpoint no longer trusts the client header. |
+| **Fix released** | **2026-09-07 17:15:01 UTC** | Tag v5.2.0. The release notes do not name this advisory. |
+| Advisory published | 2026-09-07; time/TZ unknown | GHSA-vx8c-f5hh-c8pf. CVSS 3.1 9.1. |
+| **Public announcement** | **2026-11-30 17:59:40 UTC** | GitHub published the CVE record. |
+| **Last updated** | **2026-11-30 15:40 EST (UTC−05:00)** | New item. Upgrade to 5.2.0. |
+
+**Patch:** Upgrade to **Tinyauth 5.2.0 or later** and restart. Until then, the advisory says to clear the client header in the Nginx location that forwards the authorization request: `proxy_set_header X-Original-URL "";`. Keep supplying `X-Forwarded-Host`, `X-Forwarded-Proto`, and `X-Forwarded-Uri`. That stopgap does not fit a configuration that needs a proxy-generated `X-Original-URL`. The upgrade does not show whether a request already reached an application it should not have.
+
+Sources: [GHSA-vx8c-f5hh-c8pf](https://github.com/tinyauthapp/tinyauth/security/advisories/GHSA-vx8c-f5hh-c8pf), [CVE-2026-137182](https://www.cve.org/CVERecord?id=CVE-2026-137182), [detailed guide](details/tinyauth.md).
 
 ## RabbitMQ: the management login mints a token for anyone who asks
 
@@ -10352,6 +10378,7 @@ flowchart TD
 
 | Your stack | Minimum action |
 |---|---|
+| **Tinyauth 5.0.5 through 5.1.3 in front of Nginx** | Upgrade to 5.2.0 or later and restart. GitHub rates CVE-2026-137182 9.1: `/api/auth/nginx` trusts a URL the client sends, and a request with no login reaches an application. Until then, clear `X-Original-URL` in the Nginx location that asks Tinyauth. A configuration that never sends that header is outside it. [Guide](details/tinyauth.md#remediation). |
 | **Apache Unomi before 3.1.0, or a 4.0 release candidate** | Upgrade to 3.1.0 or 4.0.0 and restart. Apache rates CVE-2026-126628 9.3: a GraphQL subscription opens with no login, and only when GraphQL is enabled. CVE-2026-126634 is 8.8 and applies either way. [Guide](details/apache-unomi.md#remediation). |
 | **Exim 4.100 or 4.100.1, or a Debian package below the security build** | Install Exim **4.100.2** or later and restart. MITRE rates CVE-2026-137702 8.1: a header write runs as root during SMTP reception. Debian 13 is `exim4` 4.98.2-1+deb13u6 and Debian 12 is 4.96-15+deb12u11. On cPanel, `cpanel-exim` 4.100.2-2 or later. There is no workaround. [Guide](details/exim.md#remediation). |
 | **Self-hosted n8n below the November 26 floor** | Upgrade and restart. GitHub rates GHSA-w6f8-8qh4-h3j4 7.7: a workflow expression runs code in the n8n process. Stable is 2.49.7, beta is 2.50.2, v3 is 3.4.1, and v1 is 1.123.102. The advisory's own floors are lower, npm 2.49.2 and Docker 3.4.0. n8n Cloud is already patched. This is not the credential-guard bypass. [Guide](details/n8n-sandbox.md#remediation). |
