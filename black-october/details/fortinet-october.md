@@ -1,6 +1,6 @@
 # Fortinet FortiOS, FortiManager, FortiAnalyzer, FortiMail and FortiAuthenticator: October 2026 hardening release and SQL injection fixes
 
-**Last updated:** 2026-11-29 (America/New_York)
+**Last updated:** 2026-11-30 (America/New_York)
 
 [Main Fortinet October summary](../black-october-2026.md#fortinet-fortios-fortimanager-fortianalyzer-fortimail-and-fortiauthenticator-october-2026-hardening-release-and-sql-injection-fixes) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -34,7 +34,7 @@ This guide groups three related Fortinet October 2026 fix sets. They have differ
 
 [FG-IR-26-199](https://fortiguard.fortinet.com/psirt/FG-IR-26-199), [CVE-2026-126147](https://www.cve.org/CVERecord?id=CVE-2026-126147), is the FortiMail one. Fortinet rates it CVSS 3.1 **9.8 Critical**: a path traversal in the API lets an unauthenticated attacker run code or commands. FortiMail **8.0.0 through 8.0.1** upgrades to **8.0.2**, **7.6.0 through 7.6.6** to **7.6.7**, and **7.4.0 through 7.4.8** to **7.4.9**. Every **7.2** release has to move to one of those. Fortinet says it already moved FortiMail Cloud to 7.6.7 or 8.0.2 on October 5, so cloud customers do nothing. There is no virtual patch. Fortinet marks it Known Exploited No. This is not the exploited FortiMail file write in [fortimail.md](fortimail.md), and it is not the authenticated webmail SQL injection in part C.
 
-[FG-IR-26-270](https://www.fortiguard.com/psirt/FG-IR-26-270), [CVE-2026-126256](https://www.cve.org/CVERecord?id=CVE-2026-126256), is High, CVSS 3.1 7.4, not Critical. FortiOS 7.4 and 7.2 have no fix on those lines: migrate to a fixed release. 8.0.2 and 7.6.8 are the fixes Fortinet names. This sweep did not read the rest of the November 10 index. A product on the hardening builds above can still be inside an advisory this page has not opened.
+[FG-IR-26-270](https://www.fortiguard.com/psirt/FG-IR-26-270), [CVE-2026-126256](https://www.cve.org/CVERecord?id=CVE-2026-126256), is High, CVSS 3.1 7.4, not Critical. An out-of-bounds read in the kernel lets a crafted packet run code, and the request needs no login. FortiOS **7.4.0 through 7.4.12** now upgrades to **7.4.13 or above**, and **7.2.0 through 7.2.13** to **7.2.14 or above**. **8.0.0 through 8.0.1** goes to **8.0.2**, and **7.6.0 through 7.6.7** to **7.6.8**. The CNA record was updated 2026-11-30. FortiSASE 26.3 was already moved to 26.3.2. Every FortiSASE line from 26.2 back to 22 still says migrate. Fortinet marks it Known Exploited No. This sweep did not read the rest of the November 10 index. A product on the hardening builds above can still be inside an advisory this page has not opened.
 
 **Worst case:** For part A, an unauthenticated attacker who can reach the named port can run code on FortiOS, FortiManager, or FortiAnalyzer. CVE-2026-126147 is the same outcome on FortiMail, and it needs no port turned on. FortiManager and FortiAnalyzer 8.0.2 are still inside CVE-2026-126170 until 8.0.3 ships. Fortinet warns that attackers can diff patches quickly. For part B, a low-privileged FortiAnalyzer or FortiManager user can execute commands and read or write files on a central management or logging system that holds device configurations and credentials. For part C, an authenticated webmail user can execute code or commands on the mail gateway.
 

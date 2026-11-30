@@ -1,6 +1,6 @@
 # JetBrains IDEs: a project file runs code in Safe Mode
 
-**Last updated:** 2026-11-08 (America/New_York)
+**Last updated:** 2026-11-30 (America/New_York)
 
 [Main IDE summary](../black-october-2026.md#jetbrains-ides-a-project-file-runs-code-in-safe-mode) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -20,7 +20,9 @@ The same publication includes more IDE flaws below 7.0, and High flaws in other 
 
 **[CVE-2026-123276](https://www.cve.org/CVERecord?id=CVE-2026-123276): JetBrains (CNA) rates it CVSS 3.1 7.8 High.** The vector is `CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H`. Before CLion **2026.3** and **2026.2.4.1**, a crafted GDB server debug profile runs code in Safe Mode. A CLion 2026.2 build that fixes the two 9.6 flaws is still inside this one until 2026.2.4.1. [CVE-2026-123277](https://www.cve.org/CVERecord?id=CVE-2026-123277) is the companion on the same builds: JetBrains rates it Medium, a local read of the debug-session environment on Linux. It is below 7.0.
 
-**Fixed builds differ by product and by line.** JetBrains' issues-fixed page, reread 2026-11-08, now lists the two 9.6 CLion flaws and CVE-2026-123276. It did not list them on 2026-11-07. The CVE records remain the source for the scores. There is no single build that covers every IDE.
+**A separate Critical flaw is the daemon, not a project file.** JetBrains rates [CVE-2026-118697](https://www.cve.org/CVERecord?id=CVE-2026-118697) CVSS 3.1 9.0 Critical, vector `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H`. The record was published 2026-10-30. `jetbrainsd` trusted compromised intermediate certificates, which is the eMudhra incident. CLion is fixed before **2026.3 and 2026.2.4.1**. IntelliJ IDEA, PyCharm, PhpStorm, RubyMine, WebStorm, GoLand, and Rider are fixed before **2026.3 and 2026.2.4**. DataGrip is **2026.2.6.1**, RustRover is **2026.2.5**, and Toolbox is **3.9.1 and 3.8.2**. A CLion 2026.2.4 build that fixes the GDB profile is still inside this one until 2026.2.4.1.
+
+**Fixed builds differ by product and by line.** JetBrains' issues-fixed page, reread 2026-11-30, lists the two 9.6 CLion flaws, CVE-2026-123276, and CVE-2026-118697. The CVE records remain the source for the scores. There is no single build that covers every IDE.
 
 **CISA KEV:** Not listed (catalog 2026.11.06, checked 2026-11-08) for any of these CVEs. JetBrains does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 

@@ -1,6 +1,6 @@
 # Silverstripe: a dev task URL runs code
 
-**Last updated:** 2026-11-17 (America/New_York)
+**Last updated:** 2026-11-30 (America/New_York)
 
 [Main Silverstripe summary](../black-october-2026.md#silverstripe-a-dev-task-url-runs-code) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -8,7 +8,9 @@ GitHub rates [CVE-2026-91115](https://www.cve.org/CVERecord?id=CVE-2026-91115) *
 
 `silverstripe/framework` from **6.0.0 before 6.2.13** passes the `writer` option of the `i18nTextCollectorTask` dev task to the dependency injector without checking that it names an allowed writer. A crafted dev-task URL creates an arbitrary object with attacker-controlled constructor arguments and runs code on the server. The nested task did not ask for confirmation, so an administrator can be led into running it by opening a link. A site in dev mode exposes the path with no login. CMS 5 is not affected. The reporter is Jack Wallace.
 
-**6.2.13**, released 2026-10-28, is the fix. The same release fixes more flaws that GitHub rates below 7.0, so they are not tracked here: CVE-2026-91112 at 6.8, CVE-2026-91110 at 6.4, CVE-2026-88987 and CVE-2026-88988 at 5.4, CVE-2026-91114 at 4.4, and CVE-2026-88989 at 4.3. Silverstripe's release notes also name SS-2026-004, a password-reset token account takeover, which has no CVE and no score on that page.
+**6.2.13**, released 2026-10-28, is the fix for the dev-task flaw. It is not the fix for the two that follow. The same release fixes more flaws that GitHub rates below 7.0, so they are not tracked here: CVE-2026-91112 at 6.8, CVE-2026-91110 at 6.4, CVE-2026-88987 and CVE-2026-88988 at 5.4, CVE-2026-91114 at 4.4, and CVE-2026-88989 at 4.3. Silverstripe's release notes also name SS-2026-004, a password-reset token account takeover, which has no CVE and no score on that page.
+
+**Two more, published 2026-11-24, and 6.2.13 does not contain them.** [SS-2026-008](https://www.silverstripe.org/download/security-releases/ss-2026-008) is Critical, CVSS 3.1 9.8 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`): a crafted request to any public form, including the login form, runs code, and the request needs no login. No CVE is assigned. On CMS 6 the fix is split, so both `silverstripe/framework` and `silverstripe/template-engine` **1.0.3** have to move. On CMS 5 and 4.13 the fix is only in the framework. [SS-2026-009](https://www.silverstripe.org/download/security-releases/ss-2026-009) is Critical, CVSS 3.1 9.1 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N`): the login form accepts any account that has no password, including a default administrator that was left that way and accounts some single sign-on modules create. No CVE is assigned. The framework floors for both are **6.3.10, 6.2.15, 6.1.17, 6.0.17, 5.4.31, 5.3.24, 5.2.23, 5.1.24, 5.0.24, and 4.13.45**. Silverstripe does not report exploitation. The reporter of the first is Jack Wallace. The reporter of the second is Niklas Hellmayr.
 
 **CISA KEV:** Not listed (catalog 2026.11.13, checked 2026-11-17). Silverstripe does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
@@ -28,7 +30,8 @@ GitHub rates [CVE-2026-91115](https://www.cve.org/CVERecord?id=CVE-2026-91115) *
 | **Fix released** | **2026-10-28 02:24:33 UTC** | `silverstripe/framework` 6.2.13. [Release][rel] |
 | Vendor page | 2026-10-28; time unknown | Silverstripe's security release page gives that date and no clock time. [Page][page] |
 | **Public announcement** | **2026-11-16 16:18 UTC** | GitHub published the CVE record. The vendor page is earlier. |
-| **Last updated** | **2026-11-17 (America/New_York)** | New item. Update the framework. |
+| November 24 advisories | 2026-11-24; time unknown | SS-2026-008 at 9.8 and SS-2026-009 at 9.1. No CVE for either. 6.2.13 does not contain them. |
+| **Last updated** | **2026-11-30 (America/New_York)** | Two Critical fixes past 6.2.13. |
 
 ## Detection
 
@@ -38,7 +41,7 @@ GitHub rates [CVE-2026-91115](https://www.cve.org/CVERecord?id=CVE-2026-91115) *
 
 ## Remediation
 
-1. Update `silverstripe/framework` to **6.2.13 or later** and deploy it. That release also carries the lower-scored fixes from the same day.
+1. Update `silverstripe/framework` to the November 24 floor for the line you run: **6.3.10, 6.2.15, 6.1.17, 6.0.17, 5.4.31, 5.3.24, 5.2.23, 5.1.24, 5.0.24, or 4.13.45**. On CMS 6, also update `silverstripe/template-engine` to **1.0.3 or later**. 6.2.13 fixes only the dev-task flaw. Deploy after the update.
 2. Until the update, do not leave a production site in dev mode, and do not open a dev-task link you did not expect. Silverstripe does not call either a fix.
 3. The update does not show whether a task URL already ran code.
 

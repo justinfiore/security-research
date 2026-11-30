@@ -1,6 +1,6 @@
 # GL.iNet: the cloud service installed malware on routers and KVMs
 
-**Last updated:** 2026-11-26 (America/New_York)
+**Last updated:** 2026-11-30 (America/New_York)
 
 [Main summary](../black-october-2026.md#glinet-the-cloud-service-installed-malware-on-routers-and-kvms) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -46,7 +46,8 @@ The November 23 notice says updating is the primary action, and that a check is 
 
    | Model | Minimum version |
    |---|---|
-   | GL-MG1300, GL-MT3000, GL-MT6000 | 4.11.2 |
+   | GL-MT3000, GL-MT6000 | 4.11.3 |
+   | GL-MG1300 | 4.11.2 |
    | GL-E5800 | 4.10.4 |
    | GL-BE3600, GL-BE9300 | 4.10.3 |
    | GL-BE14000 | 4.9.4 |
@@ -59,7 +60,7 @@ The November 23 notice says updating is the primary action, and that a check is 
    | RM1, RM1V2, RM10, RM10RC, RM1PE, RM4PE | 1.10.3 |
    | RMQ1 | 1.8.7 |
 
-   The November 20 notice still lists the older floors, one build below these. The [November 24 advisory][adv24] is the higher one, and it is the one to install. Its release notes do not all name the same flaws. GL-MT3000 4.11.2, dated 2026-11-25 01:42:40 on the firmware API, says it fixed vdb-submit-1112986 and vdb-submit-1112997, the RTTY and AstroWarp flaws. GL-AXT1800 4.8.5, dated 2026-11-25 01:01:40, names only vdb-submit-1113491, a login-timestamp bypass in `gl_nas_sys`. That one has no CVE and no score. A model whose note names only the NAS flaw is not, on that note, a new malware-cleanup build. GL-A1300 4.5.24, dated 2026-11-24 07:32:49, names all three. The KVM floors did not move.
+   The November 20 notice still lists the older floors, one build below these. The [November 24 advisory][adv24], read again on November 30, now lists **4.11.3** for GL-MT3000 and GL-MT6000. GL-MG1300 stays at 4.11.2. The 4.11.3 notes say they fix known issues and do not name the incident flaws, so 4.11.2 remains the build whose notes name the RTTY and AstroWarp fixes. Install 4.11.3 where the advisory names it. Its release notes do not all name the same flaws. GL-MT3000 4.11.2, dated 2026-11-25 01:42:40 on the firmware API, says it fixed vdb-submit-1112986 and vdb-submit-1112997, the RTTY and AstroWarp flaws. GL-AXT1800 4.8.5, dated 2026-11-25 01:01:40, names only vdb-submit-1113491, a login-timestamp bypass in `gl_nas_sys`. That one has no CVE and no score. A model whose note names only the NAS flaw is not, on that note, a new malware-cleanup build. GL-A1300 4.5.24, dated 2026-11-24 07:32:49, names all three. The KVM floors did not move.
 
    GL-AXT1800: if the device already shows 4.8.4 and you do not know which build it is, ask support@gl-inet.com. A model that is not in the table has no build named here. Do not install another model's firmware.
 2. A device that never connected to GoodCloud does not need a reset or new passwords because of this incident. A device that did connect should have its administrator password changed, and VPN and SSH keys stored on it replaced, after the update. An update cannot revoke a key that was already copied. Some KVMs connect before an account is linked, so the lack of an account is not proof it never connected.

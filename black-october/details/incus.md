@@ -1,10 +1,10 @@
 # Incus: certificate-chain authentication bypass and restricted-project host root
 
-**Last updated:** 2026-11-29 (America/New_York)
+**Last updated:** 2026-11-30 (America/New_York)
 
 [Back to Incus summary](../black-october-2026.md#incus-certificate-chain-authentication-bypass-and-restricted-project-host-root) · [Changelog](../../CHANGELOG.md)
 
-Incus **7.7.0**, published 2026-11-27, fixes another Critical flaw that 7.6.0 does not. [GHSA-9m5m-cr24-m367](https://github.com/lxc/incus/security/advisories/GHSA-9m5m-cr24-m367) is CVSS 3.1 9.9, vector `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H`, affected below 7.7.0, and has no CVE. A restricted TLS client, including one served through `incus-user`, can get unrestricted access. Incus says that is root on the host. The advisory says there is no complete workaround. The 7.7 announcement says the release fixes 46 security issues.
+Incus **7.7.0**, published 2026-11-27, fixes another Critical flaw that 7.6.0 does not. [GHSA-9m5m-cr24-m367](https://github.com/lxc/incus/security/advisories/GHSA-9m5m-cr24-m367) is CVSS 3.1 9.9, vector `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H`, affected below 7.7.0, and has no CVE. A restricted TLS client, including one served through `incus-user`, can get unrestricted access. Incus says that is root on the host. The advisory says there is no complete workaround. The 7.7 announcement says the release fixes 46 security issues, 14 of them Critical. Two more of those are the same 9.9 score and also have no CVE. [GHSA-28m6-7v43-rr8m](https://github.com/lxc/incus/security/advisories/GHSA-28m6-7v43-rr8m), published 2026-11-27, is a restricted client that pushes files into a container or a custom volume and then lists a directory: the file helper loads a library from inside the instance while running as root on the host. [GHSA-42x8-664j-84w8](https://github.com/lxc/incus/security/advisories/GHSA-42x8-664j-84w8) is the same release and the same score. Both are fixed in 7.7.0. Debian sid 7.0.2-4 cherry-picks that set. Forky 7.0.2-3 does not.
 
 Incus **7.6.0**, released 2026-10-30, fixes 18 security issues. Eight are rated Critical by the project and five High. **No CVE is assigned** on the advisories read for this release. This is not the [LXD](lxd-mtls.md) snap update: LXD's [CVE-2026-112816](https://www.cve.org/CVERecord?id=CVE-2026-112816) is the same certificate-chain bug in Canonical's product, and refreshing the LXD snap does not update Incus.
 

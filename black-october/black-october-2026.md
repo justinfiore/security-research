@@ -15,6 +15,8 @@ This report covers the major disclosures most relevant to developers and operato
 - [The short version](#the-short-version)
   - [How to use the impact checks](#how-to-use-the-impact-checks)
   - [What CISA KEV means](#what-cisa-kev-means)
+- [RabbitMQ: the management login mints a token for anyone who asks](#rabbitmq-the-management-login-mints-a-token-for-anyone-who-asks)
+- [RubyGems.org: a gem push compiles a pattern the publisher chose](#rubygemsorg-a-gem-push-compiles-a-pattern-the-publisher-chose)
 - [Erlang/OTP: a TLS 1.2 client accepts a server with no certificate](#erlangotp-a-tls-12-client-accepts-a-server-with-no-certificate)
 - [Apache Unomi: a GraphQL subscription needs no login](#apache-unomi-a-graphql-subscription-needs-no-login)
 - [Forgejo: an unverified address becomes the primary email](#forgejo-an-unverified-address-becomes-the-primary-email)
@@ -389,6 +391,8 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## The short version
 
+- **New this update:** Upgrade [RabbitMQ](#rabbitmq-the-management-login-mints-a-token-for-anyone-who-asks) to **4.4.1 or 4.3.8**, and restart. The project rates [GHSA-cfvg-5q96-8mhm](https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm) CVSS 4.0 9.1 Critical: the management login mints a token for a caller who never authenticated, when OAuth 2 is on and a client secret is set. The token is also accepted on AMQP. No CVE is assigned. 4.2 has no community fix. The builds shipped November 16. The advisory is November 27. It is not in KEV. Delete an administrator the old proxy already created.
+- **New this update:** On [RubyGems.org](#rubygemsorg-a-gem-push-compiles-a-pattern-the-publisher-chose), gem users have nothing to install. The maintainers rate [GHSA-7h7w-m82c-x2xg](https://github.com/rubygems/rubygems.org/security/advisories/GHSA-7h7w-m82c-x2xg) CVSS 4.0 9.0 Critical: a push-capable API key compiled a pattern of the publisher's choosing on the registry, and on Ruby 4.0.9 that reached code execution in local testing. No CVE is assigned. The hosted registry was fixed before the November 26 advisory. A self-hosted checkout needs commit `8b6fbba`. It is not in KEV.
 - **New this update:** Upgrade [Erlang/OTP](#erlangotp-a-tls-12-client-accepts-a-server-with-no-certificate) to **27.3.4.14, 28.5.0.9, or 29.0.3**, or later, and restart. The Erlang Ecosystem Foundation rates [CVE-2026-124286](https://www.cve.org/CVERecord?id=CVE-2026-124286) CVSS 4.0 9.1 Critical: a TLS 1.2 client accepts a server that sends no certificate. TLS 1.3 is not affected, and servers are not affected. OTP 26 gets no patch. The advisory is November 24. It is not in KEV.
 - **New this update:** Upgrade [Apache Unomi](#apache-unomi-a-graphql-subscription-needs-no-login) to **3.1.0 or 4.0.0**. Apache rates [CVE-2026-126628](https://www.cve.org/CVERecord?id=CVE-2026-126628) CVSS 4.0 9.3 Critical: a GraphQL subscription opens with no login, and only when GraphQL is enabled. [CVE-2026-126634](https://www.cve.org/CVERecord?id=CVE-2026-126634) is 8.8 and applies whether or not GraphQL is on. The fixes shipped November 13 and November 22. The posts are November 29. Neither is in KEV.
 - **New this update:** Upgrade [Forgejo](#forgejo-an-unverified-address-becomes-the-primary-email) to **15.0.12 or 17.0.2**. MITRE rates [CVE-2026-138408](https://www.cve.org/CVERecord?id=CVE-2026-138408) CVSS 3.1 7.7 High: a signed-in user sets an unverified address as the primary email, and a service that trusts Forgejo can give that account to the wrong person. v16 gets no patch, so it moves to 17.0.2. The builds shipped November 18. The record is November 29. It is not in KEV. The same builds fix an SSH key match that has no score.
@@ -719,6 +723,52 @@ Each item links to a detailed operational guide. **Last updated** changes only w
 The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) lists CVEs with reliable evidence of active exploitation. Each item states its KEV status. **Listed** means CISA has evidence of in-the-wild exploitation; the “added” date is when CISA listed it, not when attacks began, and the due date binds U.S. federal civilian agencies only, though it is a useful urgency signal for everyone. **Not listed** does not mean safe or unexploited: CISA may not have evidence yet, other sources may report exploitation, and issues without a CVE cannot be listed. Statuses reflect the catalog version noted on each item.
 
 ---
+
+## RabbitMQ: the management login mints a token for anyone who asks
+
+<a id="rabbitmq-the-management-login-mints-a-token-for-anyone-who-asks"></a>
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/rabbitmq.md):** [Detection](details/rabbitmq.md#detection) · [Remediation](details/rabbitmq.md#remediation) · [Verification](details/rabbitmq.md#verification) · [Timeline](details/rabbitmq.md#timeline)
+
+**CVEs:** No CVE is assigned. The identifier is [GHSA-cfvg-5q96-8mhm](https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm).
+
+**The RabbitMQ project rates [GHSA-cfvg-5q96-8mhm](https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm) CVSS 4.0 9.1 Critical.** The vector is `CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N`. Attack requirements are Present. The reporter suggested CVSS 3.1 9.8; that is not the project's score. The management plugin's OAuth 2 token proxy answers a caller who never authenticated, adds the broker's stored client secret, and returns a token signed by the identity provider. What the token can do is what the provider grants the broker's own client, and the documented setups grant administrator scopes. The same token is accepted on AMQP, so it reaches queues and messages on every virtual host. A broker is exposed only when OAuth 2 is enabled for management, `management.oauth_client_secret` is set, and the management port is reachable. 4.1 and earlier do not contain the proxy. The same release fixes a second flaw, [GHSA-c22p-g5xq-x5jm](https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-c22p-g5xq-x5jm), which the project rates 7.6: a page the operator opens can act on the management API with cached credentials. The project does not report exploitation.
+
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Fix merged | 2026-10-22 00:16:03 UTC | PR #17937. The proxy then accepts only the login's grant types. |
+| **Fix released** | **2026-11-16** | 4.4.1 at 20:08:31 UTC. 4.3.8 at 19:45 UTC. The release notes do not name the advisory. |
+| **Public announcement** | **2026-11-27 07:04:01 UTC** | GHSA-cfvg-5q96-8mhm. CVSS 4.0 9.1. No CVE. |
+| **Last updated** | **2026-11-30 11:06 EST (UTC−05:00)** | New item. The advisory is November 27. |
+
+**Patch:** Upgrade 4.4 to **4.4.1 or later**, or 4.3 to **4.3.8 or later**, and restart. 4.2's community support ended on 2026-07-31, and the newest community build, 4.2.9, is affected. The advisory names 4.2.13, which is not a community release; move that broker to 4.3.8 or 4.4.1. Removing the client secret, or authenticating in front of port 15672, is the stopgap, and it can break a login that needs the secret. The upgrade does not delete an administrator the old proxy already created.
+
+Sources: [GHSA-cfvg-5q96-8mhm](https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm), [release information](https://www.rabbitmq.com/release-information), [detailed guide](details/rabbitmq.md).
+
+## RubyGems.org: a gem push compiles a pattern the publisher chose
+
+<a id="rubygemsorg-a-gem-push-compiles-a-pattern-the-publisher-chose"></a>
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/rubygems.md):** [Detection](details/rubygems.md#detection) · [Remediation](details/rubygems.md#remediation) · [Verification](details/rubygems.md#verification) · [Timeline](details/rubygems.md#timeline)
+
+**CVEs:** No CVE is assigned. The identifier is [GHSA-7h7w-m82c-x2xg](https://github.com/rubygems/rubygems.org/security/advisories/GHSA-7h7w-m82c-x2xg).
+
+**The RubyGems.org maintainers rate [GHSA-7h7w-m82c-x2xg](https://github.com/rubygems/rubygems.org/security/advisories/GHSA-7h7w-m82c-x2xg) CVSS 4.0 9.0 Critical.** The vector is `CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H`. Attack complexity is High and attack requirements are Present. A gemspec field tagged `!ruby/regexp` passed the registry's checks as plain text, and the registry then compiled the pattern. That ran before the ownership check, so any account with a push-capable API key could reach it, with no gem of its own. On Ruby 4.0.9 the maintainers chained this with a memory-corruption bug in Ruby's regexp compiler and reached code execution in the upload worker, in local testing, not on the live service. On any other Ruby build the same pattern can crash the worker or exhaust its memory. A review of 29,100 gems published from October 5 through November 4 found no direct evidence of exploitation, and the maintainers say the logs do not rule out an earlier attempt. The hosted registry is already fixed. Gem users have nothing to install.
+
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Validator fix on master | 2026-11-04 13:09:35 UTC | Commit `8b6fbba`. The tag is no longer ignored. |
+| Restricted loader on master | 2026-11-15 00:13:04 UTC | Commit `465734ba`. |
+| **Public announcement** | **2026-11-26 04:20:43 UTC** | GHSA-7h7w-m82c-x2xg. CVSS 4.0 9.0. No CVE. The hosted service was already fixed. |
+| **Last updated** | **2026-11-30 11:06 EST (UTC−05:00)** | New item. Gem users have nothing to install. |
+
+**Patch:** On rubygems.org, nothing. A self-hosted checkout of the RubyGems.org software updates to a commit that contains `8b6fbba` and restarts the upload workers. Take `465734ba` as well. The Ruby runtime bugs the chain used are a separate update: **4.0.10, 3.4.13, or 3.3.14**, released November 18. Installing a gem does not put this flaw on the machine that installs it.
+
+Sources: [GHSA-7h7w-m82c-x2xg](https://github.com/rubygems/rubygems.org/security/advisories/GHSA-7h7w-m82c-x2xg), [Ruby regexp advisory](https://www.ruby-lang.org/en/news/2026/11/18/multiple-vulnerabilities-in-regexp-and-string), [detailed guide](details/rubygems.md).
 
 ## Erlang/OTP: a TLS 1.2 client accepts a server with no certificate
 
@@ -3528,7 +3578,7 @@ Sources: [Oracle CSPU, November 2026](https://www.oracle.com/security-alerts/csp
 | November 24 advisories | 2026-11-24; time unknown | Several router floors move up one build. A NAS login bypass is added, with no score. |
 | **Last updated** | **2026-11-26 03:06 EST (UTC−05:00)** | The November 24 floors replace the incident notice's. |
 
-**Patch:** Install the security firmware for the exact model. The November 24 advisory raises the floors to **4.11.2** (GL-MG1300, GL-MT3000, GL-MT6000), **4.10.4** (GL-E5800), **4.10.3** (GL-BE3600, GL-BE9300), **4.9.4** (GL-BE14000), **4.9.2** (GL-BE6500, GL-MT3600BE, GL-MT5000), **4.8.8** (GL-BE10000), **4.8.5** (GL-AX1800, GL-AXT1800, GL-SFT1200, GL-X3000, GL-XE3000), and **4.7.15** (GL-MT2500, GL-X2000). **4.5.24** (GL-A1300, GL-X300B), **4.3.31** (GL-AP1300, GL-AR300M NAND, GL-AR300M16, GL-AR750, GL-AR750S-EXT, GL-B1300, GL-E750, GL-MT1300, GL-MT300N-V2, GL-X750, GL-XE300), **1.10.3** (RM1, RM1V2, RM10, RM10RC, RM1PE, RM4PE), and **1.8.7** (RMQ1) did not move. The same page adds a NAS login bypass, vdb-submit-1113491, with no CVE and no score. The release notes do not all name the incident flaws: GL-AXT1800 4.8.5 names only the NAS bypass. A model with no row has no build named here. If access is known or suspected, install it without keeping settings. A device that connected to GoodCloud should replace passwords and keys stored on it. The cloud fix does not update the device.
+**Patch:** Install the security firmware for the exact model. The November 24 advisory, read again on November 30, raises the floors to **4.11.3** (GL-MT3000, GL-MT6000) and **4.11.2** (GL-MG1300), **4.10.4** (GL-E5800), **4.10.3** (GL-BE3600, GL-BE9300), **4.9.4** (GL-BE14000), **4.9.2** (GL-BE6500, GL-MT3600BE, GL-MT5000), **4.8.8** (GL-BE10000), **4.8.5** (GL-AX1800, GL-AXT1800, GL-SFT1200, GL-X3000, GL-XE3000), and **4.7.15** (GL-MT2500, GL-X2000). **4.5.24** (GL-A1300, GL-X300B), **4.3.31** (GL-AP1300, GL-AR300M NAND, GL-AR300M16, GL-AR750, GL-AR750S-EXT, GL-B1300, GL-E750, GL-MT1300, GL-MT300N-V2, GL-X750, GL-XE300), **1.10.3** (RM1, RM1V2, RM10, RM10RC, RM1PE, RM4PE), and **1.8.7** (RMQ1) did not move. The same page adds a NAS login bypass, vdb-submit-1113491, with no CVE and no score. The release notes do not all name the incident flaws: GL-AXT1800 4.8.5 names only the NAS bypass. A model with no row has no build named here. If access is known or suspected, install it without keeping settings. A device that connected to GoodCloud should replace passwords and keys stored on it. The cloud fix does not update the device.
 
 Sources: [GL.iNet security notice](https://www.gl-inet.com/en-us/blogs/blog/glinet-security-notice-2026-11-20/), [GL.iNet forum, staff post](https://forum.gl-inet.com/t/2026-11-20-gl-inet-security-notice-goodcloud-kvm-routers/73056), [detailed guide](details/glinet.md).
 
@@ -3802,9 +3852,9 @@ Sources: [CVE-2026-130073](https://www.cve.org/CVERecord?id=CVE-2026-130073), [c
 |---|---|---|
 | Fix released | 2026-10-28 02:24:33 UTC | `silverstripe/framework` 6.2.13. |
 | **Public announcement** | **2026-11-16; time unknown** | GitHub published the CVE record. The vendor page is dated October 28. |
-| **Last updated** | **2026-11-17 03:40 EST (UTC−05:00)** | New item. Update the framework. |
+| **Last updated** | **2026-11-30 11:06 EST (UTC−05:00)** | Two Critical fixes past 6.2.13. |
 
-**Patch:** Update `silverstripe/framework` to **6.2.13 or later** and redeploy. Until then, do not leave a production site in dev mode, and do not open a dev-task link you did not expect. Neither is the fix. The update does not show whether a task URL already ran code.
+**Patch:** Update `silverstripe/framework` to the November 24 floor: **6.3.10, 6.2.15, 6.1.17, or 6.0.17** on CMS 6, and also `silverstripe/template-engine` **1.0.3**. CMS 5 goes to **5.4.31, 5.3.24, 5.2.23, 5.1.24, or 5.0.24**, and 4.13 goes to **4.13.45**. [SS-2026-008](https://www.silverstripe.org/download/security-releases/ss-2026-008) is Critical, CVSS 3.1 9.8: a public form runs code with no login. [SS-2026-009](https://www.silverstripe.org/download/security-releases/ss-2026-009) is 9.1: an account with no password, including a default administrator, logs in. Neither has a CVE. 6.2.13 fixes only the dev-task flaw. Until then, do not leave a production site in dev mode. The update does not show whether a task URL already ran code.
 
 Sources: [CVE-2026-91115](https://www.cve.org/CVERecord?id=CVE-2026-91115), [Silverstripe](https://www.silverstripe.org/download/security-releases/cve-2026-91115), [detailed guide](details/silverstripe.md).
 
@@ -3942,9 +3992,9 @@ Sources: [CVE-2026-130070](https://www.cve.org/CVERecord?id=CVE-2026-130070), [c
 | Fix released | 2026-09-21 06:18:18 UTC | v2.5.315. Both advisories the same day. |
 | **Public announcement** | **2026-11-16; time/TZ unknown** | GitHub published both CVE records. |
 | Wiki.js 3 | 2026-11-23; time/TZ unknown | GHSA-fcq7-f2fm-cm85. High, 8.7. Fixed in 3.6.1. |
-| **Last updated** | **2026-11-24 23:30 EST (UTC−05:00)** | Wiki.js 3.6.1. The 2.x floor is unchanged. |
+| **Last updated** | **2026-11-30 11:06 EST (UTC−05:00)** | Wiki.js 3.7.0. 3.6.1 leaves the icon flaw. |
 
-**Patch:** On 2.x, upgrade to 2.5.315 or later and restart. Later 2.x builds are in the `wiki-v2` repository. Reset the administrator password and turn its second factor back on. On 3.x, upgrade to **3.6.1 or later**. [GHSA-fcq7-f2fm-cm85](https://github.com/requarks/wiki/security/advisories/GHSA-fcq7-f2fm-cm85), published 2026-11-23, is High, CVSS 3.1 8.7, and has no CVE: an editor's MathJax formula runs script when an administrator clicks it. 3.6.0 is affected. The 2.x upgrade does not move a 3.x site, and neither upgrade removes a page that already stores the expression.
+**Patch:** On 2.x, upgrade to 2.5.315 or later and restart. Later 2.x builds are in the `wiki-v2` repository. Reset the administrator password and turn its second factor back on. On 3.x, upgrade to **3.7.0 or later**. [GHSA-cwm9-9q2w-55g8](https://github.com/requarks/wiki/security/advisories/GHSA-cwm9-9q2w-55g8), published 2026-11-30, is High and has no CVE and no numeric score: an editor stores an icon whose width runs script, and 3.6.1 is affected. [GHSA-fcq7-f2fm-cm85](https://github.com/requarks/wiki/security/advisories/GHSA-fcq7-f2fm-cm85), published 2026-11-23, is the MathJax formula, CVSS 3.1 8.7, fixed in 3.6.1. The 2.x upgrade does not move a 3.x site, and neither upgrade removes a page that already stores the expression.
 
 Sources: [GHSA-45cp-v5ph-2jhm](https://github.com/requarks/wiki/security/advisories/GHSA-45cp-v5ph-2jhm), [GHSA-98c8-px3r-68c6](https://github.com/requarks/wiki/security/advisories/GHSA-98c8-px3r-68c6), [detailed guide](details/wiki-js.md).
 
@@ -6443,16 +6493,16 @@ Sources: [SSA-834709](https://cert-portal.siemens.com/productcert/html/ssa-83470
 
 **CVEs:** [CVE-2026-120830](https://www.cve.org/CVERecord?id=CVE-2026-120830)
 
-**Red Hat (CNA) rates the flaw CVSS 3.1 7.4 High. NVD has not scored it.** The vector is adjacent network, not the public internet. `icmp_forward_error()` trusted the IP header's length when copying the quoted packet and could read past the buffer. Those bytes return to the guest inside the ICMP error. Red Hat lists RHEL 8, 9, and 10, and OpenShift 4 and 5, with no workaround and no fixed package yet. Upstream **libslirp 4.9.7** (2026-10-30) is the fix. Debian sid is fixed at **4.9.7-1**. Bookworm, trixie, and forky still have none. Ubuntu had not shipped it when checked. Red Hat's bug is still open.
+**Red Hat (CNA) rates the flaw CVSS 3.1 7.4 High. NVD has not scored it.** The vector is adjacent network, not the public internet. `icmp_forward_error()` trusted the IP header's length when copying the quoted packet and could read past the buffer. Those bytes return to the guest inside the ICMP error. Red Hat lists RHEL 8, 9, and 10, and OpenShift 4 and 5, with no workaround and no fixed package yet. Upstream **libslirp 4.9.7** (2026-10-30) is the fix. Debian forky and sid are fixed at **4.9.7-1** for this flaw and for CVE-2026-120831. Bookworm and trixie still have none. Ubuntu had not shipped it when checked. Red Hat's bug is still open.
 
 **CISA KEV:** Not listed (catalog 2026.10.30, checked 2026-11-03). Red Hat does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred.
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | libslirp 4.9.7 | 2026-10-30 02:22 +0100 | Changelog names the ICMP heap read. |
-| **Debian sid** | **2026-11-22; time unknown** | `libslirp` 4.9.7-1. Bookworm, trixie, and forky still have none. |
+| **Debian forky and sid** | **2026-11-22; time unknown** | `libslirp` 4.9.7-1, now on both, for CVE-2026-120830 and CVE-2026-120831. Bookworm and trixie still have none. |
 | CVE record | 2026-11-03; time/TZ unknown | Red Hat CNA, CVSS 3.1 7.4. No fixed Red Hat build named. |
-| **Last updated** | **2026-11-26 11:56 EST (UTC−05:00)** | Sid has the package. The other Debian lines do not. |
+| **Last updated** | **2026-11-30 11:06 EST (UTC−05:00)** | Forky now has 4.9.7-1 too, for both flaws. |
 
 **Patch:** Install **libslirp 4.9.7 or later**, or a distribution package whose changelog names CVE-2026-120830, and restart the QEMU or Podman processes that loaded the library. A version number alone is not proof on a distribution that backports.
 
@@ -8035,7 +8085,7 @@ Sources: [GHSA-6jp4-8v48-cc5v](https://github.com/spesmilo/electrum/security/adv
 | FortiOS, FortiManager and FortiAnalyzer builds | 2026-10-22; time/TZ unknown | FortiOS 7.6.8 release notes dated 2026-10-22. |
 | ACSC alert (Critical) and Cyber Centre AV26-1081 | 2026-10-23 | ACSC not aware of exploitation in Australia. |
 | **Hardening advisories published** | **2026-11-10; time/TZ unknown** | Five Critical advisories read in full, including CVE-2026-126170 at 9.8. The index lists more. |
-| **Last updated** | **2026-11-29 11:05 EST (UTC−05:00)** | CVE-2026-126259 also covers FGCP clusters, from the HA segment. |
+| **Last updated** | **2026-11-30 11:06 EST (UTC−05:00)** | CVE-2026-126256 now has a fix on FortiOS 7.4 and 7.2. |
 
 Fortinet published the hardening-release advisories on 2026-11-10. [CVE-2026-126147](https://www.cve.org/CVERecord?id=CVE-2026-126147) is 9.8 on FortiMail: a path traversal lets a request with no login run code, on 8.0.0 through 8.0.1, 7.6.0 through 7.6.6, 7.4.0 through 7.4.8, and every 7.2 release. The fixes are 8.0.2, 7.6.7, and 7.4.9, and 7.2 moves to one of those. FortiMail Cloud was already on 7.6.7 or 8.0.2 as of October 5. There is no virtual patch, and Fortinet marks it Known Exploited No. It is not the exploited file write tracked separately. Five more read in full are Critical, and Fortinet marks each Known Exploited No. [CVE-2026-126170](https://www.cve.org/CVERecord?id=CVE-2026-126170) is 9.8: with the JSON API enabled, which is off by default, an unauthenticated HTTP request runs code on FortiManager or FortiAnalyzer. 8.0.0 through 8.0.2 stay affected until 8.0.3 ships. [CVE-2026-126261](https://www.cve.org/CVERecord?id=CVE-2026-126261) is 9.0 on the FGFM port, and FortiManager 7.4.6 and 7.2.9 fix it. [CVE-2026-126262](https://www.cve.org/CVERecord?id=CVE-2026-126262) is 9.3 on the OFTP port, and [CVE-2026-126253](https://www.cve.org/CVERecord?id=CVE-2026-126253) is 9.3 in the FortiOS OSPF daemon. The October SQL-injection fixes are unchanged: a **low-privileged FortiAnalyzer or FortiManager user** can run commands and read or write files (FG-IR-26-178), and an **authenticated FortiMail webmail user** can run code or commands (FG-IR-26-184). FortiSandbox ([details/fortisandbox.md](details/fortisandbox.md)), FortiSIEM ([details/fortisiem.md](details/fortisiem.md)) and the exploited FortiMail file write ([details/fortimail.md](details/fortimail.md)) are tracked separately. The November 10 index lists more advisories than these five.
 
@@ -8045,7 +8095,7 @@ Fortinet published the hardening-release advisories on 2026-11-10. [CVE-2026-126
 
 **Am I impacted?** Run `get system status` (read-only) on each unit. Affected by the hardening release: FortiOS below 8.0.2/7.6.8/7.4.13/7.2.14; FortiManager and FortiAnalyzer below 8.0.2/7.6.8/7.4.12/7.2.13; FortiMail below 8.0.2/7.6.7/7.4.9 and all 7.2; FortiAuthenticator below 8.0.4/6.6.11. FG-IR-26-178 affects FortiAnalyzer/FortiManager 7.6.0–7.6.4, 7.4 (FAZ to 7.4.7, FMG to 7.4.6) and all 7.2; 8.0 is not affected. FG-IR-26-184 affects FortiMail 7.6.0–7.6.3, 7.4.0–7.4.5 and 7.2.0–7.2.8.
 
-**Patch:** Install the hardening builds above. On FortiManager and FortiAnalyzer 8.0.0 through 8.0.2, also set `rpc-permit none` on every admin profile until 8.0.3 ships, because those builds are still inside CVE-2026-126170. Fortinet's November 16 update of [CVE-2026-126259](https://www.cve.org/CVERecord?id=CVE-2026-126259) also covers FGCP active-passive and active-active clusters, and only from the HA L2 segment. On a fixed build whose HA segment is not fully trusted, set the HA `password`, `encryption enable`, and `authentication enable`. FortiManager 7.4.6 and 7.2.9 fix the FGFM flaw. FortiManager and FortiAnalyzer 7.2 have no FG-IR-26-178 fix, so move to 7.4.12+ or 7.6.8+; move FortiMail 7.2 to 7.4.9+. Until then, restrict HTTPS/SSH admin access to trusted IPs, keep FortiManager off the internet, enforce MFA and review low-privileged admin accounts. The upgrade does not show whether a command already ran.
+**Patch:** Install the hardening builds above. [CVE-2026-126256](https://www.cve.org/CVERecord?id=CVE-2026-126256) is 7.4: a crafted packet runs code with no login, and FortiOS 7.4 and 7.2 now have their own fixes, **7.4.13** and **7.2.14**. The CNA record was updated November 30. FortiSASE from 26.2 back still has to migrate. On FortiManager and FortiAnalyzer 8.0.0 through 8.0.2, also set `rpc-permit none` on every admin profile until 8.0.3 ships, because those builds are still inside CVE-2026-126170. Fortinet's November 16 update of [CVE-2026-126259](https://www.cve.org/CVERecord?id=CVE-2026-126259) also covers FGCP active-passive and active-active clusters, and only from the HA L2 segment. On a fixed build whose HA segment is not fully trusted, set the HA `password`, `encryption enable`, and `authentication enable`. FortiManager 7.4.6 and 7.2.9 fix the FGFM flaw. FortiManager and FortiAnalyzer 7.2 have no FG-IR-26-178 fix, so move to 7.4.12+ or 7.6.8+; move FortiMail 7.2 to 7.4.9+. Until then, restrict HTTPS/SSH admin access to trusted IPs, keep FortiManager off the internet, enforce MFA and review low-privileged admin accounts. The upgrade does not show whether a command already ran.
 
 Sources: [Fortinet hardening release blog](https://www.fortinet.com/blog/ciso-collective/fortinet-releases-security-hardening-release-for-multiple-products), [FG-IR-26-178](https://fortiguard.fortinet.com/psirt/FG-IR-26-178), [FG-IR-26-184](https://fortiguard.fortinet.com/psirt/FG-IR-26-184), [FortiOS 7.6.8 release notes](https://docs.fortinet.com/document/fortigate/7.6.8/fortios-release-notes/4/change-log), [ASD's ACSC alert](https://www.cyber.gov.au/alert/critical-vulnerabilities-in-fortinet-products), [Cyber Centre AV26-1081](https://www.cyber.gc.ca/en/alerts-advisories/fortinet-security-advisory-av26-1081), [CVE-2025-46773 CNA record](https://cveawg.mitre.org/api/cve/CVE-2025-46773), [CISA KEV feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json), [Group-IB k0t report](https://www.group-ib.com/blog/stray-cat-network-edge/), [FG-IR-25-910](https://fortiguard.fortinet.com/psirt/FG-IR-25-910).
 
