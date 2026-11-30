@@ -2,6 +2,11 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-11-29 23:10 EST (UTC−05:00) — Apache Unomi; WPMasterToolKit
+
+- **WordPress:** [WPMasterToolKit 2.26.3](black-october/details/wordpress-nov27.md#remediation) is the current release. Its changelog adds a second security fix: the Password Protection module now keeps the REST API closed until a visitor is logged in or has entered the site password. That line names no CVE. The floor for CVE-2026-134963 stays 2.26.2. MemberPress Discord Addon is still 1.1.5, with no patch.
+- **Apache Unomi:** Upgrade to [3.1.0 or 4.0.0](black-october/details/apache-unomi.md#remediation) and restart. Apache rates CVE-2026-126628 CVSS 4.0 9.3: a GraphQL subscription opens with no login, and only when GraphQL is enabled. CVE-2026-126634 is 8.8 and applies whether or not GraphQL is on. The fixes shipped November 13 and November 22. The posts are November 29. Neither is in KEV. Turning GraphQL off leaves the second one.
+
 ## 2026-11-29 19:40 EST (UTC−05:00) — Forgejo; Open Asset Import Library; FOG
 
 - **Forgejo:** Upgrade to [15.0.12 or 17.0.2](black-october/details/forgejo.md#remediation) and restart. MITRE rates CVE-2026-138408 CVSS 3.1 7.7: a signed-in user sets an unverified address as the primary email, and a service that trusts Forgejo can give that account to the wrong person. v16 gets no patch. The builds shipped November 18. The record is November 29. It is not in KEV. The same builds fix an SSH key match that has no score.

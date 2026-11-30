@@ -1,6 +1,6 @@
 # Black October: What Broke, What’s Exposed, and What to Patch
 
-**As of November 29, 2026**
+**As of November 30, 2026**
 
 [Security updates](../CHANGELOG.md) · [Maintenance process](MAINTENANCE.md)
 
@@ -15,6 +15,7 @@ This report covers the major disclosures most relevant to developers and operato
 - [The short version](#the-short-version)
   - [How to use the impact checks](#how-to-use-the-impact-checks)
   - [What CISA KEV means](#what-cisa-kev-means)
+- [Apache Unomi: a GraphQL subscription needs no login](#apache-unomi-a-graphql-subscription-needs-no-login)
 - [Forgejo: an unverified address becomes the primary email](#forgejo-an-unverified-address-becomes-the-primary-email)
 - [Open Asset Import Library: a second model file uses a freed camera](#open-asset-import-library-a-second-model-file-uses-a-freed-camera)
 - [React Native: an unsigned token is accepted as verified](#react-native-an-unsigned-token-is-accepted-as-verified)
@@ -387,6 +388,7 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## The short version
 
+- **New this update:** Upgrade [Apache Unomi](#apache-unomi-a-graphql-subscription-needs-no-login) to **3.1.0 or 4.0.0**. Apache rates [CVE-2026-126628](https://www.cve.org/CVERecord?id=CVE-2026-126628) CVSS 4.0 9.3 Critical: a GraphQL subscription opens with no login, and only when GraphQL is enabled. [CVE-2026-126634](https://www.cve.org/CVERecord?id=CVE-2026-126634) is 8.8 and applies whether or not GraphQL is on. The fixes shipped November 13 and November 22. The posts are November 29. Neither is in KEV.
 - **New this update:** Upgrade [Forgejo](#forgejo-an-unverified-address-becomes-the-primary-email) to **15.0.12 or 17.0.2**. MITRE rates [CVE-2026-138408](https://www.cve.org/CVERecord?id=CVE-2026-138408) CVSS 3.1 7.7 High: a signed-in user sets an unverified address as the primary email, and a service that trusts Forgejo can give that account to the wrong person. v16 gets no patch, so it moves to 17.0.2. The builds shipped November 18. The record is November 29. It is not in KEV. The same builds fix an SSH key match that has no score.
 - **New this update:** There is no fixed release for the [Open Asset Import Library](#open-asset-import-library-a-second-model-file-uses-a-freed-camera). VulnCheck rates [CVE-2026-138382](https://www.cve.org/CVERecord?id=CVE-2026-138382) CVSS 4.0 7.3 High and CVSS 3.1 7.0 High: a second `.irr` file, read with the same importer, uses a camera the library already freed. 5.3.0 through 6.0.6 are affected, and 6.0.6 is the newest. The pull request is still open. It is not in KEV. Build a new importer for each file.
 - **New this update:** Update [react-native-pure-jwt](#react-native-an-unsigned-token-is-accepted-as-verified) to **3.1.1 or later** and ship a new Android build. VulnCheck rates [CVE-2026-138378](https://www.cve.org/CVERecord?id=CVE-2026-138378) CVSS 4.0 9.1 Critical and CVSS 3.1 7.4 High: on Android, `decode()` accepted a token with no signature. The project says iOS is not affected. 3.1.1 shipped November 28. The record is November 29. It is not in KEV. A session the old build already stored stays.
@@ -713,6 +715,30 @@ Each item links to a detailed operational guide. **Last updated** changes only w
 ### What CISA KEV means
 
 The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) lists CVEs with reliable evidence of active exploitation. Each item states its KEV status. **Listed** means CISA has evidence of in-the-wild exploitation; the “added” date is when CISA listed it, not when attacks began, and the due date binds U.S. federal civilian agencies only, though it is a useful urgency signal for everyone. **Not listed** does not mean safe or unexploited: CISA may not have evidence yet, other sources may report exploitation, and issues without a CVE cannot be listed. Statuses reflect the catalog version noted on each item.
+
+---
+
+## Apache Unomi: a GraphQL subscription needs no login
+
+<a id="apache-unomi-a-graphql-subscription-needs-no-login"></a>
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/apache-unomi.md):** [Detection](details/apache-unomi.md#detection) · [Remediation](details/apache-unomi.md#remediation) · [Verification](details/apache-unomi.md#verification) · [Timeline](details/apache-unomi.md#timeline)
+
+**CVEs:** [CVE-2026-126628](https://www.cve.org/CVERecord?id=CVE-2026-126628), [CVE-2026-126634](https://www.cve.org/CVERecord?id=CVE-2026-126634)
+
+**Apache rates [CVE-2026-126628](https://www.cve.org/CVERecord?id=CVE-2026-126628) CVSS 4.0 9.3 Critical.** The post is 2026-11-29 at 08:04:38 UTC. The vector is `CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N`. A GraphQL WebSocket upgrade could complete without authentication, so a client who reaches an enabled GraphQL endpoint opens subscriptions with no login. GraphQL is disabled by default, and an installation that does not enable it is outside this one. Affected is 2.0.0 before 3.1.0 and 4.0.0-rc1 before 4.0.0. [CVE-2026-126634](https://www.cve.org/CVERecord?id=CVE-2026-126634) is CVSS 4.0 8.8, posted the same minute: the public context endpoint did not apply its filtered personalization list, so a rejected value could still be evaluated. It starts at 1.5.2, it does not depend on GraphQL, and Apache says the expression allow-list still applies on a default installation. The fixes are **3.1.0**, tagged 2026-11-13, and **4.0.0**, tagged 2026-11-22. Neither advisory reports exploitation. NVD has not scored either.
+
+**CISA KEV:** Not listed (catalog 2026.11.27, checked 2026-11-29) for either. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Fix released** | **2026-11-13 15:51:02 UTC** | 3.1.0. 4.0.0 is 2026-11-22 08:39:59 UTC. |
+| **Public announcement** | **2026-11-29 08:04:38 UTC** | CVE-2026-126628, CVSS 4.0 9.3. CVE-2026-126634 at 08:04:59 UTC, CVSS 4.0 8.8. |
+| **Last updated** | **2026-11-29 23:10 EST (UTC−05:00)** | New item. The fixes shipped before the posts. |
+
+**Patch:** Upgrade 1.x, 2.x, and 3.x to **3.1.0 or later**, and 4.x to **4.0.0 or later**, and restart. Turning GraphQL off removes CVE-2026-126628 and leaves CVE-2026-126634.
+
+Sources: [CVE-2026-126628](https://unomi.apache.org/security/cve-2026-126628.txt), [CVE-2026-126634](https://unomi.apache.org/security/cve-2026-126634.txt), [detailed guide](details/apache-unomi.md).
 
 ---
 
@@ -1117,7 +1143,7 @@ Sources: [SSA-545865](https://cert-portal.siemens.com/productcert/html/ssa-54586
 
 **CVEs:** [CVE-2026-134963](https://www.cve.org/CVERecord?id=CVE-2026-134963), [CVE-2026-136115](https://www.cve.org/CVERecord?id=CVE-2026-136115)
 
-**Patchstack rates [CVE-2026-134963](https://www.cve.org/CVERecord?id=CVE-2026-134963) CVSS 3.1 9.9 Critical and [CVE-2026-136115](https://www.cve.org/CVERecord?id=CVE-2026-136115) CVSS 3.1 9.8 Critical.** Patchstack is the CNA. The records were published November 27. WPMasterToolKit through **2.26.1** injects code and is fixed in **2.26.2**. The vector is `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H`. Patchstack's page says the required privilege is Contributor and calls the entry Medium priority. MemberPress Discord Addon through **1.1.5** assigns a privilege it should not. The vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`, so no login is required. Patchstack's page, dated November 25, says no official patch is available and calls the entry High priority. Neither page describes the request. No source read for this entry reports exploitation. This is not the [November 26 set](#wordpress-three-plugins-run-a-script-from-a-field).
+**Patchstack rates [CVE-2026-134963](https://www.cve.org/CVERecord?id=CVE-2026-134963) CVSS 3.1 9.9 Critical and [CVE-2026-136115](https://www.cve.org/CVERecord?id=CVE-2026-136115) CVSS 3.1 9.8 Critical.** Patchstack is the CNA. The records were published November 27. WPMasterToolKit through **2.26.1** injects code and is fixed in **2.26.2**. WordPress.org's current release is **2.26.3**, updated 2026-11-26 at 09:24 GMT, and its changelog adds a second security fix in the Password Protection module with no CVE. The floor stays 2.26.2. The vector is `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H`. Patchstack's page says the required privilege is Contributor and calls the entry Medium priority. MemberPress Discord Addon through **1.1.5** assigns a privilege it should not. The vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`, so no login is required. Patchstack's page, dated November 25, says no official patch is available and calls the entry High priority. Neither page describes the request. No source read for this entry reports exploitation. This is not the [November 26 set](#wordpress-three-plugins-run-a-script-from-a-field).
 
 **CISA KEV:** Not listed (catalog 2026.11.27, checked 2026-11-27) for either. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
@@ -1125,7 +1151,8 @@ Sources: [SSA-545865](https://cert-portal.siemens.com/productcert/html/ssa-54586
 |---|---|---|
 | Patchstack pages | 2026-11-25; time/TZ unknown | WPMasterToolKit names 2.26.2. MemberPress Discord Addon names no patch. |
 | **Public announcement** | **2026-11-27; time/TZ unknown** | The two CVE records. 9.9 and 9.8. |
-| **Last updated** | **2026-11-27 19:56 EST (UTC−05:00)** | New item. |
+| WPMasterToolKit 2.26.3 | 2026-11-26 09:24 GMT | Password Protection now covers the REST API. No CVE. |
+| **Last updated** | **2026-11-29 23:10 EST (UTC−05:00)** | 2.26.3 is current. The floor stays 2.26.2. |
 
 **Patch:** Update WPMasterToolKit to **2.26.2 or later**. Remove MemberPress Discord Addon. There is no patched version. The update does not remove a role that was already created.
 
@@ -10250,6 +10277,7 @@ flowchart TD
 
 | Your stack | Minimum action |
 |---|---|
+| **Apache Unomi before 3.1.0, or a 4.0 release candidate** | Upgrade to 3.1.0 or 4.0.0 and restart. Apache rates CVE-2026-126628 9.3: a GraphQL subscription opens with no login, and only when GraphQL is enabled. CVE-2026-126634 is 8.8 and applies either way. [Guide](details/apache-unomi.md#remediation). |
 | **Exim 4.100 or 4.100.1, or a Debian package below the security build** | Install Exim **4.100.2** or later and restart. MITRE rates CVE-2026-137702 8.1: a header write runs as root during SMTP reception. Debian 13 is `exim4` 4.98.2-1+deb13u6 and Debian 12 is 4.96-15+deb12u11. On cPanel, `cpanel-exim` 4.100.2-2 or later. There is no workaround. [Guide](details/exim.md#remediation). |
 | **Self-hosted n8n below the November 26 floor** | Upgrade and restart. GitHub rates GHSA-w6f8-8qh4-h3j4 7.7: a workflow expression runs code in the n8n process. Stable is 2.49.7, beta is 2.50.2, v3 is 3.4.1, and v1 is 1.123.102. The advisory's own floors are lower, npm 2.49.2 and Docker 3.4.0. n8n Cloud is already patched. This is not the credential-guard bypass. [Guide](details/n8n-sandbox.md#remediation). |
 | **Mitel OpenScape 4000 or OpenScape 4000 Manager below V11 R2.14** | Upgrade to V11 R2.14 or later. Mitel rates CVE-2026-137724 and CVE-2026-137721 10.0: a request with no login reaches the platform, and a second runs commands. CVE-2026-137723 is 9.6 and needs the adjacent network. V11 R1.26 takes PLT HF5. The notes are in KB000129263, which needs a Mitel login. This is not MiCollab. [Guide](details/mitel-openscape.md#remediation). |
