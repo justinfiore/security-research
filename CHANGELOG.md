@@ -2,6 +2,10 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-11-30 03:06 EST (UTC−05:00) — Erlang/OTP
+
+- **Erlang/OTP:** Upgrade to [27.3.4.14, 28.5.0.9, or 29.0.3](black-october/details/erlang-otp.md#remediation), or later, and restart. The Erlang Ecosystem Foundation rates CVE-2026-124286 CVSS 4.0 9.1: a TLS 1.2 client accepts a server that sends no certificate, so someone on the path can read and modify the traffic. TLS 1.3 is not affected, and servers are not affected. OTP 26 and older get no patch. The advisory is November 24. It is not in KEV. The upgrade does not show whether a client already accepted such a peer.
+
 ## 2026-11-29 23:10 EST (UTC−05:00) — Apache Unomi; WPMasterToolKit
 
 - **WordPress:** [WPMasterToolKit 2.26.3](black-october/details/wordpress-nov27.md#remediation) is the current release. Its changelog adds a second security fix: the Password Protection module now keeps the REST API closed until a visitor is logged in or has entered the site password. That line names no CVE. The floor for CVE-2026-134963 stays 2.26.2. MemberPress Discord Addon is still 1.1.5, with no patch.

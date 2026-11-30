@@ -15,6 +15,7 @@ This report covers the major disclosures most relevant to developers and operato
 - [The short version](#the-short-version)
   - [How to use the impact checks](#how-to-use-the-impact-checks)
   - [What CISA KEV means](#what-cisa-kev-means)
+- [Erlang/OTP: a TLS 1.2 client accepts a server with no certificate](#erlangotp-a-tls-12-client-accepts-a-server-with-no-certificate)
 - [Apache Unomi: a GraphQL subscription needs no login](#apache-unomi-a-graphql-subscription-needs-no-login)
 - [Forgejo: an unverified address becomes the primary email](#forgejo-an-unverified-address-becomes-the-primary-email)
 - [Open Asset Import Library: a second model file uses a freed camera](#open-asset-import-library-a-second-model-file-uses-a-freed-camera)
@@ -388,6 +389,7 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## The short version
 
+- **New this update:** Upgrade [Erlang/OTP](#erlangotp-a-tls-12-client-accepts-a-server-with-no-certificate) to **27.3.4.14, 28.5.0.9, or 29.0.3**, or later, and restart. The Erlang Ecosystem Foundation rates [CVE-2026-124286](https://www.cve.org/CVERecord?id=CVE-2026-124286) CVSS 4.0 9.1 Critical: a TLS 1.2 client accepts a server that sends no certificate. TLS 1.3 is not affected, and servers are not affected. OTP 26 gets no patch. The advisory is November 24. It is not in KEV.
 - **New this update:** Upgrade [Apache Unomi](#apache-unomi-a-graphql-subscription-needs-no-login) to **3.1.0 or 4.0.0**. Apache rates [CVE-2026-126628](https://www.cve.org/CVERecord?id=CVE-2026-126628) CVSS 4.0 9.3 Critical: a GraphQL subscription opens with no login, and only when GraphQL is enabled. [CVE-2026-126634](https://www.cve.org/CVERecord?id=CVE-2026-126634) is 8.8 and applies whether or not GraphQL is on. The fixes shipped November 13 and November 22. The posts are November 29. Neither is in KEV.
 - **New this update:** Upgrade [Forgejo](#forgejo-an-unverified-address-becomes-the-primary-email) to **15.0.12 or 17.0.2**. MITRE rates [CVE-2026-138408](https://www.cve.org/CVERecord?id=CVE-2026-138408) CVSS 3.1 7.7 High: a signed-in user sets an unverified address as the primary email, and a service that trusts Forgejo can give that account to the wrong person. v16 gets no patch, so it moves to 17.0.2. The builds shipped November 18. The record is November 29. It is not in KEV. The same builds fix an SSH key match that has no score.
 - **New this update:** There is no fixed release for the [Open Asset Import Library](#open-asset-import-library-a-second-model-file-uses-a-freed-camera). VulnCheck rates [CVE-2026-138382](https://www.cve.org/CVERecord?id=CVE-2026-138382) CVSS 4.0 7.3 High and CVSS 3.1 7.0 High: a second `.irr` file, read with the same importer, uses a camera the library already freed. 5.3.0 through 6.0.6 are affected, and 6.0.6 is the newest. The pull request is still open. It is not in KEV. Build a new importer for each file.
@@ -717,6 +719,29 @@ Each item links to a detailed operational guide. **Last updated** changes only w
 The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) lists CVEs with reliable evidence of active exploitation. Each item states its KEV status. **Listed** means CISA has evidence of in-the-wild exploitation; the “added” date is when CISA listed it, not when attacks began, and the due date binds U.S. federal civilian agencies only, though it is a useful urgency signal for everyone. **Not listed** does not mean safe or unexploited: CISA may not have evidence yet, other sources may report exploitation, and issues without a CVE cannot be listed. Statuses reflect the catalog version noted on each item.
 
 ---
+
+## Erlang/OTP: a TLS 1.2 client accepts a server with no certificate
+
+<a id="erlangotp-a-tls-12-client-accepts-a-server-with-no-certificate"></a>
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/erlang-otp.md):** [Detection](details/erlang-otp.md#detection) · [Remediation](details/erlang-otp.md#remediation) · [Verification](details/erlang-otp.md#verification) · [Timeline](details/erlang-otp.md#timeline)
+
+**CVEs:** [CVE-2026-124286](https://www.cve.org/CVERecord?id=CVE-2026-124286)
+
+**The Erlang Ecosystem Foundation rates [CVE-2026-124286](https://www.cve.org/CVERecord?id=CVE-2026-124286) CVSS 4.0 9.1 Critical.** The vector is `CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N`. Attack requirements are Present. NVD has not scored it. A TLS 1.2 client configured for full server authentication completes the handshake when the server sends no certificate and an unsigned key exchange. The client then treats that peer as authenticated, so someone on the path can read and modify the traffic. The default client offers TLS 1.2. TLS 1.3 is not affected. Cipher suites with no ServerKeyExchange are not affected. Servers are not affected. The same flaw applies to DTLS. The patched releases are **27.3.4.14**, **28.5.0.9**, and **29.0.3**. OTP 27.3.4.20 and 29.1.3 are past those floors. OTP 26 and older are out of support and get no patch. The advisory is 2026-11-24 and does not report exploitation.
+
+**CISA KEV:** Not listed (catalog 2026.11.27, checked 2026-11-30). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Fix on OTP 29 and 27 | 2026-06-11 07:41:32 UTC | Commit `d9a93196`. It is in 29.0.3 and in 27.3.4.14. |
+| **Fix released** | **2026-11-24** | 28.5.0.9 at 14:34:54 UTC names the CVE. 29.1.3 is the same day. 27.3.4.14, which already has the fix, is 2026-07-02. |
+| **Public announcement** | **2026-11-24 14:58:58 UTC** | GHSA-7mff-v332-665j. CVSS 4.0 9.1. The CVE record is 15:12:02 UTC. |
+| **Last updated** | **2026-11-30 03:06 EST (UTC−05:00)** | New item. The advisory is November 24. |
+
+**Patch:** Upgrade to OTP **27.3.4.14 or later**, **28.5.0.9 or later**, or **29.0.3 or later**, and restart every node that loaded `ssl`. OTP 26 and older have no patch; move them to a supported line. A client that can require TLS 1.3 is outside the flaw. The upgrade does not show whether a client already accepted a peer with no certificate.
+
+Sources: [GHSA-7mff-v332-665j](https://github.com/erlang/otp/security/advisories/GHSA-7mff-v332-665j), [CVE-2026-124286](https://www.cve.org/CVERecord?id=CVE-2026-124286), [detailed guide](details/erlang-otp.md).
 
 ## Apache Unomi: a GraphQL subscription needs no login
 
@@ -10441,6 +10466,7 @@ flowchart TD
 | **Canonical LXD and MicroCloud** | Refresh LXD to 6.10.0 or 6.10.1, 5.21.9, 5.0.11, or 4.0.15, and MicroCloud to 3.4.1 or 2.1.5. The GitHub advisory lists 6.10.0 as patched. Until the new snap is running, do not expose the HTTPS API to untrusted networks. [Guide](details/lxd-mtls.md#remediation). |
 | **Delinea Secret Server, on-prem and cloud** | Upgrade to 12.3.1 or later. 12.2.7 is still affected by the October login bypass and unsigned-token flaws. [Guide](details/delinea-secret-server.md#remediation). |
 | **Delinea Privilege Manager Windows agent** | Install Windows Core agent 13.0.2064 or newer, or 12.0.5804 or newer on the 12 line. Until then, block inbound TCP 5593. [Guide](details/privilege-manager.md#remediation). |
+| **Erlang/OTP TLS clients on OTP 27, 28, or 29** | Upgrade to 27.3.4.14, 28.5.0.9, or 29.0.3 or later and restart. A TLS 1.2 client accepts a server that sends no certificate. TLS 1.3 is outside it. OTP 26 and older get no patch. [Guide](details/erlang-otp.md#remediation). |
 | **Elixir apps using Assent's Sign in with Apple strategy** | Upgrade `assent` to 0.3.2 or later and redeploy. Until then, delete the callback `user` parameter before `Assent.Strategy.Apple.callback/2`. Other Assent providers are not this flaw. [Guide](details/assent-apple.md#remediation). |
 | **ServiceNow AI Platform (hosted or self-hosted)** | Confirm the instance is on Yokohama Patch 13 Hot Fix 4a / Hotfix 5a, Zurich Patch 10 Hot Fix 3b / Hotfix 4b, Zurich Patch 12 or 13, or Australia Patch 5 for the admin sandbox escape, and on the wider floors in the guide for the plaintext-password flaw (including Xanadu Patch 11 Hot Fix 7a). Hosted instances already there need no further platform update. Reset passwords that may have been stored. [Guide](details/servicenow-ai-platform.md#remediation). |
 | **Synology DSM** | Upgrade to 7.4-90075, 7.3.2-86009-4, 7.2.2-72806-9, or 7.2.1-69057-12 or later and confirm the running build. Synology lists no workaround; keep DSM and SSH off the internet until the update is on. [Guide](details/synology-dsm.md#remediation). |
