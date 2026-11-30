@@ -1,6 +1,6 @@
 # OpenRouter: inference providers kept prompts they said they would not
 
-**Last updated:** 2026-11-28 (America/New_York)
+**Last updated:** 2026-11-29 (America/New_York)
 
 [Main summary](../black-october-2026.md#openrouter-inference-providers-kept-prompts-they-said-they-would-not) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -24,7 +24,7 @@ Atlas Cloud's notice is now dated November 23, 2026. The actions are unchanged: 
 
 GMI Cloud's notice, dated November 24, 2026, is a sixth one. GMI says an unauthorized party reached a logging and monitoring system that supports its inference platform, including the endpoints it serves on OpenRouter. The access was on October 21 and 22, and again from October 27, through two credentials that GMI revoked on November 18. GMI says it has not seen access since November 17. The system kept about three days of request content, so GMI says requests from October 18 through November 18 may be included, prompt and response both. GMI stopped logging that content. A researcher told GMI that test keys placed in prompts during that period were later used. GMI says those were the researcher's own keys.
 
-OpenRouter's page, read November 28, lists seven notices. The seventh is Prime Intellect, published November 19. Prime Intellect says that from 2026-11-08 01:24 UTC through 2026-11-10 06:35 UTC an unauthorized party replaced the deployment behind its deepseek/deepseek-v4.1-flash endpoint with an abliterated copy, and that it has found no evidence that prompts or completions were recorded or left that cluster. It says it contacted the affected customers. The Phala link on OpenRouter's page now points at the November 10 preliminary report. The November 23 detailed report still exists and still says it supersedes that preliminary report. OpenRouter still says three providers were off-boarded and still does not name them.
+OpenRouter's page, read November 29, lists eight notices. The eighth is StreamLake. StreamLake's notice, dated November 26, says requests to the MiniMax M3 and MiniMax M2.5 endpoints on StreamLake, routed through OpenRouter before October 22, may have been affected: a scheduling error sent them to MiniMax-operated capacity, and request content may have been accessed or retained by a third party. It says URLs in test requests were accessed and that embedded credentials showed no signs of use. The seventh is Prime Intellect, published November 19. Prime Intellect says that from 2026-11-08 01:24 UTC through 2026-11-10 06:35 UTC an unauthorized party replaced the deployment behind its deepseek/deepseek-v4.1-flash endpoint with an abliterated copy, and that it has found no evidence that prompts or completions were recorded or left that cluster. It says it contacted the affected customers. The Phala link on OpenRouter's page now points at the November 10 preliminary report. The November 23 detailed report still exists and still says it supersedes that preliminary report. OpenRouter still says three providers were off-boarded and still does not name them.
 
 **CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
@@ -53,7 +53,7 @@ OpenRouter's page, read November 28, lists seven notices. The seventh is Prime I
 | MiniMax notice | 2026-11-24; time unknown | No evidence of prompt disclosure. URLs deleted from security logs. [MiniMax][minimax] |
 | **GMI Cloud notice** | **2026-11-24 16:00 UTC** | Logging system reached October 21–22 and from October 27. Credentials revoked November 18. Requests from October 18 through November 18 may be included. [GMI][gmi] |
 | **Prime Intellect notice** | **2026-11-19; time unknown** | PI-SA-2026-001. An abliterated model answered deepseek/deepseek-v4.1-flash from 2026-11-08 01:24 UTC through 2026-11-10 06:35 UTC. Prime Intellect says prompts were not recorded. [Prime Intellect][pi] |
-| **Last updated** | **2026-11-28 (America/New_York)** | OpenRouter's list is now seven notices. The new one is Prime Intellect. |
+| **Last updated** | **2026-11-29 (America/New_York)** | OpenRouter's list is now eight notices. The new one is StreamLake. |
 
 ## Detection
 

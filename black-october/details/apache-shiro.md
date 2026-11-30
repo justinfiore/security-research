@@ -1,12 +1,12 @@
 # Apache Shiro: a cached LDAP login accepts any password
 
-**Last updated:** 2026-11-25 (America/New_York)
+**Last updated:** 2026-11-29 (America/New_York)
 
 [Main Shiro summary](../black-october-2026.md#apache-shiro-a-cached-ldap-login-accepts-any-password) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
 Apache Shiro is a Java authentication and authorization library. [CVE-2026-129349](https://www.cve.org/CVERecord?id=CVE-2026-129349) is in `DefaultLdapRealm` and `JndiLdapRealm`. With authentication caching turned on, a user who has logged in once can log in again with any password, because the cache hit skips the LDAP bind and the realm's default credentials matcher accepts anything. Apache is the CNA and rates it **CVSS 4.0 9.1 Critical**. The vector is `CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/S:N/AU:Y/R:U/V:C/RE:L/U:Red`. Caching is off by default. The fix is **3.0.1 or later**.
 
-The same November 13–14 [announcement][oss349] covers seven more flaws. Apache rates three of them Medium and four Low, all below this guide's admission threshold, and all of them are fixed in **3.0.2**. Shiro 2.x reached end of life on 2026-06-29 and does not get the LDAP fix.
+The same November 13–14 [announcement][oss349] covers seven more flaws. Apache rates three of them Medium and four Low, all below this guide's admission threshold, and all of them are fixed in **3.0.2**. The project page now also lists [CVE-2026-137686](https://www.cve.org/CVERecord?id=CVE-2026-137686), published November 27, which Apache rates Medium, CVSS 4.0 6.3: the fix for CVE-2014-0074 was incomplete for `ActiveDirectoryRealm`, which still accepted an empty username and password as an anonymous LDAP bind. It affects through 3.0.1, only without `principalSuffix`, and only when the directory allows anonymous binds. **3.0.2** fixes it too. Shiro 2.x reached end of life on 2026-06-29 and does not get the LDAP fix.
 
 **CISA KEV:** Not listed (catalog 2026.11.13, checked 2026-11-15) for any of the eight CVEs. Apache's notices do not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
@@ -29,7 +29,7 @@ The same November 13–14 [announcement][oss349] covers seven more flaws. Apache
 | Shiro 3.0.2 published | 2026-11-08 06:26:50 UTC | Fixes the remaining six. The notes describe the behavior changes and do not name the CVE identifiers. [3.0.2][rel302] |
 | **Public announcement** | **2026-11-13 23:28:57 UTC through 2026-11-14 05:37:47 UTC** | Lenny Primak posted the eight advisories to oss-security, ending with CVE-2026-129349. [oss-security][oss349] |
 | **Project page lists the CVEs** | **2026-11-25; time/TZ unknown** | The security-reports index now names CVE-2026-129349, CVE-2026-129348, CVE-2026-129347, and CVE-2026-129320. The fix versions are unchanged. |
-| **Last updated** | **2026-11-25 (America/New_York)** | The project page caught up. The upgrade is still 3.0.2. |
+| **Last updated** | **2026-11-29 (America/New_York)** | CVE-2026-137686, Medium 6.3, is also fixed in 3.0.2. |
 
 ## The other seven
 

@@ -1,6 +1,6 @@
 # Linux kernel: a nested AMD guest reads the host
 
-**Last updated:** 2026-11-27 (America/New_York)
+**Last updated:** 2026-11-29 (America/New_York)
 
 [Main KVM summary](../black-october-2026.md#linux-kernel-a-nested-amd-guest-reads-the-host) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -39,7 +39,7 @@ DigitalOcean, which reproduced the read on its own hosts, treated it as critical
 | Stable and longterm | 2026-11-17; time/TZ unknown | 7.3.5, 6.18.64, and 6.12.118. [Terra][terra] |
 | **Public announcement** | **2026-11-18 08:42:06 UTC** | CVE record published. Terra's write-up is the same day. [CVE][cve] |
 | DigitalOcean | 2026-11-19; time/TZ unknown | Says its Droplet fleet is live-patched. Customers of that fleet have nothing to install. [DigitalOcean][do] |
-| **Last updated** | **2026-11-27 (America/New_York)** | Amazon Linux now lists the kernel as pending a fix. SUSE moved the SLES 15 SP7 kernel into QA. Neither has a released package. |
+| **Last updated** | **2026-11-29 (America/New_York)** | SUSE Linux Micro 6.0 and 6.1 now have a package. SLES 15 SP7 is still in progress. |
 
 ## Detection
 
@@ -61,13 +61,13 @@ Reboot into a kernel that contains commit [`c7c288d178cb`](https://git.kernel.or
 |---|---|---|
 | Upstream | Fixed in 7.3.5, 6.18.64, 6.12.118, and 7.4-rc2. The November 23 stable releases add 5.15.226, 6.1.193, and 6.6.163. Also fixed before 5.16 and before 6.1 on those short branches. | [CVE record][cve] |
 | RHEL 10 | Affected. No erratum. | [Red Hat][rh] |
-| RHEL 9 | Affected, including `kernel-rt`. The earlier feed had marked `kernel-rt` not affected. No erratum. | [Red Hat][rh] |
+| RHEL 9 | Affected. The CVE feed now lists `kernel-rt` as Not affected again. No erratum. | [Red Hat][rh] |
 | RHEL 8 | Not affected, including `kernel-rt`. | [Red Hat][rh] |
 | RHEL 7 | Not affected. | [Red Hat][rh] |
 | Ubuntu 22.04, 24.04, 26.04, 26.10 | Vulnerable. No package. 20.04's base kernel is Not affected; its HWE 5.15 kernel is Vulnerable. Priority High. | [Ubuntu][ubuntu] |
 | Debian bookworm, trixie, forky | Trixie security is fixed at 6.12.118-1 (DSA-6652-1). Bookworm security moved to 6.1.192-3 on November 26 and is still vulnerable. That upload fixes [CVE-2026-99362](linux-nfs2root.md), not this one. Bookworm itself is 6.1.176-1 and vulnerable. Sid is now 7.3.6-1 and fixed. Forky stays resolved at 7.3.5-1. | [Debian][debian] |
-| SUSE | SLES 15 SP7, 16.0, and 16.1 are Affected. The page had called them Already fixed. SLES 15 SP4, SP5, and SP6 LTSS are Affected. SLES 12 SP5 is Not affected. No package version is named. Overall state Pending. | [SUSE][suse] |
-| Amazon Linux | The ALAS page, modified 2026-11-27, lists Amazon Linux 2 kernel-5.15 Extra, Amazon Linux 2023, kernel6.12, and kernel6.18 as Pending Fix. Amazon Linux 2 Core is Not Affected. No advisory and no package version. | [ALAS][alas] |
+| SUSE | SLES 15 SP7 `kernel-default` is In progress. SUSE Linux Micro 6.0 and 6.1 are Released at `kernel-default` 6.4.0-159998.56.1, in SUSE-IU-2026:9232-1, published November 26. SLES 15 SP4, SP5, and SP6 LTSS are Affected. SLES 12 SP5 is Not affected. Overall state Pending. | [SUSE][suse] |
+| Amazon Linux | The ALAS page, modified 2026-11-27, lists Amazon Linux 2 kernel-5.15 Extra, Amazon Linux 2023, kernel6.12, and kernel6.18 as Pending Fix. Amazon Linux 2 Core and the 5.10 and 5.4 extras are Not Affected. No advisory and no package version. | [ALAS][alas] |
 | Oracle Linux | UEK only. ELSA-2026-500643 (2026-11-19) is `kernel-uek-5.15.0-326.224.5.2.el8uek` and `kernel-uek-5.15.0-326.224.5.2.el9uek`. ELSA-2026-500644 (2026-11-19) is `kernel-uek-6.12.0-208.112.5.3.el9uek` and `kernel-uek-6.12.0-208.112.5.3.el10uek`. The RHEL-compatible kernel has no erratum. | [Oracle][oracle] |
 
 Red Hat's feed also lists OpenShift `ose-rhel-coreos-9` and the OpenShift 5 images as Affected, and `ose-rhel-coreos-8` as Not affected. AlmaLinux and Rocky Linux follow the RHEL kernel they rebuild, and neither had a named erratum in the sources read for this run. Oracle's UEK packages are in the table; its RHEL-compatible kernel is not among them. A live-patch vendor is relevant only when it names this commit. DigitalOcean says it shipped its own live patch and that Droplet customers have nothing to install. That claim is about DigitalOcean's hosts, not about a kernel you run yourself.

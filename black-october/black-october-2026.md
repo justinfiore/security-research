@@ -15,6 +15,8 @@ This report covers the major disclosures most relevant to developers and operato
 - [The short version](#the-short-version)
   - [How to use the impact checks](#how-to-use-the-impact-checks)
   - [What CISA KEV means](#what-cisa-kev-means)
+- [Forgejo: an unverified address becomes the primary email](#forgejo-an-unverified-address-becomes-the-primary-email)
+- [Open Asset Import Library: a second model file uses a freed camera](#open-asset-import-library-a-second-model-file-uses-a-freed-camera)
 - [React Native: an unsigned token is accepted as verified](#react-native-an-unsigned-token-is-accepted-as-verified)
 - [Smb4K: the mount helper still allows SMB1](#smb4k-the-mount-helper-still-allows-smb1)
 - [Y Soft SAFEQ: a client reads another workstation's files](#y-soft-safeq-a-client-reads-another-workstations-files)
@@ -385,12 +387,14 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## The short version
 
+- **New this update:** Upgrade [Forgejo](#forgejo-an-unverified-address-becomes-the-primary-email) to **15.0.12 or 17.0.2**. MITRE rates [CVE-2026-138408](https://www.cve.org/CVERecord?id=CVE-2026-138408) CVSS 3.1 7.7 High: a signed-in user sets an unverified address as the primary email, and a service that trusts Forgejo can give that account to the wrong person. v16 gets no patch, so it moves to 17.0.2. The builds shipped November 18. The record is November 29. It is not in KEV. The same builds fix an SSH key match that has no score.
+- **New this update:** There is no fixed release for the [Open Asset Import Library](#open-asset-import-library-a-second-model-file-uses-a-freed-camera). VulnCheck rates [CVE-2026-138382](https://www.cve.org/CVERecord?id=CVE-2026-138382) CVSS 4.0 7.3 High and CVSS 3.1 7.0 High: a second `.irr` file, read with the same importer, uses a camera the library already freed. 5.3.0 through 6.0.6 are affected, and 6.0.6 is the newest. The pull request is still open. It is not in KEV. Build a new importer for each file.
 - **New this update:** Update [react-native-pure-jwt](#react-native-an-unsigned-token-is-accepted-as-verified) to **3.1.1 or later** and ship a new Android build. VulnCheck rates [CVE-2026-138378](https://www.cve.org/CVERecord?id=CVE-2026-138378) CVSS 4.0 9.1 Critical and CVSS 3.1 7.4 High: on Android, `decode()` accepted a token with no signature. The project says iOS is not affected. 3.1.1 shipped November 28. The record is November 29. It is not in KEV. A session the old build already stored stays.
 - **New this update:** Install [Smb4K](#smb4k-the-mount-helper-still-allows-smb1) **4.0.7 or later**. MITRE rates [CVE-2026-138341](https://www.cve.org/CVERecord?id=CVE-2026-138341) CVSS 3.1 7.0 High: the mount helper still allows SMB1. The record calls it an incomplete fix for CVE-2025-66003. Debian trixie is still vulnerable. Forky and sid are fixed at 4.0.8-1. The record is November 29. It is not in KEV.
 - **New this update:** Update the [Y Soft SAFEQ Cloud PC Client](#y-soft-safeq-a-client-reads-another-workstations-files) to **2026.09.03.4 or later** on every Windows and macOS workstation, and rebuild a golden image that still contains an older client. MITRE rates [CVE-2026-138346](https://www.cve.org/CVERecord?id=CVE-2026-138346) CVSS 3.1 8.7 High: someone who already has a workstation running the client can read files, including stored print jobs, on another workstation in the same organization. [CVE-2026-138345](https://www.cve.org/CVERecord?id=CVE-2026-138345) is 7.1: a Windows install that used `/USESERVICEACCOUNT` or `/RESETCONFIG` left the data folder readable by every local user. The records are November 29. Y Soft's October 21 server-side safeguard does not replace the client update. Neither is in KEV.
 - **New this update:** Apply the [Cacti](#cacti-a-profile-setting-runs-sql-then-a-command) maintenance patch, or install **1.2.32** when it exists. Cacti rates [GHSA-5x85-g4vc-gq53](https://github.com/Cacti/cacti/security/advisories/GHSA-5x85-g4vc-gq53) CVSS 3.1 8.8 High: a Normal User stores a profile value that runs SQL, and from there a command. Through 1.2.31 is affected. No CVE is assigned. The releases page still lists 1.2.31. The fix on that tag is commit `8910e2a`. Set Guest User to No User. That blocks the public 4HTTP2ROOT chain and leaves the scored path. It is not in KEV. A poller command already stored stays.
 - **New this update:** [HyperSpy](#hyperspy-opening-a-data-file-runs-python) 2.6.0 also closes a notebook display flaw the project rates CVSS 3.1 8.6. A stored title runs as HTML in a classic Jupyter notebook, and the advisory says that reaches the kernel. JupyterLab shows the same file as text. The floor is unchanged: **2.6.0** and RosettaSciIO **0.16.0**. No CVE is assigned. It is not in KEV.
-- **New this update:** Update [FOG Project](#fog-project-a-host-token-returns-the-domain-join-password) to **1.6.0.158 or later**. The project rates [GHSA-666x-5fjv-v8j9](https://github.com/FOGProject/fogproject/security/advisories/GHSA-666x-5fjv-v8j9) CVSS 3.1 7.4 High: a host's MAC address, while that host has a task, returns a token, and the token returns the Active Directory join password. Through 1.6.0.118 is affected. VulnCheck's [CVE-2026-137995](https://www.cve.org/CVERecord?id=CVE-2026-137995) scores the same flaw CVSS 4.0 7.0 and CVSS 3.1 6.1. The advisory is November 27. It is not in KEV. Rotate the join account if a task ran while the web interface was reachable.
+- **New this update:** Update [FOG Project](#fog-project-a-host-token-returns-the-domain-join-password) to **1.6.1 or later**. 1.6.0.158 fixes the token flaw and leaves a second one. The project rates [GHSA-q38j-qx5x-w25v](https://github.com/FOGProject/fogproject/security/advisories/GHSA-q38j-qx5x-w25v) CVSS 3.1 7.7 High: a Legacy Restricted user reads the Active Directory join password. 1.6.0 through 1.6.0.271 are affected. The Patches channel is fixed at 1.6.0.272. No CVE is assigned. It is not in KEV.
 - **New this update:** Update the [MONEO](#moneo-a-public-ping-forges-a-session) server to the **August 3, 2026 release or later**. ENISA scores [CVE-2026-59103](https://www.cve.org/CVERecord?id=CVE-2026-59103) CVSS 4.0 9.3 Critical: a public ping writes a session for any user, in any company on that server. OffSeq confirmed it on 1.8.45.6 and names no build number for the fix. The record is November 27. It is not in KEV.
 - **New this update:** Update [WP Rocket](#wordpress-wp-rocket-writes-a-php-file-from-a-beacon-report) to **3.24.2 or later**. Patchstack rates [CVE-2026-125812](https://www.cve.org/CVERecord?id=CVE-2026-125812) CVSS 3.1 9.8 Critical: a beacon report writes a PHP file, and the request needs no login. WP Rocket says 3.15 through 3.24.1 are affected, and only when LazyLoad for CSS background images or Self-host Google Fonts is on. The record says anything before 3.24.2. The fix shipped November 19. Patchstack says attempts started November 25. It is not in KEV. Turning both settings off is the workaround, not the fix.
 - **New this update:** Update [W3 Total Cache](#wordpress-w3-total-cache-deletes-any-file-and-a-cache-key-runs-code) to **2.11.1 or later**. Wordfence rates [CVE-2026-119071](https://www.cve.org/CVERecord?id=CVE-2026-119071) CVSS 3.1 8.1 High: an Author deletes any attachment. [CVE-2026-135616](https://www.cve.org/CVERecord?id=CVE-2026-135616) is 7.5: a Subscriber runs code, and only when Object Cache uses Memcached through pecl memcache and Minify is on. Both are through 2.11.0. The records are November 27. Neither is in KEV.
@@ -712,6 +716,56 @@ The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited V
 
 ---
 
+## Forgejo: an unverified address becomes the primary email
+
+<a id="forgejo-an-unverified-address-becomes-the-primary-email"></a>
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/forgejo.md):** [Detection](details/forgejo.md#detection) · [Remediation](details/forgejo.md#remediation) · [Verification](details/forgejo.md#verification) · [Timeline](details/forgejo.md#timeline)
+
+**CVEs:** [CVE-2026-138408](https://www.cve.org/CVERecord?id=CVE-2026-138408)
+
+**MITRE rates [CVE-2026-138408](https://www.cve.org/CVERecord?id=CVE-2026-138408) CVSS 3.1 7.7 High.** The vector is `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:N/I:H/A:N`. A signed-in user sets an unverified address as the primary email when email confirmation is on. The button is hidden for that address, and the backend did not check. Forgejo's OpenID Connect provider then reports the email as verified because the account is active. A service that trusts that claim can give the account to the wrong person. The fixes are **15.0.12** and **17.0.2**, released November 18. v16 gets no patch. The same builds fix an SSH key match that has no CVE and no score: with Forgejo's own SSH server and a SQLite database, a case-insensitive match let a crafted client log in as another user.
+
+**CISA KEV:** Not listed (catalog 2026.11.27, checked 2026-11-29). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| v16 end of life | 2026-10-29; time/TZ unknown | No patch. Move to v17. |
+| **Fix released** | **2026-11-18 18:28:10 UTC** | v15.0.12 at 18:28:10 UTC. v17.0.2 at 18:33:02 UTC. |
+| **Public announcement** | **2026-11-29 17:55:09 UTC** | CVE-2026-138408. CVSS 3.1 7.7. The release notes are November 18. |
+| **Last updated** | **2026-11-29 19:40 EST (UTC−05:00)** | New item. v16 has no patch. |
+
+**Patch:** Upgrade the 15 line to **15.0.12 or later** and the 17 line to **17.0.2 or later**. Move v16 to **17.0.2**. Restart Forgejo. On a service that logs in through Forgejo, review an account whose email changed to an address that was never confirmed.
+
+Sources: [CVE-2026-138408](https://www.cve.org/CVERecord?id=CVE-2026-138408), [v17.0.2 release notes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.2.md), [detailed guide](details/forgejo.md).
+
+---
+
+## Open Asset Import Library: a second model file uses a freed camera
+
+<a id="open-asset-import-library-a-second-model-file-uses-a-freed-camera"></a>
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/assimp.md):** [Detection](details/assimp.md#detection) · [Remediation](details/assimp.md#remediation) · [Verification](details/assimp.md#verification) · [Timeline](details/assimp.md#timeline)
+
+**CVEs:** [CVE-2026-138382](https://www.cve.org/CVERecord?id=CVE-2026-138382)
+
+**VulnCheck rates [CVE-2026-138382](https://www.cve.org/CVERecord?id=CVE-2026-138382) CVSS 4.0 7.3 High and CVSS 3.1 7.0 High.** VulnCheck is the CNA. NVD has not scored it. The CVSS 4.0 vector is `CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N`. In assimp **5.3.0 through 6.0.6**, the IRR importer keeps the cameras and lights from the file it already read. The next file, read with the same importer, uses objects the library freed. The pull request says one file with one camera, read twice, is enough. **6.0.6**, published November 9, is the newest release and is still inside the range. The pull request was still open on November 29.
+
+**CISA KEV:** Not listed (catalog 2026.11.27, checked 2026-11-29). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Latest release | 2026-11-09 20:36:02 UTC | v6.0.6. Still affected. |
+| Pull request | 2026-11-29 03:20:25 UTC | #7107, open. Not a release. |
+| **Public announcement** | **2026-11-29 16:05:17 UTC** | CVE-2026-138382. CVSS 4.0 7.3 and CVSS 3.1 7.0. |
+| **Last updated** | **2026-11-29 19:40 EST (UTC−05:00)** | New item. No fixed release. |
+
+**Patch:** No fixed release. Do not load an `.irr` file from outside the application with an importer that already read one. Build a new importer for each file until a release contains the fix.
+
+Sources: [CVE-2026-138382](https://www.cve.org/CVERecord?id=CVE-2026-138382), [pull request #7107](https://github.com/assimp/assimp/pull/7107), [detailed guide](details/assimp.md).
+
+---
+
 ## React Native: an unsigned token is accepted as verified
 
 <a id="react-native-an-unsigned-token-is-accepted-as-verified"></a>
@@ -855,9 +909,9 @@ Sources: [GHSA-632c-gw75-99r3](https://github.com/hyperspy/hyperspy/security/adv
 | Debian 12 | 2026-11-26; time unknown | DLA-4940-1. Also fixes five older CVEs. |
 | CVE record | 2026-11-27 01:32:54 UTC | MITRE. CVSS 3.1 8.1. |
 | cPanel | 2026-11-27 19:22 UTC | The patched builds ship Exim 4.100.2. |
-| **Last updated** | **2026-11-28 19:30 EST (UTC−05:00)** | New item. |
+| **Last updated** | **2026-11-29 19:40 EST (UTC−05:00)** | SUSE says it is not affected. Ubuntu still has no package. |
 
-**Patch:** Install **Exim 4.100.2** or later and restart the daemon. On Debian 13, install `exim4` **4.98.2-1+deb13u6**. On Debian 12, install **4.96-15+deb12u11**. On cPanel, run `/scripts/upcp --security` and confirm `cpanel-exim` is **4.100.2-2** or later. The patched builds are 11.138.0.29, 11.136.0.55, 11.134.0.78, and 11.110.0.165. There is no workaround. Ubuntu and SUSE had no package when checked.
+**Patch:** Install **Exim 4.100.2** or later and restart the daemon. On Debian 13, install `exim4` **4.98.2-1+deb13u6**. On Debian 12, install **4.96-15+deb12u11**. On cPanel, run `/scripts/upcp --security` and confirm `cpanel-exim` is **4.100.2-2** or later. The patched builds are 11.138.0.29, 11.136.0.55, 11.134.0.78, and 11.110.0.165. There is no workaround. Ubuntu's page still returns 404. SUSE's page now says the issue does not affect SUSE products.
 
 Sources: [Exim advisory](https://www.exim.org/static/doc/security/EXIM-Security-2026-11-19.1/EXIM-Security-2026-11-19.1.txt), [CVE-2026-137702](https://www.cve.org/CVERecord?id=CVE-2026-137702), [detailed guide](details/exim.md).
 
@@ -871,16 +925,17 @@ Sources: [Exim advisory](https://www.exim.org/static/doc/security/EXIM-Security-
 
 **CVEs:** [CVE-2026-137995](https://www.cve.org/CVERecord?id=CVE-2026-137995)
 
-**The FOG Project rates [GHSA-666x-5fjv-v8j9](https://github.com/FOGProject/fogproject/security/advisories/GHSA-666x-5fjv-v8j9) CVSS 3.1 7.4 High.** The vector is `CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N`. The advisory was published November 27 and still says no CVE is known. VulnCheck published [CVE-2026-137995](https://www.cve.org/CVERecord?id=CVE-2026-137995) the same day and scores it CVSS 4.0 7.0 and CVSS 3.1 6.1. The 7.4 is the project's score. A request that knows a host's MAC, and only while that host has an active task, gets a token from `status/hostgetkey.php`. The token returns the Active Directory join password in plaintext and the Windows product key. `FOG_HOSTKEY_ALLOWED_SOURCES` defaults to empty, which the advisory says means unrestricted. Through **1.6.0.118** is affected. **1.6.0.119** is the first fixed build and **1.6.0.158** is the first stable release that contains it. No source read for this entry reports exploitation.
+**The FOG Project rates [GHSA-666x-5fjv-v8j9](https://github.com/FOGProject/fogproject/security/advisories/GHSA-666x-5fjv-v8j9) CVSS 3.1 7.4 High.** The vector is `CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N`. The advisory was published November 27 and still says no CVE is known. VulnCheck published [CVE-2026-137995](https://www.cve.org/CVERecord?id=CVE-2026-137995) the same day and scores it CVSS 4.0 7.0 and CVSS 3.1 6.1. The 7.4 is the project's score. A request that knows a host's MAC, and only while that host has an active task, gets a token from `status/hostgetkey.php`. The token returns the Active Directory join password in plaintext and the Windows product key. `FOG_HOSTKEY_ALLOWED_SOURCES` defaults to empty, which the advisory says means unrestricted. Through **1.6.0.118** is affected. **1.6.0.119** is the first fixed build and **1.6.0.158** is the first stable release that contains it. A second advisory the same day, [GHSA-q38j-qx5x-w25v](https://github.com/FOGProject/fogproject/security/advisories/GHSA-q38j-qx5x-w25v), is CVSS 3.1 7.7: a Legacy Restricted user reads the same password, and 1.6.0.158 is still inside it. Stable **1.6.1** fixes both. No source read for this entry reports exploitation.
 
 **CISA KEV:** Not listed (catalog 2026.11.27, checked 2026-11-28). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | **Public announcement** | **2026-11-27; time/TZ unknown** | GHSA-666x-5fjv-v8j9, CVSS 3.1 7.4. VulnCheck's CVE the same day. |
-| **Last updated** | **2026-11-28 11:05 EST (UTC−05:00)** | New item. |
+| Second advisory | 2026-11-27 15:13:43 UTC | GHSA-q38j-qx5x-w25v, CVSS 3.1 7.7. Fixed in stable 1.6.1. |
+| **Last updated** | **2026-11-29 19:40 EST (UTC−05:00)** | 1.6.1 closes the Legacy Restricted read. 1.6.0.158 does not. |
 
-**Patch:** Update FOG Project to **1.6.0.158 or later**. Rotate the domain-join account if a deployment task ran while the server was on 1.6.0.118 or earlier and the web interface was reachable. The update does not change that password.
+**Patch:** Update FOG Project to **1.6.1 or later**, or to **1.6.0.272 or later** on the Patches channel. 1.6.0.158 fixes the token flaw and leaves the Legacy Restricted read. Rotate the domain-join account if a deployment task ran while the server was on 1.6.0.118 or earlier and the web interface was reachable. The update does not change that password.
 
 Sources: [GHSA-666x-5fjv-v8j9](https://github.com/FOGProject/fogproject/security/advisories/GHSA-666x-5fjv-v8j9), [CVE-2026-137995](https://www.cve.org/CVERecord?id=CVE-2026-137995), [detailed guide](details/fog-project.md).
 

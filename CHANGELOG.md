@@ -2,6 +2,15 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-11-29 19:40 EST (UTC−05:00) — Forgejo; Open Asset Import Library; FOG
+
+- **Forgejo:** Upgrade to [15.0.12 or 17.0.2](black-october/details/forgejo.md#remediation) and restart. MITRE rates CVE-2026-138408 CVSS 3.1 7.7: a signed-in user sets an unverified address as the primary email, and a service that trusts Forgejo can give that account to the wrong person. v16 gets no patch. The builds shipped November 18. The record is November 29. It is not in KEV. The same builds fix an SSH key match that has no score.
+- **Open Asset Import Library:** There is no fixed release for [CVE-2026-138382](black-october/details/assimp.md#remediation). VulnCheck rates it CVSS 4.0 7.3 and CVSS 3.1 7.0: a second `.irr` file, read with the same importer, uses a camera the library already freed. 5.3.0 through 6.0.6 are affected, and 6.0.6 is the newest. The pull request is still open. It is not in KEV. Build a new importer for each file.
+- **FOG Project:** Move a stable server to [1.6.1](black-october/details/fog-project.md#remediation). 1.6.0.158 fixes the token flaw and leaves a second one. The project rates GHSA-q38j-qx5x-w25v CVSS 3.1 7.7: a Legacy Restricted user reads the Active Directory join password. The Patches channel is fixed at 1.6.0.272. No CVE is assigned. It is not in KEV.
+- **Exim:** [SUSE](black-october/details/exim.md#remediation) now says CVE-2026-137702 does not affect SUSE products. Ubuntu still has no package. The floor stays 4.100.2.
+- **OpenRouter:** [StreamLake](black-october/details/openrouter.md#detection) is now on the notice list. Requests to MiniMax M3 and M2.5 on StreamLake, routed through OpenRouter before October 22, may have gone to MiniMax-operated capacity. StreamLake says request content may have been read. The other notices are unchanged.
+- **Linux kernel:** On [SUSE Linux Micro 6.0 and 6.1](black-october/details/linux-noisytcp.md#remediation), `kernel-default` 6.4.0-159998.56.1 covers NoisyTCP. SUSE-IU-2026:9232-1 is November 26. SLES still has no package. Reboot into it. It is not in KEV.
+
 ## 2026-11-29 15:20 EST (UTC−05:00) — React Native; Smb4K; Octopus; Y Soft
 
 - **React Native:** Update [react-native-pure-jwt to 3.1.1](black-october/details/react-native-pure-jwt.md#remediation) and ship a new Android build. VulnCheck rates CVE-2026-138378 CVSS 4.0 9.1: on Android, `decode()` accepted a token with no signature. The project says iOS is not affected. 3.1.1 shipped November 28. The record is November 29. It is not in KEV. A session the old build already stored stays.
