@@ -1,6 +1,6 @@
 # Black October: What Broke, What’s Exposed, and What to Patch
 
-**As of November 30, 2026**
+**As of December 1, 2026**
 
 [Security updates](../CHANGELOG.md) · [Maintenance process](MAINTENANCE.md)
 
@@ -42,6 +42,7 @@ This report covers the major disclosures most relevant to developers and operato
 - [Mitel OpenScape: a request with no login reaches the platform](#mitel-openscape-a-request-with-no-login-reaches-the-platform)
 - [Mendix: a token identifier is enough for the introspection endpoint](#mendix-a-token-identifier-is-enough-for-the-introspection-endpoint)
 - [WordPress: two plugins run code or raise a role](#wordpress-two-plugins-run-code-or-raise-a-role)
+- [Linux kernel: fifteen Critical fixes from November 30](#linux-kernel-fifteen-critical-fixes-from-november-30)
 - [Linux kernel: NFS2ROOT - an NFS client writes past a kernel buffer](#linux-kernel-nfs2root---an-nfs-client-writes-past-a-kernel-buffer)
 - [Hitachi Virtage: the management command has no login](#hitachi-virtage-the-management-command-has-no-login)
 - [Hitachi RV3000: the log monitor leaks an ESXi account](#hitachi-rv3000-the-log-monitor-leaks-an-esxi-account)
@@ -1407,6 +1408,28 @@ Sources: [CVE-2026-134963](https://www.cve.org/CVERecord?id=CVE-2026-134963), [C
 **Patch:** Upgrade to **98-09** or later for the CIM build, and **97-05** or later for the other build.
 
 Sources: [hitachi-sec-2026-216](https://www.hitachi.co.jp/products/it/server/security/info/vulnerable/hitachi_sec_2026_216_en.html), [CVE-2026-105917](https://www.cve.org/CVERecord?id=CVE-2026-105917), [detailed guide](details/hitachi-rv3000.md).
+
+---
+
+## Linux kernel: fifteen Critical fixes from November 30
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/linux-november-30.md):** [Detection](details/linux-november-30.md#detection) · [Remediation](details/linux-november-30.md#remediation) · [Verification](details/linux-november-30.md#verification) · [Timeline](details/linux-november-30.md#timeline)
+
+**CVEs:** [CVE-2026-100051](https://www.cve.org/CVERecord?id=CVE-2026-100051), [CVE-2026-100100](https://www.cve.org/CVERecord?id=CVE-2026-100100), [CVE-2026-99858](https://www.cve.org/CVERecord?id=CVE-2026-99858), [CVE-2026-138816](https://www.cve.org/CVERecord?id=CVE-2026-138816), [CVE-2026-139112](https://www.cve.org/CVERecord?id=CVE-2026-139112), [CVE-2026-139113](https://www.cve.org/CVERecord?id=CVE-2026-139113), [CVE-2026-139115](https://www.cve.org/CVERecord?id=CVE-2026-139115), [CVE-2026-139120](https://www.cve.org/CVERecord?id=CVE-2026-139120), [CVE-2026-139121](https://www.cve.org/CVERecord?id=CVE-2026-139121), [CVE-2026-139768](https://www.cve.org/CVERecord?id=CVE-2026-139768), [CVE-2026-99894](https://www.cve.org/CVERecord?id=CVE-2026-99894), [CVE-2026-99895](https://www.cve.org/CVERecord?id=CVE-2026-99895), [CVE-2026-99891](https://www.cve.org/CVERecord?id=CVE-2026-99891), [CVE-2026-139281](https://www.cve.org/CVERecord?id=CVE-2026-139281), [CVE-2026-138871](https://www.cve.org/CVERecord?id=CVE-2026-138871)
+
+**kernel.org rates all fifteen CVSS 3.1 Critical.** Eleven are 9.8 and four are 9.1. [CVE-2026-100051](https://www.cve.org/CVERecord?id=CVE-2026-100051) is an RDS peer whose handshake walks past the connection's one path slot. [CVE-2026-100100](https://www.cve.org/CVERecord?id=CVE-2026-100100) lets a peer read an NVMe namespace before the authentication the target asked for, and the CNA tested that on localhost. [CVE-2026-139281](https://www.cve.org/CVERecord?id=CVE-2026-139281) makes conntrack record a different port than the one an IPv6 fragment is delivered to. The other twelve need an NVMe-oF target or client, an RNBD server, a Ceph mount, a DLM cluster, or a local NILFS2 mount. Red Hat scores four of them 7.5 to 8.8 and marks the RDS flaw not present on RHEL 6 through 10. NVD has not scored them. The CNA does not report exploitation. This is not the [November 20 set](#linux-kernel-eight-high-fixes-from-november-20).
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-01). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Public records** | **2026-11-30 13:17–13:37 UTC** | kernel.org CNA. Fifteen records. |
+| Debian | Tracker read 2026-12-01 | forky and sid 7.3.6-1 are fixed. trixie security 6.12.118-1 is fixed for six of the fifteen. |
+| **Last updated** | **2026-12-01 (America/New_York)** | New item. No erratum beyond Debian's existing kernels. |
+
+**Patch:** Install a kernel that names the CVE you can reach and reboot. Debian forky and sid are `linux` 7.3.6-1. trixie security 6.12.118-1 covers six, not the RNBD rows or CVE-2026-139281. bookworm security 6.1.192-3 is still vulnerable. Ubuntu has not evaluated CVE-2026-139281. Red Hat has no erratum. See the [per-CVE table](details/linux-november-30.md#what-each-flaw-needs).
+
+Sources: [CVE-2026-100051](https://www.cve.org/CVERecord?id=CVE-2026-100051), [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2026-100051), [detailed guide](details/linux-november-30.md).
 
 ---
 

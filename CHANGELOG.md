@@ -2,6 +2,10 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-01 — Linux kernel
+
+- **Linux kernel:** kernel.org rates [fifteen flaws](black-october/details/linux-november-30.md#what-each-flaw-needs) CVSS 3.1 9.8 or 9.1. An RDS peer walks past a buffer, and an NVMe peer reads a namespace before the authentication the target asked for. Conntrack records a different port than the one an IPv6 fragment is delivered to. Debian forky and sid are fixed at `linux` 7.3.6-1. trixie security 6.12.118-1 covers six of the fifteen, and bookworm security 6.1.192-3 covers none. None is in KEV.
+
 ## 2026-11-30 23:05 EST (UTC−05:00) — D-Link; Tenda; Umami; Databasement; VirtueMart
 
 - **D-Link and Tenda:** There is no fixed firmware for [CVE-2026-138226](black-october/details/consumer-routers-nov29.md#remediation) and eight more that VulDB rates CVSS 4.0 10.0. A request with no login runs a command on an R95 at 1.04B04Beta, an R15 through 1.22, and a Tenda W12 at 3.0.0.7, and overflows a buffer on an R18 at 1.20.B01. Take the administration page off the internet. Do not install the file D-Link links from its open R95 notice: that notice is a different flaw, and the file name matches the affected beta. Replace a DIR-629. D-Link says it has been end of support since 2016. None is in KEV.
