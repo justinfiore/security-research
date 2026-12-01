@@ -6,11 +6,13 @@
 
 On 2026-11-30 the Office of the Chief Information Officer of the Government of Canada said it had detected unauthorized activity on government networks over the past several weeks. The statement says the activity appears to be malicious actors using AI-enabled tools, and that other organizations in Canada and elsewhere have reported similar incidents. It says the government may take some public web pages and services offline while it applies security patches. It does not name the pages, the attackers, or a vulnerability. It says that where the government determines that someone's information was affected, the responsible department will notify them.
 
-The same day, Foreign Affairs Minister Anita Anand said Global Affairs Canada had found a breach of New Export Controls Online (NEXCOL), the system companies use to apply for permits to export military and strategic goods. Reporting of her statement says the department became aware on November 25, took NEXCOL offline while it tested protective measures, and restored every service on November 28. Officials are contacting affected users. The government has not said whether information was accessed or stolen, and has not named the attackers. This guide did not read Anand's statement on a Government of Canada page. The Hacker News quotes it and links a post on X.
+The same day, Foreign Affairs Minister Anita Anand published a statement. Global Affairs Canada became aware on November 25 of a breach of New Export Controls Online (NEXCOL), the system companies use to apply for permits to export military and strategic goods. NEXCOL was taken offline while protective measures were tested, and every service was restored on November 28. She directed officials to contact the affected users. The statement does not say what was accessed.
+
+On December 1 Prime Minister Mark Carney told reporters that data was compromised. The Associated Press quotes him: "There's some data compromised. We will contact those entities that are affected by it." He did not say what information, or how many people or organizations. The government has not named the attackers.
 
 No CVE is assigned. There is nothing for an operator outside the Government of Canada to patch.
 
-**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. The government says it detected unauthorized activity and has not said what was accessed. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. The government says it detected unauthorized activity. On December 1 the Prime Minister said some data was compromised and did not say what. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
 ## Table of contents
 
@@ -26,9 +28,10 @@ No CVE is assigned. There is nothing for an operator outside the Government of C
 | Event | Date and time (timezone) | Notes and source |
 |---|---|---|
 | Unauthorized activity | "the past several weeks" before 2026-11-30; start date unknown | CIO statement. No systems named. [Statement][cio] |
-| NEXCOL breach found | 2026-11-25; time unknown | Anand, as quoted by The Hacker News. This guide did not read her statement on a government page. |
-| NEXCOL restored | 2026-11-28; time unknown | The same reporting. All services back. Investigation continuing. |
-| **Public notice** | **2026-11-30; time/TZ unknown** | CIO statement, Ottawa. Anand's remarks the same day, as reported. |
+| NEXCOL breach found | 2026-11-25; time unknown | Anand's statement, published November 30. [Statement][anand] |
+| NEXCOL restored | 2026-11-28; time unknown | All services back. |
+| **Public notice** | **2026-11-30; time/TZ unknown** | CIO statement and Anand's statement, both Ottawa. |
+| Prime Minister | 2026-12-01; time unknown | Carney: "There's some data compromised." He did not say what, or how many. [AP][ap] |
 
 ## Detection
 
@@ -50,6 +53,10 @@ The government has not said that information was stolen. It says the responsible
 ## Sources
 
 - [Statement from the Office of the Chief Information Officer][cio] — Treasury Board of Canada Secretariat, 2026-11-30, Ottawa. Unauthorized activity over several weeks. AI-enabled tools. Public pages may go offline while patches are applied. No systems, attackers, or vulnerability named.
-- [The Hacker News, December 1, 2026](https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html) — quotes Anand on NEXCOL: found after unauthorized activity, taken offline, restored Saturday, users being contacted. Links her statement on X. This guide did not read that post.
+- [Statement by the Minister of Foreign Affairs, November 30][anand] — NEXCOL, found November 25, restored November 28. She directed officials to contact the affected users. The page details say 2026-12-01.
+- [Associated Press, December 1][ap] — Carney, in Toronto: "There's some data compromised. We will contact those entities that are affected by it." He did not say what information or how many.
+- [The Hacker News, December 1, 2026](https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html) — quotes Anand. The government pages are the primary sources.
 
 [cio]: https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html
+[anand]: https://www.canada.ca/en/global-affairs/news/2026/11/statement-by-minister-of-foreign-affairs-on-cyber-security-breach.html
+[ap]: https://abcnews.com/Business/wireStory/carney-data-compromised-canadian-cyberattack-warns-growing-ai-138568610

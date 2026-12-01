@@ -12,6 +12,10 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## Table of contents
 
+- [websocket-driver: a short frame duplicates a message or crashes the server](#websocket-driver-a-short-frame-duplicates-a-message-or-crashes-the-server)
+- [OpenShift: a template request names its own administrator group](#openshift-a-template-request-names-its-own-administrator-group)
+- [Mettler-Toledo: a pH meter ships a remote account](#mettler-toledo-a-ph-meter-ships-a-remote-account)
+- [pCloud Pass: an encrypted copy of the vault](#pcloud-pass-an-encrypted-copy-of-the-vault)
 - [Movable Type: the installer runs a command](#movable-type-the-installer-runs-a-command)
 - [FreeIPA: four flaws in the directory and in Samba](#freeipa-four-flaws-in-the-directory-and-in-samba)
 - [Node.js: cross-spawn runs a command from a batch argument](#nodejs-cross-spawn-runs-a-command-from-a-batch-argument)
@@ -404,6 +408,10 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## The short version
 
+- **New this update:** Upgrade [websocket-driver](#websocket-driver-a-short-frame-duplicates-a-message-or-crashes-the-server) to **0.8.0** on Node or **0.9.0** on Ruby, and restart. GitHub rates CVE-2026-140004 and CVE-2026-140016 CVSS 3.1 9.1 Critical: a client that has not logged in sends three bytes on an old WebSocket draft, and the server emits a message twice or crashes. The drafts are off after the upgrade unless you turn them back on. The advisories are November 17. The records are November 30. Neither is in KEV.
+- **New this update:** There is no [OpenShift](#openshift-a-template-request-names-its-own-administrator-group) erratum. Red Hat rates CVE-2026-140094 CVSS 3.1 9.9 Critical, and says the score is preliminary: a user who can create templates names `system:cluster-admins` in the request, and the controller trusts it. OpenShift 4 and 5 are affected. Take template creation away from roles that do not need it. The record is December 1. It is not in KEV.
+- **New this update:** Install firmware **4.3.7** on a [Mettler-Toledo SevenExcellence](#mettler-toledo-a-ph-meter-ships-a-remote-account) meter and leave Remote Control Mode off. CERT@VDE rates CVE-2026-129107 CVSS 3.1 9.8 Critical: the meter ships a remote account, and a request with no login reads the password out of exported data. 2.2.1 through 4.3.6 have the account on. The advisory is December 1. It is not in KEV.
+- **New this update:** Nothing to install for [pCloud Pass](#pcloud-pass-an-encrypted-copy-of-the-vault). pCloud told customers the attackers could see the account email and an encrypted copy of the vault, and that the Master Password was not taken. It signed everyone out. Turn on two-factor authentication, and change a Master Password that is also used anywhere else. No CVE is assigned. This guide did not read the notice on a pCloud page.
 - **New this update:** Upgrade [Movable Type](#movable-type-the-installer-runs-a-command) to **9.3.2, 9.0.12, or 8.8.8**, or delete `mt-wizard.cgi`. JPCERT/CC rates [CVE-2026-125615](https://www.cve.org/CVERecord?id=CVE-2026-125615) CVSS 3.0 9.8 Critical: a request with no login to the installer runs a command. Six Apart says attacks have been observed. 3.3 and later are affected, including end-of-life releases. Cloud Edition was fixed on December 1. It is not in KEV.
 - **New this update:** There is no [FreeIPA](#freeipa-four-flaws-in-the-directory-and-in-samba) package. Red Hat rates [CVE-2026-115422](https://www.cve.org/CVERecord?id=CVE-2026-115422) CVSS 3.1 9.8 Critical on Identity Management: an anonymous client uses a Virtual List View count to recover the realm administrator's keys. [CVE-2026-108122](https://www.cve.org/CVERecord?id=CVE-2026-108122) is 9.8 and needs NT hashes turned off. [CVE-2026-90958](https://www.cve.org/CVERecord?id=CVE-2026-90958) and [CVE-2026-107934](https://www.cve.org/CVERecord?id=CVE-2026-107934) are 9.1. RHEL 8, 9, and 10 have no erratum. RHEL 7 is `389-ds-base-1.3.11.1-16.el7_9` for the directory flaw only. None is in KEV.
 - **New this update:** Upgrade [cross-spawn](#nodejs-cross-spawn-runs-a-command-from-a-batch-argument) to **7.1.0 or 6.0.7**. GitHub rates [CVE-2026-137199](https://www.cve.org/CVERecord?id=CVE-2026-137199) CVSS 4.0 9.2 Critical: on Windows, an argument to a batch file runs a command. Other platforms are outside it. The advisory is November 28. The record is November 30. It is not in KEV.
@@ -749,6 +757,92 @@ The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited V
 
 ---
 
+## websocket-driver: a short frame duplicates a message or crashes the server
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/websocket-driver.md):** [Detection](details/websocket-driver.md#detection) · [Remediation](details/websocket-driver.md#remediation) · [Verification](details/websocket-driver.md#verification) · [Timeline](details/websocket-driver.md#timeline)
+
+**CVEs:** [CVE-2026-140004](https://www.cve.org/CVERecord?id=CVE-2026-140004), [CVE-2026-140016](https://www.cve.org/CVERecord?id=CVE-2026-140016)
+
+**GitHub rates both CVSS 3.1 9.1 Critical.** The vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H`. The Faye `websocket-driver` libraries still parse the pre-RFC WebSocket drafts. A client that has not logged in opens one and sends three bytes, `80 01 ff`. The server emits one message twice, or the process crashes. [CVE-2026-140004](https://www.cve.org/CVERecord?id=CVE-2026-140004) is the Node package, below **0.8.0**, fixed in **0.8.0**. [CVE-2026-140016](https://www.cve.org/CVERecord?id=CVE-2026-140016) is the Ruby gem, below **0.9.0**, fixed in **0.9.0**. Both fixes turn the draft parsers off unless the application asks for them. A process that only connects outward is outside it. The advisories are November 17. The records are November 30. NVD has not scored them.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-01) for either. The advisories do not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Advisories** | **2026-11-17; time/TZ unknown** | Both Critical, CVSS 3.1 9.1. [Node](https://github.com/faye/websocket-driver-node/security/advisories/GHSA-v36f-rjg3-3v46) |
+| **Public CVE records** | **2026-11-30; time unknown** | GitHub is the CNA. |
+| **Last updated** | **2026-12-01 12:15 EST (UTC−05:00)** | New item. |
+
+**Patch:** Upgrade the Node package to **0.8.0 or later**, and the Ruby gem to **0.9.0 or later**, and restart the process that accepts connections. Leave the draft parsers off. The advisory names no other workaround.
+
+Sources: [GHSA-v36f-rjg3-3v46](https://github.com/faye/websocket-driver-node/security/advisories/GHSA-v36f-rjg3-3v46), [GHSA-pf93-24xc-xgxc](https://github.com/faye/websocket-driver-ruby/security/advisories/GHSA-pf93-24xc-xgxc), [detailed guide](details/websocket-driver.md).
+
+---
+
+## OpenShift: a template request names its own administrator group
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/openshift-templates.md):** [Detection](details/openshift-templates.md#detection) · [Remediation](details/openshift-templates.md#remediation) · [Verification](details/openshift-templates.md#verification) · [Timeline](details/openshift-templates.md#timeline)
+
+**CVEs:** [CVE-2026-140094](https://www.cve.org/CVERecord?id=CVE-2026-140094)
+
+**Red Hat rates [CVE-2026-140094](https://www.cve.org/CVERecord?id=CVE-2026-140094) CVSS 3.1 9.9 Critical.** The vector is `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H`. Red Hat says the score is preliminary and classifies the flaw Important. A user who can already create templates, which the default `self-provisioner` role can, submits a TemplateInstance that lists `system:cluster-admins`. The controller trusts the list and creates the objects with those rights. Red Hat says that is administrative control of the cluster. The record says every version of OpenShift Container Platform 4 and 5 is affected, and it names no fixed release. NVD has not scored it. This is not the [libslirp flaw](details/libslirp.md), which also names OpenShift and is a guest reading host memory.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-01). Red Hat does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Public announcement** | **2026-12-01; time unknown** | Red Hat is the CNA. CVSS 3.1 9.9, preliminary. No erratum. [Record](https://www.cve.org/CVERecord?id=CVE-2026-140094) |
+| **Last updated** | **2026-12-01 12:15 EST (UTC−05:00)** | New item. |
+
+**Patch:** No fixed release is named. Until an erratum ships, remove TemplateInstance creation from roles that do not need it. That narrows who can send the request. It is not the fix.
+
+Sources: [CVE-2026-140094](https://www.cve.org/CVERecord?id=CVE-2026-140094), [Red Hat](https://access.redhat.com/security/cve/CVE-2026-140094), [detailed guide](details/openshift-templates.md).
+
+---
+
+## Mettler-Toledo: a pH meter ships a remote account
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/mettler-toledo.md):** [Detection](details/mettler-toledo.md#detection) · [Remediation](details/mettler-toledo.md#remediation) · [Verification](details/mettler-toledo.md#verification) · [Timeline](details/mettler-toledo.md#timeline)
+
+**CVEs:** [CVE-2026-129107](https://www.cve.org/CVERecord?id=CVE-2026-129107)
+
+**CERT@VDE rates [CVE-2026-129107](https://www.cve.org/CVERecord?id=CVE-2026-129107) CVSS 3.1 9.8 Critical.** The vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`. The SevenExcellence pH meter firmware contains a hard-coded remote account. A request with no login reads the credentials out of data the device exports and uses them to change settings or calibration. Firmware **2.2.1 through 4.3.6** has the account. **4.3.7** still contains it, and the account is off unless an administrator turns Remote Control Mode on. The models are S400, S500, S975, S700, S470, S475, S900, and S479. The advisory is December 1. NVD has not scored it.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-01). The advisory does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Public announcement** | **2026-12-01 11:00; timezone not stated** | VDE-2026-172. CVSS 3.1 9.8. [Advisory](https://certvde.com/en/advisories/VDE-2026-172/) |
+| **Last updated** | **2026-12-01 12:15 EST (UTC−05:00)** | New item. |
+
+**Patch:** Install firmware **4.3.7** and leave Remote Control Mode off. Keep the meter off the public internet. Installing the firmware does not show whether the account was already used, and it does not undo a calibration change.
+
+Sources: [VDE-2026-172](https://certvde.com/en/advisories/VDE-2026-172/), [CVE-2026-129107](https://www.cve.org/CVERecord?id=CVE-2026-129107), [detailed guide](details/mettler-toledo.md).
+
+---
+
+## pCloud Pass: an encrypted copy of the vault
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/pcloud-pass.md):** [Detection](details/pcloud-pass.md#detection) · [Remediation](details/pcloud-pass.md#remediation) · [Verification](details/pcloud-pass.md#verification) · [Timeline](details/pcloud-pass.md#timeline)
+
+**CVEs:** No CVE is assigned.
+
+**No score is published.** On November 27 pCloud said a cyberattack against pCloud Pass had been contained, that a small number of email addresses were exposed, and that login attempts were made. Customers had received new-device alerts naming a device called "pd", from addresses in pCloud's own network, including accounts with two-factor authentication on. A follow-up notice, which The Hacker News quotes from users who received it, says the attackers could see the account email and a fully encrypted copy of the pCloud Pass data. pCloud says the Master Password was not taken and that the copy can be read only with it. pCloud signed out every session. This guide did not read that notice on a pCloud page. pCloud says its cloud storage was not affected, and it has not said how many accounts were reached.
+
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. pCloud says it contained the attack. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Attack contained | 2026-11-27; time unknown | pCloud on Reddit, as quoted. Email addresses exposed. |
+| **Follow-up notice** | **by 2026-12-01; time unknown** | An encrypted copy of the vault was visible. The Master Password was not. [The Hacker News](https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html) |
+| **Last updated** | **2026-12-01 12:15 EST (UTC−05:00)** | New item. |
+
+**Patch:** Nothing to install. Open the app yourself, remove a device you do not recognize, and turn on two-factor authentication. Change a Master Password that is also used anywhere else, and change the passwords of the important accounts the vault holds. Do not send the Master Password to a message that cites this notice.
+
+Sources: [The Hacker News, November 28, updated](https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html), [detailed guide](details/pcloud-pass.md).
+
+---
+
 ## Movable Type: the installer runs a command
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/movable-type.md):** [Detection](details/movable-type.md#detection) · [Remediation](details/movable-type.md#remediation) · [Verification](details/movable-type.md#verification) · [Timeline](details/movable-type.md#timeline)
@@ -843,16 +937,17 @@ Sources: [CVE-2026-124997](https://www.cve.org/CVERecord?id=CVE-2026-124997), [w
 
 **CVEs:** No CVE is assigned.
 
-**No score is published.** On November 30 the Office of the Chief Information Officer said the Government of Canada had detected unauthorized activity on its networks over the past several weeks, and that the activity appears to be malicious actors using AI-enabled tools. Other organizations in Canada and elsewhere have reported similar incidents. The government may take some public web pages and services offline while it applies patches. It does not name the pages, the attackers, or a vulnerability. The same day, Foreign Affairs Minister Anita Anand said Global Affairs Canada had found a breach of New Export Controls Online (NEXCOL), the system for military and strategic export permits. Reporting of her statement says the department learned of it on November 25, took the system offline, and restored every service on November 28. Officials are contacting affected users. The government has not said whether information was stolen. This guide did not read her statement on a Government of Canada page.
+**No score is published.** On November 30 the Office of the Chief Information Officer said the Government of Canada had detected unauthorized activity on its networks over the past several weeks, and that the activity appears to be malicious actors using AI-enabled tools. Other organizations in Canada and elsewhere have reported similar incidents. The government may take some public web pages and services offline while it applies patches. It does not name the pages, the attackers, or a vulnerability. The same day, Foreign Affairs Minister Anita Anand published a statement: Global Affairs Canada found a breach of New Export Controls Online (NEXCOL) on November 25, took it offline, and restored every service on November 28. She directed officials to contact the affected users. On December 1 Prime Minister Mark Carney told reporters, "There's some data compromised." He did not say what information, or how many people or organizations. The government has not named the attackers.
 
-**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. The government says it detected unauthorized activity and has not said what was accessed. [What KEV means](#what-cisa-kev-means)
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. The government says it detected unauthorized activity. On December 1 the Prime Minister said some data was compromised and did not say what. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
-| NEXCOL found, as reported | 2026-11-25; time unknown | Anand, quoted by The Hacker News. Not read on a government page. |
-| NEXCOL restored, as reported | 2026-11-28; time unknown | All services back. |
-| **Public notice** | **2026-11-30; time/TZ unknown** | CIO statement, Ottawa. [Statement](https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html) |
-| **Last updated** | **2026-12-01 07:01 EST (UTC−05:00)** | New item. |
+| NEXCOL found | 2026-11-25; time unknown | Anand's statement, published November 30. [Statement](https://www.canada.ca/en/global-affairs/news/2026/11/statement-by-minister-of-foreign-affairs-on-cyber-security-breach.html) |
+| NEXCOL restored | 2026-11-28; time unknown | All services back. |
+| **Public notice** | **2026-11-30; time/TZ unknown** | CIO statement and Anand's statement, both Ottawa. [Anand](https://www.canada.ca/en/global-affairs/news/2026/11/statement-by-minister-of-foreign-affairs-on-cyber-security-breach.html) |
+| Prime Minister | 2026-12-01; time unknown | Carney: "There's some data compromised." [AP](https://abcnews.com/Business/wireStory/carney-data-compromised-canadian-cyberattack-warns-growing-ai-138568610) |
+| **Last updated** | **2026-12-01 12:15 EST (UTC−05:00)** | Anand's statement is on a government page, and Carney said data was compromised. |
 
 **Patch:** Nothing to install. A NEXCOL user waits for the department's own contact. Do not give a password to a message that cites this notice.
 
@@ -1806,7 +1901,7 @@ Sources: [CVE-2026-137577](https://www.cve.org/CVERecord?id=CVE-2026-137577), [i
 
 **CVEs:** [CVE-2026-137584](https://www.cve.org/CVERecord?id=CVE-2026-137584)
 
-**GitHub rates [GHSA-m4vm-35cw-44rq](https://github.com/twentyhq/twenty/security/advisories/GHSA-m4vm-35cw-44rq) High, CVSS 3.1 7.4.** The vector is `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N`. VulnCheck's [CVE-2026-137584](https://www.cve.org/CVERecord?id=CVE-2026-137584) scores the same issue CVSS 3.1 7.4 and CVSS 4.0 9.1 Critical. On a multi-workspace install, the public `signUp` mutation returns the invitation token for any pending invite at the address the caller typed. A second call joins that workspace with the invitation's role, including Admin, and marks the email verified. No mailbox is required. The advisory tested v2.47.0, lists no patched version, and says the live Cloud service was not tested. The CVE record says through 2.63.0. `twenty/v2.65.0`, published 2026-11-27, is the newest tag and still returns the token. 2.64.1 does too. The GitHub page still says no CVE is known. The record does not report exploitation.
+**GitHub rates [GHSA-m4vm-35cw-44rq](https://github.com/twentyhq/twenty/security/advisories/GHSA-m4vm-35cw-44rq) High, CVSS 3.1 7.4.** The vector is `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N`. VulnCheck's [CVE-2026-137584](https://www.cve.org/CVERecord?id=CVE-2026-137584) scores the same issue CVSS 3.1 7.4 and CVSS 4.0 9.1 Critical. On a multi-workspace install, the public `signUp` mutation returns the invitation token for any pending invite at the address the caller typed. A second call joins that workspace with the invitation's role, including Admin, and marks the email verified. No mailbox is required. The advisory tested v2.47.0, lists no patched version, and says the live Cloud service was not tested. The CVE record says through 2.63.0. `twenty/v2.66.0`, published 2026-12-01, is the newest tag and still returns the token. 2.65.1, 2.65.0, and 2.64.1 do too. The GitHub page still says no CVE is known. The record does not report exploitation.
 
 **CISA KEV:** Not listed (catalog 2026.11.25, checked 2026-11-26). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
@@ -1815,8 +1910,9 @@ Sources: [CVE-2026-137577](https://www.cve.org/CVERecord?id=CVE-2026-137577), [i
 | Advisory | 2026-10-22; time/TZ unknown | GHSA-m4vm-35cw-44rq. Patched versions: none. |
 | Release then | 2026-11-24 22:19:18 UTC | twenty/v2.63.0 returns the token. |
 | Public announcement of the CVE | 2026-11-26; time/TZ unknown | VulnCheck published the record. CVSS 4.0 9.1. |
-| **Newer tags** | **2026-11-27 16:05:14 UTC** | twenty/v2.65.0 is the newest and still returns the token. |
-| **Last updated** | **2026-11-29 07:20 EST (UTC−05:00)** | 2.65.0 is out and is not the fix. |
+| Newer tags | 2026-11-27 16:05:14 UTC | twenty/v2.65.0 still returns the token. |
+| **Newest tag** | **2026-12-01; time unknown** | twenty/v2.66.0 is the newest and still returns the token. |
+| **Last updated** | **2026-12-01 12:15 EST (UTC−05:00)** | 2.66.0 is out and is not the fix. |
 
 **Patch:** No release fixes it. Revoke pending invitations on an internet-reachable multi-workspace install, and send a new one only when the recipient can accept it the same day. A CAPTCHA raises the cost and does not close it. A single-workspace install is outside it. Nothing here shows whether an invitation was already consumed.
 
@@ -10683,6 +10779,10 @@ flowchart TD
 | Your stack | Minimum action |
 |---|---|
 | **Movable Type 9.3.1 or earlier, 9.0.11 or earlier, or 8.8.7 or earlier, including Premium and end-of-life releases from 3.3** | Upgrade to 9.3.2, 9.0.12, or 8.8.8, or delete `mt-wizard.cgi`. JPCERT/CC rates CVE-2026-125615 9.8: the installer runs a command with no login. Six Apart says attacks have been observed. Premium MT8 goes to 2.20. Cloud Edition is already fixed. [Guide](details/movable-type.md#remediation). |
+| **Node `websocket-driver` below 0.8.0, or the Ruby gem below 0.9.0** | Upgrade to 0.8.0 or 0.9.0 and restart. GitHub rates CVE-2026-140004 and CVE-2026-140016 9.1: three bytes on an old WebSocket draft duplicate a message or crash the server. [Guide](details/websocket-driver.md#remediation). |
+| **OpenShift Container Platform 4 or 5** | No erratum. Red Hat rates CVE-2026-140094 9.9, preliminary: a template request names its own administrator group. Remove template creation from roles that do not need it. [Guide](details/openshift-templates.md#remediation). |
+| **Mettler-Toledo SevenExcellence, firmware 2.2.1 through 4.3.6** | Install 4.3.7 and leave Remote Control Mode off. CERT@VDE rates CVE-2026-129107 9.8: the meter ships a remote account. [Guide](details/mettler-toledo.md#remediation). |
+| **pCloud Pass** | Nothing to install. pCloud says an encrypted copy of the vault was visible and the Master Password was not taken. Turn on two-factor authentication and change a reused Master Password. [Guide](details/pcloud-pass.md#remediation). |
 | **FreeIPA or Red Hat Identity Management** | No package. Red Hat rates CVE-2026-115422 9.8 on Identity Management: change the VLV ACI from `ldap:///anyone` to `ldap:///all`. CVE-2026-108122 is 9.8 only when NT hashes are off and AD trust is installed. CVE-2026-90958 and CVE-2026-107934 are 9.1, and the second has no mitigation. RHEL 7 ELS is `389-ds-base-1.3.11.1-16.el7_9` for the directory flaw only. [Guide](details/freeipa.md#remediation). |
 | **Node.js `cross-spawn` below 6.0.7, or 7.0.0 through 7.0.6, on Windows** | Upgrade to 7.1.0 or 6.0.7 and redeploy. GitHub rates CVE-2026-137199 9.2: an argument to a batch file runs a command. Linux and macOS are outside it. [Guide](details/cross-spawn.md#remediation). |
 | **WordPress with WP Remote Users Sync through 2.3.0** | Update to 2.4.0 or later on every connected site. The current release is 2.4.1. Wordfence rates CVE-2026-124997 9.8: a Subscriber overwrites the password of an Administrator with the same login name. [Guide](details/wordpress-wprus.md#remediation). |

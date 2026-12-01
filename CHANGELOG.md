@@ -2,6 +2,16 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-01 12:15 EST (UTC−05:00) — websocket-driver; OpenShift; Mettler-Toledo; pCloud Pass; Canada; Twenty
+
+- **websocket-driver:** Upgrade the Node package to [0.8.0 or later](black-october/details/websocket-driver.md#remediation), and the Ruby gem to 0.9.0 or later, and restart. GitHub rates CVE-2026-140004 and CVE-2026-140016 CVSS 3.1 9.1: a client that has not logged in sends three bytes on an old WebSocket draft, and the server emits a message twice or crashes. The upgrade turns those drafts off. The advisories are November 17. The records are November 30. Neither is in KEV.
+- **OpenShift:** There is no erratum for [CVE-2026-140094](black-october/details/openshift-templates.md#remediation). Red Hat rates it CVSS 3.1 9.9, and says the score is preliminary: a user who can create templates names an administrator group in the request, and the controller trusts it. OpenShift 4 and 5 are affected. Remove template creation from roles that do not need it. The record is December 1. It is not in KEV.
+- **Mettler-Toledo:** Install firmware [4.3.7](black-october/details/mettler-toledo.md#remediation) on a SevenExcellence meter and leave Remote Control Mode off. CERT@VDE rates CVE-2026-129107 CVSS 3.1 9.8: the meter ships a remote account, and exported data contains the password. 2.2.1 through 4.3.6 have the account on. The advisory is December 1. It is not in KEV. The install does not undo a calibration change.
+- **pCloud Pass:** Nothing to install. pCloud told customers the attackers could see the account email and an [encrypted copy of the vault](black-october/details/pcloud-pass.md#remediation), and that the Master Password was not taken. It signed everyone out. Turn on two-factor authentication, and change a Master Password that is also used anywhere else. No CVE is assigned.
+- **Government of Canada:** The [foreign minister's statement](black-october/details/canada-nexcol.md#timeline) is now on a government page: the export-permit system was found breached on November 25 and restored on November 28. On December 1 the Prime Minister said some data was compromised, without saying what or how many. Nothing to install.
+- **Twenty:** [2.66.0](black-october/details/twenty.md#remediation), published December 1, still returns the invitation token. There is still no fixed release. Revoke pending invitations on a multi-workspace install. It is not in KEV.
+- **Linux kernel:** Debian's tracker now marks [PwnEscape](black-october/details/pwnescape.md#remediation) fixed in bookworm-security `6.1.192-3`, bookworm `linux-6.12` `6.12.118-1~deb12u1`, and trixie-security `6.12.118-1`. Reboot into the one you run. It is not in KEV.
+
 ## 2026-12-01 07:01 EST (UTC−05:00) — Movable Type; FreeIPA; cross-spawn; WP Remote Users Sync; Cacti
 
 - **Movable Type:** Upgrade to [9.3.2, 9.0.12, or 8.8.8](black-october/details/movable-type.md#remediation), or delete `mt-wizard.cgi`. JPCERT/CC rates CVE-2026-125615 CVSS 3.0 9.8: a request with no login to the installer runs a command. Six Apart says attacks have been observed. 3.3 and later are affected, including end-of-life releases. Premium on the MT8 series goes to 2.20. Cloud Edition was fixed on December 1. It is not in KEV. The upgrade does not show whether a command already ran.
