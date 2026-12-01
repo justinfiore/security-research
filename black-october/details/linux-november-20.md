@@ -1,6 +1,6 @@
 # Linux kernel: November 20 High fixes
 
-**Last updated:** 2026-11-26 (America/New_York)
+**Last updated:** 2026-12-01 (America/New_York)
 
 [Main summary](../black-october-2026.md#linux-kernel-eight-high-fixes-from-november-20) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -41,7 +41,7 @@ Red Hat scores three of these lower and has deferred the kernel: CVE-2026-99794 
 |---|---|---|
 | **Records published** | **2026-11-20 05:51–07:02 UTC** | kernel.org CNA. Seven records at 05:51 UTC. CVE-2026-99804 at 07:02 UTC. |
 | Upstream stable tags | The CNA unaffected lines name 6.12.117 or 6.12.118, 6.18.61, 6.18.64, or 6.18.65, and 7.3.2 or 7.3.5 | kernel.org released 6.12.118 and 6.18.64 on 2026-11-17, and 6.18.65, 6.12.119, and 7.3.6 on 2026-11-23. CVE-2026-99746's record, updated 2026-11-23, says unaffected from 6.18.65. That tag is released. |
-| Debian security kernel | Tracker read 2026-11-25 | trixie security `linux` 6.12.118-1 is fixed for the rows trixie contains. bookworm security 6.1.192-2 is still vulnerable for those rows. forky 7.3.5-1 and sid 7.3.6-1 are fixed. |
+| Debian security kernel | Tracker read 2026-12-01 | trixie security `linux` 6.12.118-1 is fixed for the rows trixie contains. bookworm security is now 6.1.192-3 and is still vulnerable for those rows. forky and sid are 7.3.6-1, fixed. |
 | 6.18.65 released | 2026-11-23; time unknown | kernel.org. The CVE-2026-99746 record now names this tag. [ChangeLog](https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.65) |
 | **Last updated** | **2026-11-26 (America/New_York)** | 6.18.65 is out. Amazon Linux marks three of the eight not affected. No new package. |
 
@@ -65,7 +65,7 @@ Install a distribution kernel that names the CVE and reboot into it. Installing 
 
 | Distribution | Status checked 2026-11-25 | What to install |
 |---|---|---|
-| Debian | trixie security `linux` 6.12.118-1 is fixed for CVE-2026-99794, CVE-2026-99793, CVE-2026-99785, CVE-2026-99754, and CVE-2026-99744. trixie 6.12.117-1 is still vulnerable for those and is already fixed for CVE-2026-99804. bookworm security 6.1.192-2 is vulnerable for the rows bookworm contains. bookworm's optional `linux-6.12` 6.12.117-1~deb12u1 is fixed for CVE-2026-99804 only. forky 7.3.5-1 and sid 7.3.6-1 are fixed. CVE-2026-99746 does not apply below 6.15, so bookworm and trixie's 6.12 base are outside it. | trixie: `linux` 6.12.118-1 or later from security, then reboot. bookworm: no security kernel yet for the Bluetooth, 9p, iSCSI, and atl1c rows. |
+| Debian | trixie security `linux` 6.12.118-1 is fixed for CVE-2026-99794, CVE-2026-99793, CVE-2026-99785, CVE-2026-99754, and CVE-2026-99744. trixie 6.12.117-1 is still vulnerable for those and is already fixed for CVE-2026-99804. bookworm security 6.1.192-3, read 2026-12-01, is still vulnerable for the rows bookworm contains. bookworm's optional `linux-6.12` 6.12.118-1~deb12u1 is fixed for CVE-2026-99804 only. forky and sid are 7.3.6-1, fixed. CVE-2026-99746 does not apply below 6.15, so bookworm and trixie's 6.12 base are outside it. | trixie: `linux` 6.12.118-1 or later from security, then reboot. bookworm: no security kernel yet for the Bluetooth, 9p, iSCSI, and atl1c rows. |
 | Ubuntu | Generic `linux` has no released fix for CVE-2026-99794. The page, updated 2026-11-24, rates the priority Medium and marks 16.04 through 26.04 Vulnerable. 26.10 is Vulnerable, work in progress, at `7.3.0-12.13`. A work-in-progress build is not a package a normal upgrade installs. The other seven were not each opened. Do not treat one Ubuntu page as the status of the rest. | No package yet for CVE-2026-99794. |
 | Red Hat | No erratum. CVE-2026-99794 and CVE-2026-99744: RHEL 8, 9, and 10 `kernel`, and RHEL 8 and 9 `kernel-rt`, are Fix deferred. CVE-2026-99804: RHEL 9 and 10 `kernel` are Fix deferred. RHEL 8 `kernel` and `kernel-rt`, and RHEL 9 `kernel-rt`, are Not affected. Red Hat's scores are 6.3, 6.5, and 5.5. | No package. Fix deferred is not a fix. |
 | SUSE | CVE-2026-99794 is Analysis on SLES 12 SP5-LTSS, 15 SP7, 16.0, and 16.1. SUSE repeats the CNA score of 8.3. Analysis is not a released package. The other seven were not each opened. | No released package found. |

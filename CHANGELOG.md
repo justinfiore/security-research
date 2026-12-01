@@ -11,6 +11,7 @@
 - **Government of Canada:** The [foreign minister's statement](black-october/details/canada-nexcol.md#timeline) is now on a government page: the export-permit system was found breached on November 25 and restored on November 28. On December 1 the Prime Minister said some data was compromised, without saying what or how many. Nothing to install.
 - **Twenty:** [2.66.0](black-october/details/twenty.md#remediation), published December 1, still returns the invitation token. There is still no fixed release. Revoke pending invitations on a multi-workspace install. It is not in KEV.
 - **Linux kernel:** Debian's tracker now marks [PwnEscape](black-october/details/pwnescape.md#remediation) fixed in bookworm-security `6.1.192-3`, bookworm `linux-6.12` `6.12.118-1~deb12u1`, and trixie-security `6.12.118-1`. Reboot into the one you run. It is not in KEV.
+- **Linux kernel:** On RHEL 10, reboot into [kernel-6.12.0-264.22.1.el10_3](black-october/details/linux-november-batch.md#remediation). RHSA-2026:105695, issued December 1, names CVE-2026-99236, the perf filter flaw. RHEL 9 still has no package for it, and the erratum does not fix the other twelve in that set. It is not in KEV.
 
 ## 2026-12-01 07:01 EST (UTC−05:00) — Movable Type; FreeIPA; cross-spawn; WP Remote Users Sync; Cacti
 
