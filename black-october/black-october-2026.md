@@ -12,6 +12,7 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## Table of contents
 
+- [Linux kernel: USB2Shell - a USB device runs a command as root](#linux-kernel-usb2shell---a-usb-device-runs-a-command-as-root)
 - [D-Link and Tenda: a request runs a command before login](#d-link-and-tenda-a-request-runs-a-command-before-login)
 - [Umami: a report filter runs SQL](#umami-a-report-filter-runs-sql)
 - [Databasement: a toast icon runs PHP](#databasement-a-toast-icon-runs-php)
@@ -398,6 +399,7 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## The short version
 
+- **New this update:** Reboot into a kernel that fixes [USB2Shell](#linux-kernel-usb2shell---a-usb-device-runs-a-command-as-root). Red Hat rates [CVE-2026-98232](https://www.cve.org/CVERecord?id=CVE-2026-98232) CVSS 3.1 8.4 High: a USB device that says it supports Command Duration Limits makes the kernel scan it and run a command as root, with no login. kernel.org published the record October 6 and gives no score. Drivesec's write-up is November 30. On RHEL 9 the kernel is `5.14.0-741.24.1.el9_9`. Debian and the Ubuntu generic kernels are already fixed. Ubuntu's `linux-nvidia` on 26.04 is not. It is not in KEV.
 - **New this update:** There is no fixed firmware for a [D-Link R95, R15, or R18, or a Tenda W12](#d-link-and-tenda-a-request-runs-a-command-before-login). VulDB rates [CVE-2026-138226](https://www.cve.org/CVERecord?id=CVE-2026-138226) and eight more CVSS 4.0 10.0 Critical: a request with no login runs a command or overflows a buffer. The R95 records name firmware **1.04B04Beta**. D-Link's open notice links a hotfix with that name for a different, older flaw. Take the administration page off the internet. Replace a DIR-629: D-Link says it is end of support. None is in KEV.
 - **New this update:** There is no fixed release for [Umami](#umami-a-report-filter-runs-sql). VulnCheck rates [CVE-2026-138445](https://www.cve.org/CVERecord?id=CVE-2026-138445) CVSS 4.0 9.4 Critical: a report share token sends a filter that runs SQL. Through **3.5.0** is affected, and 3.5.0 is still the latest tag. The fix is commit `98937e7`, from November 25. The record is November 29. It is not in KEV. Remove share links you do not need until that build is deployed.
 - **New this update:** Upgrade [Databasement](#databasement-a-toast-icon-runs-php) to **1.7.14 or later**. GitHub rates [GHSA-76f6-wp5v-23c2](https://github.com/David-Crty/databasement/security/advisories/GHSA-76f6-wp5v-23c2) CVSS 3.1 9.8 Critical: a toast icon runs PHP, and one page needs no login. VulDB scores [CVE-2026-138223](https://www.cve.org/CVERecord?id=CVE-2026-138223) 10.0 and calls 1.7.13 the fix. The project's own prose says 1.7.14. The current release is 1.11.0. The record is November 29. It is not in KEV. Rotate a secret the instance could decrypt.
@@ -737,6 +739,32 @@ The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited V
 
 ---
 
+## Linux kernel: USB2Shell - a USB device runs a command as root
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/linux-usb2shell.md):** [Detection](details/linux-usb2shell.md#detection) · [Remediation](details/linux-usb2shell.md#remediation) · [Verification](details/linux-usb2shell.md#verification) · [Timeline](details/linux-usb2shell.md#timeline)
+
+Vulnerability Info Site: [usb2shell.com](https://usb2shell.com/)
+
+**CVEs:** [CVE-2026-98232](https://www.cve.org/CVERecord?id=CVE-2026-98232)
+
+**Red Hat rates [CVE-2026-98232](https://www.cve.org/CVERecord?id=CVE-2026-98232) CVSS 3.1 8.4 High, Important.** The vector is `CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`. kernel.org is the CNA and publishes no score. A USB storage device that claims Command Duration Limits support makes `scsi_cdl_enable()` trust the lengths in a MODE SENSE reply, and those lengths index a 64-byte stack buffer. The kernel does this while it scans the device, so nobody has to log in, mount a filesystem, or open the block device. Drivesec showed a device running a command it supplied, as root, on a stock Debian kernel with KASLR on, and says a miss does not crash the host. SUSE and Amazon Linux score the same flaw 5.7 with a Physical attack vector, and Ubuntu rates the priority Medium. NVD has not scored it. The code is in Linux 6.5 and later. This is not the [November 30 set](#linux-kernel-fifteen-critical-fixes-from-november-30).
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-01). Drivesec reports no in-the-wild attacks. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Record published** | **2026-10-06; time unknown** | kernel.org. No CVSS. Updated 2026-10-19. |
+| Fix committed | 2026-09-09; time unknown | Commit `3d676e458fe0`, in 7.3-rc4. |
+| RHEL 9 | 2026-11-19; time unknown | RHSA-2026:100662. `kernel-5.14.0-741.24.1.el9_9`. |
+| **Public write-up** | **2026-11-30; time/TZ unknown** | Drivesec. |
+| **Last updated** | **2026-12-01 (America/New_York)** | New item. The fix predates the write-up. |
+
+**Patch:** Reboot into a kernel whose changelog names CVE-2026-98232. Upstream the fixed releases are **6.6.158**, **6.12.112**, **6.18.54**, **7.2.8**, and **7.3**. On RHEL 9, install `kernel-5.14.0-741.24.1.el9_9` (RHSA-2026:100662). Debian trixie is `linux` 6.12.113-1, and bookworm's 6.1 kernel is not affected. Ubuntu's generic kernel is fixed on 24.04 and 26.04; `linux-nvidia` on 26.04 still has no fix. SUSE's own products are not affected. Until the reboot, stop `usb-storage` and `uas` from loading where mass storage is not needed. Installing the package does not fix a running host. The reboot does not show whether a device already ran a command.
+
+Sources: [usb2shell.com](https://usb2shell.com/), [Red Hat](https://access.redhat.com/security/cve/CVE-2026-98232), [detailed guide](details/linux-usb2shell.md).
+
+---
+
 ## D-Link and Tenda: a request runs a command before login
 
 <a id="d-link-and-tenda-a-request-runs-a-command-before-login"></a>
@@ -953,15 +981,16 @@ Sources: [GHSA-7mff-v332-665j](https://github.com/erlang/otp/security/advisories
 
 **CVEs:** [CVE-2026-126628](https://www.cve.org/CVERecord?id=CVE-2026-126628), [CVE-2026-126634](https://www.cve.org/CVERecord?id=CVE-2026-126634)
 
-**Apache rates [CVE-2026-126628](https://www.cve.org/CVERecord?id=CVE-2026-126628) CVSS 4.0 9.3 Critical.** The post is 2026-11-29 at 08:04:38 UTC. The vector is `CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N`. A GraphQL WebSocket upgrade could complete without authentication, so a client who reaches an enabled GraphQL endpoint opens subscriptions with no login. GraphQL is disabled by default, and an installation that does not enable it is outside this one. Affected is 2.0.0 before 3.1.0 and 4.0.0-rc1 before 4.0.0. [CVE-2026-126634](https://www.cve.org/CVERecord?id=CVE-2026-126634) is CVSS 4.0 8.8, posted the same minute: the public context endpoint did not apply its filtered personalization list, so a rejected value could still be evaluated. It starts at 1.5.2, it does not depend on GraphQL, and Apache says the expression allow-list still applies on a default installation. The fixes are **3.1.0**, tagged 2026-11-13, and **4.0.0**, tagged 2026-11-22. Neither advisory reports exploitation. NVD has not scored either.
+**Apache rates [CVE-2026-126628](https://www.cve.org/CVERecord?id=CVE-2026-126628) CVSS 4.0 9.3 Critical.** The post is 2026-11-29 at 08:04:38 UTC. The vector is `CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N`. A GraphQL WebSocket upgrade could complete without authentication, so a client who reaches an enabled GraphQL endpoint opens subscriptions with no login. GraphQL is disabled by default, and an installation that does not enable it is outside this one. Affected is 2.0.0 before 3.1.0 and 4.0.0-rc1 before 4.0.0. [CVE-2026-126634](https://www.cve.org/CVERecord?id=CVE-2026-126634) is CVSS 4.0 8.8, posted the same minute: the public context endpoint did not apply its filtered personalization list, so a rejected value could still be evaluated. It starts at 1.5.2, it does not depend on GraphQL, and Apache says the expression allow-list still applies on a default installation. The fixes are **3.1.0**, tagged 2026-11-13, and **4.0.0**, tagged 2026-11-22. Neither advisory reports exploitation. NVD has not scored either. The CVE records were published on 2026-11-30, with the same scores and ranges.
 
-**CISA KEV:** Not listed (catalog 2026.11.27, checked 2026-11-29) for either. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-01) for either. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | **Fix released** | **2026-11-13 15:51:02 UTC** | 3.1.0. 4.0.0 is 2026-11-22 08:39:59 UTC. |
 | **Public announcement** | **2026-11-29 08:04:38 UTC** | CVE-2026-126628, CVSS 4.0 9.3. CVE-2026-126634 at 08:04:59 UTC, CVSS 4.0 8.8. |
-| **Last updated** | **2026-11-29 23:10 EST (UTC−05:00)** | New item. The fixes shipped before the posts. |
+| CVE records published | 2026-11-30 10:58:02 UTC | CVE-2026-126628. CVE-2026-126634 is 10:58:21 UTC. |
+| **Last updated** | **2026-12-01 (America/New_York)** | The CVE records are published. The fixes are unchanged. |
 
 **Patch:** Upgrade 1.x, 2.x, and 3.x to **3.1.0 or later**, and 4.x to **4.0.0 or later**, and restart. Turning GraphQL off removes CVE-2026-126628 and leaves CVE-2026-126634.
 

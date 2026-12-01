@@ -4,6 +4,8 @@
 
 ## 2026-12-01 — Linux kernel
 
+- **Linux kernel:** Reboot into a kernel that fixes [USB2Shell](black-october/details/linux-usb2shell.md#remediation). Red Hat rates CVE-2026-98232 CVSS 3.1 8.4: a USB device that says it supports Command Duration Limits makes the kernel scan it and run a command as root, with no login. kernel.org published the record October 6 and gives no score. Drivesec's write-up is November 30. On RHEL 9 the kernel is `5.14.0-741.24.1.el9_9`. Debian and the Ubuntu generic kernels are already fixed. Ubuntu's `linux-nvidia` on 26.04 is not. It is not in KEV. The reboot does not show whether a device already ran a command.
+- **Apache Unomi:** The [CVE records](black-october/details/apache-unomi.md#timeline) were published November 30. CVE-2026-126628 is 10:58:02 UTC and CVE-2026-126634 is 10:58:21 UTC. The scores and the floors are unchanged: 3.1.0 and 4.0.0. Neither is in KEV.
 - **Linux kernel:** kernel.org rates [fifteen flaws](black-october/details/linux-november-30.md#what-each-flaw-needs) CVSS 3.1 9.8 or 9.1. An RDS peer walks past a buffer, and an NVMe peer reads a namespace before the authentication the target asked for. Conntrack records a different port than the one an IPv6 fragment is delivered to. Debian forky and sid are fixed at `linux` 7.3.6-1. trixie security 6.12.118-1 covers six of the fifteen, and bookworm security 6.1.192-3 covers none. None is in KEV.
 
 ## 2026-11-30 23:05 EST (UTC−05:00) — D-Link; Tenda; Umami; Databasement; VirtueMart
