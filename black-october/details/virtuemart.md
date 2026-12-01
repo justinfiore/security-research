@@ -1,6 +1,6 @@
 # VirtueMart: a storefront request includes a local file
 
-**Last updated:** 2026-11-27 (America/New_York)
+**Last updated:** 2026-11-30 (America/New_York)
 
 [Main guide](../black-october-2026.md#virtuemart-a-storefront-request-includes-a-local-file)
 
@@ -23,10 +23,10 @@ Two more flaws in the same component are not this one. [CVE-2026-133333](https:/
 
 | Event | Date and time (timezone) | Notes and source |
 |---|---|---|
-| Loader fix | 2026-11-19; time/TZ unknown | VirtueMart 4.8.8. The note says "minor security fixes" and does not name a CVE. [4.8.8][v488] |
+| Loader fix | 2026-11-19; time/TZ unknown | VirtueMart 4.8.8. The Security fixes list names stored `unserialize`, a backend log token, media paths, classic PayPal IPN, and cart tokens. It does not name the controller fallback or a CVE. [4.8.8][v488] |
 | Vendor security notice | 2026-11-24; time/TZ unknown | 4.8.10. The vendor calls 4.8.8 an RCE from a fallback, and 4.8.10 a fake paid order. The hotfix is two packages, split at 4.6. [Notice][notice] |
 | **Public announcement** | **2026-11-25; time/TZ unknown** | The Joomla! Project published the three records. CVE-2026-133335 is CVSS 4.0 9.2, and the record says it has been exploited. [CVE][cve] |
-| **Last updated** | **2026-11-27 (America/New_York)** | The hotfix is now two packages, split at 4.6. |
+| **Last updated** | **2026-11-30 (America/New_York)** | The 4.8.8 note lists other fixes and does not name the loader flaw. |
 
 ## Detection
 
@@ -56,7 +56,7 @@ Search the web server log for a `com_virtuemart` request whose `view` contains `
 - [CVE-2026-133333][cve333] — Joomla! Project, published 2026-11-25. CVSS 4.0 8.2. Affected 4.0.0–4.8.8. Fixed in 4.8.10.
 - [CVE-2026-133334][cve334] — Joomla! Project, published 2026-11-25. CVSS 4.0 8.2. Affected 4.0.0–4.8.0. Fixed in 4.8.2.
 - [VirtueMart 4.8.10 notice][notice] — Max Milbers, published 2026-11-24, reread 2026-11-27. Calls 4.8.8 an RCE and 4.8.10 a fake paid order. The hotfix is now two packages, split at 4.6.
-- [VirtueMart 4.8.8 release][v488] — published 2026-11-19. Does not name a CVE.
+- [VirtueMart 4.8.8 release][v488] — published 2026-11-19. The Security fixes list is stored `unserialize`, a backend log token, media paths, classic PayPal IPN, and cart tokens. It does not name the controller fallback or a CVE.
 - [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) — catalog 2026.11.25, checked 2026-11-26. None of the three is listed.
 
 [cve]: https://www.cve.org/CVERecord?id=CVE-2026-133335

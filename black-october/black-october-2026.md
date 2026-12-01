@@ -12,6 +12,9 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## Table of contents
 
+- [D-Link and Tenda: a request runs a command before login](#d-link-and-tenda-a-request-runs-a-command-before-login)
+- [Umami: a report filter runs SQL](#umami-a-report-filter-runs-sql)
+- [Databasement: a toast icon runs PHP](#databasement-a-toast-icon-runs-php)
 - [Rejetto HFS: a login response reveals the session key](#rejetto-hfs-a-login-response-reveals-the-session-key)
 - [GIMP: a Photoshop file reads past a buffer](#gimp-a-photoshop-file-reads-past-a-buffer)
 - [The short version](#the-short-version)
@@ -394,6 +397,9 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## The short version
 
+- **New this update:** There is no fixed firmware for a [D-Link R95, R15, or R18, or a Tenda W12](#d-link-and-tenda-a-request-runs-a-command-before-login). VulDB rates [CVE-2026-138226](https://www.cve.org/CVERecord?id=CVE-2026-138226) and eight more CVSS 4.0 10.0 Critical: a request with no login runs a command or overflows a buffer. The R95 records name firmware **1.04B04Beta**. D-Link's open notice links a hotfix with that name for a different, older flaw. Take the administration page off the internet. Replace a DIR-629: D-Link says it is end of support. None is in KEV.
+- **New this update:** There is no fixed release for [Umami](#umami-a-report-filter-runs-sql). VulnCheck rates [CVE-2026-138445](https://www.cve.org/CVERecord?id=CVE-2026-138445) CVSS 4.0 9.4 Critical: a report share token sends a filter that runs SQL. Through **3.5.0** is affected, and 3.5.0 is still the latest tag. The fix is commit `98937e7`, from November 25. The record is November 29. It is not in KEV. Remove share links you do not need until that build is deployed.
+- **New this update:** Upgrade [Databasement](#databasement-a-toast-icon-runs-php) to **1.7.14 or later**. GitHub rates [GHSA-76f6-wp5v-23c2](https://github.com/David-Crty/databasement/security/advisories/GHSA-76f6-wp5v-23c2) CVSS 3.1 9.8 Critical: a toast icon runs PHP, and one page needs no login. VulDB scores [CVE-2026-138223](https://www.cve.org/CVERecord?id=CVE-2026-138223) 10.0 and calls 1.7.13 the fix. The project's own prose says 1.7.14. The current release is 1.11.0. The record is November 29. It is not in KEV. Rotate a secret the instance could decrypt.
 - **New this update:** There is no fixed release for [GIMP](#gimp-a-photoshop-file-reads-past-a-buffer). Red Hat rates [CVE-2026-138781](https://www.cve.org/CVERecord?id=CVE-2026-138781) CVSS 3.1 7.8 High: opening a Photoshop file reads past a buffer and can crash the plugin, and Red Hat says it may run code. The fix is commit `7a5814cf`, from November 28, and 3.2.8 does not contain it. The record is November 30. It is not in KEV. Do not open a PSD from a source you do not trust.
 - **New this update:** Upgrade [Rejetto HFS](#rejetto-hfs-a-login-response-reveals-the-session-key) to **3.2.1 or later** and restart. VulnCheck rates [CVE-2026-61500](https://www.cve.org/CVERecord?id=CVE-2026-61500) CVSS 4.0 9.3 Critical and CVSS 3.1 9.8 Critical: the login hands out values from the same generator that signs the session cookie, so a request with no login forges an administrator session and runs code. **3.0.0 through 3.2.0** are affected. The fix shipped July 13. CISA listed it on November 30, due December 3. The current release is 3.4.2.
 - **New this update:** Upgrade [Tinyauth](#tinyauth-a-forwarded-url-skips-the-login) to **5.2.0 or later** and restart. GitHub rates [CVE-2026-137182](https://www.cve.org/CVERecord?id=CVE-2026-137182) CVSS 3.1 9.1 Critical: the Nginx forward-auth check trusts a URL the client sends, so a request with no login reaches an application. **5.0.5 through 5.1.3** are affected. The fix shipped September 7. The record is November 30. It is not in KEV. Until then, clear `X-Original-URL` in Nginx.
@@ -729,6 +735,74 @@ Each item links to a detailed operational guide. **Last updated** changes only w
 The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) lists CVEs with reliable evidence of active exploitation. Each item states its KEV status. **Listed** means CISA has evidence of in-the-wild exploitation; the “added” date is when CISA listed it, not when attacks began, and the due date binds U.S. federal civilian agencies only, though it is a useful urgency signal for everyone. **Not listed** does not mean safe or unexploited: CISA may not have evidence yet, other sources may report exploitation, and issues without a CVE cannot be listed. Statuses reflect the catalog version noted on each item.
 
 ---
+
+## D-Link and Tenda: a request runs a command before login
+
+<a id="d-link-and-tenda-a-request-runs-a-command-before-login"></a>
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/consumer-routers-nov29.md):** [Detection](details/consumer-routers-nov29.md#detection) · [Remediation](details/consumer-routers-nov29.md#remediation) · [Verification](details/consumer-routers-nov29.md#verification) · [Timeline](details/consumer-routers-nov29.md#timeline)
+
+**CVEs:** [CVE-2026-138226](https://www.cve.org/CVERecord?id=CVE-2026-138226), [CVE-2026-138225](https://www.cve.org/CVERecord?id=CVE-2026-138225), [CVE-2026-138227](https://www.cve.org/CVERecord?id=CVE-2026-138227), [CVE-2026-138165](https://www.cve.org/CVERecord?id=CVE-2026-138165), [CVE-2026-138366](https://www.cve.org/CVERecord?id=CVE-2026-138366), [CVE-2026-138365](https://www.cve.org/CVERecord?id=CVE-2026-138365), [CVE-2026-138362](https://www.cve.org/CVERecord?id=CVE-2026-138362), [CVE-2026-138361](https://www.cve.org/CVERecord?id=CVE-2026-138361), [CVE-2026-138274](https://www.cve.org/CVERecord?id=CVE-2026-138274), [CVE-2026-138201](https://www.cve.org/CVERecord?id=CVE-2026-138201), [CVE-2026-138199](https://www.cve.org/CVERecord?id=CVE-2026-138199)
+
+**VulDB (CNA) rates each of the first nine CVSS 4.0 10.0 Critical and CVSS 3.1 10.0 Critical.** The vector is `CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P`. NVD has not scored them. On a D-Link **R95 at 1.04B04Beta**, three DHMAPI calls pass a request value to a command, with no login. On an **R15 through 1.22**, the upload handler does the same with the file name. On an **R18 at 1.20.B01**, four records are a stack overflow in `httpd`, also with no login. On a Tenda **W12 at 3.0.0.7**, `loginCheck` does not check authentication. The records say a proof of concept is public. They name no fixed firmware. [CVE-2026-138201](https://www.cve.org/CVERecord?id=CVE-2026-138201) and [CVE-2026-138199](https://www.cve.org/CVERecord?id=CVE-2026-138199) are CVSS 4.0 9.4 on a DIR-629 at 1.03.B01 and need a low-privileged login. D-Link says that model has been end of support since 2016.
+
+D-Link's open notice, SAP10518, last updated October 7, is a different R95 flaw, [CVE-2026-93958](https://www.cve.org/CVERecord?id=CVE-2026-93958), on firmware BE9500_1.00.16. It needs an administrator. The file it links is named `1.04.B04`, which is the beta the November records call affected. Do not treat that file as the fix for this item.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-11-30) for any of these CVEs. The records do not say the flaws have been exploited. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| R95 notice, a different flaw | 2026-09-21; updated 2026-10-07 | SAP10518, still Open. Links a 1.04.B04 hotfix. |
+| **Public announcement** | **2026-11-29 04:30:18 UTC** | CVE-2026-138165. The R18 records followed on November 30. |
+| **Last updated** | **2026-11-30 23:05 EST (UTC−05:00)** | New item. No fixed firmware named. |
+
+**Patch:** No fixed firmware. Take the administration page off the internet. Replace a DIR-629. Do not install the R95 file from SAP10518 for these CVEs.
+
+Sources: [CVE-2026-138226](https://www.cve.org/CVERecord?id=CVE-2026-138226), [D-Link SAP10518](https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10518), [detailed guide](details/consumer-routers-nov29.md).
+
+## Umami: a report filter runs SQL
+
+<a id="umami-a-report-filter-runs-sql"></a>
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/umami.md):** [Detection](details/umami.md#detection) · [Remediation](details/umami.md#remediation) · [Verification](details/umami.md#verification) · [Timeline](details/umami.md#timeline)
+
+**CVEs:** [CVE-2026-138445](https://www.cve.org/CVERecord?id=CVE-2026-138445)
+
+**VulnCheck (CNA) rates [CVE-2026-138445](https://www.cve.org/CVERecord?id=CVE-2026-138445) CVSS 4.0 9.4 Critical and CVSS 3.1 9.9 Critical.** The vector is `CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H`. NVD has not scored it. A report share token, or a signed-in user, sends a filter whose `prefix` is copied into the SQL. The query can read or change rows beyond that website. Through **3.5.0** is affected. The fix is commit `98937e7`, committed November 25, and the latest tag is still 3.5.0, which does not contain it. The record names no fixed release.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-11-30). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Fix committed | 2026-11-25 18:54:31 UTC | Commit `98937e7`. Not in v3.5.0. |
+| **Public announcement** | **2026-11-29 22:54:54 UTC** | VulnCheck. CVSS 4.0 9.4. |
+| **Last updated** | **2026-11-30 23:05 EST (UTC−05:00)** | New item. No fixed release. |
+
+**Patch:** No fixed release. Deploy a build that contains commit `98937e7` or later. Until then, remove report share links you do not need.
+
+Sources: [CVE-2026-138445](https://www.cve.org/CVERecord?id=CVE-2026-138445), [commit `98937e7`](https://github.com/umami-software/umami/commit/98937e71bd776a44c58190051a58cdac811a5daf), [detailed guide](details/umami.md).
+
+## Databasement: a toast icon runs PHP
+
+<a id="databasement-a-toast-icon-runs-php"></a>
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/databasement.md):** [Detection](details/databasement.md#detection) · [Remediation](details/databasement.md#remediation) · [Verification](details/databasement.md#verification) · [Timeline](details/databasement.md#timeline)
+
+**CVEs:** [CVE-2026-138223](https://www.cve.org/CVERecord?id=CVE-2026-138223)
+
+**GitHub rates [GHSA-76f6-wp5v-23c2](https://github.com/David-Crty/databasement/security/advisories/GHSA-76f6-wp5v-23c2) Critical, CVSS 3.1 9.8.** The vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`. The same page's prose says High. VulDB rates [CVE-2026-138223](https://www.cve.org/CVERecord?id=CVE-2026-138223) CVSS 4.0 10.0 and CVSS 3.1 10.0. NVD has not scored it. The toast helper compiled the icon as a Blade template. One public page needs no login. The GitHub page says no CVE is known, and it disagrees with itself on the floor: the package box says **1.7.13**, and the prose says **1.7.14**. v1.7.13, published September 6, contains the toast fix. v1.7.14, published September 7, also re-checks invitations. The current release is **1.11.0**.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-11-30). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| v1.7.13 and v1.7.14 | 2026-09-06 and 2026-09-07 | The toast fix is in 1.7.13. The prose names 1.7.14. |
+| **Public announcement** | **2026-11-29 12:15:20 UTC** | VulDB published the CVE. The advisory is September 7. |
+| **Last updated** | **2026-11-30 23:05 EST (UTC−05:00)** | New item. Install 1.7.14 or later. |
+
+**Patch:** Upgrade to **1.7.14 or later**. Revoke outstanding invitations, and rotate a secret the instance could decrypt.
+
+Sources: [GHSA-76f6-wp5v-23c2](https://github.com/David-Crty/databasement/security/advisories/GHSA-76f6-wp5v-23c2), [CVE-2026-138223](https://www.cve.org/CVERecord?id=CVE-2026-138223), [detailed guide](details/databasement.md).
 
 ## GIMP: a Photoshop file reads past a buffer
 
@@ -1639,10 +1713,10 @@ Sources: [GHSA-572g-g8hc-w8c9](https://github.com/LibreChat-AI/LibreChat/securit
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
-| Loader fix | 2026-11-19; time/TZ unknown | 4.8.8. The note does not name a CVE. |
+| Loader fix | 2026-11-19; time/TZ unknown | 4.8.8. Its Security fixes list is other issues and does not name the controller fallback or a CVE. |
 | Vendor notice | 2026-11-24; time/TZ unknown | 4.8.10. A hotfix covers 4.0 and above. |
 | **Public announcement** | **2026-11-25; time/TZ unknown** | The Joomla! Project published the three records. |
-| **Last updated** | **2026-11-26 19:56 EST (UTC−05:00)** | New item. Install 4.8.10. |
+| **Last updated** | **2026-11-30 23:05 EST (UTC−05:00)** | The 4.8.8 note lists other fixes and does not name the loader flaw. |
 
 **Patch:** Install the full **4.8.10** package. 4.8.8 leaves the PayPal flaw in place. The vendor's hotfix covers 4.0 and above and does not change the reported version. VirtueMart 3 has no named fix. Compare PayPal Checkout orders with the PayPal account. The update does not show whether a file was already included.
 
@@ -10434,6 +10508,9 @@ flowchart TD
 
 | Your stack | Minimum action |
 |---|---|
+| **D-Link R95 at 1.04B04Beta, R15 through 1.22, R18 at 1.20.B01, or Tenda W12 at 3.0.0.7** | No fixed firmware. Take the administration page off the internet. VulDB rates CVE-2026-138226 and eight more 10.0: a request with no login runs a command or overflows a buffer. D-Link's open R95 notice links a 1.04.B04 file for a different flaw. Replace a DIR-629; D-Link says it is end of support. [Guide](details/consumer-routers-nov29.md#remediation). |
+| **Self-hosted Umami through 3.5.0** | No fixed release. Deploy a build that contains commit `98937e7`. VulnCheck rates CVE-2026-138445 9.4: a report share token runs SQL. v3.5.0 does not contain the commit. Remove share links you do not need until then. [Guide](details/umami.md#remediation). |
+| **Databasement before 1.7.14** | Upgrade to 1.7.14 or later. GitHub rates GHSA-76f6-wp5v-23c2 9.8: a toast icon runs PHP, and one page needs no login. VulDB scores CVE-2026-138223 10.0 and calls 1.7.13 the fix. Rotate a secret the instance could decrypt. [Guide](details/databasement.md#remediation). |
 | **GIMP through 3.2.8** | No fixed release. Do not open a PSD file from a source you do not trust. Red Hat rates CVE-2026-138781 7.8: the Photoshop importer reads past a buffer. The fix is commit `7a5814cf`, and 3.2.8 does not contain it. [Guide](details/gimp.md#remediation). |
 | **Rejetto HFS 3.0.0 through 3.2.0** | Upgrade to 3.2.1 or later and restart. VulnCheck rates CVE-2026-61500 9.3 on CVSS 4.0 and 9.8 on CVSS 3.1: the login reveals the session signing key, and a forged administrator cookie runs code. CISA listed it on November 30, due December 3. The current release is 3.4.2. HFS 2.x is not this flaw. [Guide](details/rejetto-hfs.md#remediation). |
 | **Tinyauth 5.0.5 through 5.1.3 in front of Nginx** | Upgrade to 5.2.0 or later and restart. GitHub rates CVE-2026-137182 9.1: `/api/auth/nginx` trusts a URL the client sends, and a request with no login reaches an application. Until then, clear `X-Original-URL` in the Nginx location that asks Tinyauth. A configuration that never sends that header is outside it. [Guide](details/tinyauth.md#remediation). |

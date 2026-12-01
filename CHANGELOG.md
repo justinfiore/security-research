@@ -2,6 +2,13 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-11-30 23:05 EST (UTC−05:00) — D-Link; Tenda; Umami; Databasement; VirtueMart
+
+- **D-Link and Tenda:** There is no fixed firmware for [CVE-2026-138226](black-october/details/consumer-routers-nov29.md#remediation) and eight more that VulDB rates CVSS 4.0 10.0. A request with no login runs a command on an R95 at 1.04B04Beta, an R15 through 1.22, and a Tenda W12 at 3.0.0.7, and overflows a buffer on an R18 at 1.20.B01. Take the administration page off the internet. Do not install the file D-Link links from its open R95 notice: that notice is a different flaw, and the file name matches the affected beta. Replace a DIR-629. D-Link says it has been end of support since 2016. None is in KEV.
+- **Umami:** There is no fixed release for [CVE-2026-138445](black-october/details/umami.md#remediation). VulnCheck rates it CVSS 4.0 9.4: a report share token sends a filter that runs SQL. Through 3.5.0 is affected, and 3.5.0 is still the latest tag. Deploy a build that contains commit `98937e7`, from November 25. Remove share links you do not need until then. It is not in KEV.
+- **Databasement:** Upgrade to [1.7.14 or later](black-october/details/databasement.md#remediation). GitHub rates the toast-icon flaw CVSS 3.1 9.8: it runs PHP, and one page needs no login. VulDB scores CVE-2026-138223 10.0 and calls 1.7.13 the fix. The project's prose says 1.7.14, which also re-checks invitations. The current release is 1.11.0. Rotate a secret the instance could decrypt. It is not in KEV.
+- **VirtueMart:** The [4.8.8 note](black-october/details/virtuemart.md#timeline) lists other fixes and does not name the loader flaw. The floor stays 4.8.10. It is not in KEV.
+
 ## 2026-11-30 19:05 EST (UTC−05:00) — Rejetto HFS; GIMP; TYPO3
 
 - **GIMP:** There is no fixed release for [CVE-2026-138781](black-october/details/gimp.md#remediation). Red Hat rates it CVSS 3.1 7.8: opening a Photoshop file reads past a buffer. The fix is commit `7a5814cf`, from November 28, and 3.2.8 does not contain it. Do not open a PSD from a source you do not trust. It is not in KEV.

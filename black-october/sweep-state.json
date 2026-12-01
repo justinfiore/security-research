@@ -361,7 +361,7 @@
       "hold": "none"
     },
     "eclipse-ditto.md": {
-      "last_checked": "2026-11-30T03:55:59Z",
+      "last_checked": "2026-12-01T03:56:05Z",
       "hold": "none"
     },
     "edge-pwn2own.md": {
@@ -581,7 +581,7 @@
       "hold": "none"
     },
     "ibm-guardium.md": {
-      "last_checked": "2026-11-29T03:55:40Z",
+      "last_checked": "2026-12-01T03:56:05Z",
       "hold": "none"
     },
     "iceburg-crm.md": {
@@ -641,7 +641,7 @@
       "hold": "none"
     },
     "jtl-shop.md": {
-      "last_checked": "2026-11-30T03:55:59Z",
+      "last_checked": "2026-12-01T03:56:05Z",
       "hold": "none"
     },
     "jumis.md": {
@@ -781,7 +781,7 @@
       "hold": "none"
     },
     "mendix-oidc.md": {
-      "last_checked": "2026-11-30T03:55:59Z",
+      "last_checked": "2026-12-01T03:56:05Z",
       "hold": "none"
     },
     "micollab.md": {
@@ -793,7 +793,7 @@
       "hold": "none"
     },
     "mitel-openscape.md": {
-      "last_checked": "2026-11-30T03:55:59Z",
+      "last_checked": "2026-12-01T03:56:05Z",
       "hold": "none"
     },
     "mitsubishi-iconics-genesis.md": {
@@ -901,7 +901,7 @@
       "hold": "none"
     },
     "openplc.md": {
-      "last_checked": "2026-11-29T03:55:40Z",
+      "last_checked": "2026-12-01T03:56:05Z",
       "hold": "none"
     },
     "openrouter.md": {
@@ -1052,6 +1052,10 @@
       "last_checked": "2026-11-29T23:56:44Z",
       "hold": "none"
     },
+    "rejetto-hfs.md": {
+      "last_checked": "2026-12-01T03:56:05Z",
+      "hold": "none"
+    },
     "routinator.md": {
       "last_checked": "2026-11-29T23:56:44Z",
       "hold": "none"
@@ -1161,7 +1165,7 @@
       "hold": "none"
     },
     "splunk-november.md": {
-      "last_checked": "2026-11-29T03:55:40Z",
+      "last_checked": "2026-12-01T03:56:05Z",
       "hold": "none"
     },
     "spring-november.md": {
@@ -1245,7 +1249,7 @@
       "hold": "awaiting-fix"
     },
     "typo3.md": {
-      "last_checked": "2026-11-28T15:56:27Z",
+      "last_checked": "2026-12-01T03:56:05Z",
       "hold": "none"
     },
     "ugcs.md": {
@@ -1285,7 +1289,7 @@
       "hold": "awaiting-fix"
     },
     "virtuemart.md": {
-      "last_checked": "2026-11-30T03:55:59Z",
+      "last_checked": "2026-12-01T03:56:05Z",
       "hold": "none"
     },
     "vmware-esx.md": {
@@ -1313,7 +1317,7 @@
       "hold": "none"
     },
     "watchguard-dimension.md": {
-      "last_checked": "2026-11-29T03:55:40Z",
+      "last_checked": "2026-12-01T03:56:05Z",
       "hold": "none"
     },
     "weblate.md": {
@@ -1373,7 +1377,7 @@
       "hold": "none"
     },
     "wordpress-nov27.md": {
-      "last_checked": "2026-11-30T03:55:59Z",
+      "last_checked": "2026-12-01T03:56:05Z",
       "hold": "awaiting-fix"
     },
     "wordpress-plugins-frontend-admin.md": {
