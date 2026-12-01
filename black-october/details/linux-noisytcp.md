@@ -1,6 +1,6 @@
 # Linux kernel: NoisyTCP - a TCP packet crashes the host
 
-**Last updated:** 2026-11-29 (America/New_York)
+**Last updated:** 2026-11-30 (America/New_York)
 
 [Main NoisyTCP summary](../black-october-2026.md#linux-kernel-noisytcp---a-tcp-packet-crashes-the-host) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -42,7 +42,8 @@ This is not the [IPv4 TCP options use-after-free](linux-tcp-options.md), the [TC
 | Rocky Linux 10 and RHEL 9 kernel-rt | 2026-11-23 and 2026-11-24 | Rocky 10 `kernel-6.12.0-264.20.1.el10_3` names the CVE. RHSA-2026:102167 ships RHEL 9 `kernel-rt`. |
 | **Oracle Linux RHCK** | **2026-11-23; time/TZ unknown** | ELSA-2026-102218 is `kernel-4.18.0-553.189.1.el8_10` on Oracle Linux 8. ELSA-2026-102167 is `kernel-5.14.0-741.26.1.el9_9` on Oracle Linux 9. ELSA-2026-102168 is `kernel-6.12.0-264.19.1.el10_3` on Oracle Linux 10. Each changelog names CVE-2026-99288. [Oracle][oracle] |
 | Rocky Linux 8 and 9 | Package directories dated 2026-11-20 | Rocky 9 is `kernel-5.14.0-741.27.1.el9_9`. Rocky 8 is `kernel-4.18.0-553.189.1.el8_10`. Both changelogs name the CVE. There is no RLSA. |
-| **Last updated** | **2026-11-29 (America/New_York)** | SUSE Linux Micro 6.0 and 6.1 now have a package. SLES still does not. |
+| RHEL 9.4 | 2026-11-30 | RHSA-2026:104677 is `kernel-5.14.0-427.166.1.el9_4`. The base RHEL 9 kernel was already fixed. |
+| **Last updated** | **2026-11-30 (America/New_York)** | RHEL 9.4 has an erratum. |
 
 ## Detection
 
@@ -53,7 +54,7 @@ The listener does not have to be anything special. Nginx, Apache, and SSH at the
 | Distribution | Release | Status, checked 2026-11-24 |
 |---|---|---|
 | Upstream stable | 5.10, 5.15, 6.1, 6.6, 6.12, 6.18, 7.3 | Fixed in 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.117, 6.18.63, and 7.3.4. The four long-term releases are dated 2026-11-23. [kernel.org][cve] |
-| Red Hat Enterprise Linux | 8, 9, 10 | `kernel` is fixed. RHEL 10 is `kernel-6.12.0-264.19.1.el10_3` ([RHSA-2026:102168](https://access.redhat.com/errata/RHSA-2026:102168), 2026-11-23). RHEL 9 is `kernel-5.14.0-741.26.1.el9_9` ([RHSA-2026:102167](https://access.redhat.com/errata/RHSA-2026:102167)). RHEL 8 is `kernel-4.18.0-553.189.1.el8_10` ([RHSA-2026:102218](https://access.redhat.com/errata/RHSA-2026:102218)) and `kernel-rt-4.18.0-553.189.1.rt7.530.el8_10` ([RHSA-2026:102219](https://access.redhat.com/errata/RHSA-2026:102219)). RHEL 9 `kernel-rt` is `kernel-rt-5.14.0-741.26.1.el9_9`, shipped in the same RHSA-2026:102167. Red Hat's CVE feed still says that line is Affected. RHEL 8.8 Telecommunications and SAP is `kernel-4.18.0-477.181.1.el8_8` ([RHSA-2026:102709](https://access.redhat.com/errata/RHSA-2026:102709), 2026-11-24). RHEL 6 and 7 are not affected. [Red Hat][rh] |
+| Red Hat Enterprise Linux | 8, 9, 10 | `kernel` is fixed. RHEL 10 is `kernel-6.12.0-264.19.1.el10_3` ([RHSA-2026:102168](https://access.redhat.com/errata/RHSA-2026:102168), 2026-11-23). RHEL 9 is `kernel-5.14.0-741.26.1.el9_9` ([RHSA-2026:102167](https://access.redhat.com/errata/RHSA-2026:102167)). RHEL 9.4 Update Services for SAP Solutions, AUS, and Extended Life Cycle are `kernel-5.14.0-427.166.1.el9_4` ([RHSA-2026:104677](https://access.redhat.com/errata/RHSA-2026:104677), 2026-11-30). RHEL 8 is `kernel-4.18.0-553.189.1.el8_10` ([RHSA-2026:102218](https://access.redhat.com/errata/RHSA-2026:102218)) and `kernel-rt-4.18.0-553.189.1.rt7.530.el8_10` ([RHSA-2026:102219](https://access.redhat.com/errata/RHSA-2026:102219)). RHEL 9 `kernel-rt` is `kernel-rt-5.14.0-741.26.1.el9_9`, shipped in the same RHSA-2026:102167. Red Hat's CVE feed still says that line is Affected. RHEL 8.8 Telecommunications and SAP is `kernel-4.18.0-477.181.1.el8_8` ([RHSA-2026:102709](https://access.redhat.com/errata/RHSA-2026:102709), 2026-11-24). RHEL 6 and 7 are not affected. [Red Hat][rh] |
 | Ubuntu | 20.04, 22.04, 24.04, 26.04, 26.10 | `linux` is Vulnerable, work in progress, on each, and on 18.04 and 16.04. 14.04 is Not affected. No fixed package. Priority High. The page was last updated 23 November 2026. Ubuntu scores it CVSS 4.0 8.2 and CVSS 3.1 5.9. [Ubuntu][ubuntu] |
 | Debian | bookworm, trixie, forky, sid | bookworm security is fixed at 6.1.192-2 ([DLA-4906-1][dla] names 6.1.192-1). trixie security is fixed at 6.12.117-1 ([DSA-6628-1][dsa]). forky is fixed at 7.3.4-1. sid is fixed at 7.3.6-1, read 2026-11-29. On November 16 forky 7.2.15-1 was still vulnerable. [Debian][debian] |
 | SUSE / SLES | 12 SP5, 15 SP4 through SP7, 16.0, 16.1 | SUSE Linux Micro 6.0 and 6.1 are Released at `kernel-default` 6.4.0-159998.56.1, in SUSE-IU-2026:9232-1, published November 26. SLES 15 SP7 `kernel-default` is still In progress. Overall state was still Pending when the page was read November 29. SLES 11 SP4 is not affected. [SUSE][suse] |

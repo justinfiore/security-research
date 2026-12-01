@@ -1,6 +1,6 @@
 # TYPO3: a marker file reopens the installer
 
-**Last updated:** 2026-11-18 (America/New_York)
+**Last updated:** 2026-11-30 (America/New_York)
 
 [Main TYPO3 summary](../black-october-2026.md#typo3-a-marker-file-reopens-the-installer) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -8,7 +8,7 @@
 
 The same November 17 release fixes nine more advisories. Two of them are the practical way the marker file gets created: a low-privileged backend user can write it through online media, and the Import/Export module can write a file from an import. Both are High. Five of the ten are below 7.0 and are named in Sources so a reader does not treat the release as one flaw.
 
-**CISA KEV:** Not listed (catalog 2026.11.17, checked 2026-11-18). TYPO3 does not report exploitation of CVE-2026-119623. [TYPO3-CORE-SA-2026-029](https://news.typo3.com/security/advisory/typo3-core-sa-2026-029), a Form Framework information disclosure rated below 7.0, says that issue is known to be exploited. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
+**CISA KEV:** [CVE-2026-119623](https://www.cve.org/CVERecord?id=CVE-2026-119623) is not listed (catalog 2026.11.30, checked 2026-11-30). TYPO3 does not report exploitation of it. [CVE-2026-125160](https://www.cve.org/CVERecord?id=CVE-2026-125160), the Form Framework information disclosure in [TYPO3-CORE-SA-2026-029](https://news.typo3.com/security/advisory/typo3-core-sa-2026-029), was added on 2026-11-30, federal due date 2026-12-14. TYPO3 rates that one CVSS 4.0 6.3, below the line for its own entry, and the same November 17 release fixes it. Ransomware use Unknown. Forensic triage is not required. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
 ## Table of contents
 
@@ -25,7 +25,8 @@ The same November 17 release fixes nine more advisories. Two of them are the pra
 |---|---|---|
 | **Public announcement** | **2026-11-17; time unknown** | TYPO3-CORE-SA-2026-027. Affected 10.0.0–10.4.62, 11.0.0–11.5.56, 12.0.0–12.4.51, 13.0.0–13.4.39, 14.0.0–14.3.11. [TYPO3][sa027] |
 | Fixed releases | 2026-11-17; time unknown | 14.3.12 LTS, 13.4.40 LTS, 12.4.52 ELTS, 11.5.57 ELTS, 10.4.63 ELTS. [TYPO3][sa027] |
-| **Last updated** | **2026-11-18 (America/New_York)** | New item. Update TYPO3. |
+| **CISA KEV, Form Framework** | **2026-11-30; catalog released 19:44:39 UTC** | CVE-2026-125160 added. Federal due date 2026-12-14. TYPO3 rates it 6.3. The November 17 release fixes it. [KEV][kev] |
+| **Last updated** | **2026-11-30 (America/New_York)** | CVE-2026-125160 is in KEV. |
 
 ## Detection
 
@@ -73,6 +74,8 @@ TYPO3 tells administrators to review administrator and system-maintainer account
 - [TYPO3-CORE-SA-2026-031](https://news.typo3.com/security/advisory/typo3-core-sa-2026-031) — CVE-2026-125162, High. Cache flooding.
 - [TYPO3-CORE-SA-2026-029](https://news.typo3.com/security/advisory/typo3-core-sa-2026-029) — CVE-2026-125160. TYPO3 says this Form Framework issue is known to be exploited. It is below 7.0.
 - [CVE-2026-119623](https://www.cve.org/CVERecord?id=CVE-2026-119623) — CNA TYPO3. Published 2026-11-17.
-- [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) — catalog 2026.11.17, read 2026-11-18. CVE-2026-119623 is not in it.
+- [CISA KEV JSON][kev] — catalog 2026.11.30, released 2026-11-30T19:44:39.2733Z, checked 2026-11-30. CVE-2026-119623 is not listed. CVE-2026-125160 was added 2026-11-30, due 2026-12-14. Ransomware use Unknown. Forensic triage is not required.
+
+[kev]: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
 
 [sa027]: https://news.typo3.com/security/advisory/typo3-core-sa-2026-027

@@ -21,7 +21,7 @@
 
 | Event | Date and time (timezone) | Notes and source |
 |---|---|---|
-| Fixing commit | date not established from the sources read | Commit `9cf2419f` drops the `vers` option. The tag page says the 4.0.7 tag was updated two months before it was read on 2026-11-29, and does not print a date. [Commit][commit] |
+| Fixing commit and tag | tag dated 2026-09-04; commit date not established | Commit `9cf2419f` drops the `vers` option. The tag list prints 4.0.7 as Sep 04, 2026. [Commit][commit] |
 | **Public announcement** | **2026-11-29; time/TZ unknown** | MITRE published [CVE-2026-138341][cve]. CVSS 3.1 7.0. Debian's tracker lists the same day. |
 | **Last updated** | **2026-11-29 (America/New_York)** | New item. Trixie is still vulnerable. |
 
@@ -56,7 +56,7 @@ A local user who could reach the helper before the update may already have mount
 
 - [CVE-2026-138341][cve] — MITRE, published 2026-11-29. CVSS 3.1 7.0 High (`CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H`). Before 4.0.7. Incomplete fix for CVE-2025-66003.
 - [Commit 9cf2419f][commit] — removes the `vers` mount option. The message says the protocol version of 2.1 or newer is negotiated during the connection.
-- [Smb4K 4.0.7 tag](https://invent.kde.org/network/smb4k/-/tags/4.0.7) — tag message "Smb4K 4.0.7". The page, read 2026-11-29, says the tag was updated two months earlier and does not print a calendar date.
+- [Smb4K tags](https://invent.kde.org/network/smb4k/-/tags) — read 2026-11-30. The list prints 4.0.7 as Sep 04, 2026. No tag is newer.
 - [Debian security tracker][deb] — read 2026-11-29. trixie 4.0.0-1+deb13u1 vulnerable. forky and sid 4.0.8-1 fixed. Unstable fixed at 4.0.7-1. Bookworm is not listed.
 - [CISA KEV JSON feed][kev] — not listed (catalog 2026.11.27, checked 2026-11-29).
 

@@ -12,6 +12,8 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## Table of contents
 
+- [Rejetto HFS: a login response reveals the session key](#rejetto-hfs-a-login-response-reveals-the-session-key)
+- [GIMP: a Photoshop file reads past a buffer](#gimp-a-photoshop-file-reads-past-a-buffer)
 - [The short version](#the-short-version)
   - [How to use the impact checks](#how-to-use-the-impact-checks)
   - [What CISA KEV means](#what-cisa-kev-means)
@@ -392,6 +394,8 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## The short version
 
+- **New this update:** There is no fixed release for [GIMP](#gimp-a-photoshop-file-reads-past-a-buffer). Red Hat rates [CVE-2026-138781](https://www.cve.org/CVERecord?id=CVE-2026-138781) CVSS 3.1 7.8 High: opening a Photoshop file reads past a buffer and can crash the plugin, and Red Hat says it may run code. The fix is commit `7a5814cf`, from November 28, and 3.2.8 does not contain it. The record is November 30. It is not in KEV. Do not open a PSD from a source you do not trust.
+- **New this update:** Upgrade [Rejetto HFS](#rejetto-hfs-a-login-response-reveals-the-session-key) to **3.2.1 or later** and restart. VulnCheck rates [CVE-2026-61500](https://www.cve.org/CVERecord?id=CVE-2026-61500) CVSS 4.0 9.3 Critical and CVSS 3.1 9.8 Critical: the login hands out values from the same generator that signs the session cookie, so a request with no login forges an administrator session and runs code. **3.0.0 through 3.2.0** are affected. The fix shipped July 13. CISA listed it on November 30, due December 3. The current release is 3.4.2.
 - **New this update:** Upgrade [Tinyauth](#tinyauth-a-forwarded-url-skips-the-login) to **5.2.0 or later** and restart. GitHub rates [CVE-2026-137182](https://www.cve.org/CVERecord?id=CVE-2026-137182) CVSS 3.1 9.1 Critical: the Nginx forward-auth check trusts a URL the client sends, so a request with no login reaches an application. **5.0.5 through 5.1.3** are affected. The fix shipped September 7. The record is November 30. It is not in KEV. Until then, clear `X-Original-URL` in Nginx.
 - **New this update:** Upgrade [RabbitMQ](#rabbitmq-the-management-login-mints-a-token-for-anyone-who-asks) to **4.4.1 or 4.3.8**, and restart. The project rates [GHSA-cfvg-5q96-8mhm](https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm) CVSS 4.0 9.1 Critical: the management login mints a token for a caller who never authenticated, when OAuth 2 is on and a client secret is set. The token is also accepted on AMQP. No CVE is assigned. 4.2 has no community fix. The builds shipped November 16. The advisory is November 27. It is not in KEV. Delete an administrator the old proxy already created.
 - **New this update:** On [RubyGems.org](#rubygemsorg-a-gem-push-compiles-a-pattern-the-publisher-chose), gem users have nothing to install. The maintainers rate [GHSA-7h7w-m82c-x2xg](https://github.com/rubygems/rubygems.org/security/advisories/GHSA-7h7w-m82c-x2xg) CVSS 4.0 9.0 Critical: a push-capable API key compiled a pattern of the publisher's choosing on the registry, and on Ruby 4.0.9 that reached code execution in local testing. No CVE is assigned. The hosted registry was fixed before the November 26 advisory. A self-hosted checkout needs commit `8b6fbba`. It is not in KEV.
@@ -413,7 +417,7 @@ This report covers the major disclosures most relevant to developers and operato
 - **New this update:** Upgrade [OpenScape 4000 and OpenScape 4000 Manager](#mitel-openscape-a-request-with-no-login-reaches-the-platform) to **V11 R2.14 or later**. Mitel rates [CVE-2026-137724](https://www.cve.org/CVERecord?id=CVE-2026-137724) and [CVE-2026-137721](https://www.cve.org/CVERecord?id=CVE-2026-137721) CVSS 3.1 10.0 Critical: a request with no login reaches the platform, and a second runs commands. [CVE-2026-137723](https://www.cve.org/CVERecord?id=CVE-2026-137723) is 9.6 and needs the adjacent network. The advisory is November 18 and still does not print the CVE IDs. MITRE published them November 27. V11 R1.26 takes PLT HF5. None is in KEV. This is not MiCollab.
 - **New this update:** Update the [Mendix OIDC Provider](#mendix-a-token-identifier-is-enough-for-the-introspection-endpoint) module and deploy the app again. Siemens rates [CVE-2026-124981](https://www.cve.org/CVERecord?id=CVE-2026-124981) CVSS 3.1 8.7 High and CVSS 4.0 9.4 Critical: the introspection endpoint matches a token from its identifier alone. Mendix 10 and 11 go to **V6.0.0**. Mendix 9 goes to **V4.3.0**. The advisory is November 27. It is not in KEV.
 - **New this update:** Update two [WordPress](#wordpress-two-plugins-run-code-or-raise-a-role) plugins. Patchstack rates [CVE-2026-134963](https://www.cve.org/CVERecord?id=CVE-2026-134963) CVSS 3.1 9.9: WPMasterToolKit through 2.26.1 runs code, and **2.26.2** fixes it. A Contributor can reach it. [CVE-2026-136115](https://www.cve.org/CVERecord?id=CVE-2026-136115) is 9.8: MemberPress Discord Addon through 1.1.5 raises a role with no login, and there is no patch. The records are November 27. Neither is in KEV.
-- **New this update:** Reboot a Linux NFS server into a kernel that fixes [NFS2ROOT](#linux-kernel-nfs2root---an-nfs-client-writes-past-a-kernel-buffer). kernel.org rates [CVE-2026-99362](https://www.cve.org/CVERecord?id=CVE-2026-99362) CVSS 3.1 9.8 Critical: a client that never logs in writes past a kernel buffer. Red Hat scores it 9.4. A host that does not serve NFSv4.1 or NFSv4.2 is outside it. On RHEL 8 the kernel is `4.18.0-553.190.1.el8_10`. RHEL 9 has none yet. Debian bookworm security is `6.1.192-3`. Ubuntu has no package. It is not in KEV.
+- **New this update:** Reboot a Linux NFS server into a kernel that fixes [NFS2ROOT](#linux-kernel-nfs2root---an-nfs-client-writes-past-a-kernel-buffer). kernel.org rates [CVE-2026-99362](https://www.cve.org/CVERecord?id=CVE-2026-99362) CVSS 3.1 9.8 Critical: a client that never logs in writes past a kernel buffer. Red Hat scores it 9.4. A host that does not serve NFSv4.1 or NFSv4.2 is outside it. On RHEL 8 the kernel is `4.18.0-553.190.1.el8_10`. RHEL 9.4 is `5.14.0-427.166.1.el9_4`. The base RHEL 9 line has none. Debian bookworm security is `6.1.192-3`. Ubuntu has no package. It is not in KEV.
 - **New this update:** Update [Hitachi RV3000 Log Monitor for VMware](#hitachi-rv3000-the-log-monitor-leaks-an-esxi-account) to **98-09 or 97-05**. Hitachi rates [CVE-2026-105917](https://www.cve.org/CVERecord?id=CVE-2026-105917) CVSS 3.1 8.8 High: the monitor can leak an ESXi host account. 98-08 and earlier, and 97-04 and earlier, are affected. The advisory is November 27. It is not in KEV.
 - **New this update:** There is no firmware for [Hitachi Virtage](#hitachi-virtage-the-management-command-has-no-login). Hitachi rates [CVE-2026-115283](https://www.cve.org/CVERecord?id=CVE-2026-115283) CVSS 3.1 8.8 High: the management command on a BladeSymphony BS2500 or BS500 has no login. Four more are 7.3 to 7.6, and a sixth, in the virtual COM console, is 8.4. Every Virtage version is affected, and the advisories, dated November 27, say no update exists. Turn on authentication for the HVM management command, set the management security level to High, and set the virtual COM console to SSH. None is in KEV.
 - **New this update:** Nothing to install for [Chroma](#chroma-billing-metadata-was-read). Chroma says that on November 26 someone read billing metadata: team names and identifiers, billing state, and database size and usage figures. It says it does not believe payment data or customer data was accessed, and that customers have nothing to do. No CVE is assigned. Do not paste an API key because a message cites the notice.
@@ -726,6 +730,53 @@ The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited V
 
 ---
 
+## GIMP: a Photoshop file reads past a buffer
+
+<a id="gimp-a-photoshop-file-reads-past-a-buffer"></a>
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/gimp.md):** [Detection](details/gimp.md#detection) · [Remediation](details/gimp.md#remediation) · [Verification](details/gimp.md#verification) · [Timeline](details/gimp.md#timeline)
+
+**CVEs:** [CVE-2026-138781](https://www.cve.org/CVERecord?id=CVE-2026-138781)
+
+**Red Hat rates [CVE-2026-138781](https://www.cve.org/CVERecord?id=CVE-2026-138781) CVSS 3.1 7.8 High.** Red Hat is the CNA and calls the score preliminary. The vector is `CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H`. NVD has not scored it. The file-psd plugin reads past the end of an array while loading a Photoshop file's alpha-channel metadata. Opening the file can crash the plugin, and Red Hat says it may run code. The file has to be opened in GIMP. The fix is commit `7a5814cf`, committed 2026-11-28, and no release contains it. Debian lists bookworm, trixie, forky, and sid as still vulnerable, through GIMP 3.2.8.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-11-30). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Reported and made public | 2026-11-28; time unknown | Red Hat's timeline. |
+| Fix committed | 2026-11-28 03:09:09 UTC | Commit `7a5814cf`. No release contains it. |
+| **Public announcement** | **2026-11-30 14:03:20 UTC** | Red Hat published the record. CVSS 3.1 7.8. |
+| **Last updated** | **2026-11-30 19:05 EST (UTC−05:00)** | New item. No fixed release. |
+
+**Patch:** No fixed release. Do not open a PSD file from a source you do not trust. A build from commit `7a5814cf` or later includes the change. GIMP 3.2.8 does not.
+
+Sources: [CVE-2026-138781](https://www.cve.org/CVERecord?id=CVE-2026-138781), [commit `7a5814cf`](https://gitlab.gnome.org/GNOME/gimp/-/commit/7a5814cf73a6cde176d1ed9c104504fa18b9c5a3), [detailed guide](details/gimp.md).
+
+## Rejetto HFS: a login response reveals the session key
+
+<a id="rejetto-hfs-a-login-response-reveals-the-session-key"></a>
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/rejetto-hfs.md):** [Detection](details/rejetto-hfs.md#detection) · [Remediation](details/rejetto-hfs.md#remediation) · [Verification](details/rejetto-hfs.md#verification) · [Timeline](details/rejetto-hfs.md#timeline)
+
+**CVEs:** [CVE-2026-61500](https://www.cve.org/CVERecord?id=CVE-2026-61500). The same 3.2.1 release also fixes [CVE-2026-61501](https://www.cve.org/CVERecord?id=CVE-2026-61501) through [CVE-2026-61505](https://www.cve.org/CVERecord?id=CVE-2026-61505), all Medium.
+
+**VulnCheck rates [CVE-2026-61500](https://www.cve.org/CVERecord?id=CVE-2026-61500) Critical.** VulnCheck is the CNA. The CVSS 4.0 vector is `CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N`, which scores **9.3**. The same record gives CVSS 3.1 **9.8**, vector `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`. NVD has not scored it. HFS 3.x signs its session cookie with a key built from `Math.random()`, and the login handshake returns outputs of that same generator to a client that has not logged in. Collecting a small number of responses recovers the key. A forged administrator cookie then reaches the `server_code` feature, which runs JavaScript on the server. The record says **3.0.0 through 3.2.0**, fixed in **3.2.1**. HFS 2.x is not this flaw. The 3.2.1 notes say the vulnerabilities were in all previous versions; the record is the source for the range.
+
+**CISA KEV:** Listed — added 2026-11-30, federal due date 2026-12-03. Ransomware use Unknown. Forensic triage is required. CVE-2026-61501 through CVE-2026-61505 are not listed. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Fix released and record published** | **2026-07-13 15:31:17 UTC** (tag); record **17:21:55 UTC** | HFS 3.2.1. The notes name no CVE. |
+| Horizon3 write-up | 2026-09-30; time/TZ unknown | Zach Hanley describes the chain. |
+| Exploitation attempts reported | 2026-10-01; time unknown | VulnCheck Canary Intelligence. |
+| **CISA KEV** | **2026-11-30; catalog released 19:44:39 UTC** | Federal due date 2026-12-03. Forensic triage required. |
+| **Last updated** | **2026-11-30 19:05 EST (UTC−05:00)** | New item. Upgrade to 3.2.1 or later. |
+
+**Patch:** Upgrade to **HFS 3.2.1 or later** and restart. The current stable release is **3.4.2**, tagged 2026-11-24. The restart mints a new signing key, so a cookie forged against the old one stops working, and it does not show whether one was used. Review the administration log for configuration and accounts you did not create. Keeping the admin interface off an untrusted network is not a fix for 3.2.0 or earlier.
+
+Sources: [CVE-2026-61500](https://www.cve.org/CVERecord?id=CVE-2026-61500), [HFS 3.2.1](https://github.com/rejetto/hfs/releases/tag/v3.2.1), [VulnCheck](https://www.vulncheck.com/advisories/rejetto-hfs-session-forgery-via-predictable-signing-key), [detailed guide](details/rejetto-hfs.md).
+
 ## Tinyauth: a forwarded URL skips the login
 
 <a id="tinyauth-a-forwarded-url-skips-the-login"></a>
@@ -1036,9 +1087,10 @@ Sources: [GHSA-632c-gw75-99r3](https://github.com/hyperspy/hyperspy/security/adv
 | Debian 12 | 2026-11-26; time unknown | DLA-4940-1. Also fixes five older CVEs. |
 | CVE record | 2026-11-27 01:32:54 UTC | MITRE. CVSS 3.1 8.1. |
 | cPanel | 2026-11-27 19:22 UTC | The patched builds ship Exim 4.100.2. |
-| **Last updated** | **2026-11-29 19:40 EST (UTC−05:00)** | SUSE says it is not affected. Ubuntu still has no package. |
+| Ubuntu | 2026-11-30; page last updated that day | `exim4` is Not affected on every release Ubuntu lists. |
+| **Last updated** | **2026-11-30 19:05 EST (UTC−05:00)** | Ubuntu says it is not affected. |
 
-**Patch:** Install **Exim 4.100.2** or later and restart the daemon. On Debian 13, install `exim4` **4.98.2-1+deb13u6**. On Debian 12, install **4.96-15+deb12u11**. On cPanel, run `/scripts/upcp --security` and confirm `cpanel-exim` is **4.100.2-2** or later. The patched builds are 11.138.0.29, 11.136.0.55, 11.134.0.78, and 11.110.0.165. There is no workaround. Ubuntu's page still returns 404. SUSE's page now says the issue does not affect SUSE products.
+**Patch:** Install **Exim 4.100.2** or later and restart the daemon. On Debian 13, install `exim4` **4.98.2-1+deb13u6**. On Debian 12, install **4.96-15+deb12u11**. On cPanel, run `/scripts/upcp --security` and confirm `cpanel-exim` is **4.100.2-2** or later. The patched builds are 11.138.0.29, 11.136.0.55, 11.134.0.78, and 11.110.0.165. There is no workaround. Ubuntu marks every release it lists as not affected. SUSE says the issue does not affect SUSE products.
 
 Sources: [Exim advisory](https://www.exim.org/static/doc/security/EXIM-Security-2026-11-19.1/EXIM-Security-2026-11-19.1.txt), [CVE-2026-137702](https://www.cve.org/CVERecord?id=CVE-2026-137702), [detailed guide](details/exim.md).
 
@@ -1301,9 +1353,10 @@ Sources: [hitachi-sec-2026-216](https://www.hitachi.co.jp/products/it/server/sec
 | Record updated | 2026-11-27 11:04:21 UTC | Same 9.8 score. |
 | RHEL 8 fix | 2026-11-26; time unknown | RHSA-2026:103817. `kernel-4.18.0-553.190.1.el8_10`. |
 | Debian bookworm fix | 2026-11-26; time unknown | `linux` 6.1.192-3, DLA-4942-1. |
-| **Last updated** | **2026-11-28 19:30 EST (UTC−05:00)** | Rocky 8 realtime has an erratum. The floors are unchanged. |
+| RHEL 9.4 | 2026-11-30 | RHSA-2026:104677 is `kernel-5.14.0-427.166.1.el9_4`. The base RHEL 9 line still has none. |
+| **Last updated** | **2026-11-30 19:05 EST (UTC−05:00)** | RHEL 9.4 has an erratum. |
 
-**Patch:** Reboot into a kernel whose changelog names CVE-2026-99362. Upstream the fixed releases are **5.10.275**, **5.15.226**, **6.1.193**, **6.6.163**, **6.12.117**, **6.18.61**, and **7.3.2**. On RHEL 8, install `kernel-4.18.0-553.190.1.el8_10` (RHSA-2026:103817) or the matching `kernel-rt` (RHSA-2026:103838). RHEL 10.0 EUS is `kernel-6.12.0-55.121.1.el10_0` and RHEL 10.2 EUS is `kernel-6.12.0-211.78.1.el10_2`. RHEL 9 has no erratum. Debian bookworm security is `linux` 6.1.192-3, trixie is 6.12.117-1, and sid is 7.3.6-1. Amazon Linux 2023 is `kernel-6.1.190-237.446.amzn2023`. Ubuntu has no released package. AlmaLinux 8 and Rocky Linux 8 republish the RHEL 8 kernel. Installing the package does not fix a running host. Until the reboot, stop `nfs-server` on a host that does not need to share files, or allow TCP port 2049 only from clients you mean to serve. The reboot does not show whether a client already wrote past the buffer.
+**Patch:** Reboot into a kernel whose changelog names CVE-2026-99362. Upstream the fixed releases are **5.10.275**, **5.15.226**, **6.1.193**, **6.6.163**, **6.12.117**, **6.18.61**, and **7.3.2**. On RHEL 8, install `kernel-4.18.0-553.190.1.el8_10` (RHSA-2026:103817) or the matching `kernel-rt` (RHSA-2026:103838). RHEL 10.0 EUS is `kernel-6.12.0-55.121.1.el10_0` and RHEL 10.2 EUS is `kernel-6.12.0-211.78.1.el10_2`. RHEL 9.4 is `kernel-5.14.0-427.166.1.el9_4` (RHSA-2026:104677). The base RHEL 9 line has no erratum. Debian bookworm security is `linux` 6.1.192-3, trixie is 6.12.117-1, and sid is 7.3.6-1. Amazon Linux 2023 is `kernel-6.1.190-237.446.amzn2023`. Ubuntu has no released package. AlmaLinux 8 and Rocky Linux 8 republish the RHEL 8 kernel. Installing the package does not fix a running host. Until the reboot, stop `nfs-server` on a host that does not need to share files, or allow TCP port 2049 only from clients you mean to serve. The reboot does not show whether a client already wrote past the buffer.
 
 Sources: [CVE-2026-99362](https://www.cve.org/CVERecord?id=CVE-2026-99362), [Red Hat](https://access.redhat.com/security/cve/cve-2026-99362), [detailed guide](details/linux-nfs2root.md).
 
@@ -3484,12 +3537,13 @@ Sources: [GHSA-wxxx-gvqv-xp7p](https://github.com/BerriAI/litellm/security/advis
 
 **TYPO3 rates [CVE-2026-119623](https://www.cve.org/CVERecord?id=CVE-2026-119623) Critical.** The suggested vector is `CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H`, which scores **9.4**. TYPO3 is the CNA. A file whose name starts with `FIRST_INSTALL`, in the public web root or the project root, reopens the first-install wizard on a site that is already configured. The wizard then has no login and can change the database connection and create an administrator, which TYPO3 says leads to code execution. [TYPO3-CORE-SA-2026-026](https://news.typo3.com/security/advisory/typo3-core-sa-2026-026) says a low-privileged backend user can create that file. Affected ranges are **10.0.0–10.4.62, 11.0.0–11.5.56, 12.0.0–12.4.51, 13.0.0–13.4.39, and 14.0.0–14.3.11**. The fixes are **10.4.63 ELTS, 11.5.57 ELTS, 12.4.52 ELTS, 13.4.40 LTS, and 14.3.12 LTS**. 12.4, 11.5, and 10.4 are extended long-term support. NVD has not scored it.
 
-**CISA KEV:** Not listed (catalog 2026.11.17, checked 2026-11-18). TYPO3 does not report exploitation of this flaw. The same day's Form Framework advisory, which is below the admission line, says that one is known to be exploited. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+**CISA KEV:** [CVE-2026-119623](https://www.cve.org/CVERecord?id=CVE-2026-119623) is not listed (catalog 2026.11.30, checked 2026-11-30). TYPO3 does not report exploitation of it. [CVE-2026-125160](https://www.cve.org/CVERecord?id=CVE-2026-125160), the Form Framework disclosure TYPO3 rates CVSS 4.0 6.3, was added on 2026-11-30, federal due date 2026-12-14. The same November 17 release fixes it. Ransomware use Unknown. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | **Public announcement** | **2026-11-17; time unknown** | TYPO3-CORE-SA-2026-027. The page date is November 17. |
-| **Last updated** | **2026-11-18 12:30 EST (UTC−05:00)** | New item. Update TYPO3 and delete marker files. |
+| **CISA KEV, Form Framework** | **2026-11-30; catalog released 19:44:39 UTC** | CVE-2026-125160 added. Federal due date 2026-12-14. TYPO3 rates it 6.3. |
+| **Last updated** | **2026-11-30 19:05 EST (UTC−05:00)** | CVE-2026-125160 is in KEV. The installer flaw is not. |
 
 **Patch:** Update to **14.3.12, 13.4.40, 12.4.52, 11.5.57, or 10.4.63** on the line you run, and flush caches. Delete every file whose name starts with `FIRST_INSTALL` from the web root and the project root. Review administrator and system-maintainer accounts. Blocking `/typo3/install.php` does not fix the file-write flaws in the same release.
 
@@ -4076,7 +4130,8 @@ Sources: [CVE-2026-99270](https://www.cve.org/CVERecord?id=CVE-2026-99270), [Deb
 | Red Hat and AlmaLinux | 2026-11-23; time/TZ unknown | RHSA-2026:102168, 102167, 102218, and 102219. AlmaLinux published the same four. |
 | Rocky 10 and RHEL 9 kernel-rt | 2026-11-23 and 2026-11-24 | Rocky 10 `kernel-6.12.0-264.20.1.el10_3`. RHSA-2026:102167 ships the realtime kernel. |
 | Rocky 8 and 9 | Package directories dated 2026-11-20, read 2026-11-26 | Rocky 9 is `kernel-5.14.0-741.27.1.el9_9`. Rocky 8 is `kernel-4.18.0-553.189.1.el8_10`. Both changelogs name the CVE. |
-| **Last updated** | **2026-11-28 19:30 EST (UTC−05:00)** | Oracle Linux 9 and 10 now have a Red Hat-compatible kernel. |
+| RHEL 9.4 | 2026-11-30 | RHSA-2026:104677 is `kernel-5.14.0-427.166.1.el9_4`. The base RHEL 9 kernel was already fixed. |
+| **Last updated** | **2026-11-30 19:05 EST (UTC−05:00)** | RHEL 9.4 has an erratum. |
 
 **Patch:** Install the distribution kernel that names CVE-2026-99288 and reboot into it. Red Hat Enterprise Linux 10 is `kernel-6.12.0-264.19.1.el10_3` (RHSA-2026:102168, November 23), RHEL 9 is `kernel-5.14.0-741.26.1.el9_9` and `kernel-rt-5.14.0-741.26.1.el9_9` (RHSA-2026:102167), and RHEL 8 is `kernel-4.18.0-553.189.1.el8_10` (RHSA-2026:102218). AlmaLinux shipped the same advisories. Rocky Linux 10 is `kernel-6.12.0-264.20.1.el10_3`, and there is no RLSA. Debian bookworm is fixed at 6.1.192-1 (DLA-4906-1), trixie at 6.12.117-1 (DSA-6628-1), forky at 7.3.4-1, and sid at 7.3.5-1. Amazon Linux 2 is fixed at 4.14.355-287.769, and the 5.10 extra at `kernel-5.10.273-275.1133`. Amazon Linux 2023's `kernel6.18` is 6.18.62-127.179. Oracle Linux UEK is fixed on 7, 8, 9, and 10, and Oracle Linux 8's Red Hat-compatible kernel is `kernel-4.18.0-553.189.1.el8_10` (ELSA-2026-102218, November 23). Oracle Linux 9's Red Hat-compatible kernel is `kernel-5.14.0-741.26.1.el9_9` (ELSA-2026-102167) and Oracle Linux 10's is `kernel-6.12.0-264.19.1.el10_3` (ELSA-2026-102168), both November 23. Ubuntu 16.04 through 26.10 is still Vulnerable, with no package. SUSE lists SLES 15 SP7, 16.0, and 16.1 as affected, with no announcement. Rocky Linux 9 is `kernel-5.14.0-741.27.1.el9_9` and Rocky Linux 8 is `kernel-4.18.0-553.189.1.el8_10`. Both changelogs name the CVE, and there is no RLSA. See the [distribution table](details/linux-noisytcp.md#detection).
 
@@ -8781,7 +8836,8 @@ Sources: [GHSA-673q-mjm6-r5xr](https://github.com/vercel/next.js/security/adviso
 | **CISA KEV** | **2026-11-24; catalog released 17:47:46 UTC** | CVE-2026-132165. Federal due date 2026-11-27. Forensic triage required. The October CVEs are not listed. |
 | **Installer follow-up** | **2026-11-25; time/TZ unknown** | SA-CORE-2026-019. Drupal rates it Highly critical, 21/25, and says it is exploited. Fixed in 11.4.14, 11.3.23, and 10.6.23. |
 | **CISA KEV, installer follow-up** | **2026-11-27; catalog released 18:03:12 UTC** | CVE-2026-136716 added. Federal due date 2026-11-30. Forensic triage required. CISA-ADP scored it CVSS 3.1 9.8 the same day. |
-| **Last updated** | **2026-11-27 15:07 EST (UTC−05:00)** | CVE-2026-136716 is in KEV. CISA-ADP scored it 9.8. |
+| Drupal 12.0.0-rc1 | 2026-11-27 18:14 UTC | Fixes the flaws left in 12.0.0-beta2, including both installer advisories. Pre-release. |
+| **Last updated** | **2026-11-30 19:05 EST (UTC−05:00)** | The 12.x floor is now 12.0.0-rc1. |
 
 The flaw is in core's Field UI module. Drupal says core alone cannot be exploited, but "multiple serious exploit paths exist with contributed modules", and at least one of them needs no login. Custom code may also expose it. The contributed modules are not named. Entity List has its own separate RCE with the same pattern.
 
@@ -10378,6 +10434,8 @@ flowchart TD
 
 | Your stack | Minimum action |
 |---|---|
+| **GIMP through 3.2.8** | No fixed release. Do not open a PSD file from a source you do not trust. Red Hat rates CVE-2026-138781 7.8: the Photoshop importer reads past a buffer. The fix is commit `7a5814cf`, and 3.2.8 does not contain it. [Guide](details/gimp.md#remediation). |
+| **Rejetto HFS 3.0.0 through 3.2.0** | Upgrade to 3.2.1 or later and restart. VulnCheck rates CVE-2026-61500 9.3 on CVSS 4.0 and 9.8 on CVSS 3.1: the login reveals the session signing key, and a forged administrator cookie runs code. CISA listed it on November 30, due December 3. The current release is 3.4.2. HFS 2.x is not this flaw. [Guide](details/rejetto-hfs.md#remediation). |
 | **Tinyauth 5.0.5 through 5.1.3 in front of Nginx** | Upgrade to 5.2.0 or later and restart. GitHub rates CVE-2026-137182 9.1: `/api/auth/nginx` trusts a URL the client sends, and a request with no login reaches an application. Until then, clear `X-Original-URL` in the Nginx location that asks Tinyauth. A configuration that never sends that header is outside it. [Guide](details/tinyauth.md#remediation). |
 | **Apache Unomi before 3.1.0, or a 4.0 release candidate** | Upgrade to 3.1.0 or 4.0.0 and restart. Apache rates CVE-2026-126628 9.3: a GraphQL subscription opens with no login, and only when GraphQL is enabled. CVE-2026-126634 is 8.8 and applies either way. [Guide](details/apache-unomi.md#remediation). |
 | **Exim 4.100 or 4.100.1, or a Debian package below the security build** | Install Exim **4.100.2** or later and restart. MITRE rates CVE-2026-137702 8.1: a header write runs as root during SMTP reception. Debian 13 is `exim4` 4.98.2-1+deb13u6 and Debian 12 is 4.96-15+deb12u11. On cPanel, `cpanel-exim` 4.100.2-2 or later. There is no workaround. [Guide](details/exim.md#remediation). |
@@ -10385,7 +10443,7 @@ flowchart TD
 | **Mitel OpenScape 4000 or OpenScape 4000 Manager below V11 R2.14** | Upgrade to V11 R2.14 or later. Mitel rates CVE-2026-137724 and CVE-2026-137721 10.0: a request with no login reaches the platform, and a second runs commands. CVE-2026-137723 is 9.6 and needs the adjacent network. V11 R1.26 takes PLT HF5. The notes are in KB000129263, which needs a Mitel login. This is not MiCollab. [Guide](details/mitel-openscape.md#remediation). |
 | **Mendix app with the OIDC Provider module before V6.0.0, or before V4.3.0 on Mendix 9** | Update the module and deploy the app again. Siemens rates CVE-2026-124981 8.7 and, on CVSS 4.0, 9.4: the introspection endpoint matches a token from its identifier alone. Mendix 10 and 11 go to V6.0.0. Mendix 9 goes to V4.3.0. Until then, a resource server should check the JWT signature itself. [Guide](details/mendix-oidc.md#remediation). |
 | **WordPress with WPMasterToolKit through 2.26.1, or MemberPress Discord Addon through 1.1.5** | Update WPMasterToolKit to 2.26.2 or later. Remove MemberPress Discord Addon: Patchstack names no patch. Patchstack rates CVE-2026-134963 9.9 and CVE-2026-136115 9.8. The second needs no login. The update does not remove a role already created. [Guide](details/wordpress-nov27.md#remediation). |
-| **Linux NFS server, NFSv4.1 or NFSv4.2** | Reboot into a kernel that names CVE-2026-99362. kernel.org rates it 9.8: a client that never logs in writes past a kernel buffer. RHEL 8 is `kernel-4.18.0-553.190.1.el8_10`. RHEL 9 has no erratum. Debian bookworm security is `linux` 6.1.192-3. Ubuntu has no package. A host that does not run `nfsd` is outside it. [Guide](details/linux-nfs2root.md#remediation). |
+| **Linux NFS server, NFSv4.1 or NFSv4.2** | Reboot into a kernel that names CVE-2026-99362. kernel.org rates it 9.8: a client that never logs in writes past a kernel buffer. RHEL 8 is `kernel-4.18.0-553.190.1.el8_10`. RHEL 9.4 is `kernel-5.14.0-427.166.1.el9_4`. The base RHEL 9 line has no erratum. Debian bookworm security is `linux` 6.1.192-3. Ubuntu has no package. A host that does not run `nfsd` is outside it. [Guide](details/linux-nfs2root.md#remediation). |
 | **Iceburg CRM through 5.0.0** | No fixed release. Do not give an account to anyone who should not control the administrator. VulnCheck rates CVE-2026-137577 8.1: a signed-in user rewrites any account's email or password. 5.0.0 is the newest release, and the report is November 26. [Guide](details/iceburg-crm.md#remediation). |
 | **Twenty through 2.63.0 with multi-workspace mode on** | No fixed release. Revoke pending invitations, and send a new one only when the recipient can accept it the same day. GitHub rates GHSA-m4vm-35cw-44rq 7.4: a signup returns someone else's invitation token. VulnCheck scores CVE-2026-137584 9.1 on CVSS 4.0. A single-workspace install is outside it. [Guide](details/twenty.md#remediation). |
 | **Bazarr on Windows before v1.6.2** | Update to v1.6.2 or later and rotate the credentials in `config.yaml`. GitHub rates GHSA-v569-4w84-grxq 7.5: a request with no login reads that file. A beta install needs v1.6.1-beta.29 or later. An install that is not Windows is outside the advisory's claim. [Guide](details/bazarr.md#remediation). |

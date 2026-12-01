@@ -1,6 +1,6 @@
 # Exim: a header write runs as root
 
-**Last updated:** 2026-11-29 (America/New_York)
+**Last updated:** 2026-11-30 (America/New_York)
 
 [Main guide](../black-october-2026.md#exim-a-header-write-runs-as-root)
 
@@ -27,7 +27,8 @@
 | Debian 12 | 2026-11-26; time unknown | DLA-4940-1. `exim4` 4.96-15+deb12u11. It also fixes five older CVEs, and names this flaw as GCVE-25-2026-11-82-1. [DLA][dla] |
 | CVE record | 2026-11-27 01:32:54 UTC | MITRE. CVSS 3.1 8.1. The record says before 4.100.2. [CVE][cve] |
 | cPanel | 2026-11-27 19:22 UTC | Builds 11.138.0.29, 11.136.0.55, 11.134.0.78, 11.110.0.165, and WP Squared 11.138.1.23 ship Exim 4.100.2. [cPanel][cpanel] |
-| **Last updated** | **2026-11-29 (America/New_York)** | SUSE says it is not affected. Ubuntu still has no package. |
+| Ubuntu | 2026-11-30; page last updated that day | `exim4` is Not affected on every release Ubuntu lists. [Ubuntu](https://ubuntu.com/security/CVE-2026-137702) |
+| **Last updated** | **2026-11-30 (America/New_York)** | Ubuntu says it is not affected. |
 
 ## Detection
 
@@ -57,7 +58,7 @@ Exim's advisory names 4.100 and 4.100.1. The CVE record says anything before 4.1
 1. Install **Exim 4.100.2** or later and restart the daemon. There is no mitigation in the advisory.
 2. On Debian 13, install `exim4` **4.98.2-1+deb13u6** or later from trixie-security. On Debian 12, install **4.96-15+deb12u11** or later. On Debian testing and unstable, **4.100.1-5** is the version the tracker lists as fixed.
 3. On cPanel, run `/scripts/upcp --security` and confirm `cpanel-exim` is **4.100.2-2** or later. The patched builds are 11.138.0.29, 11.136.0.55, 11.134.0.78, and 11.110.0.165. WP Squared is 11.138.1.23. cPanel 132 had no such build as of November 28; move that host to a supported branch.
-4. Ubuntu's CVE page returned 404 on November 29, so there is still no Ubuntu package. SUSE's page, last modified November 27, now says this issue does not affect SUSE products and lists no advisory.
+4. Ubuntu's page, published November 27 and last updated November 30, marks `exim4` Not affected on every release it lists, from 14.04 through 26.10. SUSE's page, last modified November 27, says this issue does not affect SUSE products and lists no advisory.
 
 ## Verification
 

@@ -2,6 +2,15 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-11-30 19:05 EST (UTC−05:00) — Rejetto HFS; GIMP; TYPO3
+
+- **GIMP:** There is no fixed release for [CVE-2026-138781](black-october/details/gimp.md#remediation). Red Hat rates it CVSS 3.1 7.8: opening a Photoshop file reads past a buffer. The fix is commit `7a5814cf`, from November 28, and 3.2.8 does not contain it. Do not open a PSD from a source you do not trust. It is not in KEV.
+- **Rejetto HFS:** Upgrade to [3.2.1 or later](black-october/details/rejetto-hfs.md#remediation) and restart. VulnCheck rates CVE-2026-61500 CVSS 4.0 9.3 and CVSS 3.1 9.8: the login reveals the key that signs the session cookie, so a request with no login forges an administrator session and runs code. 3.0.0 through 3.2.0 are affected. The fix shipped July 13. CISA listed it on November 30, due December 3. The current release is 3.4.2. The restart does not show whether a forged cookie was already used.
+- **TYPO3:** [CVE-2026-125160](black-october/details/typo3.md#timeline) is now in CISA's catalog, added November 30, due December 14. TYPO3 rates it CVSS 4.0 6.3: a failed form upload shows the storage path. The November 17 release already fixes it, so the floor is unchanged. The installer flaw, CVE-2026-119623, is not listed.
+- **Linux kernel:** On RHEL 9.4, reboot into [kernel-5.14.0-427.166.1.el9_4](black-october/details/linux-nfs2root.md#remediation). RHSA-2026:104677, issued November 30, names both CVE-2026-99362 and CVE-2026-99288. The base RHEL 9 line still has no package for the NFS flaw. It is not in KEV.
+- **Drupal:** On the 12.x pre-release line, [12.0.0-rc1](black-october/details/drupal.md#remediation) is the floor. Its notes say it fixes the flaws left in 12.0.0-beta2, including both installer advisories. The supported floors stay 10.6.23, 11.3.23, and 11.4.14. Run `update.php`.
+- **Exim:** [Ubuntu](black-october/details/exim.md#remediation) now marks every release it lists as not affected by CVE-2026-137702. The floor stays 4.100.2. It is not in KEV.
+
 ## 2026-11-30 15:40 EST (UTC−05:00) — Tinyauth
 
 - **Tinyauth:** Upgrade to [5.2.0 or later](black-october/details/tinyauth.md#remediation) and restart. GitHub rates CVE-2026-137182 CVSS 3.1 9.1: the Nginx forward-auth check trusts a URL the client sends, so a request with no login reaches an application. 5.0.5 through 5.1.3 are affected. The fix shipped September 7. The record is November 30. It is not in KEV. Until then, clear `X-Original-URL` in Nginx.
