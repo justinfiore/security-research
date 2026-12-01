@@ -12,6 +12,11 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## Table of contents
 
+- [Movable Type: the installer runs a command](#movable-type-the-installer-runs-a-command)
+- [FreeIPA: four flaws in the directory and in Samba](#freeipa-four-flaws-in-the-directory-and-in-samba)
+- [Node.js: cross-spawn runs a command from a batch argument](#nodejs-cross-spawn-runs-a-command-from-a-batch-argument)
+- [WordPress: WP Remote Users Sync overwrites a password](#wordpress-wp-remote-users-sync-overwrites-a-password)
+- [Government of Canada: unauthorized activity, and the export-permit system](#government-of-canada-unauthorized-activity-and-the-export-permit-system)
 - [Linux kernel: USB2Shell - a USB device runs a command as root](#linux-kernel-usb2shell---a-usb-device-runs-a-command-as-root)
 - [D-Link and Tenda: a request runs a command before login](#d-link-and-tenda-a-request-runs-a-command-before-login)
 - [Umami: a report filter runs SQL](#umami-a-report-filter-runs-sql)
@@ -399,6 +404,11 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## The short version
 
+- **New this update:** Upgrade [Movable Type](#movable-type-the-installer-runs-a-command) to **9.3.2, 9.0.12, or 8.8.8**, or delete `mt-wizard.cgi`. JPCERT/CC rates [CVE-2026-125615](https://www.cve.org/CVERecord?id=CVE-2026-125615) CVSS 3.0 9.8 Critical: a request with no login to the installer runs a command. Six Apart says attacks have been observed. 3.3 and later are affected, including end-of-life releases. Cloud Edition was fixed on December 1. It is not in KEV.
+- **New this update:** There is no [FreeIPA](#freeipa-four-flaws-in-the-directory-and-in-samba) package. Red Hat rates [CVE-2026-115422](https://www.cve.org/CVERecord?id=CVE-2026-115422) CVSS 3.1 9.8 Critical on Identity Management: an anonymous client uses a Virtual List View count to recover the realm administrator's keys. [CVE-2026-108122](https://www.cve.org/CVERecord?id=CVE-2026-108122) is 9.8 and needs NT hashes turned off. [CVE-2026-90958](https://www.cve.org/CVERecord?id=CVE-2026-90958) and [CVE-2026-107934](https://www.cve.org/CVERecord?id=CVE-2026-107934) are 9.1. RHEL 8, 9, and 10 have no erratum. RHEL 7 is `389-ds-base-1.3.11.1-16.el7_9` for the directory flaw only. None is in KEV.
+- **New this update:** Upgrade [cross-spawn](#nodejs-cross-spawn-runs-a-command-from-a-batch-argument) to **7.1.0 or 6.0.7**. GitHub rates [CVE-2026-137199](https://www.cve.org/CVERecord?id=CVE-2026-137199) CVSS 4.0 9.2 Critical: on Windows, an argument to a batch file runs a command. Other platforms are outside it. The advisory is November 28. The record is November 30. It is not in KEV.
+- **New this update:** Update [WP Remote Users Sync](#wordpress-wp-remote-users-sync-overwrites-a-password) to **2.4.0 or later** on every connected site. Wordfence rates [CVE-2026-124997](https://www.cve.org/CVERecord?id=CVE-2026-124997) CVSS 3.1 9.8 Critical: a Subscriber pushes a password onto an Administrator with the same login name. Through 2.3.0 is affected. The current release is 2.4.1. The record is December 1. It is not in KEV.
+- **New this update:** Nothing to install for the [Government of Canada](#government-of-canada-unauthorized-activity-and-the-export-permit-system). The Chief Information Officer said on November 30 that unauthorized activity on government networks, over several weeks, appears to use AI-enabled tools. Public pages may go offline while patches are applied. The export-permit system was taken offline and restored on November 28. No CVE is assigned.
 - **New this update:** Reboot into a kernel that fixes [USB2Shell](#linux-kernel-usb2shell---a-usb-device-runs-a-command-as-root). Red Hat rates [CVE-2026-98232](https://www.cve.org/CVERecord?id=CVE-2026-98232) CVSS 3.1 8.4 High: a USB device that says it supports Command Duration Limits makes the kernel scan it and run a command as root, with no login. kernel.org published the record October 6 and gives no score. Drivesec's write-up is November 30. On RHEL 9 the kernel is `5.14.0-741.24.1.el9_9`. Debian and the Ubuntu generic kernels are already fixed. Ubuntu's `linux-nvidia` on 26.04 is not. It is not in KEV.
 - **New this update:** There is no fixed firmware for a [D-Link R95, R15, or R18, or a Tenda W12](#d-link-and-tenda-a-request-runs-a-command-before-login). VulDB rates [CVE-2026-138226](https://www.cve.org/CVERecord?id=CVE-2026-138226) and eight more CVSS 4.0 10.0 Critical: a request with no login runs a command or overflows a buffer. The R95 records name firmware **1.04B04Beta**. D-Link's open notice links a hotfix with that name for a different, older flaw. Take the administration page off the internet. Replace a DIR-629: D-Link says it is end of support. None is in KEV.
 - **New this update:** There is no fixed release for [Umami](#umami-a-report-filter-runs-sql). VulnCheck rates [CVE-2026-138445](https://www.cve.org/CVERecord?id=CVE-2026-138445) CVSS 4.0 9.4 Critical: a report share token sends a filter that runs SQL. Through **3.5.0** is affected, and 3.5.0 is still the latest tag. The fix is commit `98937e7`, from November 25. The record is November 29. It is not in KEV. Remove share links you do not need until that build is deployed.
@@ -415,7 +425,7 @@ This report covers the major disclosures most relevant to developers and operato
 - **New this update:** Update [react-native-pure-jwt](#react-native-an-unsigned-token-is-accepted-as-verified) to **3.1.1 or later** and ship a new Android build. VulnCheck rates [CVE-2026-138378](https://www.cve.org/CVERecord?id=CVE-2026-138378) CVSS 4.0 9.1 Critical and CVSS 3.1 7.4 High: on Android, `decode()` accepted a token with no signature. The project says iOS is not affected. 3.1.1 shipped November 28. The record is November 29. It is not in KEV. A session the old build already stored stays.
 - **New this update:** Install [Smb4K](#smb4k-the-mount-helper-still-allows-smb1) **4.0.7 or later**. MITRE rates [CVE-2026-138341](https://www.cve.org/CVERecord?id=CVE-2026-138341) CVSS 3.1 7.0 High: the mount helper still allows SMB1. The record calls it an incomplete fix for CVE-2025-66003. Debian trixie is still vulnerable. Forky and sid are fixed at 4.0.8-1. The record is November 29. It is not in KEV.
 - **New this update:** Update the [Y Soft SAFEQ Cloud PC Client](#y-soft-safeq-a-client-reads-another-workstations-files) to **2026.09.03.4 or later** on every Windows and macOS workstation, and rebuild a golden image that still contains an older client. MITRE rates [CVE-2026-138346](https://www.cve.org/CVERecord?id=CVE-2026-138346) CVSS 3.1 8.7 High: someone who already has a workstation running the client can read files, including stored print jobs, on another workstation in the same organization. [CVE-2026-138345](https://www.cve.org/CVERecord?id=CVE-2026-138345) is 7.1: a Windows install that used `/USESERVICEACCOUNT` or `/RESETCONFIG` left the data folder readable by every local user. The records are November 29. Y Soft's October 21 server-side safeguard does not replace the client update. Neither is in KEV.
-- **New this update:** Apply the [Cacti](#cacti-a-profile-setting-runs-sql-then-a-command) maintenance patch, or install **1.2.32** when it exists. Cacti rates [GHSA-5x85-g4vc-gq53](https://github.com/Cacti/cacti/security/advisories/GHSA-5x85-g4vc-gq53) CVSS 3.1 8.8 High: a Normal User stores a profile value that runs SQL, and from there a command. Through 1.2.31 is affected. No CVE is assigned. The releases page still lists 1.2.31. The fix on that tag is commit `8910e2a`. Set Guest User to No User. That blocks the public 4HTTP2ROOT chain and leaves the scored path. It is not in KEV. A poller command already stored stays.
+- **New this update:** Apply the [Cacti](#cacti-a-profile-setting-runs-sql-then-a-command) maintenance patch, or install **1.2.32** when it exists. Cacti rates [GHSA-5x85-g4vc-gq53](https://github.com/Cacti/cacti/security/advisories/GHSA-5x85-g4vc-gq53) CVSS 3.1 8.8 High: a Normal User stores a profile value that runs SQL, and from there a command. Through 1.2.31 is affected. No CVE is assigned. The releases page still lists 1.2.31. The fix on that tag is commit `8910e2a`. Set Guest User to No User. That blocks the public 4HTTP2ROOT chain and leaves the scored path. Previdian counted 1,684 attempts from November 27 through November 30 and says it has not confirmed a command ran. It is not in KEV. A poller command already stored stays.
 - **New this update:** [HyperSpy](#hyperspy-opening-a-data-file-runs-python) 2.6.0 also closes a notebook display flaw the project rates CVSS 3.1 8.6. A stored title runs as HTML in a classic Jupyter notebook, and the advisory says that reaches the kernel. JupyterLab shows the same file as text. The floor is unchanged: **2.6.0** and RosettaSciIO **0.16.0**. No CVE is assigned. It is not in KEV.
 - **New this update:** Update [FOG Project](#fog-project-a-host-token-returns-the-domain-join-password) to **1.6.1 or later**. 1.6.0.158 fixes the token flaw and leaves a second one. The project rates [GHSA-q38j-qx5x-w25v](https://github.com/FOGProject/fogproject/security/advisories/GHSA-q38j-qx5x-w25v) CVSS 3.1 7.7 High: a Legacy Restricted user reads the Active Directory join password. 1.6.0 through 1.6.0.271 are affected. The Patches channel is fixed at 1.6.0.272. No CVE is assigned. It is not in KEV.
 - **New this update:** Update the [MONEO](#moneo-a-public-ping-forges-a-session) server to the **August 3, 2026 release or later**. ENISA scores [CVE-2026-59103](https://www.cve.org/CVERecord?id=CVE-2026-59103) CVSS 4.0 9.3 Critical: a public ping writes a session for any user, in any company on that server. OffSeq confirmed it on 1.8.45.6 and names no build number for the fix. The record is November 27. It is not in KEV.
@@ -736,6 +746,117 @@ Each item links to a detailed operational guide. **Last updated** changes only w
 ### What CISA KEV means
 
 The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) lists CVEs with reliable evidence of active exploitation. Each item states its KEV status. **Listed** means CISA has evidence of in-the-wild exploitation; the “added” date is when CISA listed it, not when attacks began, and the due date binds U.S. federal civilian agencies only, though it is a useful urgency signal for everyone. **Not listed** does not mean safe or unexploited: CISA may not have evidence yet, other sources may report exploitation, and issues without a CVE cannot be listed. Statuses reflect the catalog version noted on each item.
+
+---
+
+## Movable Type: the installer runs a command
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/movable-type.md):** [Detection](details/movable-type.md#detection) · [Remediation](details/movable-type.md#remediation) · [Verification](details/movable-type.md#verification) · [Timeline](details/movable-type.md#timeline)
+
+**CVEs:** [CVE-2026-125615](https://www.cve.org/CVERecord?id=CVE-2026-125615)
+
+**JPCERT/CC rates [CVE-2026-125615](https://www.cve.org/CVERecord?id=CVE-2026-125615) CVSS 3.0 9.8 Critical and CVSS 4.0 9.3 Critical.** A request with no login to `mt-wizard.cgi` runs an operating-system command. Six Apart's number is MTC-31923. Six Apart says attacks exploiting this vulnerability have been observed. JVN says Movable Type 3.3 and later are affected, including end-of-life releases and Movable Type Cloud Edition. The script is only used during installation. The fixed software releases are **9.3.2**, **9.0.12**, and **8.8.8**. JVN names Premium floors the English notice does not: **9.3.2**, **9.0.12**, and **2.20** for the MT8 series through 2.19. Cloud Edition was fixed in the December 1, 2026 updates. 8.0.x reached end of life on November 5, 2026, and Six Apart says to move it to 8.8.8 or later.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-01). Six Apart and JPCERT/CC say attacks have been observed. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Public announcement** | **2026-12-01; time/TZ unknown** | Six Apart released the fixes and said attacks have been observed. [Notice](https://movabletype.org/news/2026/12/mt-932-released.html) |
+| JVN and JPCERT alert | 2026-12-01; time/TZ unknown | Affected ranges, including Premium and Cloud. [JVN#73624238](https://jvn.jp/en/jp/JVN73624238/) |
+| **Last updated** | **2026-12-01 07:01 EST (UTC−05:00)** | New item. |
+
+**Patch:** Upgrade to **9.3.2, 9.0.12, or 8.8.8**, or later on that line. Premium goes to **9.3.2, 9.0.12, or 2.20**. Until the upgrade, delete `mt-wizard.cgi`. That is the workaround, not a substitute for the upgrade. The upgrade does not show whether a command already ran.
+
+Sources: [Six Apart, December 1](https://movabletype.org/news/2026/12/mt-932-released.html), [JVN#73624238](https://jvn.jp/en/jp/JVN73624238/), [JPCERT-AT-2026-0036](https://www.jpcert.or.jp/english/at/2026/at260036.html), [detailed guide](details/movable-type.md).
+
+---
+
+## FreeIPA: four flaws in the directory and in Samba
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/freeipa.md):** [Detection](details/freeipa.md#detection) · [Remediation](details/freeipa.md#remediation) · [Verification](details/freeipa.md#verification) · [Timeline](details/freeipa.md#timeline)
+
+**CVEs:** [CVE-2026-115422](https://www.cve.org/CVERecord?id=CVE-2026-115422), [CVE-2026-108122](https://www.cve.org/CVERecord?id=CVE-2026-108122), [CVE-2026-90958](https://www.cve.org/CVERecord?id=CVE-2026-90958), [CVE-2026-107934](https://www.cve.org/CVERecord?id=CVE-2026-107934), [CVE-2026-109159](https://www.cve.org/CVERecord?id=CVE-2026-109159)
+
+**Red Hat rates [CVE-2026-115422](https://www.cve.org/CVERecord?id=CVE-2026-115422) CVSS 3.1 9.8 Critical on Identity Management.** An anonymous client uses a Virtual List View count to recover Kerberos key material and authenticate as the realm administrator. The same flaw on a standalone 389 Directory Server, where VLV already requires a login, is **6.5 Medium**. [CVE-2026-108122](https://www.cve.org/CVERecord?id=CVE-2026-108122) is 9.8: when NT hash generation is turned off and Active Directory trust is installed, a password change stores an all-zero hash and Samba accepts it. A default deployment and FIPS mode are outside it. [CVE-2026-90958](https://www.cve.org/CVERecord?id=CVE-2026-90958) is 9.1: SMB logins never increment the Kerberos lockout counter, and only when Active Directory trust is installed. [CVE-2026-107934](https://www.cve.org/CVERecord?id=CVE-2026-107934) is 9.1: a host that can already edit principals adds a name that differs from `admin` only by spaces, and the KDC issues the administrator's ticket. Red Hat says that one has no mitigation. [CVE-2026-109159](https://www.cve.org/CVERecord?id=CVE-2026-109159) is 8.2, not Critical: a principal that can add entries creates a service with unconstrained delegation. No FreeIPA erratum is named. RHEL 8, 9, and 10 are Affected. RHSA-2026:105342 fixes CVE-2026-115422 only on RHEL 7 Extended Lifecycle Support, in `389-ds-base-1.3.11.1-16.el7_9`.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-01) for any of the five. Red Hat does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| RHEL 7 erratum | 2026-11-30; time unknown | RHSA-2026:105342. Directory flaw only. [Erratum](https://access.redhat.com/errata/RHSA-2026:105342) |
+| **Public announcement** | **2026-11-30; time/TZ unknown** | Red Hat published the CVE pages. No FreeIPA package. |
+| **Last updated** | **2026-12-01 07:01 EST (UTC−05:00)** | New item. |
+
+**Patch:** No FreeIPA package yet. Change the VLV ACI from `ldap:///anyone` to `ldap:///all`. Turn NT hashes back on and reset passwords if they were disabled on a server with Active Directory trust. Remove that trust if CVE-2026-90958's path is not needed. CVE-2026-107934 has no mitigation. On RHEL 7 only, install `389-ds-base-1.3.11.1-16.el7_9`. Closing the count does not revoke a key already recovered.
+
+Sources: [CVE-2026-115422](https://access.redhat.com/security/cve/CVE-2026-115422), [CVE-2026-108122](https://access.redhat.com/security/cve/CVE-2026-108122), [CVE-2026-90958](https://access.redhat.com/security/cve/CVE-2026-90958), [CVE-2026-107934](https://access.redhat.com/security/cve/CVE-2026-107934), [RHSA-2026:105342](https://access.redhat.com/errata/RHSA-2026:105342), [detailed guide](details/freeipa.md).
+
+---
+
+## Node.js: cross-spawn runs a command from a batch argument
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/cross-spawn.md):** [Detection](details/cross-spawn.md#detection) · [Remediation](details/cross-spawn.md#remediation) · [Verification](details/cross-spawn.md#verification) · [Timeline](details/cross-spawn.md#timeline)
+
+**CVEs:** [CVE-2026-137199](https://www.cve.org/CVERecord?id=CVE-2026-137199)
+
+**GitHub rates [CVE-2026-137199](https://www.cve.org/CVERecord?id=CVE-2026-137199) CVSS 4.0 9.2 Critical.** On Windows, `cross-spawn` runs a batch file through `cmd.exe` and only escaped the second parse for a shim inside `node_modules/.bin`. An argument to `npm.cmd`, a global shim, or another batch file can leave its quotes and run a command. Trailing dots or spaces in the command name bypassed the check. Below **6.0.7**, and **7.0.0 until 7.1.0**, are affected. **6.0.7** and **7.1.0** are the fixes. Linux, macOS, and `options.shell` are outside it. The advisory is November 28. The record is November 30. The same releases fix CVE-2026-137198 (8.3) and CVE-2026-137197 (8.1). A batch file that uses `%~1` unquoted still cannot be escaped.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-01). The advisory does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Advisory** | **2026-11-28; time/TZ unknown** | GHSA-ghv9-86vm-4v8m. Critical, CVSS 4.0 9.2. [Advisory](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m) |
+| **Public CVE record** | **2026-11-30 21:17:25 UTC** | NVD. GitHub is the CNA. |
+| **Last updated** | **2026-12-01 07:01 EST (UTC−05:00)** | New item. |
+
+**Patch:** Upgrade `cross-spawn` to **7.1.0 or later**, or to **6.0.7 or later** on the 6.x line, and redeploy. Until then, call an executable directly instead of a batch file.
+
+Sources: [GHSA-ghv9-86vm-4v8m](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m), [GitHub Advisory Database](https://github.com/advisories/GHSA-ghv9-86vm-4v8m), [detailed guide](details/cross-spawn.md).
+
+---
+
+## WordPress: WP Remote Users Sync overwrites a password
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/wordpress-wprus.md):** [Detection](details/wordpress-wprus.md#detection) · [Remediation](details/wordpress-wprus.md#remediation) · [Verification](details/wordpress-wprus.md#verification) · [Timeline](details/wordpress-wprus.md#timeline)
+
+**CVEs:** [CVE-2026-124997](https://www.cve.org/CVERecord?id=CVE-2026-124997)
+
+**Wordfence rates [CVE-2026-124997](https://www.cve.org/CVERecord?id=CVE-2026-124997) CVSS 3.1 9.8 Critical.** The Password sync action finds the account on the other site by login name only and sets its password. A Subscriber on one connected site can overwrite the password of an Administrator who has the same login name. Through **2.3.0** is affected. The record does not name the fixed version. **2.4.0** is the release whose notes reject an incoming action, including a password, when the username or identifying email does not match. The current release is **2.4.1**, last updated 2026-11-29. The plugin only does this between sites an administrator has connected. This is not [Give Peer-to-Peer](#wordpress-give-peer-to-peer-reads-the-database-and-changes-a-team-before-login).
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-01). Wordfence does not report exploitation on the record. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| 2.4.0 notes | 2026-11-29; the directory's last-updated time is 04:09 GMT for 2.4.1 | Incoming actions must match username and email. [Plugin](https://wordpress.org/plugins/wp-remote-users-sync/) |
+| **Public announcement** | **2026-12-01 06:17 UTC** | NVD. Wordfence is the CNA. CVSS 3.1 9.8. Through 2.3.0. |
+| **Last updated** | **2026-12-01 07:01 EST (UTC−05:00)** | New item. |
+
+**Patch:** Update WP Remote Users Sync to **2.4.0 or later** on every connected site. The current release is **2.4.1**. Until then, turn the Password action off. The update does not put back a password that was already overwritten.
+
+Sources: [CVE-2026-124997](https://www.cve.org/CVERecord?id=CVE-2026-124997), [wordpress.org plugin page](https://wordpress.org/plugins/wp-remote-users-sync/), [detailed guide](details/wordpress-wprus.md).
+
+---
+
+## Government of Canada: unauthorized activity, and the export-permit system
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/canada-nexcol.md):** [Detection](details/canada-nexcol.md#detection) · [Remediation](details/canada-nexcol.md#remediation) · [Verification](details/canada-nexcol.md#verification) · [Timeline](details/canada-nexcol.md#timeline)
+
+**CVEs:** No CVE is assigned.
+
+**No score is published.** On November 30 the Office of the Chief Information Officer said the Government of Canada had detected unauthorized activity on its networks over the past several weeks, and that the activity appears to be malicious actors using AI-enabled tools. Other organizations in Canada and elsewhere have reported similar incidents. The government may take some public web pages and services offline while it applies patches. It does not name the pages, the attackers, or a vulnerability. The same day, Foreign Affairs Minister Anita Anand said Global Affairs Canada had found a breach of New Export Controls Online (NEXCOL), the system for military and strategic export permits. Reporting of her statement says the department learned of it on November 25, took the system offline, and restored every service on November 28. Officials are contacting affected users. The government has not said whether information was stolen. This guide did not read her statement on a Government of Canada page.
+
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. The government says it detected unauthorized activity and has not said what was accessed. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| NEXCOL found, as reported | 2026-11-25; time unknown | Anand, quoted by The Hacker News. Not read on a government page. |
+| NEXCOL restored, as reported | 2026-11-28; time unknown | All services back. |
+| **Public notice** | **2026-11-30; time/TZ unknown** | CIO statement, Ottawa. [Statement](https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html) |
+| **Last updated** | **2026-12-01 07:01 EST (UTC−05:00)** | New item. |
+
+**Patch:** Nothing to install. A NEXCOL user waits for the department's own contact. Do not give a password to a message that cites this notice.
+
+Sources: [CIO statement, November 30](https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html), [The Hacker News, December 1](https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html), [detailed guide](details/canada-nexcol.md).
 
 ---
 
@@ -1132,7 +1253,7 @@ Sources: [Y Soft advisory](https://docs.ysoft.cloud/docs/latest/safeq-cloud/secu
 
 **Cacti rates [GHSA-5x85-g4vc-gq53](https://github.com/Cacti/cacti/security/advisories/GHSA-5x85-g4vc-gq53) CVSS 3.1 8.8 High.** The vector is `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H`. A user with View Graphs and Update Profile, both in the default Normal User set, stores a profile value. That value reaches a `LIMIT` clause, and the database runs a second statement. Cacti says that grants administrator realms, and that intended admin features then run a command. Through **1.2.31** is affected. The advisory names **1.2.32** as the patched release, and that release is not on the releases page. The fix on the 1.2.31 tag is commit `8910e2a`, merged November 28. A public chain from November 26, 4HTTP2ROOT and 4HTTP2SHELL, reaches the same setting with no login when the guest account is on. Cacti says that account is off by default. Turning it off does not fix the 8.8 path.
 
-**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. Cacti does not report a confirmed compromise. [What KEV means](#what-cisa-kev-means)
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. Cacti does not report a confirmed compromise. Previdian counted 1,684 attempts from November 27 through November 30 and says none of them shows a command ran. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
@@ -1140,7 +1261,8 @@ Sources: [Y Soft advisory](https://docs.ysoft.cloud/docs/latest/safeq-cloud/secu
 | Public chain | 2026-11-26; time/TZ unknown | 4HTTP2ROOT / 4HTTP2SHELL. Guest account required. |
 | Maintenance patches | 2026-11-28; time/TZ unknown | `8910e2a` on 1.2.31, `49fd19b` on 1.2.x, `e23470d` on develop. |
 | **Public announcement** | **2026-11-29; time/TZ unknown** | GHSA-5x85-g4vc-gq53. CVSS 3.1 8.8. No CVE. |
-| **Last updated** | **2026-11-29 07:04 EST (UTC−05:00)** | New item. 1.2.32 is not released. |
+| Honeypot attempts | 2026-11-27 through 2026-11-30 | Previdian: 1,684 attempts, 58 addresses. No confirmed command execution. |
+| **Last updated** | **2026-12-01 07:01 EST (UTC−05:00)** | Attempt count. 1.2.32 is still not released. |
 
 **Patch:** Install Cacti **1.2.32 or later** when that release exists. Until then, apply commit **`8910e2a`** on a tree built from the 1.2.31 tag, **`49fd19b`** on 1.2.x, or **`e23470d`** on develop. Set Guest User to **No User**. That blocks the public chain only. Until the commit is in, do not give Update Profile to an account that should not be the administrator. The patch does not remove a realm or a poller command already written.
 
@@ -10560,6 +10682,11 @@ flowchart TD
 
 | Your stack | Minimum action |
 |---|---|
+| **Movable Type 9.3.1 or earlier, 9.0.11 or earlier, or 8.8.7 or earlier, including Premium and end-of-life releases from 3.3** | Upgrade to 9.3.2, 9.0.12, or 8.8.8, or delete `mt-wizard.cgi`. JPCERT/CC rates CVE-2026-125615 9.8: the installer runs a command with no login. Six Apart says attacks have been observed. Premium MT8 goes to 2.20. Cloud Edition is already fixed. [Guide](details/movable-type.md#remediation). |
+| **FreeIPA or Red Hat Identity Management** | No package. Red Hat rates CVE-2026-115422 9.8 on Identity Management: change the VLV ACI from `ldap:///anyone` to `ldap:///all`. CVE-2026-108122 is 9.8 only when NT hashes are off and AD trust is installed. CVE-2026-90958 and CVE-2026-107934 are 9.1, and the second has no mitigation. RHEL 7 ELS is `389-ds-base-1.3.11.1-16.el7_9` for the directory flaw only. [Guide](details/freeipa.md#remediation). |
+| **Node.js `cross-spawn` below 6.0.7, or 7.0.0 through 7.0.6, on Windows** | Upgrade to 7.1.0 or 6.0.7 and redeploy. GitHub rates CVE-2026-137199 9.2: an argument to a batch file runs a command. Linux and macOS are outside it. [Guide](details/cross-spawn.md#remediation). |
+| **WordPress with WP Remote Users Sync through 2.3.0** | Update to 2.4.0 or later on every connected site. The current release is 2.4.1. Wordfence rates CVE-2026-124997 9.8: a Subscriber overwrites the password of an Administrator with the same login name. [Guide](details/wordpress-wprus.md#remediation). |
+| **Cacti through 1.2.31** | Apply commit `8910e2a` on the 1.2.31 tag, or install 1.2.32 when it exists. Set Guest User to No User. Previdian counted 1,684 attempts from November 27 through November 30 and has not confirmed a command ran. [Guide](details/cacti.md#remediation). |
 | **D-Link R95 at 1.04B04Beta, R15 through 1.22, R18 at 1.20.B01, or Tenda W12 at 3.0.0.7** | No fixed firmware. Take the administration page off the internet. VulDB rates CVE-2026-138226 and eight more 10.0: a request with no login runs a command or overflows a buffer. D-Link's open R95 notice links a 1.04.B04 file for a different flaw. Replace a DIR-629; D-Link says it is end of support. [Guide](details/consumer-routers-nov29.md#remediation). |
 | **Self-hosted Umami through 3.5.0** | No fixed release. Deploy a build that contains commit `98937e7`. VulnCheck rates CVE-2026-138445 9.4: a report share token runs SQL. v3.5.0 does not contain the commit. Remove share links you do not need until then. [Guide](details/umami.md#remediation). |
 | **Databasement before 1.7.14** | Upgrade to 1.7.14 or later. GitHub rates GHSA-76f6-wp5v-23c2 9.8: a toast icon runs PHP, and one page needs no login. VulDB scores CVE-2026-138223 10.0 and calls 1.7.13 the fix. Rotate a secret the instance could decrypt. [Guide](details/databasement.md#remediation). |

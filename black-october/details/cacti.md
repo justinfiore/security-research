@@ -1,6 +1,6 @@
 # Cacti: a profile setting runs SQL, then a command
 
-**Last updated:** 2026-11-29 (America/New_York)
+**Last updated:** 2026-12-01 (America/New_York)
 
 [Main guide](../black-october-2026.md#cacti-a-profile-setting-runs-sql-then-a-command)
 
@@ -8,7 +8,7 @@
 
 A public chain published November 26, called 4HTTP2ROOT and 4HTTP2SHELL, uses the same setting through the guest account, which needs no login. Cacti's documentation says the guest account is off by default from 0.8.7. Turning it off blocks that chain. It does not fix the Normal User path the advisory scores 8.8. Cacti credits a private report on November 19, and says the public chain came later.
 
-**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. [What KEV means](../black-october-2026.md#what-cisa-kev-means). Cacti does not report confirmed compromises. The Hacker News, updated November 29, quotes the Cacti team saying the fixes are merged and that 1.2.32 is still to come.
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. [What KEV means](../black-october-2026.md#what-cisa-kev-means). Cacti does not report confirmed compromises. Previdian's sensor page, updated November 30, counts 1,684 attempts from 58 addresses in 20 countries, first seen November 27 and last seen November 30. It says the counts do not show that a target was vulnerable or that a command ran. The Hacker News, updated after publication, quotes a higher count, 1,841 from 111 addresses, and the same caveat from Previdian's Ryan Dewhurst. The page this guide read on December 1 showed 1,684. The Hacker News also says watchTowr confirmed exploitation in the wild on November 27 and publishes no victim.
 
 ## Table of contents
 
@@ -27,7 +27,8 @@ A public chain published November 26, called 4HTTP2ROOT and 4HTTP2SHELL, uses th
 | Public chain | 2026-11-26; time/TZ unknown | 4HTTP2ROOT / 4HTTP2SHELL, with the guest account on. Not reported to Cacti first. [The Hacker News][thn] |
 | **Maintenance patches** | **2026-11-28; time/TZ unknown** | Commits on 1.2.31, 1.2.x, and develop. 1.2.32 is named and not released. [GHSA-5x85-g4vc-gq53][ghsa] |
 | **Public announcement** | **2026-11-29; time/TZ unknown** | GHSA-5x85-g4vc-gq53, CVSS 3.1 8.8. No CVE. [GHSA-5x85-g4vc-gq53][ghsa] |
-| **Last updated** | **2026-11-29 (America/New_York)** | New item. |
+| Honeypot attempts | 2026-11-27 through 2026-11-30 | Previdian: 1,684 attempts, 58 addresses. First seen November 27. No confirmed command execution. [VULN-2026-0010][prev] |
+| **Last updated** | **2026-12-01 (America/New_York)** | Previdian's attempt count. 1.2.32 is still not released. |
 
 ## Detection
 
@@ -66,10 +67,12 @@ If the guest account was enabled, or a Normal User could update a profile, while
 
 - [GHSA-5x85-g4vc-gq53][ghsa] — published November 29, 2026. CVSS 3.1 8.8, vector `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H`. Through 1.2.31. Patched version 1.2.32. No CVE. CWE-20 and CWE-89. Private report November 19. Maintenance commits listed November 28.
 - [Cacti releases](https://github.com/Cacti/cacti/releases) — read November 29, 2026. Latest is still 1.2.31, released June 15, 2026. 1.2.32 is not there.
-- [The Hacker News][thn] — November 27, 2026, updated with the Cacti team's statement that the fixes are merged and 1.2.32 is still to come. Guest account off by default from 0.8.7.
+- [The Hacker News][thn] — November 27, 2026, updated with the Cacti team's statement that the fixes are merged and 1.2.32 is still to come, and later with Previdian's count of 1,841 attempts from 111 addresses and watchTowr's confirmation of exploitation on November 27. Ryan Dewhurst: successful remote command execution has not been confirmed from these observations. Guest account off by default from 0.8.7.
 - [Cacti user management](https://docs.cacti.net/User-Management.md) — guest access is disabled by default.
-- [CISA KEV JSON][kev] — catalog 2026.11.27, checked 2026-11-29. No CVE to match.
+- [Previdian VULN-2026-0010][prev] — updated November 30, 2026. 1,684 attempts, 58 addresses, 20 countries, one sensor. Daily counts on the chart: 193, 349, 1,004, and 138 from November 27 through November 30. The page says these do not show a vulnerable target or a successful command. It still says no official patch has been identified.
+- [CISA KEV JSON][kev] — catalog 2026.11.30, checked 2026-12-01. No CVE to match.
 
 [ghsa]: https://github.com/Cacti/cacti/security/advisories/GHSA-5x85-g4vc-gq53
 [thn]: https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html
+[prev]: https://previdian.com/VULN-2026-0010
 [kev]: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
