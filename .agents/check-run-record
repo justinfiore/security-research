@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Check a maintenance run record before it is committed.
+
+Usage: .agents/check-run-record <run_started_at>
+Checks black-october/runs/<run_started_at with ':' replaced by '-'>.md for the
+sections MAINTENANCE.md requires ("Run record"): a Result line starting with
+Complete, Partial or Blocked; a sweep table naming every guide that
+.agents/sweep-due --record marked as checked at this run_started_at; and a
+lead ledger whose every row has an allowed outcome. Exit 1 lists problems.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUTCOMES = ("applied", "already covered", "excluded", "open")
+
+
+def section(text, title):
+    m = re.search(rf"^## {title}\s*$(.*?)(?=^## |\Z)", text, re.M | re.S)
+    return m.group(1) if m else None
+
+
+def table_rows(body):
+    rows = [l for l in body.splitlines() if l.strip().startswith("|")]
+    return [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows[2:]]
+
+
+def main(run_at):
+    if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", run_at):
+        sys.exit("usage: .agents/check-run-record <run_started_at, e.g. 2026-11-10T07:56:13Z>")
+    path = ROOT / "black-october" / "runs" / (run_at.replace(":", "-") + ".md")
+    if not path.exists():
+        sys.exit(f"FAIL: {path.relative_to(ROOT)} does not exist")
+    text = path.read_text()
+    problems = []
+    result = section(text, "Result")
+    if result is None or not re.match(r"\s*\**(Complete|Partial|Blocked)\b", result):
+        problems.append("## Result must start with Complete, Partial or Blocked")
+    sweep = section(text, "Sweep coverage")
+    if sweep is None:
+        problems.append("missing ## Sweep coverage")
+    else:
+        if "SUMMARY:" not in sweep:
+            problems.append("## Sweep coverage must include the .agents/sweep-due SUMMARY line")
+        state = json.loads((ROOT / "black-october" / "sweep-state.json").read_text())["items"]
+        swept = [g for g, e in state.items() if e.get("last_checked") == run_at]
+        listed = {r[0].strip("`") for r in table_rows(sweep) if r}
+        problems += [f"swept guide missing from coverage table: {g}" for g in swept if g not in listed]
+    ledger = section(text, "Lead ledger")
+    if ledger is None:
+        problems.append("missing ## Lead ledger")
+    else:
+        rows = table_rows(ledger)
+        if not rows and "no leads" not in ledger.lower():
+            problems.append("lead ledger has no rows (write 'No leads' if there truly were none)")
+        for r in rows:
+            if not r[-1].lower().strip("`* ").startswith(OUTCOMES):
+                problems.append(f"ledger row without an allowed outcome: {' | '.join(r)}")
+    if problems:
+        print("FAIL:\n- " + "\n- ".join(problems))
+        sys.exit(1)
+    print(f"OK: {path.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:2]) if len(sys.argv) == 2 else sys.exit(__doc__)
