@@ -2,6 +2,10 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-02 15:06 EST (UTC−05:00) — Fastify
+
+- **Fastify:** Upgrade [`@fastify/busboy`](black-october/details/fastify-multipart.md#remediation) to 3.2.7 or later and restart. OpenJS rates CVE-2026-135275 CVSS 3.1 7.5: a skipped last multipart part of about 67 KB hangs the parser, and the request stays pending after the client disconnects. 3.2.6, which fixed the earlier parser flaws, is still affected. `@fastify/multipart` 10.1.9 allows an older busboy, so check the lockfile. It is not in KEV. The upgrade does not delete files a disconnected client already left.
+
 ## 2026-12-02 11:56 EST (UTC−05:00) — Django; FreeIPA; NukeViet; Canada; Linux kernel
 
 - **Django:** Upgrade to [6.1.4, 6.0.11, or 5.2.20](black-october/details/django-dec2.md#remediation) and restart. The Django Software Foundation rates CVE-2026-132092 CVSS 3.1 9.8: a `range` or `in` lookup runs SQL when an alias or a key transform contains a percent sign. The project's own notes call that issue high, not critical. CVE-2026-124827 is 8.8: on PostGIS, a GeoDjango raster field writes a file where the caller chooses, and the researcher calls it Django4Shell. The same releases fix five more that Django rates moderate or low. 6.1 before 6.1.4, 6.0 before 6.0.11, and 5.2 before 5.2.20 are affected. The August and October GeoDjango fixes do not cover these. The releases are December 2. Neither is in KEV. The upgrade does not show whether a query already ran, and it does not clear responses already cached.
