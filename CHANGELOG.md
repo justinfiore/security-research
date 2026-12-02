@@ -2,6 +2,11 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-01 23:15 EST (UTC−05:00) — HPE Networking; DCMTK
+
+- **HPE Networking:** Upgrade [Central On-Premises](black-october/details/hpe-central-onprem.md#remediation) to 2.5.8.13 or later. HPE rates CVE-2026-137285 and CVE-2026-137286 CVSS 3.1 10.0: a hard-coded credential logs in over SSH as administrator, and a second needs no network access to the management interface. 2.5.8.12 and below is affected. The bulletin is December 1 and lists twenty-one CVEs. HPE says it knows of no public exploit code. None is in KEV. The upgrade does not show whether the credential was already used, so change the administrative passwords after it.
+- **DCMTK:** Install [3.7.1 or later](black-october/details/dcmtk.md#remediation). The release is October 15, and its change notes close the two issues CISA published on December 1. CVE-2026-125130 is CVSS 3.1 9.1: a request with no login replaces a stored object. CISA's advisory still says the fix is in the latest commits and names no release. Debian's packages are still below 3.7.1. It is not in KEV. The install does not restore an object that was already replaced.
+
 ## 2026-12-01 19:00 EST (UTC−05:00) — Joomla; Mirth Connect; DCMTK; Comodo; EDK II; Exim; D-Link
 
 - **Comodo:** Update [Comodo Internet Security](black-october/details/comodo.md#remediation) to 13.0.1.8194 or later, and do not use Kill Switch until then. VulnCheck rates CVE-2026-135485 CVSS 4.0 8.5 and CVSS 3.1 7.8: the Kill Switch driver hands a local user a handle to any process, including ones protected by Protected Process Light. Through 13.0.0.8190 with Cleaning Essentials or Kill Switch is affected. Xcitium's own notice is from September 28 and does not name the version. The record is December 1. It is not in KEV. The update does not show whether a handle was already taken.

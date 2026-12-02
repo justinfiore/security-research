@@ -1,6 +1,6 @@
 # Black October: What Broke, What’s Exposed, and What to Patch
 
-**As of December 1, 2026**
+**As of December 2, 2026**
 
 [Security updates](../CHANGELOG.md) · [Maintenance process](MAINTENANCE.md)
 
@@ -12,6 +12,7 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## Table of contents
 
+- [HPE Networking: Central On-Premises ships a password that logs in as administrator](#hpe-networking-central-on-premises-ships-a-password-that-logs-in-as-administrator)
 - [Comodo: the Kill Switch driver hands out any process](#comodo-the-kill-switch-driver-hands-out-any-process)
 - [Joomla: the file cache removes its own guard](#joomla-the-file-cache-removes-its-own-guard)
 - [Mirth Connect: a new install keeps the default administrator](#mirth-connect-a-new-install-keeps-the-default-administrator)
@@ -412,10 +413,11 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## The short version
 
+- **New this update:** Upgrade [HPE Networking Central On-Premises](#hpe-networking-central-on-premises-ships-a-password-that-logs-in-as-administrator) to **2.5.8.13 or later**. HPE rates [CVE-2026-137285](https://www.cve.org/CVERecord?id=CVE-2026-137285) and [CVE-2026-137286](https://www.cve.org/CVERecord?id=CVE-2026-137286) CVSS 3.1 10.0 Critical: a hard-coded credential logs in over SSH as administrator, and a second needs no network access to the management interface. **2.5.8.12 and below** is affected. The bulletin is December 1 and lists twenty-one CVEs. HPE says it knows of no public exploit code. None is in KEV.
 - **New this update:** Update [Comodo Internet Security](#comodo-the-kill-switch-driver-hands-out-any-process) to **13.0.1.8194 or later**, and do not use Kill Switch until then. VulnCheck rates [CVE-2026-135485](https://www.cve.org/CVERecord?id=CVE-2026-135485) CVSS 4.0 8.5 High and CVSS 3.1 7.8 High: the Kill Switch driver hands a local user a handle to any process, including ones protected by Protected Process Light. Through **13.0.0.8190** with Cleaning Essentials or Kill Switch is affected. Xcitium's own notice is from September 28 and does not name the version. The record is December 1. It is not in KEV.
 - **New this update:** Update [Joomla](#joomla-the-file-cache-removes-its-own-guard) to **5.4.12** or **6.2.2**. The Joomla! Project rates [CVE-2026-133347](https://www.cve.org/CVERecord?id=CVE-2026-133347) CVSS 4.0 9.4 Critical: the file cache strips its protection header from more than the start of the cached data, and the advisory calls the result PHP object injection. **1.5.0 through 5.4.11** and **6.0.0 through 6.2.1** are affected. Joomla 3 and 4 get no release of their own. If the site cannot be updated yet, change the Cache Handler to something other than File. The advisory is December 1. It is not in KEV.
 - **New this update:** Update [Mirth Connect](#mirth-connect-a-new-install-keeps-the-default-administrator) to **4.7.0 or later**, BridgeLink to **26.3.1 or later**, and Open Integration Engine to **4.6.1 or later**, and change the default administrator password. CISA rates [CVE-2026-128050](https://www.cve.org/CVERecord?id=CVE-2026-128050) CVSS 3.1 9.8 Critical and CVSS 4.0 9.3 Critical: a new install keeps the default password, and a caller who reaches the API creates a channel that runs a script. The advisory is December 1. CISA says no known public exploitation targeting it has been reported. It is not in KEV.
-- **New this update:** There is no numbered release for [DCMTK](#dcmtk-a-request-replaces-a-stored-image). CISA rates [CVE-2026-125130](https://www.cve.org/CVERecord?id=CVE-2026-125130) CVSS 3.1 9.1 Critical and CVSS 4.0 8.8 High: a request with no login deletes a stored object from a read-only storage area and puts a different one in its place. Toolkit **3.5.4 through 3.7.0** is affected. CISA says the fix is in the latest commits. The advisory is December 1. It is not in KEV.
+- **New this update:** Install [DCMTK](#dcmtk-a-request-replaces-a-stored-image) **3.7.1 or later**. CISA rates [CVE-2026-125130](https://www.cve.org/CVERecord?id=CVE-2026-125130) CVSS 3.1 9.1 Critical and CVSS 4.0 8.8 High: a request with no login deletes a stored object from a read-only storage area and puts a different one in its place. Toolkit **3.5.4 through 3.7.0** is affected. The advisory, dated December 1, says the fix is in the latest commits and names no release. The commits shipped in 3.7.1 on October 15. Debian's packages are still below that. It is not in KEV.
 - **New this update:** Upgrade [websocket-driver](#websocket-driver-a-short-frame-duplicates-a-message-or-crashes-the-server) to **0.8.0** on Node or **0.9.0** on Ruby, and restart. GitHub rates CVE-2026-140004 and CVE-2026-140016 CVSS 3.1 9.1 Critical: a client that has not logged in sends three bytes on an old WebSocket draft, and the server emits a message twice or crashes. The drafts are off after the upgrade unless you turn them back on. The advisories are November 17. The records are November 30. Neither is in KEV.
 - **New this update:** There is no [OpenShift](#openshift-a-template-request-names-its-own-administrator-group) erratum. Red Hat rates CVE-2026-140094 CVSS 3.1 9.9 Critical, and says the score is preliminary: a user who can create templates names `system:cluster-admins` in the request, and the controller trusts it. OpenShift 4 and 5 are affected. Take template creation away from roles that do not need it. The record is December 1. It is not in KEV.
 - **New this update:** Install firmware **4.3.7** on a [Mettler-Toledo SevenExcellence](#mettler-toledo-a-ph-meter-ships-a-remote-account) meter and leave Remote Control Mode off. CERT@VDE rates CVE-2026-129107 CVSS 3.1 9.8 Critical: the meter ships a remote account, and a request with no login reads the password out of exported data. 2.2.1 through 4.3.6 have the account on. The advisory is December 1. It is not in KEV.
@@ -765,6 +767,27 @@ The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited V
 
 ---
 
+## HPE Networking: Central On-Premises ships a password that logs in as administrator
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/hpe-central-onprem.md):** [Detection](details/hpe-central-onprem.md#detection) · [Remediation](details/hpe-central-onprem.md#remediation) · [Verification](details/hpe-central-onprem.md#verification) · [Timeline](details/hpe-central-onprem.md#timeline)
+
+**CVEs:** [CVE-2026-137285](https://www.cve.org/CVERecord?id=CVE-2026-137285), [CVE-2026-137286](https://www.cve.org/CVERecord?id=CVE-2026-137286), [CVE-2026-137287](https://www.cve.org/CVERecord?id=CVE-2026-137287), [CVE-2026-137288](https://www.cve.org/CVERecord?id=CVE-2026-137288), [CVE-2026-137289](https://www.cve.org/CVERecord?id=CVE-2026-137289), [CVE-2026-137290](https://www.cve.org/CVERecord?id=CVE-2026-137290), [CVE-2026-137291](https://www.cve.org/CVERecord?id=CVE-2026-137291), [CVE-2026-137292](https://www.cve.org/CVERecord?id=CVE-2026-137292), [CVE-2026-137293](https://www.cve.org/CVERecord?id=CVE-2026-137293), [CVE-2026-137294](https://www.cve.org/CVERecord?id=CVE-2026-137294), [CVE-2026-137295](https://www.cve.org/CVERecord?id=CVE-2026-137295), [CVE-2026-137296](https://www.cve.org/CVERecord?id=CVE-2026-137296), [CVE-2026-137297](https://www.cve.org/CVERecord?id=CVE-2026-137297), [CVE-2026-137298](https://www.cve.org/CVERecord?id=CVE-2026-137298), [CVE-2026-137299](https://www.cve.org/CVERecord?id=CVE-2026-137299), [CVE-2026-137300](https://www.cve.org/CVERecord?id=CVE-2026-137300), [CVE-2026-137301](https://www.cve.org/CVERecord?id=CVE-2026-137301), [CVE-2026-137302](https://www.cve.org/CVERecord?id=CVE-2026-137302), [CVE-2026-137303](https://www.cve.org/CVERecord?id=CVE-2026-137303), [CVE-2026-137304](https://www.cve.org/CVERecord?id=CVE-2026-137304), [CVE-2026-95799](https://www.cve.org/CVERecord?id=CVE-2026-95799)
+
+**HPE rates [CVE-2026-137285](https://www.cve.org/CVERecord?id=CVE-2026-137285) and [CVE-2026-137286](https://www.cve.org/CVERecord?id=CVE-2026-137286) CVSS 3.1 10.0 Critical.** HPE is the CNA. The first vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H`: a hard-coded credential lets an attacker who has not logged in open an SSH session and take full administrative control. The second is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N`, another hard-coded credential that needs no network access to the management interface. [CVE-2026-137289](https://www.cve.org/CVERecord?id=CVE-2026-137289) is 9.8: an API endpoint deserializes a request with no login. [CVE-2026-137287](https://www.cve.org/CVERecord?id=CVE-2026-137287) and [CVE-2026-137288](https://www.cve.org/CVERecord?id=CVE-2026-137288) are 9.9 and need a low-privileged account. The bulletin lists twenty-one CVEs in all. **Central On-Premises 2.5.8.12 and below** is affected, and the fix is **2.5.8.13 and above**. The cloud service is not named. HPE says it found these through its own research and knows of no public exploit code for the ones it found internally. NVD has not scored them.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-02) for any of the twenty-one. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Public announcement and fix** | **2026-12-01; time/TZ unknown** | HPESBNW05189 rev.1. The page's last-updated stamp is 2026-12-02. [Bulletin](https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbnw05189en_us&docLocale=en_US) |
+| **Last updated** | **2026-12-02 00:15 EST (UTC−05:00)** | New item. |
+
+**Patch:** Upgrade the appliance to **2.5.8.13 or later**. Until then, keep the CLI and the web management interface on a dedicated VLAN or behind a firewall. That does not remove the credential. The upgrade does not show whether the credential was already used, so change the administrative passwords after it.
+
+Sources: [HPESBNW05189](https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbnw05189en_us&docLocale=en_US), [CVE-2026-137285](https://www.cve.org/CVERecord?id=CVE-2026-137285), [detailed guide](details/hpe-central-onprem.md).
+
+---
+
 ## Comodo: the Kill Switch driver hands out any process
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/comodo.md):** [Detection](details/comodo.md#detection) · [Remediation](details/comodo.md#remediation) · [Verification](details/comodo.md#verification) · [Timeline](details/comodo.md#timeline)
@@ -837,17 +860,18 @@ Sources: [ICSMA-26-335-01](https://www.cisa.gov/news-events/ics-medical-advisori
 
 **CVEs:** [CVE-2026-125130](https://www.cve.org/CVERecord?id=CVE-2026-125130), [CVE-2026-126500](https://www.cve.org/CVERecord?id=CVE-2026-126500)
 
-**CISA rates [CVE-2026-125130](https://www.cve.org/CVERecord?id=CVE-2026-125130) CVSS 3.1 9.1 Critical and CVSS 4.0 8.8 High.** The 3.1 vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H`. An attacker who has not logged in deletes stored objects from a read-only storage area and inserts different objects in their place. The OFFIS DCMTK toolkit from **3.5.4 through 3.7.0** is affected. CISA says OFFIS was notified and the fix is in the latest commits. No released version is named. [CVE-2026-126500](https://www.cve.org/CVERecord?id=CVE-2026-126500) is 5.9 Medium and 6.0 Medium, on the same versions: quota eviction deletes every index record whose Study Instance UID starts with the chosen study's UID. NVD has not scored either.
+**CISA rates [CVE-2026-125130](https://www.cve.org/CVERecord?id=CVE-2026-125130) CVSS 3.1 9.1 Critical and CVSS 4.0 8.8 High.** The 3.1 vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H`. An attacker who has not logged in deletes stored objects from a read-only storage area and inserts different objects in their place. The OFFIS DCMTK toolkit from **3.5.4 through 3.7.0** is affected. CISA says the fix is in the latest commits and names no release. The commits shipped in **DCMTK 3.7.1**, released 2026-10-15: the change note for 2026-09-13 closes issue #1283. [CVE-2026-126500](https://www.cve.org/CVERecord?id=CVE-2026-126500) is 5.9 Medium and 6.0 Medium, on the same versions, and the same note closes issue #1284 for it. Debian bookworm, trixie, forky, and sid are still below 3.7.1. NVD has not scored either.
 
-**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-01) for either. The advisory does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-02) for either. The advisory does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
-| **Public announcement** | **2026-12-01; time/TZ unknown** | ICSMA-26-335-02. [Advisory](https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-02) |
+| DCMTK 3.7.1 | 2026-10-15; time/TZ unknown | The release contains both fixes. The change notes do not use the CVE IDs. |
+| **Public announcement** | **2026-12-01; time/TZ unknown** | ICSMA-26-335-02. The advisory still names no release. [Advisory](https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-02) |
 | CVE records | 2026-12-01 19:21 UTC | Public date 18:00 UTC. CISA ICS-CERT is the CNA. |
-| **Last updated** | **2026-12-01 19:00 EST (UTC−05:00)** | New item. |
+| **Last updated** | **2026-12-02 00:15 EST (UTC−05:00)** | 3.7.1 contains both fixes. |
 
-**Patch:** No numbered release. Build from the commits CISA refers to, or take the build your supplier ships from them. Until then, do not expose the storage service to networks that do not need it. Deploying the build does not restore an object that was already replaced.
+**Patch:** Install **DCMTK 3.7.1 or later**. Debian's packages are still below that, so a distribution install is not the fix yet. Until the new build is deployed, do not expose the storage service to networks that do not need it. Deploying the build does not restore an object that was already replaced.
 
 Sources: [ICSMA-26-335-02](https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-02), [CVE-2026-125130](https://www.cve.org/CVERecord?id=CVE-2026-125130), [detailed guide](details/dcmtk.md).
 
