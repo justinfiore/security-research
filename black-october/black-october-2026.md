@@ -12,6 +12,9 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## Table of contents
 
+- [ABB Ability Edgenius: a request reaches an internal API with no login](#abb-ability-edgenius-a-request-reaches-an-internal-api-with-no-login)
+- [ZITADEL: a login with no factor still gets a token](#zitadel-a-login-with-no-factor-still-gets-a-token)
+- [phpMyFAQ: a captured passkey login is replayed](#phpmyfaq-a-captured-passkey-login-is-replayed)
 - [HPE Networking: Central On-Premises ships a password that logs in as administrator](#hpe-networking-central-on-premises-ships-a-password-that-logs-in-as-administrator)
 - [Comodo: the Kill Switch driver hands out any process](#comodo-the-kill-switch-driver-hands-out-any-process)
 - [Joomla: the file cache removes its own guard](#joomla-the-file-cache-removes-its-own-guard)
@@ -413,6 +416,9 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## The short version
 
+- **New this update:** Update [ABB Ability Edgenius](#abb-ability-edgenius-a-request-reaches-an-internal-api-with-no-login) to **3.2.5.0**, and APM Predict to **26.1**. ABB rates [CVE-2026-18377](https://www.cve.org/CVERecord?id=CVE-2026-18377) CVSS 3.1 9.8 Critical and CVSS 4.0 9.3 Critical: a request with no login reaches an internal API. Edgenius through 3.2.4.1 is affected. Three more need a login. The advisory is December 1. None is in KEV.
+- **New this update:** Upgrade [ZITADEL](#zitadel-a-login-with-no-factor-still-gets-a-token) to **4.20.3 or later**. The project rates [GHSA-3gwf-ph53-v73c](https://github.com/zitadel/zitadel/security/advisories/GHSA-3gwf-ph53-v73c) CVSS 3.1 7.4 High: a login finishes with a session that verified no factor. VulnCheck scores [CVE-2026-140412](https://www.cve.org/CVERecord?id=CVE-2026-140412) 9.1. 4.0.0 through 4.20.2 are affected. The advisory is November 13. The record is December 1. It is not in KEV.
+- **New this update:** Update [phpMyFAQ](#phpmyfaq-a-captured-passkey-login-is-replayed) to **4.1.12 or later**. The project rates [GHSA-9x3h-47wp-hxch](https://github.com/thorsten/phpMyFAQ/security/advisories/GHSA-9x3h-47wp-hxch) CVSS 3.1 7.4 High: a captured passkey login is replayed against a new challenge. VulnCheck scores [CVE-2026-140385](https://www.cve.org/CVERecord?id=CVE-2026-140385) 9.1. 4.1.7 through 4.1.11 are affected, and only with WebAuthn on. The advisory is November 16. The record is December 1. It is not in KEV.
 - **New this update:** Upgrade [HPE Networking Central On-Premises](#hpe-networking-central-on-premises-ships-a-password-that-logs-in-as-administrator) to **2.5.8.13 or later**. HPE rates [CVE-2026-137285](https://www.cve.org/CVERecord?id=CVE-2026-137285) and [CVE-2026-137286](https://www.cve.org/CVERecord?id=CVE-2026-137286) CVSS 3.1 10.0 Critical: a hard-coded credential logs in over SSH as administrator, and a second needs no network access to the management interface. **2.5.8.12 and below** is affected. The bulletin is December 1 and lists twenty-one CVEs. HPE says it knows of no public exploit code. None is in KEV.
 - **New this update:** Update [Comodo Internet Security](#comodo-the-kill-switch-driver-hands-out-any-process) to **13.0.1.8194 or later**, and do not use Kill Switch until then. VulnCheck rates [CVE-2026-135485](https://www.cve.org/CVERecord?id=CVE-2026-135485) CVSS 4.0 8.5 High and CVSS 3.1 7.8 High: the Kill Switch driver hands a local user a handle to any process, including ones protected by Protected Process Light. Through **13.0.0.8190** with Cleaning Essentials or Kill Switch is affected. Xcitium's own notice is from September 28 and does not name the version. The record is December 1. It is not in KEV.
 - **New this update:** Update [Joomla](#joomla-the-file-cache-removes-its-own-guard) to **5.4.12** or **6.2.2**. The Joomla! Project rates [CVE-2026-133347](https://www.cve.org/CVERecord?id=CVE-2026-133347) CVSS 4.0 9.4 Critical: the file cache strips its protection header from more than the start of the cached data, and the advisory calls the result PHP object injection. **1.5.0 through 5.4.11** and **6.0.0 through 6.2.1** are affected. Joomla 3 and 4 get no release of their own. If the site cannot be updated yet, change the Cache Handler to something other than File. The advisory is December 1. It is not in KEV.
@@ -767,6 +773,71 @@ The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited V
 
 ---
 
+## ABB Ability Edgenius: a request reaches an internal API with no login
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/abb-edgenius.md):** [Detection](details/abb-edgenius.md#detection) · [Remediation](details/abb-edgenius.md#remediation) · [Verification](details/abb-edgenius.md#verification) · [Timeline](details/abb-edgenius.md#timeline)
+
+**CVEs:** [CVE-2026-18377](https://www.cve.org/CVERecord?id=CVE-2026-18377), [CVE-2026-16010](https://www.cve.org/CVERecord?id=CVE-2026-16010), [CVE-2026-16011](https://www.cve.org/CVERecord?id=CVE-2026-16011), [CVE-2026-16012](https://www.cve.org/CVERecord?id=CVE-2026-16012)
+
+**ABB rates [CVE-2026-18377](https://www.cve.org/CVERecord?id=CVE-2026-18377) CVSS 3.1 9.8 Critical and CVSS 4.0 9.3 Critical.** The 3.1 vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`. A crafted request reaches an internal API of the Edgenius application platform without logging in, and ABB says the caller can then act as a user of an application on that node. **Edgenius Gateway and Edgenius Server through 3.2.4.1** are affected, and the component for this one is Principal Manager. **3.2.5.0** fixes it. [CVE-2026-16010](https://www.cve.org/CVERecord?id=CVE-2026-16010) is 8.0 and 9.4, and [CVE-2026-16011](https://www.cve.org/CVERecord?id=CVE-2026-16011) is 8.0 and 8.9, both on the dashboards and both needing a login. [CVE-2026-16012](https://www.cve.org/CVERecord?id=CVE-2026-16012) is 7.1 and 8.4, on the Streaming Calculation Engine and the Structuring Tool. **APM Predict through 25.2.1** is affected by the dashboard flaws, and **26.1** fixes them. ABB found the four in its own testing and says it had received no report of exploitation. NVD has not scored them.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-02) for any of the four. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Public announcement and fix** | **2026-12-01; time/TZ unknown** | 7PAA025545, revision A. [Advisory](https://library.e.abb.com/public/f459ee4aee63443a82296ebd04ad2af2/7PAA025545_en_A_Vulnerabilities%20in%20ABB%20Ability%20Edgenius%20and%20APM%20Predict.pdf) |
+| **Last updated** | **2026-12-02 03:12 EST (UTC−05:00)** | New item. |
+
+**Patch:** Update Edgenius Gateway and Edgenius Server to **3.2.5.0**, and APM Predict to **26.1**. Until then, review the roles granted through Principal Manager. ABB names Dashboard Seeder and APM Dashboard Seeder for the two dashboard flaws. That narrows the authenticated paths. It does not close the unauthenticated one. The update does not show whether the internal API was already reached.
+
+Sources: [7PAA025545](https://library.e.abb.com/public/f459ee4aee63443a82296ebd04ad2af2/7PAA025545_en_A_Vulnerabilities%20in%20ABB%20Ability%20Edgenius%20and%20APM%20Predict.pdf), [CVE-2026-18377](https://www.cve.org/CVERecord?id=CVE-2026-18377), [detailed guide](details/abb-edgenius.md).
+
+---
+
+## ZITADEL: a login with no factor still gets a token
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/zitadel.md):** [Detection](details/zitadel.md#detection) · [Remediation](details/zitadel.md#remediation) · [Verification](details/zitadel.md#verification) · [Timeline](details/zitadel.md#timeline)
+
+**CVEs:** [CVE-2026-140412](https://www.cve.org/CVERecord?id=CVE-2026-140412)
+
+**ZITADEL rates [GHSA-3gwf-ph53-v73c](https://github.com/zitadel/zitadel/security/advisories/GHSA-3gwf-ph53-v73c) CVSS 3.1 7.4 High.** The vector is `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N`. Completing an OIDC or SAML request did not check that the session had authenticated. Through the hosted Login V2, a caller who knows the login name finishes it with a session that verified no factor, when the user has two or more identity providers. The completion endpoints also trusted an `x-zitadel-login-client` header that any signed-in user can set. **4.0.0 through 4.20.2** are affected. **4.20.3** fixes it. VulnCheck rates [CVE-2026-140412](https://www.cve.org/CVERecord?id=CVE-2026-140412) CVSS 4.0 9.1 Critical for the same flaw. The GitHub advisory names no CVE. The two scores disagree, and the project's 7.4 is the one this guide treats as the vendor score. The advisory is November 13. The record is December 1. NVD has not scored it.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-02). The advisory does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Public announcement and fix** | **2026-11-13 14:28 UTC** | GHSA-3gwf-ph53-v73c. CVSS 3.1 7.4. [Advisory](https://github.com/zitadel/zitadel/security/advisories/GHSA-3gwf-ph53-v73c) |
+| CVE record | 2026-12-01; time unknown | VulnCheck is the CNA. CVSS 4.0 9.1. |
+| **Last updated** | **2026-12-02 03:12 EST (UTC−05:00)** | New item. |
+
+**Patch:** Upgrade to **4.20.3 or later**. A custom login client that sent the header without the `session.link` permission needs the `IAM_LOGIN_CLIENT` role after the upgrade. Stripping the header at a proxy covers only the direct path. The upgrade does not show whether a token was already issued.
+
+Sources: [GHSA-3gwf-ph53-v73c](https://github.com/zitadel/zitadel/security/advisories/GHSA-3gwf-ph53-v73c), [CVE-2026-140412](https://www.cve.org/CVERecord?id=CVE-2026-140412), [detailed guide](details/zitadel.md).
+
+---
+
+## phpMyFAQ: a captured passkey login is replayed
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/phpmyfaq.md):** [Detection](details/phpmyfaq.md#detection) · [Remediation](details/phpmyfaq.md#remediation) · [Verification](details/phpmyfaq.md#verification) · [Timeline](details/phpmyfaq.md#timeline)
+
+**CVEs:** [CVE-2026-140385](https://www.cve.org/CVERecord?id=CVE-2026-140385)
+
+**phpMyFAQ rates [GHSA-9x3h-47wp-hxch](https://github.com/thorsten/phpMyFAQ/security/advisories/GHSA-9x3h-47wp-hxch) CVSS 3.1 7.4 High.** The vector is `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N`. With WebAuthn on, the login compares the fresh challenge with an unsigned field instead of the one inside the signed assertion. Someone who already holds one valid assertion resubmits it against a new challenge and gets a new session. **4.1.7 through 4.1.11** are affected. **4.1.12** fixes it. A site that does not enable WebAuthn is outside it, and TOTP that is already on stays a second step. VulnCheck rates [CVE-2026-140385](https://www.cve.org/CVERecord?id=CVE-2026-140385) CVSS 4.0 9.1 Critical for the same flaw. The GitHub advisory names no CVE. The project's 7.4 is the vendor score. The advisory is November 16. The record is December 1. NVD has not scored it.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-02). The advisory does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Public announcement and fix** | **2026-11-16 15:48 UTC** | GHSA-9x3h-47wp-hxch. CVSS 3.1 7.4. [Advisory](https://github.com/thorsten/phpMyFAQ/security/advisories/GHSA-9x3h-47wp-hxch) |
+| CVE record | 2026-12-01; time unknown | VulnCheck is the CNA. CVSS 4.0 9.1. |
+| **Last updated** | **2026-12-02 03:12 EST (UTC−05:00)** | New item. |
+
+**Patch:** Update to **4.1.12 or later**. The advisory names no workaround. Turning WebAuthn off removes the path and removes passkey login with it. The update does not show whether an assertion was already replayed.
+
+Sources: [GHSA-9x3h-47wp-hxch](https://github.com/thorsten/phpMyFAQ/security/advisories/GHSA-9x3h-47wp-hxch), [CVE-2026-140385](https://www.cve.org/CVERecord?id=CVE-2026-140385), [detailed guide](details/phpmyfaq.md).
+
+---
+
 ## HPE Networking: Central On-Premises ships a password that logs in as administrator
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/hpe-central-onprem.md):** [Detection](details/hpe-central-onprem.md#detection) · [Remediation](details/hpe-central-onprem.md#remediation) · [Verification](details/hpe-central-onprem.md#verification) · [Timeline](details/hpe-central-onprem.md#timeline)
@@ -1093,9 +1164,9 @@ Vulnerability Info Site: [usb2shell.com](https://usb2shell.com/)
 | Fix committed | 2026-09-09; time unknown | Commit `3d676e458fe0`, in 7.3-rc4. |
 | RHEL 9 | 2026-11-19; time unknown | RHSA-2026:100662. `kernel-5.14.0-741.24.1.el9_9`. |
 | **Public write-up** | **2026-11-30; time/TZ unknown** | Drivesec. |
-| **Last updated** | **2026-12-01 (America/New_York)** | New item. The fix predates the write-up. |
+| **Last updated** | **2026-12-02 03:12 EST (UTC−05:00)** | RHEL 8, 10, and the EUS lines; SUSE is now pending. |
 
-**Patch:** Reboot into a kernel whose changelog names CVE-2026-98232. Upstream the fixed releases are **6.6.158**, **6.12.112**, **6.18.54**, **7.2.8**, and **7.3**. On RHEL 9, install `kernel-5.14.0-741.24.1.el9_9` (RHSA-2026:100662). Debian trixie is `linux` 6.12.113-1, and bookworm's 6.1 kernel is not affected. Ubuntu's generic kernel is fixed on 24.04 and 26.04; `linux-nvidia` on 26.04 still has no fix. SUSE's own products are not affected. Until the reboot, stop `usb-storage` and `uas` from loading where mass storage is not needed. Installing the package does not fix a running host. The reboot does not show whether a device already ran a command.
+**Patch:** Reboot into a kernel whose changelog names CVE-2026-98232. Upstream the fixed releases are **6.6.158**, **6.12.112**, **6.18.54**, **7.2.8**, and **7.3**. On RHEL 9, install `kernel-5.14.0-741.24.1.el9_9` (RHSA-2026:100662); RHEL 9.8 EUS is `kernel-5.14.0-687.69.1.el9_8`. On RHEL 10, install `kernel-6.12.0-264.19.1.el10_3` (RHSA-2026:102168). Red Hat marks RHEL 8 Not affected. Debian trixie is `linux` 6.12.113-1, and bookworm's 6.1 kernel is not affected. Ubuntu's generic kernel is fixed on 24.04 and 26.04; `linux-nvidia` on 26.04 still has no fix. SUSE now marks SLES 15 SP7, 16.0, and 16.1 Affected, with no package. AlmaLinux, Rocky Linux 9, and Oracle Linux republish the RHEL kernels. Until the reboot, stop `usb-storage` and `uas` from loading where mass storage is not needed. Installing the package does not fix a running host. The reboot does not show whether a device already ran a command.
 
 Sources: [usb2shell.com](https://usb2shell.com/), [Red Hat](https://access.redhat.com/security/cve/CVE-2026-98232), [detailed guide](details/linux-usb2shell.md).
 
@@ -1784,7 +1855,7 @@ Sources: [hitachi-sec-2026-216](https://www.hitachi.co.jp/products/it/server/sec
 
 **CVEs:** [CVE-2026-100051](https://www.cve.org/CVERecord?id=CVE-2026-100051), [CVE-2026-100100](https://www.cve.org/CVERecord?id=CVE-2026-100100), [CVE-2026-99858](https://www.cve.org/CVERecord?id=CVE-2026-99858), [CVE-2026-138816](https://www.cve.org/CVERecord?id=CVE-2026-138816), [CVE-2026-139112](https://www.cve.org/CVERecord?id=CVE-2026-139112), [CVE-2026-139113](https://www.cve.org/CVERecord?id=CVE-2026-139113), [CVE-2026-139115](https://www.cve.org/CVERecord?id=CVE-2026-139115), [CVE-2026-139120](https://www.cve.org/CVERecord?id=CVE-2026-139120), [CVE-2026-139121](https://www.cve.org/CVERecord?id=CVE-2026-139121), [CVE-2026-139768](https://www.cve.org/CVERecord?id=CVE-2026-139768), [CVE-2026-99894](https://www.cve.org/CVERecord?id=CVE-2026-99894), [CVE-2026-99895](https://www.cve.org/CVERecord?id=CVE-2026-99895), [CVE-2026-99891](https://www.cve.org/CVERecord?id=CVE-2026-99891), [CVE-2026-139281](https://www.cve.org/CVERecord?id=CVE-2026-139281), [CVE-2026-138871](https://www.cve.org/CVERecord?id=CVE-2026-138871)
 
-**kernel.org rates all fifteen CVSS 3.1 Critical.** Eleven are 9.8 and four are 9.1. [CVE-2026-100051](https://www.cve.org/CVERecord?id=CVE-2026-100051) is an RDS peer whose handshake walks past the connection's one path slot. [CVE-2026-100100](https://www.cve.org/CVERecord?id=CVE-2026-100100) lets a peer read an NVMe namespace before the authentication the target asked for, and the CNA tested that on localhost. [CVE-2026-139281](https://www.cve.org/CVERecord?id=CVE-2026-139281) makes conntrack record a different port than the one an IPv6 fragment is delivered to. The other twelve need an NVMe-oF target or client, an RNBD server, a Ceph mount, a DLM cluster, or a local NILFS2 mount. Red Hat scores four of them 7.5 to 8.8 and marks the RDS flaw not present on RHEL 6 through 10. NVD has not scored them. The CNA does not report exploitation. This is not the [November 20 set](#linux-kernel-eight-high-fixes-from-november-20).
+**kernel.org rates all fifteen CVSS 3.1 Critical.** Eleven are 9.8 and four are 9.1. [CVE-2026-100051](https://www.cve.org/CVERecord?id=CVE-2026-100051) is an RDS peer whose handshake walks past the connection's one path slot. [CVE-2026-100100](https://www.cve.org/CVERecord?id=CVE-2026-100100) lets a peer read an NVMe namespace before the authentication the target asked for, and the CNA tested that on localhost. [CVE-2026-139281](https://www.cve.org/CVERecord?id=CVE-2026-139281) makes conntrack record a different port than the one an IPv6 fragment is delivered to. The other twelve need an NVMe-oF target or client, an RNBD server, a Ceph mount, a DLM cluster, or a local NILFS2 mount. Red Hat now scores all fifteen and has an erratum for none. It marks the RDS flaw not present on RHEL 6 through 10, and it scores CVE-2026-139281 9.1 and CVE-2026-139120 9.8, both Affected. NVD has not scored them. The CNA does not report exploitation. This is not the [November 20 set](#linux-kernel-eight-high-fixes-from-november-20).
 
 **CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-01). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
@@ -1792,9 +1863,9 @@ Sources: [hitachi-sec-2026-216](https://www.hitachi.co.jp/products/it/server/sec
 |---|---|---|
 | **Public records** | **2026-11-30 13:17–13:37 UTC** | kernel.org CNA. Fifteen records. |
 | Debian | Tracker read 2026-12-01 | forky and sid 7.3.6-1 are fixed. trixie security 6.12.118-1 is fixed for six of the fifteen. |
-| **Last updated** | **2026-12-01 (America/New_York)** | New item. No erratum beyond Debian's existing kernels. |
+| **Last updated** | **2026-12-02 03:12 EST (UTC−05:00)** | Red Hat scored the other eleven. Still no erratum. |
 
-**Patch:** Install a kernel that names the CVE you can reach and reboot. Debian forky and sid are `linux` 7.3.6-1. trixie security 6.12.118-1 covers six, not the RNBD rows or CVE-2026-139281. bookworm security 6.1.192-3 is still vulnerable. Ubuntu has not evaluated CVE-2026-139281. Red Hat has no erratum. See the [per-CVE table](details/linux-november-30.md#what-each-flaw-needs).
+**Patch:** Install a kernel that names the CVE you can reach and reboot. Debian forky and sid are `linux` 7.3.6-1. trixie security 6.12.118-1 covers six, not the RNBD rows or CVE-2026-139281. bookworm security 6.1.192-3 is still vulnerable. Ubuntu has not evaluated CVE-2026-139281. Red Hat has no erratum for any of the fifteen, including the two it now scores 9.1 and 9.8. SUSE marks SLES 15 SP7, 16.0, and 16.1 Affected for CVE-2026-100051 and CVE-2026-138816, with no package. See the [per-CVE table](details/linux-november-30.md#what-each-flaw-needs).
 
 Sources: [CVE-2026-100051](https://www.cve.org/CVERecord?id=CVE-2026-100051), [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2026-100051), [detailed guide](details/linux-november-30.md).
 
@@ -10904,7 +10975,10 @@ flowchart TD
 | **Comodo Internet Security through 13.0.0.8190 with Cleaning Essentials or Kill Switch** | Update to 13.0.1.8194 or later, and do not use Kill Switch until then. VulnCheck rates CVE-2026-135485 8.5 on CVSS 4.0 and 7.8 on CVSS 3.1: the driver hands a local user a handle to any process. [Guide](details/comodo.md#remediation). |
 | **Joomla 1.5.0 through 5.4.11, or 6.0.0 through 6.2.1** | Update to 5.4.12 or 6.2.2. The Joomla! Project rates CVE-2026-133347 9.4: the file cache strips its protection header from more than the start of the cached data. Joomla 3 and 4 have no release of their own. Until the update, change the Cache Handler to something other than File. [Guide](details/joomla.md#remediation). |
 | **Mirth Connect below 4.7.0, BridgeLink below 26.3.1, or Open Integration Engine through 4.6.0** | Update to 4.7.0, 26.3.1, or 4.6.1, and change the default administrator password. CISA rates CVE-2026-128050 9.8: a caller who reaches the API creates a channel that runs a script. The keystore and password-policy flaws still name Mirth Connect through 4.7.1. [Guide](details/mirth-connect.md#remediation). |
-| **OFFIS DCMTK 3.5.4 through 3.7.0** | No numbered release. CISA rates CVE-2026-125130 9.1: a request with no login replaces a stored object. The fix is in the latest commits. [Guide](details/dcmtk.md#remediation). |
+| **ABB Ability Edgenius Gateway or Server through 3.2.4.1, or APM Predict through 25.2.1** | Update Edgenius to 3.2.5.0 and APM Predict to 26.1. ABB rates CVE-2026-18377 9.8: a request with no login reaches an internal API. Three more need a login. [Guide](details/abb-edgenius.md#remediation). |
+| **ZITADEL 4.0.0 through 4.20.2** | Upgrade to 4.20.3 or later. The project rates GHSA-3gwf-ph53-v73c 7.4: a login finishes with a session that verified no factor. VulnCheck scores CVE-2026-140412 9.1. [Guide](details/zitadel.md#remediation). |
+| **phpMyFAQ 4.1.7 through 4.1.11 with WebAuthn on** | Update to 4.1.12 or later. The project rates GHSA-9x3h-47wp-hxch 7.4: a captured passkey login is replayed. VulnCheck scores CVE-2026-140385 9.1. [Guide](details/phpmyfaq.md#remediation). |
+| **OFFIS DCMTK 3.5.4 through 3.7.0** | Install 3.7.1 or later. CISA rates CVE-2026-125130 9.1: a request with no login replaces a stored object. The advisory names no release; the October 15 release contains the fix. Debian's packages are still below it. [Guide](details/dcmtk.md#remediation). |
 | **Movable Type 9.3.1 or earlier, 9.0.11 or earlier, or 8.8.7 or earlier, including Premium and end-of-life releases from 3.3** | Upgrade to 9.3.2, 9.0.12, or 8.8.8, or delete `mt-wizard.cgi`. JPCERT/CC rates CVE-2026-125615 9.8: the installer runs a command with no login. Six Apart says attacks have been observed. Premium MT8 goes to 2.20. Cloud Edition is already fixed. [Guide](details/movable-type.md#remediation). |
 | **Node `websocket-driver` below 0.8.0, or the Ruby gem below 0.9.0** | Upgrade to 0.8.0 or 0.9.0 and restart. GitHub rates CVE-2026-140004 and CVE-2026-140016 9.1: three bytes on an old WebSocket draft duplicate a message or crash the server. [Guide](details/websocket-driver.md#remediation). |
 | **OpenShift Container Platform 4 or 5** | No erratum. Red Hat rates CVE-2026-140094 9.9, preliminary: a template request names its own administrator group. Remove template creation from roles that do not need it. [Guide](details/openshift-templates.md#remediation). |

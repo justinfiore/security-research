@@ -2,6 +2,14 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-02 03:12 EST (UTC−05:00) — ABB Ability Edgenius; ZITADEL; phpMyFAQ; Linux kernel
+
+- **Linux kernel:** On RHEL 10, reboot into [kernel-6.12.0-264.19.1.el10_3](black-october/details/linux-usb2shell.md#remediation) for USB2Shell. RHSA-2026:102168, from November 23, fixes CVE-2026-98232. RHEL 8 is not affected. SUSE now marks SLES 15 SP7, 16.0, and 16.1 Affected, with no package. AlmaLinux, Rocky Linux 9, and Oracle Linux republish the RHEL kernels. It is not in KEV.
+- **Linux kernel:** Red Hat now scores the rest of the [November 30 set](black-october/details/linux-november-30.md#remediation) and still has no erratum. CVE-2026-139281 is 9.1 on RHEL 6 through 10, and CVE-2026-139120 is 9.8 on RHEL 7 through 10. SUSE marks SLES 15 SP7, 16.0, and 16.1 Affected for CVE-2026-100051 and CVE-2026-138816, with no package. None is in KEV.
+- **ABB Ability Edgenius:** Update the [Gateway and Server](black-october/details/abb-edgenius.md#remediation) to 3.2.5.0, and APM Predict to 26.1. ABB rates CVE-2026-18377 CVSS 3.1 9.8 and CVSS 4.0 9.3: a request with no login reaches an internal API. Through 3.2.4.1 is affected. Three more need a login and a role. The advisory is December 1. None is in KEV. The update does not show whether the API was already reached.
+- **ZITADEL:** Upgrade to [4.20.3 or later](black-october/details/zitadel.md#remediation). The project rates GHSA-3gwf-ph53-v73c CVSS 3.1 7.4: a login finishes with a session that verified no factor. VulnCheck scores CVE-2026-140412 9.1. 4.0.0 through 4.20.2 are affected. The advisory is November 13. The record is December 1. It is not in KEV. The upgrade does not show whether a token was already issued.
+- **phpMyFAQ:** Update to [4.1.12 or later](black-october/details/phpmyfaq.md#remediation). The project rates GHSA-9x3h-47wp-hxch CVSS 3.1 7.4: a captured passkey login is replayed against a new challenge. VulnCheck scores CVE-2026-140385 9.1. 4.1.7 through 4.1.11 are affected, and only with WebAuthn on. The advisory is November 16. The record is December 1. It is not in KEV.
+
 ## 2026-12-01 23:15 EST (UTC−05:00) — HPE Networking; DCMTK
 
 - **HPE Networking:** Upgrade [Central On-Premises](black-october/details/hpe-central-onprem.md#remediation) to 2.5.8.13 or later. HPE rates CVE-2026-137285 and CVE-2026-137286 CVSS 3.1 10.0: a hard-coded credential logs in over SSH as administrator, and a second needs no network access to the management interface. 2.5.8.12 and below is affected. The bulletin is December 1 and lists twenty-one CVEs. HPE says it knows of no public exploit code. None is in KEV. The upgrade does not show whether the credential was already used, so change the administrative passwords after it.

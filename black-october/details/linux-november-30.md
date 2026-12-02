@@ -1,6 +1,6 @@
 # Linux kernel: November 30 Critical fixes
 
-**Last updated:** 2026-12-01 (America/New_York)
+**Last updated:** 2026-12-02 (America/New_York)
 
 [Main summary](../black-october-2026.md#linux-kernel-fifteen-critical-fixes-from-november-30) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -40,7 +40,9 @@ kernel.org is the CNA for every row. A vendor that scores the same flaw lower is
 | [CVE-2026-139281](https://www.cve.org/CVERecord?id=CVE-2026-139281) | 9.1 | A host reassembles an IPv6 fragment whose extension headers put the next-header field past byte 255. Conntrack can then record a different port than the one that receives the packet. Present since 2.6.15. | 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65, 7.3.6, and 7.4-rc1. |
 | [CVE-2026-138871](https://www.cve.org/CVERecord?id=CVE-2026-138871) | 9.1 | A local user seeks to an arbitrary offset in a NILFS2 directory and reads past the page. Present since 2.6.30. | 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.117, 6.18.63, 7.3.4, and 7.4-rc1. |
 
-Red Hat scores four of these below the CNA and has published no erratum. CVE-2026-100051 is CVSS 3.1 7.5, and Red Hat marks RHEL 6 through 10 `kernel` Not affected. CVE-2026-100100 is 8.8, with RHEL 9 and 10 `kernel` Affected and RHEL 6, 7, and 8 Not affected. CVE-2026-99858 is 7.5, with RHEL 7 through 10 Affected. CVE-2026-138816 is 8.1, with RHEL 7 through 10 Affected. Those are Red Hat's scores. They do not replace the CNA score.
+Red Hat's security-data API now returns all fifteen, and none of them has an erratum. The four scores already recorded are unchanged: CVE-2026-100051 is 7.5 with RHEL 6 through 10 Not affected, CVE-2026-100100 is 8.8 with RHEL 9 and 10 Affected, CVE-2026-99858 is 7.5 with RHEL 7 through 10 Affected, and CVE-2026-138816 is 8.1 with RHEL 7 through 10 Affected. Those are Red Hat's scores. They do not replace the CNA score.
+
+Of the eleven the earlier read could not open, Red Hat scores two more Critical and marks them Affected with no package: CVE-2026-139281 is 9.1 on RHEL 6 through 10, and CVE-2026-139120 is 9.8 on RHEL 7 through 10, with RHEL 6 Not affected. CVE-2026-99895 is Important, 7.5, on RHEL 7 through 10. Red Hat marks CVE-2026-139112, CVE-2026-139113, CVE-2026-139115, and CVE-2026-138871 Not affected on RHEL 6 through 10. CVE-2026-139768, CVE-2026-99894, CVE-2026-139121, and CVE-2026-99891 are Fix deferred on the lines Red Hat still supports. Not affected on one record does not clear the set.
 
 ## Timeline
 
@@ -49,7 +51,7 @@ Red Hat scores four of these below the CNA and has published no erratum. CVE-202
 | **Records published** | **2026-11-30 13:17–13:37 UTC** | kernel.org CNA. Fifteen records. |
 | Upstream stable tags | The CNA unaffected lines name 6.12.117 through 6.12.119, 6.18.63 through 6.18.65, and 7.3.4 or 7.3.6 | kernel.org released 6.12.119, 6.18.65, and 7.3.6 on 2026-11-23. A tag is not a distribution package. |
 | Debian security kernel | Tracker read 2026-12-01 | forky and sid `linux` 7.3.6-1 are fixed for all fifteen. trixie security 6.12.118-1 is fixed for six and vulnerable for nine. bookworm security 6.1.192-3 is vulnerable except for CVE-2026-100100, which Debian marks not affected. |
-| **Last updated** | **2026-12-01 (America/New_York)** | New item. No distribution erratum beyond Debian's existing kernels. |
+| **Last updated** | **2026-12-02 (America/New_York)** | Red Hat scored the rest of the set. No new erratum. |
 
 ## Detection
 
@@ -70,13 +72,13 @@ The CNA describes a localhost reproducer for CVE-2026-100100 and a page fault on
 
 Install a distribution kernel that names the CVE and reboot into it. Installing the package does not fix a running host. Do not copy an upstream commit into a production kernel.
 
-| Distribution | Status checked 2026-12-01 | What to install |
+| Distribution | Status checked 2026-12-02 | What to install |
 |---|---|---|
 | Debian | forky and sid `linux` 7.3.6-1 are fixed for all fifteen. trixie security 6.12.118-1 is fixed for CVE-2026-100051, CVE-2026-99858, CVE-2026-138816, CVE-2026-99895, CVE-2026-99891, and CVE-2026-138871. It is vulnerable for CVE-2026-139112, CVE-2026-139113, CVE-2026-139115, CVE-2026-139120, CVE-2026-139121, CVE-2026-139768, CVE-2026-99894, and CVE-2026-139281. trixie 6.12.117-1 is already fixed for CVE-2026-138816, CVE-2026-99895, CVE-2026-99891, and CVE-2026-138871. bookworm and bookworm security 6.1.192-3 are vulnerable for the rows bookworm contains. Debian marks bookworm and trixie not affected by CVE-2026-100100, which the CNA says is present from 6.16. | forky and sid: 7.3.6-1, then reboot. trixie: 6.12.118-1 covers six of the fifteen. bookworm: no security kernel yet. |
 | Ubuntu | The page for CVE-2026-139281, updated 2026-12-01, rates the priority Medium and marks 14.04 through 26.10 Needs evaluation. Needs evaluation is not a released package and not "not affected." The other fourteen were not each opened. | No package found for CVE-2026-139281. |
-| Red Hat | No erratum for the four records Red Hat has scored. CVE-2026-100051: RHEL 6 through 10 `kernel` are Not affected, and Red Hat scores it 7.5. CVE-2026-100100: RHEL 9 and 10 `kernel` are Affected, scored 8.8. CVE-2026-99858 and CVE-2026-138816: RHEL 7 through 10 are Affected, scored 7.5 and 8.1. The pages for CVE-2026-139112, CVE-2026-139281, CVE-2026-139768, and CVE-2026-99894 returned 404. | No package. Not affected on one record does not clear the set. |
-| SUSE | The pages for CVE-2026-100051, CVE-2026-100100, CVE-2026-99858, CVE-2026-139112, and CVE-2026-139281 returned 404. | No page, so no released package was found. |
-| Amazon Linux | The pages for CVE-2026-100051, CVE-2026-100100, CVE-2026-99858, CVE-2026-138816, and CVE-2026-139281 returned 404. | No page. |
+| Red Hat | No erratum for any of the fifteen. CVE-2026-139281 is Critical, 9.1, with RHEL 6 through 10 Affected. CVE-2026-139120 is Critical, 9.8, with RHEL 7 through 10 Affected. CVE-2026-99895 is 7.5 on RHEL 7 through 10. CVE-2026-139112, CVE-2026-139113, CVE-2026-139115, and CVE-2026-138871 are Not affected on RHEL 6 through 10. CVE-2026-139768, CVE-2026-99894, CVE-2026-139121, and CVE-2026-99891 are Fix deferred. The four scores from December 1 are unchanged, and still have no package. | No package. Not affected on one record does not clear the set. |
+| SUSE | CVE-2026-100051 and CVE-2026-138816 now have pages, both Pending: SLES 15 SP7, 16.0, and 16.1 `kernel-default` are Affected, with no fixed package. CVE-2026-100100 is Resolved because every listed product is Not affected. The pages for CVE-2026-99858, CVE-2026-139112, and CVE-2026-139281 still returned 404. | No released package. |
+| Amazon Linux | The new pages list Pending Fix for several packages, including the Amazon Linux 2 `kernel` on CVE-2026-139281, and name no ALAS. | No package. |
 
 ## Verification
 
@@ -93,5 +95,5 @@ No compromise indicators were published for these fifteen records. A kernel oops
 - kernel.org CNA records, published 2026-11-30: [CVE-2026-100051](https://www.cve.org/CVERecord?id=CVE-2026-100051), [CVE-2026-100100](https://www.cve.org/CVERecord?id=CVE-2026-100100), [CVE-2026-99858](https://www.cve.org/CVERecord?id=CVE-2026-99858), [CVE-2026-138816](https://www.cve.org/CVERecord?id=CVE-2026-138816), [CVE-2026-139112](https://www.cve.org/CVERecord?id=CVE-2026-139112), [CVE-2026-139113](https://www.cve.org/CVERecord?id=CVE-2026-139113), [CVE-2026-139115](https://www.cve.org/CVERecord?id=CVE-2026-139115), [CVE-2026-139120](https://www.cve.org/CVERecord?id=CVE-2026-139120), [CVE-2026-139121](https://www.cve.org/CVERecord?id=CVE-2026-139121), [CVE-2026-139768](https://www.cve.org/CVERecord?id=CVE-2026-139768), [CVE-2026-99894](https://www.cve.org/CVERecord?id=CVE-2026-99894), [CVE-2026-99895](https://www.cve.org/CVERecord?id=CVE-2026-99895), [CVE-2026-99891](https://www.cve.org/CVERecord?id=CVE-2026-99891), [CVE-2026-139281](https://www.cve.org/CVERecord?id=CVE-2026-139281), [CVE-2026-138871](https://www.cve.org/CVERecord?id=CVE-2026-138871). Scores, prerequisites, and unaffected version lines are taken from those records.
 - Debian security tracker, read 2026-12-01, for each of the fifteen.
 - [Ubuntu CVE-2026-139281](https://ubuntu.com/security/CVE-2026-139281), page updated 2026-12-01.
-- Red Hat security-data API for CVE-2026-100051, CVE-2026-100100, CVE-2026-99858, and CVE-2026-138816.
+- Red Hat security-data API, read 2026-12-02, for all fifteen. No `affected_release` entry and no erratum on any of them.
 - [CISA KEV feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json), catalog 2026.11.30, checked 2026-12-01.
