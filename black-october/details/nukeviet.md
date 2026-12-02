@@ -1,6 +1,6 @@
 # NukeViet: a contact message runs script in the administrator's browser
 
-**Last updated:** 2026-11-22 (America/New_York)
+**Last updated:** 2026-12-02 (America/New_York)
 
 [Main NukeViet summary](../black-october-2026.md#nukeviet-a-contact-message-runs-script-in-the-administrators-browser) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -34,12 +34,12 @@ Read the NukeViet version. **4.6.01 and later** is outside the range the record 
 
 ## Remediation
 
-1. Upgrade to **NukeViet 4.6.01 or later**. The release that carries the fix is 4.6.01.
+1. Upgrade to **NukeViet 4.6.02 or later**. 4.6.01 fixes CVE-2026-94565 and is still inside [GHSA-p7cw-whjw-crcm](https://github.com/nukeviet/nukeviet/security/advisories/GHSA-p7cw-whjw-crcm) (CVE-2026-94598), which the project rates CVSS 3.1 8.2: a stored script in an `iframe` `srcdoc` runs for whoever opens the page, including an administrator opening a contact message. Affected is 4.5.08 through 4.6.01. 4.5.12 is the fix on the 4.5 line.
 2. There is no configuration workaround in the advisory. Removing the Contact module takes away the form the advisory uses, and the filter the advisory describes is applied to virtually all POST data, so removing the module is not a substitute for the upgrade.
 
 ## Verification
 
-- The installed NukeViet is **4.6.01 or later**.
+- The installed NukeViet is **4.6.02 or later**, or 4.5.12 on the 4.5 line. 4.6.01 is not enough.
 - Do not submit a crafted contact message to test it.
 
 ## Compromise response

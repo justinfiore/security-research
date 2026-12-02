@@ -1,6 +1,6 @@
 # Government of Canada: unauthorized activity, and the export-permit system
 
-**Last updated:** 2026-12-01 (America/New_York)
+**Last updated:** 2026-12-02 (America/New_York)
 
 [Main Canada summary](../black-october-2026.md#government-of-canada-unauthorized-activity-and-the-export-permit-system) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -48,7 +48,7 @@ Nothing to inventory outside the Government of Canada. A NEXCOL account holder i
 
 ## Compromise response
 
-The government has not said that information was stolen. It says the responsible department will notify the people and organizations whose information was affected. This guide has no indicator to add.
+Global Affairs Canada's December 2 update says about 4,600 people or organizations were affected through NEXCOL, and about 125,000 documents. It says those people and organizations were contacted. The November 30 statements did not give those numbers. This guide has no indicator to add.
 
 ## Sources
 
@@ -56,6 +56,7 @@ The government has not said that information was stolen. It says the responsible
 - [Statement by the Minister of Foreign Affairs, November 30][anand] — NEXCOL, found November 25, restored November 28. She directed officials to contact the affected users. The page details say 2026-12-01.
 - [Associated Press, December 1][ap] — Carney, in Toronto: "There's some data compromised. We will contact those entities that are affected by it." He did not say what information or how many.
 - [The Hacker News, December 1, 2026](https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html) — quotes Anand. The government pages are the primary sources.
+- [Update on the Global Affairs Canada Cyber Security Breach](https://www.canada.ca/en/global-affairs/news/2026/12/update-on-the-global-affairs-canada-cyber-security-breach.html) — page details 2026-12-02. About 4,600 people or organizations and about 125,000 documents. Those people and organizations were contacted.
 
 [cio]: https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html
 [anand]: https://www.canada.ca/en/global-affairs/news/2026/11/statement-by-minister-of-foreign-affairs-on-cyber-security-breach.html

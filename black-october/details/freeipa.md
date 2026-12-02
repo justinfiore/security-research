@@ -1,6 +1,6 @@
 # FreeIPA: four flaws in the directory and in Samba
 
-**Last updated:** 2026-12-01 (America/New_York)
+**Last updated:** 2026-12-02 (America/New_York)
 
 [Main FreeIPA summary](../black-october-2026.md#freeipa-four-flaws-in-the-directory-and-in-samba) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -46,7 +46,7 @@ There is no upstream version floor on these pages. Read the deployment, not a pa
 
 ## Remediation
 
-1. There is no FreeIPA package to install. Red Hat lists RHEL 8, 9, and 10 Affected with no erratum for all four Critical flaws.
+1. On RHEL 10, install `ipa-4.13.4-1.el10_3.2` from [RHSA-2026:105882](https://access.redhat.com/errata/RHSA-2026:105882), issued 2026-12-01. It fixes CVE-2026-107934, CVE-2026-108122, CVE-2026-90958, and CVE-2026-109159. It does not fix CVE-2026-115422. RHEL 8 and RHEL 9 still have no `ipa` erratum for these.
 2. For CVE-2026-115422, Red Hat says to change the VLV feature ACI from `ldap:///anyone` to `ldap:///all` until the backend fix exists, and to restrict LDAP reachability. On RHEL 7 Extended Lifecycle Support only, install `389-ds-base-1.3.11.1-16.el7_9` from RHSA-2026:105342.
 3. For CVE-2026-108122, turn NT hashes back on with `ipa config-mod --setattr='ipaconfigstring=AllowNThash'` and force a password reset. Re-enabling the setting does not correct a hash that is already zero. Until then, limit TCP 139 and 445 to hosts that need the trust. A default deployment, and FIPS mode, are outside it.
 4. For CVE-2026-90958, remove Active Directory trust if the server does not need it. Restricting SMB to trusted hosts reduces exposure and does not close the lockout gap.

@@ -1,6 +1,6 @@
 # Keycloak: a signed SAML message covers a different message than the one processed
 
-**Last updated:** 2026-11-19 (America/New_York)
+**Last updated:** 2026-12-02 (America/New_York)
 
 [Main Keycloak summary](../black-october-2026.md#keycloak-a-signed-saml-message-covers-a-different-message-than-the-one-processed) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -72,7 +72,7 @@ A realm export is the way to see the binding and the "Want Assertions Signed" fl
 3. Red Hat Single Sign-On 7 needs no change for the SAML flaw. The record says that code is not present. CVE-2026-120984 lists it as affected, and no fixed build was named.
 4. Red Hat lists no workaround that meets its criteria. Turning on "Want Assertions Signed" rejects the unsigned crafted assertion only when the identity provider signs assertions. Rejecting a repeated or percent-encoded `SAMLResponse`, `SAMLRequest`, `RelayState`, `SigAlg`, or `Signature` at a reverse proxy is the same idea as the fix, and it can break a client that encodes those names. Neither replaces the upgrade.
 5. The upgrade does not show whether a broker login already succeeded as another user, and it does not end sessions created before it.
-6. That upgrade does not fix CVE-2026-120984. [RHSA-2026:96037](https://access.redhat.com/errata/RHSA-2026:96037) says Red Hat build of Keycloak 26.4.18 does. No community release names a fixed build, and the Red Hat CVE page does not name 26.4.18. Until the build you run is one of those, take `manage-clients` off accounts that do not manage clients. Red Hat says that is not a mitigation that meets its criteria: an account that still has the role can use the flaw, and the record does not say the role is the only path. Do not turn authorization services off on a client that uses them to test this.
+6. That upgrade does not fix CVE-2026-120984. [RHSA-2026:96037](https://access.redhat.com/errata/RHSA-2026:96037) says Red Hat build of Keycloak 26.4.18 does, and the CVE record, updated 2026-11-26, now names 26.4.18 unaffected and also cites image erratum [RHSA-2026:96038](https://access.redhat.com/errata/RHSA-2026:96038) (2026-11-07). No community release names a fixed build. Red Hat Single Sign-On 7 stays affected. [Bug 2565599](https://bugzilla.redhat.com/show_bug.cgi?id=2565599) was still NEW with an empty fixed-in field when last read. Until the build you run is one of those, take `manage-clients` off accounts that do not manage clients. Red Hat says that is not a mitigation that meets its criteria: an account that still has the role can use the flaw, and the record does not say the role is the only path. Do not turn authorization services off on a client that uses them to test this.
 
 ## Verification
 

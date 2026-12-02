@@ -1,6 +1,6 @@
 # Linux KSMBD: establish exposure and verify kernel-vendor fixes
 
-**Last updated:** 2026-11-30 (America/New_York)
+**Last updated:** 2026-12-02 (America/New_York)
 
 [Main guide](../black-october-2026.md#7-linux-ksmbd-serious-kernel-level-reports-but-not-every-linux-server) · [Changelog](../../CHANGELOG.md)
 
@@ -41,7 +41,7 @@
 | Red Hat applicability statement (RHSB-2026-014) | 2026-10-24 18:31; TZ not stated | “No supported versions of Red Hat Enterprise Linux are affected by these vulnerabilities. The affected kernel modules are not built or the vulnerable features are not enabled.” [Red Hat][rhsb] |
 | CVE assignment | 2026-11-19; time/TZ unknown | Kernel.org published [CVE-2026-99388](https://www.cve.org/CVERecord?id=CVE-2026-99388) for the SMB Direct underflow, CVSS 3.1 8.8, and [CVE-2026-99565](https://www.cve.org/CVERecord?id=CVE-2026-99565) for the negotiation-wait fix. The second record has no score. ZDI-26-998 lists CVE-2026-99388 and scores 9.0. |
 
-The October 26 news update points to existing maintainer work. Both fix commits are in the **7.4-rc1** tag. That tag is not a stable kernel. Stable **Linux 7.3.2** and **Linux 6.18.61**, both tagged 2026-11-06, backport both fixes. Stable **Linux 7.2.15** (2026-11-01) backports only the ZDI-CAN-33774 fix, as `aaf8a64a3fbf`, and Linux 7.2 is marked EOL. Debian trixie `linux` 6.12.117-1, forky 7.3.4-1, sid 7.3.5-1, and bookworm's optional `linux-6.12` 6.12.117-1~deb12u1 (DLA-4927-1) are fixed for CVE-2026-99388, and that upload also carries the ZDI-CAN-33774 fix. Bookworm's default `linux` 6.1.192-2 is still vulnerable. Ubuntu's page, updated 2026-11-20, says Needs evaluation and names no package. Do not boot 7.4-rc1, or 7.2.15 unless that is already your line, to get the fix. None of these facts certifies your running kernel. [Updated reporting][news] [ChangeLog-7.2.15][cl7215]
+The October 26 news update points to existing maintainer work. Both fix commits are in the **7.4-rc1** tag. That tag is not a stable kernel. Stable **Linux 7.3.2** and **Linux 6.18.61**, both tagged 2026-11-06, backport both fixes. Stable **Linux 7.2.15** (2026-11-01) backports only the ZDI-CAN-33774 fix, as `aaf8a64a3fbf`, and Linux 7.2 is marked EOL. Debian trixie `linux` 6.12.117-1, forky 7.3.4-1, sid 7.3.5-1, and bookworm's optional `linux-6.12` 6.12.117-1~deb12u1 (DLA-4927-1) are fixed for CVE-2026-99388, and that upload also carries the ZDI-CAN-33774 fix. Bookworm's default `linux` 6.1.192-2 is still vulnerable. Ubuntu generic on 26.04 is fixed for CVE-2026-99565 at `linux` **7.0.0-44.44** ([USN-9190-1](https://ubuntu.com/security/notices/USN-9190-1), 2026-11-24), and 24.04 HWE `linux-hwe-7.0` is **7.0.0-44.44~24.04.1**. CVE-2026-99388 is still vulnerable on Ubuntu, including 26.10 (`7.3.0-12.13`, work in progress) and 26.04 (`7.0.0-45.45`, work in progress). Do not boot 7.4-rc1, or 7.2.15 unless that is already your line, to get the fix. None of these facts certifies your running kernel. [Updated reporting][news] [ChangeLog-7.2.15][cl7215]
 
 ## Detection
 

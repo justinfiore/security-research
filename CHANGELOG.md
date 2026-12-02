@@ -2,6 +2,14 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-02 11:56 EST (UTC−05:00) — Django; FreeIPA; NukeViet; Canada; Linux kernel
+
+- **Django:** Upgrade to [6.1.4, 6.0.11, or 5.2.20](black-october/details/django-dec2.md#remediation) and restart. The Django Software Foundation rates CVE-2026-132092 CVSS 3.1 9.8: a `range` or `in` lookup runs SQL when an alias or a key transform contains a percent sign. The project's own notes call that issue high, not critical. CVE-2026-124827 is 8.8: on PostGIS, a GeoDjango raster field writes a file where the caller chooses, and the researcher calls it Django4Shell. The same releases fix five more that Django rates moderate or low. 6.1 before 6.1.4, 6.0 before 6.0.11, and 5.2 before 5.2.20 are affected. The August and October GeoDjango fixes do not cover these. The releases are December 2. Neither is in KEV. The upgrade does not show whether a query already ran, and it does not clear responses already cached.
+- **FreeIPA:** On RHEL 10, install [ipa-4.13.4-1.el10_3.2](black-october/details/freeipa.md#remediation). RHSA-2026:105882, issued December 1, fixes CVE-2026-107934, CVE-2026-108122, CVE-2026-90958, and CVE-2026-109159. It does not fix CVE-2026-115422, the anonymous directory read. RHEL 8 and RHEL 9 still have no package. None is in KEV.
+- **NukeViet:** Upgrade to [4.6.02 or later](black-october/details/nukeviet.md#remediation). 4.6.01 fixes CVE-2026-94565 and is still inside CVE-2026-94598, which the project rates 8.2: a stored script runs for whoever opens the page. Neither is in KEV.
+- **Canada:** Global Affairs Canada's [December 2 update](black-october/details/canada-nexcol.md#compromise-response) says about 4,600 people or organizations and about 125,000 NEXCOL documents were affected, and that those people and organizations were contacted. Nothing to install.
+- **Linux kernel:** On RHEL 9, reboot into [kernel-5.14.0-741.29.1.el9_9](black-october/details/linux-november-batch.md#remediation). RHSA-2026:105696, issued December 1, names CVE-2026-99236. AlmaLinux republishes that build. It is not in KEV.
+
 ## 2026-12-02 07:56 EST (UTC−05:00) — phpMiniAdmin; mcp-fetch-server; Dell; WordPress; ASUS
 
 - **phpMiniAdmin:** There is no fixed release. Take it [off the internet](black-october/details/phpminiadmin.md#remediation). INCIBE rates CVE-2026-129715 CVSS 4.0 9.5: when the configured password is one PHP reads as a number, a different string logs in and runs SQL. 1.9.150108 through 1.9.240801 are affected. The notice is December 1. It is not in KEV. Removing the page does not show whether a query already ran.

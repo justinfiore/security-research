@@ -1,6 +1,6 @@
 # curl and libcurl: use-after-free when a server resets an upload
 
-**Last updated:** 2026-11-28 (America/New_York)
+**Last updated:** 2026-12-02 (America/New_York)
 
 [Main curl summary](../black-october-2026.md#curl-and-libcurl-use-after-free-when-a-server-resets-an-upload) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -109,7 +109,7 @@ The proven exploit needs very precise conditions, so finding nothing proves noth
    | Debian forky | Fixed, `8.23.0-2` |
    | Ubuntu 26.10, 26.04 | Fixed, `8.20.0-2ubuntu11.1` and `8.18.0-1ubuntu2.8` ([USN-8927-1](https://ubuntu.com/security/notices/USN-8927-1)) |
    | Ubuntu 24.04 and older | Not affected |
-   | RHEL 10 | Fixed, `curl-8.12.1-4.el10_2.8` ([RHSA-2026:96092](https://access.redhat.com/errata/RHSA-2026:96092), 2026-11-09) |
+   | RHEL 10 | Fixed. The current erratum is `curl-8.12.1-9.el10_3` ([RHSA-2026:100685](https://access.redhat.com/errata/RHSA-2026:100685), 2026-11-19). AlmaLinux, Rocky, and Oracle republish that build. The earlier floor was `curl-8.12.1-4.el10_2.8` ([RHSA-2026:96092](https://access.redhat.com/errata/RHSA-2026:96092), 2026-11-09). |
    | RHEL 6, 7, 8, 9 | Not affected. Red Hat says those builds predate the flawed code |
    | Amazon Linux 2023 | Fixed, `libcurl-8.21.0-5.amzn2023.0.3` ([ALAS2023-2026-3267](https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3267.html)) |
    | Amazon Linux 2 | Not affected |
