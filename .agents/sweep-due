@@ -32,7 +32,7 @@ HOLDS = ("none", "awaiting-fix", "awaiting-distros")
 # (quiet days below this bound, refresh interval in days)
 TIERS = ((7, 1), (12, 2), (19, 3), (26, 5), (41, 7))
 RETIRE_AFTER = 41
-SLACK = timedelta(hours=2)  # runs start a few minutes apart from the 4-hour grid
+SLACK = timedelta(hours=2)  # daily runs start a few minutes apart, and DST shifts them by an hour in UTC
 
 
 def parse_time(value):
