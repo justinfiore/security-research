@@ -12,6 +12,10 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## Table of contents
 
+- [phpMiniAdmin: a numeric password accepts a different string](#phpminiadmin-a-numeric-password-accepts-a-different-string)
+- [mcp-fetch-server: a mapped address skips the private-network check](#mcp-fetch-server-a-mapped-address-skips-the-private-network-check)
+- [Dell Secure Connect Gateway: a local user runs a command](#dell-secure-connect-gateway-a-local-user-runs-a-command)
+- [WordPress: three plugins, a script in a page and a query with no login](#wordpress-three-plugins-a-script-in-a-page-and-a-query-with-no-login)
 - [ABB Ability Edgenius: a request reaches an internal API with no login](#abb-ability-edgenius-a-request-reaches-an-internal-api-with-no-login)
 - [ZITADEL: a login with no factor still gets a token](#zitadel-a-login-with-no-factor-still-gets-a-token)
 - [phpMyFAQ: a captured passkey login is replayed](#phpmyfaq-a-captured-passkey-login-is-replayed)
@@ -416,6 +420,10 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## The short version
 
+- **New this update:** There is no fixed release of [phpMiniAdmin](#phpminiadmin-a-numeric-password-accepts-a-different-string). INCIBE rates [CVE-2026-129715](https://www.cve.org/CVERecord?id=CVE-2026-129715) CVSS 4.0 9.5 Critical: when the configured password is one PHP reads as a number, a different string logs in. **1.9.150108 through 1.9.240801** are affected. The notice is December 1. Take it off the internet. It is not in KEV.
+- **New this update:** Upgrade [mcp-fetch-server](#mcp-fetch-server-a-mapped-address-skips-the-private-network-check) to **1.2.0 or later**. GitHub rates [GHSA-rmj9-628v-jcc7](https://github.com/zcaceres/fetch-mcp/security/advisories/GHSA-rmj9-628v-jcc7) CVSS 3.1 8.6 High: an IPv4-mapped address skips the private-network check, and a fetch reads an internal host. VulnCheck scores [CVE-2026-141591](https://www.cve.org/CVERecord?id=CVE-2026-141591) 9.2. **1.1.0 through 1.1.2** are affected. The advisory is November 30. The record is December 2. It is not in KEV.
+- **New this update:** Update [Dell Secure Connect Gateway - Virtual Edition](#dell-secure-connect-gateway-a-local-user-runs-a-command) to **5.36.00.16 or later**. Dell rates [CVE-2026-81135](https://www.cve.org/CVERecord?id=CVE-2026-81135) CVSS 3.1 8.8 High: a low-privileged local user reaches a command injection. The same release fixes thirteen more that Dell rates 7.0 or higher. The bulletin is November 18. It is not in KEV.
+- **New this update:** Remove [Seamless Donations, AForms, and Widgetize Pages Light](#wordpress-three-plugins-a-script-in-a-page-and-a-query-with-no-login). None has a fixed release. Patchstack rates [CVE-2026-141091](https://www.cve.org/CVERecord?id=CVE-2026-141091) CVSS 3.1 9.3 Critical: Seamless Donations through 5.3 runs a query with no login. Wordfence rates [CVE-2026-111319](https://www.cve.org/CVERecord?id=CVE-2026-111319) and [CVE-2026-136486](https://www.cve.org/CVERecord?id=CVE-2026-136486) 7.2: AForms through 2.2.8 and Widgetize Pages Light through 3.0 store a script. The records are December 1 and December 2. None is in KEV.
 - **New this update:** Update [ABB Ability Edgenius](#abb-ability-edgenius-a-request-reaches-an-internal-api-with-no-login) to **3.2.5.0**, and APM Predict to **26.1**. ABB rates [CVE-2026-18377](https://www.cve.org/CVERecord?id=CVE-2026-18377) CVSS 3.1 9.8 Critical and CVSS 4.0 9.3 Critical: a request with no login reaches an internal API. Edgenius through 3.2.4.1 is affected. Three more need a login. The advisory is December 1. None is in KEV.
 - **New this update:** Upgrade [ZITADEL](#zitadel-a-login-with-no-factor-still-gets-a-token) to **4.20.3 or later**. The project rates [GHSA-3gwf-ph53-v73c](https://github.com/zitadel/zitadel/security/advisories/GHSA-3gwf-ph53-v73c) CVSS 3.1 7.4 High: a login finishes with a session that verified no factor. VulnCheck scores [CVE-2026-140412](https://www.cve.org/CVERecord?id=CVE-2026-140412) 9.1. 4.0.0 through 4.20.2 are affected. The advisory is November 13. The record is December 1. It is not in KEV.
 - **New this update:** Update [phpMyFAQ](#phpmyfaq-a-captured-passkey-login-is-replayed) to **4.1.12 or later**. The project rates [GHSA-9x3h-47wp-hxch](https://github.com/thorsten/phpMyFAQ/security/advisories/GHSA-9x3h-47wp-hxch) CVSS 3.1 7.4 High: a captured passkey login is replayed against a new challenge. VulnCheck scores [CVE-2026-140385](https://www.cve.org/CVERecord?id=CVE-2026-140385) 9.1. 4.1.7 through 4.1.11 are affected, and only with WebAuthn on. The advisory is November 16. The record is December 1. It is not in KEV.
@@ -770,6 +778,94 @@ Each item links to a detailed operational guide. **Last updated** changes only w
 ### What CISA KEV means
 
 The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) lists CVEs with reliable evidence of active exploitation. Each item states its KEV status. **Listed** means CISA has evidence of in-the-wild exploitation; the “added” date is when CISA listed it, not when attacks began, and the due date binds U.S. federal civilian agencies only, though it is a useful urgency signal for everyone. **Not listed** does not mean safe or unexploited: CISA may not have evidence yet, other sources may report exploitation, and issues without a CVE cannot be listed. Statuses reflect the catalog version noted on each item.
+
+---
+
+## phpMiniAdmin: a numeric password accepts a different string
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/phpminiadmin.md):** [Detection](details/phpminiadmin.md#detection) · [Remediation](details/phpminiadmin.md#remediation) · [Verification](details/phpminiadmin.md#verification) · [Timeline](details/phpminiadmin.md#timeline)
+
+**CVEs:** [CVE-2026-129715](https://www.cve.org/CVERecord?id=CVE-2026-129715)
+
+**INCIBE rates [CVE-2026-129715](https://www.cve.org/CVERecord?id=CVE-2026-129715) CVSS 4.0 9.5 Critical.** INCIBE is the CNA. The vector is `CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:N`. Attack requirements are Present. phpMiniAdmin compares the submitted password with the configured one using a comparison that is not strict. When PHP reads the configured password as a number, a different string that PHP treats as the same number logs in, and the session can run SQL within what the database account can do. **1.9.150108 through 1.9.240801** are affected. INCIBE says no solution has been reported. A password that PHP does not read as a number is outside the condition the notice describes. NVD has not scored it.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-02). The notice says exploitation has not been reported. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Public announcement** | **2026-12-01; time/TZ unknown** | INCIBE-2026-966. CVSS 4.0 9.5. No fix. [Notice](https://www.incibe.es/en/incibe-cert/notices/aviso/authentication-bypass-osalabs-phpminiadmin) |
+| CVE record | 2026-12-01 09:45 UTC | INCIBE is the CNA. |
+| **Last updated** | **2026-12-02 07:56 EST (UTC−05:00)** | New item. |
+
+**Patch:** No fixed release. Take phpMiniAdmin off any address that is not needed. A password PHP does not read as a number avoids the condition the notice describes, and the notice does not publish that as a workaround. Removing the page does not show whether a query already ran.
+
+Sources: [INCIBE-2026-966](https://www.incibe.es/en/incibe-cert/notices/aviso/authentication-bypass-osalabs-phpminiadmin), [CVE-2026-129715](https://www.cve.org/CVERecord?id=CVE-2026-129715), [detailed guide](details/phpminiadmin.md).
+
+---
+
+## mcp-fetch-server: a mapped address skips the private-network check
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/mcp-fetch-server.md):** [Detection](details/mcp-fetch-server.md#detection) · [Remediation](details/mcp-fetch-server.md#remediation) · [Verification](details/mcp-fetch-server.md#verification) · [Timeline](details/mcp-fetch-server.md#timeline)
+
+**CVEs:** [CVE-2026-141591](https://www.cve.org/CVERecord?id=CVE-2026-141591)
+
+**GitHub rates [GHSA-rmj9-628v-jcc7](https://github.com/zcaceres/fetch-mcp/security/advisories/GHSA-rmj9-628v-jcc7) CVSS 3.1 8.6 High.** The vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N`. The private-network check in `mcp-fetch-server` misses an IPv4 address written as a mapped IPv6 address, because the URL parser rewrites it into a form the check does not recognize. Someone who can choose the URL a fetch tool requests then reads the response from a loopback service, an internal host, or a cloud metadata address. **1.1.0 through 1.1.2** are affected. **1.2.0** replaces the check. VulnCheck rates [CVE-2026-141591](https://www.cve.org/CVERecord?id=CVE-2026-141591) CVSS 4.0 9.2 Critical for the same flaw. The GitHub advisory names no CVE. The two scores disagree, and both stay visible. The advisory is November 30. The record is December 2. NVD has not scored it. This is not CVE-2025-65513, which the advisory says covered 1.0.2 and earlier.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-02). The advisory does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Public announcement and fix** | **2026-11-30; time/TZ unknown** | GHSA-rmj9-628v-jcc7. CVSS 3.1 8.6. Fixed in 1.2.0. [Advisory](https://github.com/zcaceres/fetch-mcp/security/advisories/GHSA-rmj9-628v-jcc7) |
+| CVE record | 2026-12-02 01:08 UTC | VulnCheck is the CNA. CVSS 4.0 9.2. |
+| **Last updated** | **2026-12-02 07:56 EST (UTC−05:00)** | New item. |
+
+**Patch:** Upgrade `mcp-fetch-server` to **1.2.0 or later** and restart the process that loads it. The advisory names no workaround. The upgrade does not show whether a fetch already reached an internal address.
+
+Sources: [GHSA-rmj9-628v-jcc7](https://github.com/zcaceres/fetch-mcp/security/advisories/GHSA-rmj9-628v-jcc7), [CVE-2026-141591](https://www.cve.org/CVERecord?id=CVE-2026-141591), [detailed guide](details/mcp-fetch-server.md).
+
+---
+
+## Dell Secure Connect Gateway: a local user runs a command
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/dell-scg.md):** [Detection](details/dell-scg.md#detection) · [Remediation](details/dell-scg.md#remediation) · [Verification](details/dell-scg.md#verification) · [Timeline](details/dell-scg.md#timeline)
+
+**CVEs:** [CVE-2026-81135](https://www.cve.org/CVERecord?id=CVE-2026-81135), [CVE-2026-80268](https://www.cve.org/CVERecord?id=CVE-2026-80268), [CVE-2026-81057](https://www.cve.org/CVERecord?id=CVE-2026-81057), [CVE-2026-80448](https://www.cve.org/CVERecord?id=CVE-2026-80448), [CVE-2026-80450](https://www.cve.org/CVERecord?id=CVE-2026-80450), [CVE-2026-80500](https://www.cve.org/CVERecord?id=CVE-2026-80500), [CVE-2026-81068](https://www.cve.org/CVERecord?id=CVE-2026-81068), [CVE-2026-81077](https://www.cve.org/CVERecord?id=CVE-2026-81077), [CVE-2026-80505](https://www.cve.org/CVERecord?id=CVE-2026-80505), [CVE-2026-81075](https://www.cve.org/CVERecord?id=CVE-2026-81075), [CVE-2026-81086](https://www.cve.org/CVERecord?id=CVE-2026-81086), [CVE-2026-81106](https://www.cve.org/CVERecord?id=CVE-2026-81106), [CVE-2026-81136](https://www.cve.org/CVERecord?id=CVE-2026-81136), [CVE-2026-80508](https://www.cve.org/CVERecord?id=CVE-2026-80508). The bulletin lists more below 7.0.
+
+**Dell rates [CVE-2026-81135](https://www.cve.org/CVERecord?id=CVE-2026-81135) CVSS 3.1 8.8 High.** Dell is the CNA. The vector is `CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H`. A low-privileged local user reaches a command injection that Dell describes as script injection. **Secure Connect Gateway - Virtual Edition before 5.36.00.16** is affected, and **5.36.00.16** is the fix. The same bulletin fixes thirteen more that Dell rates 7.0 or higher, from 7.8 down to 7.1, covering privilege elevation, authentication, and a server-side request forgery. [CVE-2026-81068](https://www.cve.org/CVERecord?id=CVE-2026-81068) is the one whose vector rates the network. [CVE-2026-81075](https://www.cve.org/CVERecord?id=CVE-2026-81075) was published December 1. The bulletin is November 18. NVD has not scored CVE-2026-81075.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-02). The bulletin does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Public announcement and fix** | **2026-11-18; time/TZ unknown** | DSA-2026-507, revision 1.0. Fixed in 5.36.00.16. [Bulletin](https://www.dell.com/support/kbdoc/en-us/000534756/dsa-2026-507-security-update-for-dell-secure-connect-gateway-virtual-edition-multiple-vulnerabilities-version-2) |
+| CVE-2026-81075 published | 2026-12-01 11:15 UTC | Dell is the CNA. CVSS 3.1 7.1. |
+| **Last updated** | **2026-12-02 07:56 EST (UTC−05:00)** | New item. |
+
+**Patch:** Update to **5.36.00.16 or later**. The bulletin names no workaround. Limit who can reach the console until the update is installed. The update does not show whether a command already ran.
+
+Sources: [DSA-2026-507](https://www.dell.com/support/kbdoc/en-us/000534756/dsa-2026-507-security-update-for-dell-secure-connect-gateway-virtual-edition-multiple-vulnerabilities-version-2), [CVE-2026-81075](https://www.cve.org/CVERecord?id=CVE-2026-81075), [detailed guide](details/dell-scg.md).
+
+---
+
+## WordPress: three plugins, a script in a page and a query with no login
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/wordpress-dec2.md):** [Detection](details/wordpress-dec2.md#detection) · [Remediation](details/wordpress-dec2.md#remediation) · [Verification](details/wordpress-dec2.md#verification) · [Timeline](details/wordpress-dec2.md#timeline)
+
+**CVEs:** [CVE-2026-141091](https://www.cve.org/CVERecord?id=CVE-2026-141091), [CVE-2026-111319](https://www.cve.org/CVERecord?id=CVE-2026-111319), [CVE-2026-136486](https://www.cve.org/CVERecord?id=CVE-2026-136486)
+
+**Patchstack rates [CVE-2026-141091](https://www.cve.org/CVERecord?id=CVE-2026-141091) CVSS 3.1 9.3 Critical.** Patchstack is the CNA. The vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:L`. Seamless Donations through **5.3** has a blind SQL injection that needs no login, and Patchstack says no official patch is available. **Wordfence rates [CVE-2026-111319](https://www.cve.org/CVERecord?id=CVE-2026-111319) and [CVE-2026-136486](https://www.cve.org/CVERecord?id=CVE-2026-136486) CVSS 3.1 7.2 High.** AForms through **2.2.8** stores a script from the order form, and the nonce is printed on the page that contains the form. Widgetize Pages Light through **3.0** stores a script that Wordfence says runs in an administrator's browser. Neither record names a fixed version. The records are December 1 and December 2. NVD has not scored them. [CVE-2026-116526](https://www.cve.org/CVERecord?id=CVE-2026-116526) is also 7.2, and Wordfence says the first comment waits for approval, so it is not one of the three.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-02) for any of the three. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Seamless Donations published** | **2026-12-01; time/TZ unknown** | CVE-2026-141091. CVSS 3.1 9.3. No patch. [Patchstack](https://patchstack.com/database/wordpress/plugin/seamless-donations/vulnerability/wordpress-seamless-donations-plugin-5-3-sql-injection-vulnerability) |
+| AForms and Widgetize Pages Light | 2026-12-02 03:27 UTC | CVE-2026-111319 and CVE-2026-136486. Both 7.2. |
+| **Last updated** | **2026-12-02 07:56 EST (UTC−05:00)** | New item. |
+
+**Patch:** No fixed release for any of the three. Deactivate and delete them. Removing the plugin does not remove a script already stored or show whether a query already ran.
+
+Sources: [Patchstack](https://patchstack.com/database/wordpress/plugin/seamless-donations/vulnerability/wordpress-seamless-donations-plugin-5-3-sql-injection-vulnerability), [CVE-2026-141091](https://www.cve.org/CVERecord?id=CVE-2026-141091), [detailed guide](details/wordpress-dec2.md).
 
 ---
 
@@ -6786,17 +6882,18 @@ Sources: [DSA-6607-1](https://lists.debian.org/debian-security-announce/2026/msg
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/asus-routers.md):** [Detection](details/asus-routers.md#detection) · [Remediation](details/asus-routers.md#remediation) · [Verification](details/asus-routers.md#verification) · [Timeline](details/asus-routers.md#timeline)
 
-**CVEs:** [CVE-2026-84730](https://www.cve.org/CVERecord?id=CVE-2026-84730), [CVE-2026-84729](https://www.cve.org/CVERecord?id=CVE-2026-84729)
+**CVEs:** [CVE-2026-84730](https://www.cve.org/CVERecord?id=CVE-2026-84730), [CVE-2026-84729](https://www.cve.org/CVERecord?id=CVE-2026-84729), [CVE-2026-124614](https://www.cve.org/CVERecord?id=CVE-2026-124614)
 
-**ASUS (CNA) rates CVE-2026-84730 CVSS 4.0 8.7 High and CVE-2026-84729 CVSS 4.0 7.2 High.** NVD has not scored either. The 8.7 flaw is a stack overflow in AiCloud: an unauthenticated attacker on the LAN runs commands as root through a crafted device name. The 7.2 flaw is an out-of-bounds write in a network service and can crash the router. Both need adjacent access, not an internet path. The records name ASUSWRT 3.0.0.4_386, 3.0.0.4_388, and 3.0.0.6_102. Neither bulletin prints a firmware build number.
+**ASUS (CNA) rates CVE-2026-84730 CVSS 4.0 8.7 High and CVE-2026-84729 CVSS 4.0 7.2 High.** NVD has not scored either. The 8.7 flaw is a stack overflow in AiCloud: an unauthenticated attacker on the LAN runs commands as root through a crafted device name. The 7.2 flaw is an out-of-bounds write in a network service and can crash the router. Both need adjacent access, not an internet path. The records name ASUSWRT 3.0.0.4_386, 3.0.0.4_388, and 3.0.0.6_102. Neither bulletin prints a firmware build number. On December 2 ASUS added [CVE-2026-124614](https://www.cve.org/CVERecord?id=CVE-2026-124614), **CVSS 4.0 7.1 High**: a crafted UDP packet from an adjacent network crashes a service, on the 3.0.0.6.102 series only. That bulletin also carries [CVE-2026-16688](https://www.cve.org/CVERecord?id=CVE-2026-16688) at 5.3, below this guide's floor. The same morning's [CVE-2026-122998](https://www.cve.org/CVERecord?id=CVE-2026-122998) is 8.5 and is a PC driver, System Control Interface, not a router flaw. Its bulletin names no fixed version number.
 
-**CISA KEV:** Not listed (catalog 2026.11.03, checked 2026-11-04) for either CVE. ASUS does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred.
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-02) for any of the three. ASUS does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred.
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | CVE records | 2026-11-04 02:02:52 UTC | ASUS CNA. Both reserved 2026-09-02. |
 | Bulletins | 2026-11-04 03:00 UTC and 09:35 UTC | Denial of service, then AiCloud. No build number. |
-| **Last updated** | **2026-11-04 08:20 EST (UTC−05:00)** | New item. |
+| December bulletin | 2026-12-02 09:31 UTC | CVE-2026-124614, 7.1. No build number. |
+| **Last updated** | **2026-12-02 07:56 EST (UTC−05:00)** | December router bulletin. |
 
 **Patch:** Install the current firmware for that model from the ASUS support page and reboot. Until it is running, turn AiCloud off, and turn off USB sharing and printer sharing you do not use. Keep WAN administration off. A firmware file from a different model is not the fix. The update does not undo a setting an attacker already changed.
 
@@ -10972,6 +11069,10 @@ flowchart TD
 
 | Your stack | Minimum action |
 |---|---|
+| **phpMiniAdmin 1.9.150108 through 1.9.240801** | No fixed release. INCIBE rates CVE-2026-129715 9.5: a numeric password accepts a different string. Take it off the internet. [Guide](details/phpminiadmin.md#remediation). |
+| **`mcp-fetch-server` 1.1.0 through 1.1.2** | Upgrade to 1.2.0 or later. GitHub rates GHSA-rmj9-628v-jcc7 8.6: a mapped address skips the private-network check. VulnCheck scores CVE-2026-141591 9.2. [Guide](details/mcp-fetch-server.md#remediation). |
+| **Dell Secure Connect Gateway - Virtual Edition before 5.36.00.16** | Update to 5.36.00.16 or later. Dell rates CVE-2026-81135 8.8: a low-privileged local user reaches a command injection. Thirteen more in the same bulletin are 7.0 or higher. [Guide](details/dell-scg.md#remediation). |
+| **WordPress Seamless Donations through 5.3, AForms through 2.2.8, or Widgetize Pages Light through 3.0** | No fixed release. Remove the plugin. Patchstack rates CVE-2026-141091 9.3: Seamless Donations runs a query with no login. The other two store a script. [Guide](details/wordpress-dec2.md#remediation). |
 | **Comodo Internet Security through 13.0.0.8190 with Cleaning Essentials or Kill Switch** | Update to 13.0.1.8194 or later, and do not use Kill Switch until then. VulnCheck rates CVE-2026-135485 8.5 on CVSS 4.0 and 7.8 on CVSS 3.1: the driver hands a local user a handle to any process. [Guide](details/comodo.md#remediation). |
 | **Joomla 1.5.0 through 5.4.11, or 6.0.0 through 6.2.1** | Update to 5.4.12 or 6.2.2. The Joomla! Project rates CVE-2026-133347 9.4: the file cache strips its protection header from more than the start of the cached data. Joomla 3 and 4 have no release of their own. Until the update, change the Cache Handler to something other than File. [Guide](details/joomla.md#remediation). |
 | **Mirth Connect below 4.7.0, BridgeLink below 26.3.1, or Open Integration Engine through 4.6.0** | Update to 4.7.0, 26.3.1, or 4.6.1, and change the default administrator password. CISA rates CVE-2026-128050 9.8: a caller who reaches the API creates a channel that runs a script. The keystore and password-policy flaws still name Mirth Connect through 4.7.1. [Guide](details/mirth-connect.md#remediation). |

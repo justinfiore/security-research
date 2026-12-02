@@ -12,6 +12,10 @@
       "last_checked": "2026-11-30T15:56:07Z",
       "hold": "none"
     },
+    "abb-edgenius.md": {
+      "last_checked": "2026-12-02T11:56:10Z",
+      "hold": "none"
+    },
     "acf-extended.md": {
       "last_checked": "2026-12-01T15:56:23Z",
       "hold": "none"
@@ -1028,6 +1032,10 @@
       "last_checked": "2026-11-29T15:55:55Z",
       "hold": "none"
     },
+    "phpmyfaq.md": {
+      "last_checked": "2026-12-02T11:56:10Z",
+      "hold": "none"
+    },
     "pillow.md": {
       "last_checked": "2026-11-28T15:56:27Z",
       "hold": "none"
@@ -1534,6 +1542,10 @@
     },
     "zenoh-pico.md": {
       "last_checked": "2026-12-01T15:56:23Z",
+      "hold": "none"
+    },
+    "zitadel.md": {
+      "last_checked": "2026-12-02T11:56:10Z",
       "hold": "none"
     },
     "zodia-custody.md": {

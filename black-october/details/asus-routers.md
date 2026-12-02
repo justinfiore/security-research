@@ -1,6 +1,6 @@
 # ASUS routers: AiCloud root command from the LAN, and a nearby denial of service
 
-**Last updated:** 2026-11-04 (America/New_York)
+**Last updated:** 2026-12-02 (America/New_York)
 
 [Main ASUS summary](../black-october-2026.md#asus-routers-aicloud-root-command-from-the-lan) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -10,9 +10,13 @@ Two November 4, 2026 bulletins cover ASUSWRT firmware. Neither names a firmware 
 
 **[CVE-2026-84729](https://www.cve.org/CVERecord?id=CVE-2026-84729): ASUS (CNA) CVSS 4.0 7.2 High** (`AV:A/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N`). An out-of-bounds write in a network service lets an unauthenticated nearby attacker write past the buffer or cause a denial of service with a crafted packet. The same three firmware series are affected. The bulletin's workaround is to turn off USB sharing and printer sharing you do not use. [Bulletin][firmware] [CVE record][cve-dos]
 
-A third bulletin the same morning, [CVE-2026-112116](https://www.cve.org/CVERecord?id=CVE-2026-112116), is ASUS System Control Interface **3.1.66.0 through 3.1.69.0**, CVSS 4.0 8.5 High. That one is local: a low-privileged user on the PC can read and write physical memory through the driver. It is not a router flaw. Update it from MyASUS, the ASUS support site, or Windows Update. This guide does not track it further.
+A third bulletin the same morning, [CVE-2026-112116](https://www.cve.org/CVERecord?id=CVE-2026-112116), is ASUS System Control Interface **3.1.66.0 through 3.1.69.0**, CVSS 4.0 8.5 High. That one is local: a low-privileged user on the PC can read and write physical memory through the driver. It is not a router flaw. Update it from MyASUS, the ASUS support site, or Windows Update.
 
-**CISA KEV:** Not listed (catalog 2026.11.03, checked 2026-11-04) for [CVE-2026-84730](https://www.cve.org/CVERecord?id=CVE-2026-84730) or [CVE-2026-84729](https://www.cve.org/CVERecord?id=CVE-2026-84729). ASUS does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
+On December 2 ASUS published two more. [CVE-2026-124614](https://www.cve.org/CVERecord?id=CVE-2026-124614) is **CVSS 4.0 7.1 High** (`AV:A/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N`): a stack-based buffer overflow lets an unauthenticated user on an adjacent network crash a network service with a crafted UDP packet. The record names the **3.0.0.6.102** series only. [CVE-2026-16688](https://www.cve.org/CVERecord?id=CVE-2026-16688) is in the same bulletin and is **5.3 Medium**, below this guide's floor: an unauthenticated adjacent request changes internal files so device names display wrong. The bulletin, "Security Update for ASUS Router Firmware," is dated 2026-12-02 09:31 UTC (17:31 +0800). It names no firmware build number and says to install the latest firmware for the model. Its interim steps are a strong administration password, trusted devices only, and the web administration page off the WAN.
+
+The same morning's System Control Interface bulletin is [CVE-2026-122998](https://www.cve.org/CVERecord?id=CVE-2026-122998), **CVSS 4.0 8.5 High**. A low-privileged local user is accepted as a trusted caller and reaches a package-update handler that runs a command as SYSTEM. The record names v3 **3.1.70.0 and earlier** on x86, v3 **3.2.69.0 and earlier** on ARM, and **1.1.40.0 and earlier** of the earlier interface. The bulletin, dated 2026-12-02 07:49 UTC (15:49 +0800), says the fix is on Windows Update and the ASUS support site, and that MyASUS shows the installed version under Settings, About. It does not print the fixed version number. This is a PC driver, not a router flaw.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-02) for [CVE-2026-84730](https://www.cve.org/CVERecord?id=CVE-2026-84730), [CVE-2026-84729](https://www.cve.org/CVERecord?id=CVE-2026-84729), [CVE-2026-124614](https://www.cve.org/CVERecord?id=CVE-2026-124614), or [CVE-2026-122998](https://www.cve.org/CVERecord?id=CVE-2026-122998). ASUS does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
 ## Table of contents
 
@@ -30,6 +34,8 @@ A third bulletin the same morning, [CVE-2026-112116](https://www.cve.org/CVEReco
 | CVE records published | 2026-11-04 02:02:52 UTC (84730); same morning for 84729 | ASUS CNA. Both reserved 2026-09-02. [CVE-2026-84730][cve-aicloud] |
 | AiCloud bulletin | 2026-11-04 09:35 UTC (17:35 +0800) | "Security Update for ASUS Router AiCloud Feature." No firmware build number. [Bulletin][aicloud] |
 | Denial-of-service bulletin | 2026-11-04 03:00 UTC (11:00 +0800) | "Security Update for ASUS Router Firmware," CVE-2026-84729. [Bulletin][firmware] |
+| December router bulletin | 2026-12-02 09:31 UTC (17:31 +0800) | "Security Update for ASUS Router Firmware." CVE-2026-124614, CVSS 4.0 7.1, and CVE-2026-16688, 5.3. No build number. [Bulletin][firmware] |
+| System Control Interface bulletin | 2026-12-02 07:49 UTC (15:49 +0800) | CVE-2026-122998, CVSS 4.0 8.5. A PC driver, not a router flaw. [CVE record][cve-sci2] |
 
 ## Detection
 
@@ -63,11 +69,15 @@ If the LAN was shared with untrusted devices while an affected build was running
 - [CVE-2026-84730][cve-aicloud] — ASUS CNA, published 2026-11-04. Root commands through a crafted device name. Series 3.0.0.4_386, 3.0.0.4_388, and 3.0.0.6_102.
 - [CVE-2026-84729][cve-dos] — ASUS CNA, published 2026-11-04. Out-of-bounds write, denial of service. Same three series.
 - [CVE-2026-112116][cve-sci] — ASUS System Control Interface 3.1.66.0 through 3.1.69.0, local, CVSS 4.0 8.5. Not a router flaw.
-- [CISA KEV JSON feed][kev] — neither router CVE listed (catalog 2026.11.03, checked 2026-11-04).
+- [CVE-2026-124614][cve-udp] — ASUS CNA, published 2026-12-02 02:00 UTC. Adjacent UDP denial of service, CVSS 4.0 7.1. The 3.0.0.6.102 series.
+- [CVE-2026-122998][cve-sci2] — ASUS CNA, published 2026-12-02 02:00 UTC. System Control Interface, local command execution as SYSTEM, CVSS 4.0 8.5. Not a router flaw.
+- [CISA KEV JSON feed][kev] — none of the four listed (catalog 2026.11.30, checked 2026-12-02).
 
 [aicloud]: https://www.asus.com/security-advisory
 [firmware]: https://www.asus.com/security-advisory
 [cve-aicloud]: https://www.cve.org/CVERecord?id=CVE-2026-84730
 [cve-dos]: https://www.cve.org/CVERecord?id=CVE-2026-84729
 [cve-sci]: https://www.cve.org/CVERecord?id=CVE-2026-112116
+[cve-udp]: https://www.cve.org/CVERecord?id=CVE-2026-124614
+[cve-sci2]: https://www.cve.org/CVERecord?id=CVE-2026-122998
 [kev]: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json

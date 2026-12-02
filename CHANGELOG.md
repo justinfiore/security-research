@@ -2,6 +2,14 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-02 07:56 EST (UTC−05:00) — phpMiniAdmin; mcp-fetch-server; Dell; WordPress; ASUS
+
+- **phpMiniAdmin:** There is no fixed release. Take it [off the internet](black-october/details/phpminiadmin.md#remediation). INCIBE rates CVE-2026-129715 CVSS 4.0 9.5: when the configured password is one PHP reads as a number, a different string logs in and runs SQL. 1.9.150108 through 1.9.240801 are affected. The notice is December 1. It is not in KEV. Removing the page does not show whether a query already ran.
+- **mcp-fetch-server:** Upgrade to [1.2.0 or later](black-october/details/mcp-fetch-server.md#remediation) and restart. GitHub rates GHSA-rmj9-628v-jcc7 CVSS 3.1 8.6: an IPv4 address written as a mapped IPv6 address skips the private-network check, and a fetch reads an internal host. VulnCheck scores CVE-2026-141591 9.2. 1.1.0 through 1.1.2 are affected. The advisory is November 30. The record is December 2. It is not in KEV.
+- **Dell:** Update [Secure Connect Gateway - Virtual Edition](black-october/details/dell-scg.md#remediation) to 5.36.00.16 or later. Dell rates CVE-2026-81135 CVSS 3.1 8.8: a low-privileged local user reaches a command injection. The same release fixes thirteen more that Dell rates 7.0 or higher. The bulletin is November 18. It is not in KEV.
+- **WordPress:** Remove [Seamless Donations, AForms, and Widgetize Pages Light](black-october/details/wordpress-dec2.md#remediation). None has a fixed release. Patchstack rates CVE-2026-141091 CVSS 3.1 9.3: Seamless Donations through 5.3 runs a query with no login. Wordfence rates CVE-2026-111319 and CVE-2026-136486 7.2: AForms through 2.2.8 and Widgetize Pages Light through 3.0 store a script. The records are December 1 and December 2. None is in KEV. Removing the plugin does not remove a script already stored.
+- **ASUS:** Install the [current firmware](black-october/details/asus-routers.md#remediation) for the model. ASUS rates CVE-2026-124614 CVSS 4.0 7.1: a UDP packet from the local network crashes a service, on the 3.0.0.6.102 series. The bulletin is December 2 and names no build number. The same morning's System Control Interface flaw, CVE-2026-122998, is 8.5 and is a PC driver: a local user runs a command as SYSTEM. Its bulletin names no fixed version number. Neither is in KEV.
+
 ## 2026-12-02 03:12 EST (UTC−05:00) — ABB Ability Edgenius; ZITADEL; phpMyFAQ; Linux kernel
 
 - **Linux kernel:** On RHEL 10, reboot into [kernel-6.12.0-264.19.1.el10_3](black-october/details/linux-usb2shell.md#remediation) for USB2Shell. RHSA-2026:102168, from November 23, fixes CVE-2026-98232. RHEL 8 is not affected. SUSE now marks SLES 15 SP7, 16.0, and 16.1 Affected, with no package. AlmaLinux, Rocky Linux 9, and Oracle Linux republish the RHEL kernels. It is not in KEV.
