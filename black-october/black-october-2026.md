@@ -12,6 +12,10 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## Table of contents
 
+- [Comodo: the Kill Switch driver hands out any process](#comodo-the-kill-switch-driver-hands-out-any-process)
+- [Joomla: the file cache removes its own guard](#joomla-the-file-cache-removes-its-own-guard)
+- [Mirth Connect: a new install keeps the default administrator](#mirth-connect-a-new-install-keeps-the-default-administrator)
+- [DCMTK: a request replaces a stored image](#dcmtk-a-request-replaces-a-stored-image)
 - [websocket-driver: a short frame duplicates a message or crashes the server](#websocket-driver-a-short-frame-duplicates-a-message-or-crashes-the-server)
 - [OpenShift: a template request names its own administrator group](#openshift-a-template-request-names-its-own-administrator-group)
 - [Mettler-Toledo: a pH meter ships a remote account](#mettler-toledo-a-ph-meter-ships-a-remote-account)
@@ -408,6 +412,10 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## The short version
 
+- **New this update:** Update [Comodo Internet Security](#comodo-the-kill-switch-driver-hands-out-any-process) to **13.0.1.8194 or later**, and do not use Kill Switch until then. VulnCheck rates [CVE-2026-135485](https://www.cve.org/CVERecord?id=CVE-2026-135485) CVSS 4.0 8.5 High and CVSS 3.1 7.8 High: the Kill Switch driver hands a local user a handle to any process, including ones protected by Protected Process Light. Through **13.0.0.8190** with Cleaning Essentials or Kill Switch is affected. Xcitium's own notice is from September 28 and does not name the version. The record is December 1. It is not in KEV.
+- **New this update:** Update [Joomla](#joomla-the-file-cache-removes-its-own-guard) to **5.4.12** or **6.2.2**. The Joomla! Project rates [CVE-2026-133347](https://www.cve.org/CVERecord?id=CVE-2026-133347) CVSS 4.0 9.4 Critical: the file cache strips its protection header from more than the start of the cached data, and the advisory calls the result PHP object injection. **1.5.0 through 5.4.11** and **6.0.0 through 6.2.1** are affected. Joomla 3 and 4 get no release of their own. If the site cannot be updated yet, change the Cache Handler to something other than File. The advisory is December 1. It is not in KEV.
+- **New this update:** Update [Mirth Connect](#mirth-connect-a-new-install-keeps-the-default-administrator) to **4.7.0 or later**, BridgeLink to **26.3.1 or later**, and Open Integration Engine to **4.6.1 or later**, and change the default administrator password. CISA rates [CVE-2026-128050](https://www.cve.org/CVERecord?id=CVE-2026-128050) CVSS 3.1 9.8 Critical and CVSS 4.0 9.3 Critical: a new install keeps the default password, and a caller who reaches the API creates a channel that runs a script. The advisory is December 1. CISA says no known public exploitation targeting it has been reported. It is not in KEV.
+- **New this update:** There is no numbered release for [DCMTK](#dcmtk-a-request-replaces-a-stored-image). CISA rates [CVE-2026-125130](https://www.cve.org/CVERecord?id=CVE-2026-125130) CVSS 3.1 9.1 Critical and CVSS 4.0 8.8 High: a request with no login deletes a stored object from a read-only storage area and puts a different one in its place. Toolkit **3.5.4 through 3.7.0** is affected. CISA says the fix is in the latest commits. The advisory is December 1. It is not in KEV.
 - **New this update:** Upgrade [websocket-driver](#websocket-driver-a-short-frame-duplicates-a-message-or-crashes-the-server) to **0.8.0** on Node or **0.9.0** on Ruby, and restart. GitHub rates CVE-2026-140004 and CVE-2026-140016 CVSS 3.1 9.1 Critical: a client that has not logged in sends three bytes on an old WebSocket draft, and the server emits a message twice or crashes. The drafts are off after the upgrade unless you turn them back on. The advisories are November 17. The records are November 30. Neither is in KEV.
 - **New this update:** There is no [OpenShift](#openshift-a-template-request-names-its-own-administrator-group) erratum. Red Hat rates CVE-2026-140094 CVSS 3.1 9.9 Critical, and says the score is preliminary: a user who can create templates names `system:cluster-admins` in the request, and the controller trusts it. OpenShift 4 and 5 are affected. Take template creation away from roles that do not need it. The record is December 1. It is not in KEV.
 - **New this update:** Install firmware **4.3.7** on a [Mettler-Toledo SevenExcellence](#mettler-toledo-a-ph-meter-ships-a-remote-account) meter and leave Remote Control Mode off. CERT@VDE rates CVE-2026-129107 CVSS 3.1 9.8 Critical: the meter ships a remote account, and a request with no login reads the password out of exported data. 2.2.1 through 4.3.6 have the account on. The advisory is December 1. It is not in KEV.
@@ -418,7 +426,7 @@ This report covers the major disclosures most relevant to developers and operato
 - **New this update:** Update [WP Remote Users Sync](#wordpress-wp-remote-users-sync-overwrites-a-password) to **2.4.0 or later** on every connected site. Wordfence rates [CVE-2026-124997](https://www.cve.org/CVERecord?id=CVE-2026-124997) CVSS 3.1 9.8 Critical: a Subscriber pushes a password onto an Administrator with the same login name. Through 2.3.0 is affected. The current release is 2.4.1. The record is December 1. It is not in KEV.
 - **New this update:** Nothing to install for the [Government of Canada](#government-of-canada-unauthorized-activity-and-the-export-permit-system). The Chief Information Officer said on November 30 that unauthorized activity on government networks, over several weeks, appears to use AI-enabled tools. Public pages may go offline while patches are applied. The export-permit system was taken offline and restored on November 28. No CVE is assigned.
 - **New this update:** Reboot into a kernel that fixes [USB2Shell](#linux-kernel-usb2shell---a-usb-device-runs-a-command-as-root). Red Hat rates [CVE-2026-98232](https://www.cve.org/CVERecord?id=CVE-2026-98232) CVSS 3.1 8.4 High: a USB device that says it supports Command Duration Limits makes the kernel scan it and run a command as root, with no login. kernel.org published the record October 6 and gives no score. Drivesec's write-up is November 30. On RHEL 9 the kernel is `5.14.0-741.24.1.el9_9`. Debian and the Ubuntu generic kernels are already fixed. Ubuntu's `linux-nvidia` on 26.04 is not. It is not in KEV.
-- **New this update:** There is no fixed firmware for a [D-Link R95, R15, or R18, or a Tenda W12](#d-link-and-tenda-a-request-runs-a-command-before-login). VulDB rates [CVE-2026-138226](https://www.cve.org/CVERecord?id=CVE-2026-138226) and eight more CVSS 4.0 10.0 Critical: a request with no login runs a command or overflows a buffer. The R95 records name firmware **1.04B04Beta**. D-Link's open notice links a hotfix with that name for a different, older flaw. Take the administration page off the internet. Replace a DIR-629: D-Link says it is end of support. None is in KEV.
+- **New this update:** There is no fixed firmware for a [D-Link R95, R15, or R18, or a Tenda W12](#d-link-and-tenda-a-request-runs-a-command-before-login). VulDB rates [CVE-2026-138226](https://www.cve.org/CVERecord?id=CVE-2026-138226) and nine more CVSS 4.0 10.0 Critical: a request with no login runs a command or overflows a buffer. The R95 records name firmware **1.04B04Beta**. D-Link's open notice links a hotfix with that name for a different, older flaw. Take the administration page off the internet. Replace a DIR-629: D-Link says it is end of support. None is in KEV.
 - **New this update:** There is no fixed release for [Umami](#umami-a-report-filter-runs-sql). VulnCheck rates [CVE-2026-138445](https://www.cve.org/CVERecord?id=CVE-2026-138445) CVSS 4.0 9.4 Critical: a report share token sends a filter that runs SQL. Through **3.5.0** is affected, and 3.5.0 is still the latest tag. The fix is commit `98937e7`, from November 25. The record is November 29. It is not in KEV. Remove share links you do not need until that build is deployed.
 - **New this update:** Upgrade [Databasement](#databasement-a-toast-icon-runs-php) to **1.7.14 or later**. GitHub rates [GHSA-76f6-wp5v-23c2](https://github.com/David-Crty/databasement/security/advisories/GHSA-76f6-wp5v-23c2) CVSS 3.1 9.8 Critical: a toast icon runs PHP, and one page needs no login. VulDB scores [CVE-2026-138223](https://www.cve.org/CVERecord?id=CVE-2026-138223) 10.0 and calls 1.7.13 the fix. The project's own prose says 1.7.14. The current release is 1.11.0. The record is November 29. It is not in KEV. Rotate a secret the instance could decrypt.
 - **New this update:** There is no fixed release for [GIMP](#gimp-a-photoshop-file-reads-past-a-buffer). Red Hat rates [CVE-2026-138781](https://www.cve.org/CVERecord?id=CVE-2026-138781) CVSS 3.1 7.8 High: opening a Photoshop file reads past a buffer and can crash the plugin, and Red Hat says it may run code. The fix is commit `7a5814cf`, from November 28, and 3.2.8 does not contain it. The record is November 30. It is not in KEV. Do not open a PSD from a source you do not trust.
@@ -444,7 +452,7 @@ This report covers the major disclosures most relevant to developers and operato
 - **New this update:** Upgrade [OpenScape 4000 and OpenScape 4000 Manager](#mitel-openscape-a-request-with-no-login-reaches-the-platform) to **V11 R2.14 or later**. Mitel rates [CVE-2026-137724](https://www.cve.org/CVERecord?id=CVE-2026-137724) and [CVE-2026-137721](https://www.cve.org/CVERecord?id=CVE-2026-137721) CVSS 3.1 10.0 Critical: a request with no login reaches the platform, and a second runs commands. [CVE-2026-137723](https://www.cve.org/CVERecord?id=CVE-2026-137723) is 9.6 and needs the adjacent network. The advisory is November 18 and still does not print the CVE IDs. MITRE published them November 27. V11 R1.26 takes PLT HF5. None is in KEV. This is not MiCollab.
 - **New this update:** Update the [Mendix OIDC Provider](#mendix-a-token-identifier-is-enough-for-the-introspection-endpoint) module and deploy the app again. Siemens rates [CVE-2026-124981](https://www.cve.org/CVERecord?id=CVE-2026-124981) CVSS 3.1 8.7 High and CVSS 4.0 9.4 Critical: the introspection endpoint matches a token from its identifier alone. Mendix 10 and 11 go to **V6.0.0**. Mendix 9 goes to **V4.3.0**. The advisory is November 27. It is not in KEV.
 - **New this update:** Update two [WordPress](#wordpress-two-plugins-run-code-or-raise-a-role) plugins. Patchstack rates [CVE-2026-134963](https://www.cve.org/CVERecord?id=CVE-2026-134963) CVSS 3.1 9.9: WPMasterToolKit through 2.26.1 runs code, and **2.26.2** fixes it. A Contributor can reach it. [CVE-2026-136115](https://www.cve.org/CVERecord?id=CVE-2026-136115) is 9.8: MemberPress Discord Addon through 1.1.5 raises a role with no login, and there is no patch. The records are November 27. Neither is in KEV.
-- **New this update:** Reboot a Linux NFS server into a kernel that fixes [NFS2ROOT](#linux-kernel-nfs2root---an-nfs-client-writes-past-a-kernel-buffer). kernel.org rates [CVE-2026-99362](https://www.cve.org/CVERecord?id=CVE-2026-99362) CVSS 3.1 9.8 Critical: a client that never logs in writes past a kernel buffer. Red Hat scores it 9.4. A host that does not serve NFSv4.1 or NFSv4.2 is outside it. On RHEL 8 the kernel is `4.18.0-553.190.1.el8_10`. RHEL 9.4 is `5.14.0-427.166.1.el9_4`. The base RHEL 9 line has none. Debian bookworm security is `6.1.192-3`. Ubuntu has no package. It is not in KEV.
+- **New this update:** Reboot a Linux NFS server into a kernel that fixes [NFS2ROOT](#linux-kernel-nfs2root---an-nfs-client-writes-past-a-kernel-buffer). kernel.org rates [CVE-2026-99362](https://www.cve.org/CVERecord?id=CVE-2026-99362) CVSS 3.1 9.8 Critical: a client that never logs in writes past a kernel buffer. Red Hat scores it 9.4. A host that does not serve NFSv4.1 or NFSv4.2 is outside it. On RHEL 10 the kernel is `6.12.0-264.22.1.el10_3`. On RHEL 8 it is `4.18.0-553.190.1.el8_10`. RHEL 9.4 is `5.14.0-427.166.1.el9_4`. The base RHEL 9 line has none. Debian bookworm security is `6.1.192-3`. Ubuntu has no package. It is not in KEV.
 - **New this update:** Update [Hitachi RV3000 Log Monitor for VMware](#hitachi-rv3000-the-log-monitor-leaks-an-esxi-account) to **98-09 or 97-05**. Hitachi rates [CVE-2026-105917](https://www.cve.org/CVERecord?id=CVE-2026-105917) CVSS 3.1 8.8 High: the monitor can leak an ESXi host account. 98-08 and earlier, and 97-04 and earlier, are affected. The advisory is November 27. It is not in KEV.
 - **New this update:** There is no firmware for [Hitachi Virtage](#hitachi-virtage-the-management-command-has-no-login). Hitachi rates [CVE-2026-115283](https://www.cve.org/CVERecord?id=CVE-2026-115283) CVSS 3.1 8.8 High: the management command on a BladeSymphony BS2500 or BS500 has no login. Four more are 7.3 to 7.6, and a sixth, in the virtual COM console, is 8.4. Every Virtage version is affected, and the advisories, dated November 27, say no update exists. Turn on authentication for the HVM management command, set the management security level to High, and set the virtual COM console to SSH. None is in KEV.
 - **New this update:** Nothing to install for [Chroma](#chroma-billing-metadata-was-read). Chroma says that on November 26 someone read billing metadata: team names and identifiers, billing state, and database size and usage figures. It says it does not believe payment data or customer data was accessed, and that customers have nothing to do. No CVE is assigned. Do not paste an API key because a message cites the notice.
@@ -757,6 +765,94 @@ The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited V
 
 ---
 
+## Comodo: the Kill Switch driver hands out any process
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/comodo.md):** [Detection](details/comodo.md#detection) · [Remediation](details/comodo.md#remediation) · [Verification](details/comodo.md#verification) · [Timeline](details/comodo.md#timeline)
+
+**CVEs:** [CVE-2026-135485](https://www.cve.org/CVERecord?id=CVE-2026-135485)
+
+**VulnCheck rates [CVE-2026-135485](https://www.cve.org/CVERecord?id=CVE-2026-135485) CVSS 4.0 8.5 High and CVSS 3.1 7.8 High.** The 4.0 vector is `CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N`. Comodo Internet Security through **13.0.0.8190**, with Cleaning Essentials or Kill Switch installed, loads `ccekrnl.sys` before **13.0.1.8194**. The driver creates its device with no security descriptor. A local user who is already logged in gets a handle to any process, including ones protected by Protected Process Light, and the record says that handle can also reach SYSTEM. The fix is **13.0.1.8194**. The same component shipped in Xcitium Client Security and was removed from it by November 5. The signed driver can be loaded on other Windows hosts. Xcitium's forum notice, from September 28, says not to use Kill Switch and that the updated installer removes the component from new downloads only. That notice does not name the CVE or the version. NVD has not scored it.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-01). The record does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Vendor notice | 2026-09-28 09:30; timezone not stated | Do not use Kill Switch. [Forum](https://forums.comodo.com/t/important-security-update-cis-kill-switch-and-cleaning-essentials/364775) |
+| **Public announcement** | **2026-12-01; time/TZ unknown** | CVE-2026-135485. Fixed in 13.0.1.8194. |
+| **Last updated** | **2026-12-01 19:00 EST (UTC−05:00)** | New item. |
+
+**Patch:** Update to **13.0.1.8194 or later**. Until then, do not use Kill Switch. The September notice says the new installer does not change a version already installed. The update does not show whether a handle was already taken.
+
+Sources: [CVE-2026-135485](https://www.cve.org/CVERecord?id=CVE-2026-135485), [VulnCheck](https://www.vulncheck.com/advisories/comodo-internet-security-ccekrnl-sys-privilege-escalation-via-ioctl-0x22e01f), [detailed guide](details/comodo.md).
+
+---
+
+## Joomla: the file cache removes its own guard
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/joomla.md):** [Detection](details/joomla.md#detection) · [Remediation](details/joomla.md#remediation) · [Verification](details/joomla.md#verification) · [Timeline](details/joomla.md#timeline)
+
+**CVEs:** [CVE-2026-133347](https://www.cve.org/CVERecord?id=CVE-2026-133347)
+
+**The Joomla! Project rates [CVE-2026-133347](https://www.cve.org/CVERecord?id=CVE-2026-133347) CVSS 4.0 9.4 Critical.** The vector is `CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H`. The file cache storage removed every occurrence of its protection header from cached data instead of only the leading one, and the advisory says that leads to PHP object injection. The project's own ratings are Impact Critical, Severity Moderate, and Probability Moderate. Affected versions are **1.5.0 through 5.4.11** and **6.0.0 through 6.2.1**. The fixes are **5.4.12** and **6.2.2**. Joomla 3 and Joomla 4 are inside the range and get no release of their own. The score's privileges are High. The advisory does not say which cached value has to be reached. NVD has not scored it.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-01). The advisory does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Reported | 2026-11-25; time/TZ unknown | Nicolas Markitanis. [Advisory 20261201](https://developer.joomla.org/security-centre/1158-20261201-core-php-object-injection-through-file-cache-guard-handling.html) |
+| **Public announcement** | **2026-12-01; time/TZ unknown** | Joomla 5.4.12 and 6.2.2. [Release](https://www.joomla.org/announcements/release-news/joomla-6-2-2-5-4-12-security-release.html) |
+| **Last updated** | **2026-12-01 19:00 EST (UTC−05:00)** | New item. |
+
+**Patch:** Update to **5.4.12** or **6.2.2**. A Joomla 4 site goes to 4.4 first, then to 5.4.12. Until the update, change the Cache Handler to something other than File. Turning System Cache off is not the workaround the advisory names. The update does not show whether an object was already injected.
+
+Sources: [advisory 20261201](https://developer.joomla.org/security-centre/1158-20261201-core-php-object-injection-through-file-cache-guard-handling.html), [release](https://www.joomla.org/announcements/release-news/joomla-6-2-2-5-4-12-security-release.html), [detailed guide](details/joomla.md).
+
+---
+
+## Mirth Connect: a new install keeps the default administrator
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/mirth-connect.md):** [Detection](details/mirth-connect.md#detection) · [Remediation](details/mirth-connect.md#remediation) · [Verification](details/mirth-connect.md#verification) · [Timeline](details/mirth-connect.md#timeline)
+
+**CVEs:** [CVE-2026-128050](https://www.cve.org/CVERecord?id=CVE-2026-128050), [CVE-2026-128061](https://www.cve.org/CVERecord?id=CVE-2026-128061), [CVE-2026-128062](https://www.cve.org/CVERecord?id=CVE-2026-128062)
+
+**CISA rates [CVE-2026-128050](https://www.cve.org/CVERecord?id=CVE-2026-128050) CVSS 3.1 9.8 Critical and CVSS 4.0 9.3 Critical.** The 3.1 vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`. A new install of Mirth Connect, BridgeLink, or Open Integration Engine keeps the default administrator password. When that password is unchanged, the API port is reachable, and, for Mirth Connect only, the Role Based Access Control extension is not limiting API privileges, a caller logs in and creates channels that run scripts on the machine. The record covers **Mirth Connect below 4.7.0**, **BridgeLink below 26.3.1**, and **Open Integration Engine through 4.6.0**. Nextgen Healthcare says 4.7.0 turns channel scripts off server-wide until an administrator sets a configuration variable. [CVE-2026-128061](https://www.cve.org/CVERecord?id=CVE-2026-128061) is 6.4 Medium and 7.1 High: keystore credentials left unset stay at their defaults, and for Mirth Connect only the official Docker image. [CVE-2026-128062](https://www.cve.org/CVERecord?id=CVE-2026-128062) is 6.5 Medium and 6.9 Medium: a default install sets no password requirements. Those two name Mirth Connect through **4.7.1**. CISA says no known public exploitation targeting these vulnerabilities has been reported to it. NVD has not scored them.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-01) for any of the three. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Public announcement** | **2026-12-01; time/TZ unknown** | ICSMA-26-335-01. [Advisory](https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01) |
+| CVE records | 2026-12-01 19:59 UTC | CISA ICS-CERT is the CNA. |
+| **Last updated** | **2026-12-01 19:00 EST (UTC−05:00)** | New item. |
+
+**Patch:** Update Mirth Connect to **4.7.0 or later**, BridgeLink to **26.3.1 or later**, and Open Integration Engine to **4.6.1 or later**. Change the administrator password if it is still the default. For the keystore and password-policy flaws, set the keystore credentials and the password requirements in `mirth.properties`; the records still name Mirth Connect through 4.7.1. The update does not remove a channel that was already created.
+
+Sources: [ICSMA-26-335-01](https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01), [CVE-2026-128050](https://www.cve.org/CVERecord?id=CVE-2026-128050), [detailed guide](details/mirth-connect.md).
+
+---
+
+## DCMTK: a request replaces a stored image
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/dcmtk.md):** [Detection](details/dcmtk.md#detection) · [Remediation](details/dcmtk.md#remediation) · [Verification](details/dcmtk.md#verification) · [Timeline](details/dcmtk.md#timeline)
+
+**CVEs:** [CVE-2026-125130](https://www.cve.org/CVERecord?id=CVE-2026-125130), [CVE-2026-126500](https://www.cve.org/CVERecord?id=CVE-2026-126500)
+
+**CISA rates [CVE-2026-125130](https://www.cve.org/CVERecord?id=CVE-2026-125130) CVSS 3.1 9.1 Critical and CVSS 4.0 8.8 High.** The 3.1 vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H`. An attacker who has not logged in deletes stored objects from a read-only storage area and inserts different objects in their place. The OFFIS DCMTK toolkit from **3.5.4 through 3.7.0** is affected. CISA says OFFIS was notified and the fix is in the latest commits. No released version is named. [CVE-2026-126500](https://www.cve.org/CVERecord?id=CVE-2026-126500) is 5.9 Medium and 6.0 Medium, on the same versions: quota eviction deletes every index record whose Study Instance UID starts with the chosen study's UID. NVD has not scored either.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-01) for either. The advisory does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Public announcement** | **2026-12-01; time/TZ unknown** | ICSMA-26-335-02. [Advisory](https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-02) |
+| CVE records | 2026-12-01 19:21 UTC | Public date 18:00 UTC. CISA ICS-CERT is the CNA. |
+| **Last updated** | **2026-12-01 19:00 EST (UTC−05:00)** | New item. |
+
+**Patch:** No numbered release. Build from the commits CISA refers to, or take the build your supplier ships from them. Until then, do not expose the storage service to networks that do not need it. Deploying the build does not restore an object that was already replaced.
+
+Sources: [ICSMA-26-335-02](https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-02), [CVE-2026-125130](https://www.cve.org/CVERecord?id=CVE-2026-125130), [detailed guide](details/dcmtk.md).
+
+---
+
 ## websocket-driver: a short frame duplicates a message or crashes the server
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/websocket-driver.md):** [Detection](details/websocket-driver.md#detection) · [Remediation](details/websocket-driver.md#remediation) · [Verification](details/websocket-driver.md#verification) · [Timeline](details/websocket-driver.md#timeline)
@@ -987,9 +1083,9 @@ Sources: [usb2shell.com](https://usb2shell.com/), [Red Hat](https://access.redha
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/consumer-routers-nov29.md):** [Detection](details/consumer-routers-nov29.md#detection) · [Remediation](details/consumer-routers-nov29.md#remediation) · [Verification](details/consumer-routers-nov29.md#verification) · [Timeline](details/consumer-routers-nov29.md#timeline)
 
-**CVEs:** [CVE-2026-138226](https://www.cve.org/CVERecord?id=CVE-2026-138226), [CVE-2026-138225](https://www.cve.org/CVERecord?id=CVE-2026-138225), [CVE-2026-138227](https://www.cve.org/CVERecord?id=CVE-2026-138227), [CVE-2026-138165](https://www.cve.org/CVERecord?id=CVE-2026-138165), [CVE-2026-138366](https://www.cve.org/CVERecord?id=CVE-2026-138366), [CVE-2026-138365](https://www.cve.org/CVERecord?id=CVE-2026-138365), [CVE-2026-138362](https://www.cve.org/CVERecord?id=CVE-2026-138362), [CVE-2026-138361](https://www.cve.org/CVERecord?id=CVE-2026-138361), [CVE-2026-138274](https://www.cve.org/CVERecord?id=CVE-2026-138274), [CVE-2026-138201](https://www.cve.org/CVERecord?id=CVE-2026-138201), [CVE-2026-138199](https://www.cve.org/CVERecord?id=CVE-2026-138199)
+**CVEs:** [CVE-2026-138226](https://www.cve.org/CVERecord?id=CVE-2026-138226), [CVE-2026-138355](https://www.cve.org/CVERecord?id=CVE-2026-138355), [CVE-2026-138225](https://www.cve.org/CVERecord?id=CVE-2026-138225), [CVE-2026-138227](https://www.cve.org/CVERecord?id=CVE-2026-138227), [CVE-2026-138165](https://www.cve.org/CVERecord?id=CVE-2026-138165), [CVE-2026-138366](https://www.cve.org/CVERecord?id=CVE-2026-138366), [CVE-2026-138365](https://www.cve.org/CVERecord?id=CVE-2026-138365), [CVE-2026-138362](https://www.cve.org/CVERecord?id=CVE-2026-138362), [CVE-2026-138361](https://www.cve.org/CVERecord?id=CVE-2026-138361), [CVE-2026-138274](https://www.cve.org/CVERecord?id=CVE-2026-138274), [CVE-2026-138201](https://www.cve.org/CVERecord?id=CVE-2026-138201), [CVE-2026-138199](https://www.cve.org/CVERecord?id=CVE-2026-138199)
 
-**VulDB (CNA) rates each of the first nine CVSS 4.0 10.0 Critical and CVSS 3.1 10.0 Critical.** The vector is `CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P`. NVD has not scored them. On a D-Link **R95 at 1.04B04Beta**, three DHMAPI calls pass a request value to a command, with no login. On an **R15 through 1.22**, the upload handler does the same with the file name. On an **R18 at 1.20.B01**, four records are a stack overflow in `httpd`, also with no login. On a Tenda **W12 at 3.0.0.7**, `loginCheck` does not check authentication. The records say a proof of concept is public. They name no fixed firmware. [CVE-2026-138201](https://www.cve.org/CVERecord?id=CVE-2026-138201) and [CVE-2026-138199](https://www.cve.org/CVERecord?id=CVE-2026-138199) are CVSS 4.0 9.4 on a DIR-629 at 1.03.B01 and need a low-privileged login. D-Link says that model has been end of support since 2016.
+**VulDB (CNA) rates each of the first ten CVSS 4.0 10.0 Critical and CVSS 3.1 10.0 Critical.** The vector is `CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P`. NVD has not scored them. On a D-Link **R95 at 1.04B04Beta**, four DHMAPI calls pass a request value to a command, with no login. [CVE-2026-138355](https://www.cve.org/CVERecord?id=CVE-2026-138355), published November 30, is the fourth: `SetTriggerPPPoEValidate`. It names no fix. On an **R15 through 1.22**, the upload handler does the same with the file name. On an **R18 at 1.20.B01**, four records are a stack overflow in `httpd`, also with no login. On a Tenda **W12 at 3.0.0.7**, `loginCheck` does not check authentication. The records say a proof of concept is public. They name no fixed firmware. [CVE-2026-138201](https://www.cve.org/CVERecord?id=CVE-2026-138201) and [CVE-2026-138199](https://www.cve.org/CVERecord?id=CVE-2026-138199) are CVSS 4.0 9.4 on a DIR-629 at 1.03.B01 and need a low-privileged login. D-Link says that model has been end of support since 2016.
 
 D-Link's open notice, SAP10518, last updated October 7, is a different R95 flaw, [CVE-2026-93958](https://www.cve.org/CVERecord?id=CVE-2026-93958), on firmware BE9500_1.00.16. It needs an administrator. The file it links is named `1.04.B04`, which is the beta the November records call affected. Do not treat that file as the fix for this item.
 
@@ -999,7 +1095,7 @@ D-Link's open notice, SAP10518, last updated October 7, is a different R95 flaw,
 |---|---|---|
 | R95 notice, a different flaw | 2026-09-21; updated 2026-10-07 | SAP10518, still Open. Links a 1.04.B04 hotfix. |
 | **Public announcement** | **2026-11-29 04:30:18 UTC** | CVE-2026-138165. The R18 records followed on November 30. |
-| **Last updated** | **2026-11-30 23:05 EST (UTC−05:00)** | New item. No fixed firmware named. |
+| **Last updated** | **2026-12-01 19:00 EST (UTC−05:00)** | CVE-2026-138355, a fourth R95 call. No fixed firmware. |
 
 **Patch:** No fixed firmware. Take the administration page off the internet. Replace a DIR-629. Do not install the R95 file from SAP10518 for these CVEs.
 
@@ -1395,11 +1491,11 @@ Sources: [GHSA-632c-gw75-99r3](https://github.com/hyperspy/hyperspy/security/adv
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/exim.md):** [Detection](details/exim.md#detection) · [Remediation](details/exim.md#remediation) · [Verification](details/exim.md#verification) · [Timeline](details/exim.md#timeline)
 
-**CVEs:** [CVE-2026-137702](https://www.cve.org/CVERecord?id=CVE-2026-137702)
+**CVEs:** [CVE-2026-137702](https://www.cve.org/CVERecord?id=CVE-2026-137702), [CVE-2026-141382](https://www.cve.org/CVERecord?id=CVE-2026-141382)
 
-**MITRE rates [CVE-2026-137702](https://www.cve.org/CVERecord?id=CVE-2026-137702) CVSS 3.1 8.1 High.** The vector is `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H`. Exim's advisory, announced 2026-11-25 at 13:00 UTC, gives no number and calls it High. A sender triggers a heap write in expansion code that runs as root, during SMTP reception. Exim names **4.100 and 4.100.1**. The CVE record says anything before **4.100.2**. There is no mitigation. cPanel says it reproduced code execution with no login and has seen no exploitation. Debian 13 is `exim4` **4.98.2-1+deb13u6** and Debian 12 is **4.96-15+deb12u11**. Debian testing and unstable are fixed at **4.100.1-5**.
+**MITRE rates [CVE-2026-137702](https://www.cve.org/CVERecord?id=CVE-2026-137702) CVSS 3.1 8.1 High.** The vector is `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H`. Exim's advisory, announced 2026-11-25 at 13:00 UTC, gives no number and calls it High. A sender triggers a heap write in expansion code that runs as root, during SMTP reception. Exim names **4.100 and 4.100.1**. The 4.100.2 fix was incomplete. Exim's corrected advisory, published 2026-12-01, says the issue is resolved in **4.100.3**. [CVE-2026-141382](https://www.cve.org/CVERecord?id=CVE-2026-141382) carries the same score and says it exists because that fix was incomplete. Debian's tracker for the extension marks the November packages vulnerable again. There is no mitigation. cPanel says it reproduced code execution with no login and has seen no exploitation.
 
-**CISA KEV:** Not listed (catalog 2026.11.27, checked 2026-11-28). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-01) for either CVE. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
@@ -1409,9 +1505,10 @@ Sources: [GHSA-632c-gw75-99r3](https://github.com/hyperspy/hyperspy/security/adv
 | CVE record | 2026-11-27 01:32:54 UTC | MITRE. CVSS 3.1 8.1. |
 | cPanel | 2026-11-27 19:22 UTC | The patched builds ship Exim 4.100.2. |
 | Ubuntu | 2026-11-30; page last updated that day | `exim4` is Not affected on every release Ubuntu lists. |
-| **Last updated** | **2026-11-30 19:05 EST (UTC−05:00)** | Ubuntu says it is not affected. |
+| **Corrected fix** | **2026-12-01 12:00 UTC** | 4.100.2 was incomplete. Resolved in 4.100.3. |
+| **Last updated** | **2026-12-01 19:00 EST (UTC−05:00)** | The floor is 4.100.3. |
 
-**Patch:** Install **Exim 4.100.2** or later and restart the daemon. On Debian 13, install `exim4` **4.98.2-1+deb13u6**. On Debian 12, install **4.96-15+deb12u11**. On cPanel, run `/scripts/upcp --security` and confirm `cpanel-exim` is **4.100.2-2** or later. The patched builds are 11.138.0.29, 11.136.0.55, 11.134.0.78, and 11.110.0.165. There is no workaround. Ubuntu marks every release it lists as not affected. SUSE says the issue does not affect SUSE products.
+**Patch:** Install **Exim 4.100.3** or later and restart the daemon. 4.100.2 does not fix it. On Debian, the November security packages are vulnerable to the extension, and the tracker lists sid fixed at `exim4` **4.100.1-6**. bookworm, trixie, and forky have no fixed package yet. On cPanel, the published builds still ship 4.100.2. There is no workaround. Ubuntu marks every release it lists as not affected. SUSE says the issue does not affect SUSE products.
 
 Sources: [Exim advisory](https://www.exim.org/static/doc/security/EXIM-Security-2026-11-19.1/EXIM-Security-2026-11-19.1.txt), [CVE-2026-137702](https://www.cve.org/CVERecord?id=CVE-2026-137702), [detailed guide](details/exim.md).
 
@@ -1697,9 +1794,10 @@ Sources: [CVE-2026-100051](https://www.cve.org/CVERecord?id=CVE-2026-100051), [D
 | RHEL 8 fix | 2026-11-26; time unknown | RHSA-2026:103817. `kernel-4.18.0-553.190.1.el8_10`. |
 | Debian bookworm fix | 2026-11-26; time unknown | `linux` 6.1.192-3, DLA-4942-1. |
 | RHEL 9.4 | 2026-11-30 | RHSA-2026:104677 is `kernel-5.14.0-427.166.1.el9_4`. The base RHEL 9 line still has none. |
-| **Last updated** | **2026-11-30 19:05 EST (UTC−05:00)** | RHEL 9.4 has an erratum. |
+| RHEL 10 | 2026-12-01 | RHSA-2026:105695 is `kernel-6.12.0-264.22.1.el10_3`. |
+| **Last updated** | **2026-12-01 19:00 EST (UTC−05:00)** | RHEL 10 base has an erratum. |
 
-**Patch:** Reboot into a kernel whose changelog names CVE-2026-99362. Upstream the fixed releases are **5.10.275**, **5.15.226**, **6.1.193**, **6.6.163**, **6.12.117**, **6.18.61**, and **7.3.2**. On RHEL 8, install `kernel-4.18.0-553.190.1.el8_10` (RHSA-2026:103817) or the matching `kernel-rt` (RHSA-2026:103838). RHEL 10.0 EUS is `kernel-6.12.0-55.121.1.el10_0` and RHEL 10.2 EUS is `kernel-6.12.0-211.78.1.el10_2`. RHEL 9.4 is `kernel-5.14.0-427.166.1.el9_4` (RHSA-2026:104677). The base RHEL 9 line has no erratum. Debian bookworm security is `linux` 6.1.192-3, trixie is 6.12.117-1, and sid is 7.3.6-1. Amazon Linux 2023 is `kernel-6.1.190-237.446.amzn2023`. Ubuntu has no released package. AlmaLinux 8 and Rocky Linux 8 republish the RHEL 8 kernel. Installing the package does not fix a running host. Until the reboot, stop `nfs-server` on a host that does not need to share files, or allow TCP port 2049 only from clients you mean to serve. The reboot does not show whether a client already wrote past the buffer.
+**Patch:** Reboot into a kernel whose changelog names CVE-2026-99362. Upstream the fixed releases are **5.10.275**, **5.15.226**, **6.1.193**, **6.6.163**, **6.12.117**, **6.18.61**, and **7.3.2**. On RHEL 10, install `kernel-6.12.0-264.22.1.el10_3` (RHSA-2026:105695). On RHEL 8, install `kernel-4.18.0-553.190.1.el8_10` (RHSA-2026:103817) or the matching `kernel-rt` (RHSA-2026:103838). RHEL 10.0 EUS is `kernel-6.12.0-55.121.1.el10_0` and RHEL 10.2 EUS is `kernel-6.12.0-211.78.1.el10_2`. RHEL 9.4 is `kernel-5.14.0-427.166.1.el9_4` (RHSA-2026:104677). The base RHEL 9 line has no erratum. Debian bookworm security is `linux` 6.1.192-3, trixie is 6.12.117-1, and sid is 7.3.6-1. Amazon Linux 2023 is `kernel-6.1.190-237.446.amzn2023`. Ubuntu has no released package. AlmaLinux 8 and Rocky Linux 8 republish the RHEL 8 kernel. Installing the package does not fix a running host. Until the reboot, stop `nfs-server` on a host that does not need to share files, or allow TCP port 2049 only from clients you mean to serve. The reboot does not show whether a client already wrote past the buffer.
 
 Sources: [CVE-2026-99362](https://www.cve.org/CVERecord?id=CVE-2026-99362), [Red Hat](https://access.redhat.com/security/cve/cve-2026-99362), [detailed guide](details/linux-nfs2root.md).
 
@@ -8047,14 +8145,15 @@ Sources: [October 27 stable release](https://chromereleases.googleblog.com/2026/
 
 **TianoCore rates CVE-2026-97631 CVSS 4.0 9.5 Critical.** An attacker able to deliver an ICMP error while a system PXE boots can corrupt DXE memory and potentially execute code before Secure Boot measures the operating system.
 
-**CISA KEV:** Not listed (catalog 2026.10.28, checked 2026-10-28). The advisory does not report active exploitation. Absence from KEV is not evidence that exploitation has not occurred.
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-01). The advisory does not report active exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | Public announcement | 2026-10-22; time/TZ unknown | TianoCore published GHSA-99cj-7hg9-mp4m. |
-| **Last updated** | **2026-10-28 16:00 EDT (UTC−04:00)** | Added from TianoCore's advisory. |
+| Stable tag | 2026-11-23 01:37 UTC | edk2-stable202611 contains the fix commit `fa789071`. The notes do not name the CVE. The advisory still says "Not patched currently". |
+| **Last updated** | **2026-12-01 19:00 EST (UTC−05:00)** | The stable tag contains the fix. Vendor firmware is separate. |
 
-**Patch:** Obtain an OEM firmware update incorporating TianoCore's source fix. The advisory still lists no patched EDK II release. Disable unneeded PXE and isolate provisioning networks while awaiting a vendor firmware update; do not flash arbitrary upstream firmware.
+**Patch:** For a build of the reference code, use **edk2-stable202611** or later. For a server, install the firmware update from the system vendor; the stable tag does not update a vendor image. Until that firmware is installed, disable unneeded PXE and isolate provisioning networks. Do not flash an arbitrary upstream snapshot.
 
 Sources: [TianoCore GHSA-99cj-7hg9-mp4m](https://github.com/tianocore/edk2/security/advisories/GHSA-99cj-7hg9-mp4m), [source-fix PR](https://github.com/tianocore/edk2/pull/13302), [CISA KEV feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json).
 
@@ -10778,6 +10877,10 @@ flowchart TD
 
 | Your stack | Minimum action |
 |---|---|
+| **Comodo Internet Security through 13.0.0.8190 with Cleaning Essentials or Kill Switch** | Update to 13.0.1.8194 or later, and do not use Kill Switch until then. VulnCheck rates CVE-2026-135485 8.5 on CVSS 4.0 and 7.8 on CVSS 3.1: the driver hands a local user a handle to any process. [Guide](details/comodo.md#remediation). |
+| **Joomla 1.5.0 through 5.4.11, or 6.0.0 through 6.2.1** | Update to 5.4.12 or 6.2.2. The Joomla! Project rates CVE-2026-133347 9.4: the file cache strips its protection header from more than the start of the cached data. Joomla 3 and 4 have no release of their own. Until the update, change the Cache Handler to something other than File. [Guide](details/joomla.md#remediation). |
+| **Mirth Connect below 4.7.0, BridgeLink below 26.3.1, or Open Integration Engine through 4.6.0** | Update to 4.7.0, 26.3.1, or 4.6.1, and change the default administrator password. CISA rates CVE-2026-128050 9.8: a caller who reaches the API creates a channel that runs a script. The keystore and password-policy flaws still name Mirth Connect through 4.7.1. [Guide](details/mirth-connect.md#remediation). |
+| **OFFIS DCMTK 3.5.4 through 3.7.0** | No numbered release. CISA rates CVE-2026-125130 9.1: a request with no login replaces a stored object. The fix is in the latest commits. [Guide](details/dcmtk.md#remediation). |
 | **Movable Type 9.3.1 or earlier, 9.0.11 or earlier, or 8.8.7 or earlier, including Premium and end-of-life releases from 3.3** | Upgrade to 9.3.2, 9.0.12, or 8.8.8, or delete `mt-wizard.cgi`. JPCERT/CC rates CVE-2026-125615 9.8: the installer runs a command with no login. Six Apart says attacks have been observed. Premium MT8 goes to 2.20. Cloud Edition is already fixed. [Guide](details/movable-type.md#remediation). |
 | **Node `websocket-driver` below 0.8.0, or the Ruby gem below 0.9.0** | Upgrade to 0.8.0 or 0.9.0 and restart. GitHub rates CVE-2026-140004 and CVE-2026-140016 9.1: three bytes on an old WebSocket draft duplicate a message or crash the server. [Guide](details/websocket-driver.md#remediation). |
 | **OpenShift Container Platform 4 or 5** | No erratum. Red Hat rates CVE-2026-140094 9.9, preliminary: a template request names its own administrator group. Remove template creation from roles that do not need it. [Guide](details/openshift-templates.md#remediation). |
@@ -10787,14 +10890,14 @@ flowchart TD
 | **Node.js `cross-spawn` below 6.0.7, or 7.0.0 through 7.0.6, on Windows** | Upgrade to 7.1.0 or 6.0.7 and redeploy. GitHub rates CVE-2026-137199 9.2: an argument to a batch file runs a command. Linux and macOS are outside it. [Guide](details/cross-spawn.md#remediation). |
 | **WordPress with WP Remote Users Sync through 2.3.0** | Update to 2.4.0 or later on every connected site. The current release is 2.4.1. Wordfence rates CVE-2026-124997 9.8: a Subscriber overwrites the password of an Administrator with the same login name. [Guide](details/wordpress-wprus.md#remediation). |
 | **Cacti through 1.2.31** | Apply commit `8910e2a` on the 1.2.31 tag, or install 1.2.32 when it exists. Set Guest User to No User. Previdian counted 1,684 attempts from November 27 through November 30 and has not confirmed a command ran. [Guide](details/cacti.md#remediation). |
-| **D-Link R95 at 1.04B04Beta, R15 through 1.22, R18 at 1.20.B01, or Tenda W12 at 3.0.0.7** | No fixed firmware. Take the administration page off the internet. VulDB rates CVE-2026-138226 and eight more 10.0: a request with no login runs a command or overflows a buffer. D-Link's open R95 notice links a 1.04.B04 file for a different flaw. Replace a DIR-629; D-Link says it is end of support. [Guide](details/consumer-routers-nov29.md#remediation). |
+| **D-Link R95 at 1.04B04Beta, R15 through 1.22, R18 at 1.20.B01, or Tenda W12 at 3.0.0.7** | No fixed firmware. Take the administration page off the internet. VulDB rates CVE-2026-138226 and nine more 10.0: a request with no login runs a command or overflows a buffer. D-Link's open R95 notice links a 1.04.B04 file for a different flaw. Replace a DIR-629; D-Link says it is end of support. [Guide](details/consumer-routers-nov29.md#remediation). |
 | **Self-hosted Umami through 3.5.0** | No fixed release. Deploy a build that contains commit `98937e7`. VulnCheck rates CVE-2026-138445 9.4: a report share token runs SQL. v3.5.0 does not contain the commit. Remove share links you do not need until then. [Guide](details/umami.md#remediation). |
 | **Databasement before 1.7.14** | Upgrade to 1.7.14 or later. GitHub rates GHSA-76f6-wp5v-23c2 9.8: a toast icon runs PHP, and one page needs no login. VulDB scores CVE-2026-138223 10.0 and calls 1.7.13 the fix. Rotate a secret the instance could decrypt. [Guide](details/databasement.md#remediation). |
 | **GIMP through 3.2.8** | No fixed release. Do not open a PSD file from a source you do not trust. Red Hat rates CVE-2026-138781 7.8: the Photoshop importer reads past a buffer. The fix is commit `7a5814cf`, and 3.2.8 does not contain it. [Guide](details/gimp.md#remediation). |
 | **Rejetto HFS 3.0.0 through 3.2.0** | Upgrade to 3.2.1 or later and restart. VulnCheck rates CVE-2026-61500 9.3 on CVSS 4.0 and 9.8 on CVSS 3.1: the login reveals the session signing key, and a forged administrator cookie runs code. CISA listed it on November 30, due December 3. The current release is 3.4.2. HFS 2.x is not this flaw. [Guide](details/rejetto-hfs.md#remediation). |
 | **Tinyauth 5.0.5 through 5.1.3 in front of Nginx** | Upgrade to 5.2.0 or later and restart. GitHub rates CVE-2026-137182 9.1: `/api/auth/nginx` trusts a URL the client sends, and a request with no login reaches an application. Until then, clear `X-Original-URL` in the Nginx location that asks Tinyauth. A configuration that never sends that header is outside it. [Guide](details/tinyauth.md#remediation). |
 | **Apache Unomi before 3.1.0, or a 4.0 release candidate** | Upgrade to 3.1.0 or 4.0.0 and restart. Apache rates CVE-2026-126628 9.3: a GraphQL subscription opens with no login, and only when GraphQL is enabled. CVE-2026-126634 is 8.8 and applies either way. [Guide](details/apache-unomi.md#remediation). |
-| **Exim 4.100 or 4.100.1, or a Debian package below the security build** | Install Exim **4.100.2** or later and restart. MITRE rates CVE-2026-137702 8.1: a header write runs as root during SMTP reception. Debian 13 is `exim4` 4.98.2-1+deb13u6 and Debian 12 is 4.96-15+deb12u11. On cPanel, `cpanel-exim` 4.100.2-2 or later. There is no workaround. [Guide](details/exim.md#remediation). |
+| **Exim 4.100, 4.100.1, or 4.100.2** | Install Exim **4.100.3** or later and restart. 4.100.2 does not fix it. MITRE rates CVE-2026-137702 and CVE-2026-141382 8.1: a header write runs as root during SMTP reception. Debian's November security packages are vulnerable to the extension. On cPanel, the published builds still ship 4.100.2. There is no workaround. [Guide](details/exim.md#remediation). |
 | **Self-hosted n8n below the November 26 floor** | Upgrade and restart. GitHub rates GHSA-w6f8-8qh4-h3j4 7.7: a workflow expression runs code in the n8n process. Stable is 2.49.7, beta is 2.50.2, v3 is 3.4.1, and v1 is 1.123.102. The advisory's own floors are lower, npm 2.49.2 and Docker 3.4.0. n8n Cloud is already patched. This is not the credential-guard bypass. [Guide](details/n8n-sandbox.md#remediation). |
 | **Mitel OpenScape 4000 or OpenScape 4000 Manager below V11 R2.14** | Upgrade to V11 R2.14 or later. Mitel rates CVE-2026-137724 and CVE-2026-137721 10.0: a request with no login reaches the platform, and a second runs commands. CVE-2026-137723 is 9.6 and needs the adjacent network. V11 R1.26 takes PLT HF5. The notes are in KB000129263, which needs a Mitel login. This is not MiCollab. [Guide](details/mitel-openscape.md#remediation). |
 | **Mendix app with the OIDC Provider module before V6.0.0, or before V4.3.0 on Mendix 9** | Update the module and deploy the app again. Siemens rates CVE-2026-124981 8.7 and, on CVSS 4.0, 9.4: the introspection endpoint matches a token from its identifier alone. Mendix 10 and 11 go to V6.0.0. Mendix 9 goes to V4.3.0. Until then, a resource server should check the JWT signature itself. [Guide](details/mendix-oidc.md#remediation). |

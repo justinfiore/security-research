@@ -1,6 +1,6 @@
 # GPGME: a long OpenPGP user ID frees memory twice
 
-**Last updated:** 2026-11-28 (America/New_York)
+**Last updated:** 2026-12-01 (America/New_York)
 
 [Main GPGME summary](../black-october-2026.md#gpgme-a-long-openpgp-user-id-frees-memory-twice) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -45,7 +45,7 @@ A program that links GPGME statically, or ships its own copy, does not move when
 2. Rebuild anything linked against GPGME statically, against 2.3.1.
 3. The legacy line is **1.24.4**. GnuPG says it cannot guarantee that line will see every later security patch.
 4. If the library cannot be updated, the announcement carries a patch GnuPG says likely applies to old versions. There is no configuration workaround.
-5. Red Hat marks `gpgme` Affected on RHEL 10, 9, 8, and 7, with no RHEL erratum, and scores it CVSS 3.1 8.1. RHSA-2026:102781 (2026-11-24) fixes `gpgme-main` in Red Hat Hardened Images at 2.3.1-1.hum1, and that is not a RHEL package. Ubuntu marks `gpgme1.0` Needs evaluation on 26.10, 26.04, 24.04, 22.04, and 20.04, priority Medium, page updated 25 November 2026. SUSE's page, last modified November 24, lists SLES 15 SP7, 16.0, and 16.1 `gpgme` as In progress, overall state Pending, and lists no SUSE security announcement. Amazon Linux 2 and 2023 are Pending Fix. AlmaLinux, Rocky, and Oracle have no public erratum. Debian testing is fixed again; see the tracker note below.
+5. Red Hat scores it CVSS 3.1 8.1. [RHSA-2026:104762](https://access.redhat.com/errata/RHSA-2026:104762), released 2026-12-01, fixes RHEL 10 at `gpgme-1.23.2-6.el10_3.1`. RHEL 9, 8, and 7 stay Affected with no erratum. RHSA-2026:102781 (2026-11-24) fixes `gpgme-main` in Red Hat Hardened Images at 2.3.1-1.hum1, and that is not a RHEL package. Ubuntu marks `gpgme1.0` Needs evaluation on 26.10, 26.04, 24.04, 22.04, and 20.04, priority Medium, page updated 25 November 2026. SUSE's page, last modified November 24, lists SLES 15 SP7, 16.0, and 16.1 `gpgme` as In progress, overall state Pending, and lists no SUSE security announcement. Amazon Linux 2 and 2023 are Pending Fix. AlmaLinux, Rocky, and Oracle have no public erratum. Debian testing is fixed again; see the tracker note below.
 
 ## Verification
 
@@ -63,7 +63,7 @@ GnuPG does not report exploitation. An application that imported or listed keys 
 - [CVE-2026-129975](https://www.cve.org/CVERecord?id=CVE-2026-129975) — Red Hat CNA, published 2026-11-23, updated 2026-11-25. CVSS 3.1 8.1.
 - [DSA-6646-1](https://www.debian.org/security/2026/dsa-6646) — 2026-11-20 21:36:59 UTC. Trixie `1.24.2-3+deb13u1`. Debian says information disclosure, denial of service, and potentially arbitrary code.
 - [Debian security tracker][tracker] — checked 2026-11-27. Bookworm security `1.18.0-3+deb12u1` (DLA-4924-1) fixed. Trixie security fixed. Forky and sid are `2.3.1-1`, fixed. On 2026-11-26 the tracker had listed forky at `2.2.0-2`, vulnerable.
-- [Red Hat CVE-2026-129975](https://access.redhat.com/security/cve/CVE-2026-129975) — public 2026-11-20. Important, CVSS 3.1 8.1. RHEL 10, 9, 8, and 7 Affected. No erratum.
+- [Red Hat CVE-2026-129975](https://access.redhat.com/security/cve/CVE-2026-129975) — public 2026-11-20. Important, CVSS 3.1 8.1. RHEL 10 is fixed by RHSA-2026:104762 (2026-12-01), `gpgme-1.23.2-6.el10_3.1`. RHEL 9, 8, and 7 are still Affected.
 - [Ubuntu CVE-2026-129975](https://ubuntu.com/security/CVE-2026-129975) — updated 23 November 2026. Needs evaluation on 20.04 through 26.10. No package.
 - [SUSE CVE-2026-129975](https://www.suse.com/security/cve/CVE-2026-129975.html) — page last modified 2026-11-24. Overall state Pending. SLES 15 SP7, 16.0, and 16.1 `gpgme` are In progress. No SUSE security announcement.
 - [Amazon Linux CVE-2026-129975](https://explore.alas.aws.amazon.com/CVE-2026-129975.html) — public 2026-11-23. Amazon Linux 2 and 2023 Pending Fix.

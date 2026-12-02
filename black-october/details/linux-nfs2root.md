@@ -1,6 +1,6 @@
 # Linux kernel: NFS2ROOT - an NFS client writes past a kernel buffer
 
-**Last updated:** 2026-11-30 (America/New_York)
+**Last updated:** 2026-12-01 (America/New_York)
 
 [Main NFS summary](../black-october-2026.md#linux-kernel-nfs2root---an-nfs-client-writes-past-a-kernel-buffer) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -30,7 +30,7 @@ Red Hat says a default install does not run `nfsd`. Only a host configured to ex
 | Record updated | 2026-11-27 11:04:21 UTC | Same 9.8 score. The unaffected list is unchanged. [CVE][cve] |
 | Distribution fixes | 2026-11-26 and 2026-11-27 | Red Hat, Debian, Amazon Linux, Rocky, Alma, and Oracle. See the table. |
 | RHEL 9.4 | 2026-11-30 | RHSA-2026:104677 is `kernel-5.14.0-427.166.1.el9_4`. The base RHEL 9 line still has none. |
-| **Last updated** | **2026-11-30 (America/New_York)** | RHEL 9.4 has an erratum. |
+| **Last updated** | **2026-12-01 (America/New_York)** | RHEL 10 base has an erratum. |
 
 ## Detection
 
@@ -47,10 +47,10 @@ Upstream fixed releases are **5.10.275**, **5.15.226**, **6.1.193**, **6.6.163**
 
 Reboot into a kernel whose changelog names CVE-2026-99362. Drain clients first. Until that kernel is available, Red Hat's mitigation is to stop `nfs-server` where the host does not need to share files, or to allow TCP port 2049 only from clients you mean to serve. Stopping the service drops the mounts those clients already have. Neither step is the fix.
 
-| Distribution | Status, checked 2026-11-27 | Source |
+| Distribution | Status, checked 2026-12-01 | Source |
 |---|---|---|
 | Upstream | Fixed in 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.117, 6.18.61, 7.3.2, and 7.4-rc1. Kernels before 3.16 are not affected. | [CVE record][cve] |
-| RHEL 10 | 10.0 EUS is fixed by RHSA-2026:104032 (2026-11-27), `kernel-6.12.0-55.121.1.el10_0`. 10.2 EUS is fixed by RHSA-2026:104044 (2026-11-27), `kernel-6.12.0-211.78.1.el10_2`. The base 10 line has no erratum on the page. | [Red Hat][rh] |
+| RHEL 10 | The base line is fixed by [RHSA-2026:105695](https://access.redhat.com/errata/RHSA-2026:105695) (released 2026-12-01), `kernel-6.12.0-264.22.1.el10_3`. 10.0 EUS is fixed by RHSA-2026:104032 (2026-11-27), `kernel-6.12.0-55.121.1.el10_0`. 10.2 EUS is fixed by RHSA-2026:104044 (2026-11-27), `kernel-6.12.0-211.78.1.el10_2`. | [Red Hat][rh] |
 | RHEL 9 | 9.4 Update Services for SAP Solutions, AUS, and Extended Life Cycle are fixed by [RHSA-2026:104677](https://access.redhat.com/errata/RHSA-2026:104677) (2026-11-30), `kernel-5.14.0-427.166.1.el9_4`. The base 9 line, including `kernel-rt`, has no erratum. | [Red Hat][rh] |
 | RHEL 8 | Fixed. RHSA-2026:103817 (2026-11-26) is `kernel-4.18.0-553.190.1.el8_10`. RHSA-2026:103838 (2026-11-26) fixes `kernel-rt`. RHSA-2026:104030 (2026-11-27) covers 8.6 EUS. | [Red Hat][rh] |
 | RHEL 7 and 6 | Affected. No erratum. Both are past their maintenance window. | [Red Hat][rh] |
@@ -78,7 +78,7 @@ The kernel record publishes no indicator: no address, no file, and no log line. 
 ## Sources
 
 - [CVE-2026-99362][cve] — kernel.org, published 2026-11-19 14:22:44 UTC, updated 2026-11-27 11:04:21 UTC. CVSS 3.1 9.8. Unaffected from 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.117, 6.18.61, 7.3.2, and 7.4-rc1.
-- [Red Hat][rh] — CVSS 3.1 9.4 Critical, vector `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:H`. RHEL 8 fixed by RHSA-2026:103817 (2026-11-26). RHEL 10.0 EUS fixed by RHSA-2026:104032 and 10.2 EUS by RHSA-2026:104044, both 2026-11-27. RHEL 9.4 is fixed by RHSA-2026:104677 (2026-11-30). The base RHEL 9 line is still affected. A default install does not run `nfsd`.
+- [Red Hat][rh] — CVSS 3.1 9.4 Critical, vector `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:H`. RHEL 8 fixed by RHSA-2026:103817 (2026-11-26). RHEL 10 base is fixed by RHSA-2026:105695 (2026-12-01), `kernel-6.12.0-264.22.1.el10_3`. RHEL 10.0 EUS fixed by RHSA-2026:104032 and 10.2 EUS by RHSA-2026:104044, both 2026-11-27. RHEL 9.4 is fixed by RHSA-2026:104677 (2026-11-30). The base RHEL 9 line is still affected. A default install does not run `nfsd`.
 - [Ubuntu][ubuntu] — priority Critical. Last updated 25 November 2026. No released package. 14.04 not affected.
 - [Debian][debian] — read 2026-11-27. Bookworm security fixed at 6.1.192-3. Trixie fixed at 6.12.117-1. Forky fixed at 7.3.5-1. Sid fixed at 7.3.6-1.
 - [SUSE][suse] — critical, CVSS 3.1 9.8 and CVSS 4.0 9.0. Overall state Pending. SLES 15 SP7 In progress. SLES 16.0 and 16.1 Affected.

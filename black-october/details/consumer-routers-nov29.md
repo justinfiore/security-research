@@ -1,12 +1,12 @@
 # D-Link and Tenda: a request runs a command before login
 
-**Last updated:** 2026-11-30 (America/New_York)
+**Last updated:** 2026-12-01 (America/New_York)
 
 [Main guide](../black-october-2026.md#d-link-and-tenda-a-request-runs-a-command-before-login)
 
-VulDB published nine Critical records on November 29 and November 30 for four consumer routers. None names a fixed firmware. D-Link's open notice for the R95 is a different, older flaw.
+VulDB published ten Critical records on November 29 and November 30 for four consumer routers. None names a fixed firmware. D-Link's open notice for the R95 is a different, older flaw.
 
-**[CVE-2026-138226](https://www.cve.org/CVERecord?id=CVE-2026-138226), [CVE-2026-138225](https://www.cve.org/CVERecord?id=CVE-2026-138225), and [CVE-2026-138227](https://www.cve.org/CVERecord?id=CVE-2026-138227): VulDB (CNA) CVSS 4.0 10.0 Critical and CVSS 3.1 10.0 Critical.** Each vector is `CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P`. The weakness is CWE-78. On a D-Link **R95 at firmware 1.04B04Beta**, the DHMAPI interface in `/bin/ssi` passes a request value to a command. The arguments are `URI` in `SetSecureDNSSettings`, `Hostname` in `SetQoSHostInfo`, and `TZLocation` in `SetTimeSettings`. The records say the attack is remote and that a proof of concept is public. They name no other firmware. NVD has not scored them.
+**[CVE-2026-138226](https://www.cve.org/CVERecord?id=CVE-2026-138226), [CVE-2026-138225](https://www.cve.org/CVERecord?id=CVE-2026-138225), and [CVE-2026-138227](https://www.cve.org/CVERecord?id=CVE-2026-138227): VulDB (CNA) CVSS 4.0 10.0 Critical and CVSS 3.1 10.0 Critical.** Each vector is `CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P`. The weakness is CWE-78. On a D-Link **R95 at firmware 1.04B04Beta**, the DHMAPI interface in `/bin/ssi` passes a request value to a command. The arguments are `URI` in `SetSecureDNSSettings`, `Hostname` in `SetQoSHostInfo`, and `TZLocation` in `SetTimeSettings`. [CVE-2026-138355](https://www.cve.org/CVERecord?id=CVE-2026-138355), published 2026-11-30, is a fourth on the same firmware and the same file: `Username` in `SetTriggerPPPoEValidate`. The records say the attack is remote and that a proof of concept is public. They name no other firmware and no fix. NVD has not scored them.
 
 **[CVE-2026-138165](https://www.cve.org/CVERecord?id=CVE-2026-138165): VulDB CVSS 4.0 10.0 and CVSS 3.1 10.0.** Same vector. On a D-Link **R15 through firmware 1.22**, the upload handler at `/flupl/nodered` passes the `filename` argument to a command. The record lists 1.0 through 1.22 as affected and names no fix.
 
@@ -37,9 +37,10 @@ D-Link's [SAP10518][sap], still Open and last updated October 7, 2026, covers th
 | R95 notice, a different flaw | 2026-09-21 10:04 GMT; updated 2026-10-07 10:49 GMT | SAP10518, status Open. CVE-2026-93958 on BE9500_1.00.16. Links a 1.04.B04 hotfix and does not name the November flaws. [SAP10518][sap] |
 | R15 and DIR-629 records | 2026-11-29 04:30 through 06:45 UTC | CVE-2026-138165, CVE-2026-138199, CVE-2026-138201. [CVE-2026-138165][r15] |
 | R95 and Tenda records | 2026-11-29 12:45 through 13:30 UTC | CVE-2026-138225, CVE-2026-138226, CVE-2026-138227, CVE-2026-138274. [CVE-2026-138226][r95] |
+| R95, fourth call | 2026-11-30; time/TZ unknown | CVE-2026-138355, `SetTriggerPPPoEValidate`. Same firmware, no fix. [CVE-2026-138355][r95b] |
 | R18 records | 2026-11-30 02:30 through 03:45 UTC | CVE-2026-138361, CVE-2026-138362, CVE-2026-138365, CVE-2026-138366. [CVE-2026-138366][r18] |
 | **Public announcement** | **2026-11-29 04:30:18 UTC** | First of the set, CVE-2026-138165. The R18 records followed on November 30. |
-| **Last updated** | **2026-11-30 (America/New_York)** | New item. No fixed firmware named. |
+| **Last updated** | **2026-12-01 (America/New_York)** | CVE-2026-138355, a fourth R95 call. No fixed firmware. |
 
 ## Detection
 
@@ -68,6 +69,7 @@ If the administration service was reachable from a network you do not trust whil
 ## Sources
 
 - [CVE-2026-138226][r95] — VulDB, published 2026-11-29. R95 1.04B04Beta, `SetSecureDNSSettings`. CVSS 4.0 10.0. No fixed version.
+- [CVE-2026-138355][r95b] — VulDB, published 2026-11-30. R95 1.04B04Beta, `SetTriggerPPPoEValidate`, the `Username` argument. Same score. No fixed version.
 - [CVE-2026-138225](https://www.cve.org/CVERecord?id=CVE-2026-138225) and [CVE-2026-138227](https://www.cve.org/CVERecord?id=CVE-2026-138227) — the same firmware, `SetQoSHostInfo` and `SetTimeSettings`. Same score.
 - [CVE-2026-138165][r15] — VulDB, published 2026-11-29. R15 through 1.22, upload handler. Same score. No fixed version.
 - [CVE-2026-138366][r18] — VulDB, published 2026-11-30. R18 1.20.B01, stack overflow. CVE-2026-138361, CVE-2026-138362, and CVE-2026-138365 are the same firmware.
@@ -78,6 +80,7 @@ If the administration service was reachable from a network you do not trust whil
 - [CISA KEV JSON][kev] — catalog 2026.11.30, checked 2026-11-30. None of these CVEs is listed.
 
 [r95]: https://www.cve.org/CVERecord?id=CVE-2026-138226
+[r95b]: https://www.cve.org/CVERecord?id=CVE-2026-138355
 [r15]: https://www.cve.org/CVERecord?id=CVE-2026-138165
 [r18]: https://www.cve.org/CVERecord?id=CVE-2026-138366
 [w12]: https://www.cve.org/CVERecord?id=CVE-2026-138274
