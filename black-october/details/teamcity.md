@@ -1,6 +1,6 @@
 # TeamCity: a signed-in user runs code on the server
 
-**Last updated:** 2026-11-22 (America/New_York)
+**Last updated:** 2026-12-03 (America/New_York)
 
 On November 19 JetBrains' fixed-issues page added a second set. [CVE-2026-132891](https://www.cve.org/CVERecord?id=CVE-2026-132891) is Critical: an external pull request runs code on the server. JetBrains marks it fixed in **2026.2, 2026.1.4, and 2025.11.8**. The November 18 floors, 2026.1.3 and 2025.11.7, leave it in place. The same page lists more than twenty further High flaws in those builds, including Mercurial repository contents, the Kotlin DSL sandbox, and an unauthenticated denial of service through the agent protocol. The CVE record rates CVE-2026-132891 CVSS 3.1 9.8. JetBrains' page says Critical and does not print a number.
 
@@ -45,13 +45,13 @@ The build is on the server's Administration page. A 2026.1 build before 2026.1.4
 
 ## Remediation
 
-1. Upgrade TeamCity On-Premises to **2026.2.2 or later**, or to **2026.1.6 or later** on the 2026.1 line. [CVE-2026-133080](https://www.cve.org/CVERecord?id=CVE-2026-133080), published 2026-11-19, is CVSS 3.1 8.8: Maven repository settings run code, on 2026.2 before 2026.2.2 and on every build before 2026.1.6. [CVE-2026-133089](https://www.cve.org/CVERecord?id=CVE-2026-133089) is CVSS 3.1 8.1: the TFS helper process exposes a command server with no login, on the same ranges. 2026.2.1 and 2026.1.5 leave both. JetBrains' bug-fix post says 2026.2.2 fixes 40 security problems and 2026.1.6 fixes 38. [CVE-2026-133018](https://www.cve.org/CVERecord?id=CVE-2026-133018), also published 2026-11-19, is CVSS 3.1 8.8: a UI-patches callback in the Kotlin DSL sandbox runs code, fixed earlier, in 2026.2.1 and 2026.1.5. 2026.2.0 fixes [CVE-2026-132892](https://www.cve.org/CVERecord?id=CVE-2026-132892) and leaves that one. 2026.1.4 and 2025.11.8 fix the pull-request flaw, CVE-2026-132891, and leave both. The CVE record rates CVE-2026-132892 CVSS 3.1 8.1 and says it is resolved only in 2026.2. 2025.11 has no build named for CVE-2026-133018, CVE-2026-133080, or CVE-2026-133089.
+1. Upgrade TeamCity On-Premises to **2026.3**, **2026.2.3**, or **2026.1.7**. [CVE-2026-136858](https://www.cve.org/CVERecord?id=CVE-2026-136858), published 2026-12-02, is CVSS 3.1 9.1: an unauthenticated attacker who can reach the server over HTTP impersonates an authorized build agent. JetBrains' advisory, dated December 2, says every on-premises version is affected, that TeamCity Cloud is already corrected, and that it knows of no active exploitation. A server that cannot move yet installs the security patch plugin, which covers 2021.2 and later and does not require a restart. 2026.2.2 and 2026.1.6 leave this one in place. The earlier floor still matters for the November set: [CVE-2026-133080](https://www.cve.org/CVERecord?id=CVE-2026-133080), published 2026-11-19, is CVSS 3.1 8.8: Maven repository settings run code, on 2026.2 before 2026.2.2 and on every build before 2026.1.6. [CVE-2026-133089](https://www.cve.org/CVERecord?id=CVE-2026-133089) is CVSS 3.1 8.1: the TFS helper process exposes a command server with no login, on the same ranges. 2026.2.1 and 2026.1.5 leave both. JetBrains' bug-fix post says 2026.2.2 fixes 40 security problems and 2026.1.6 fixes 38. [CVE-2026-133018](https://www.cve.org/CVERecord?id=CVE-2026-133018), also published 2026-11-19, is CVSS 3.1 8.8: a UI-patches callback in the Kotlin DSL sandbox runs code, fixed earlier, in 2026.2.1 and 2026.1.5. 2026.2.0 fixes [CVE-2026-132892](https://www.cve.org/CVERecord?id=CVE-2026-132892) and leaves that one. 2026.1.4 and 2025.11.8 fix the pull-request flaw, CVE-2026-132891, and leave both. The CVE record rates CVE-2026-132892 CVSS 3.1 8.1 and says it is resolved only in 2026.2. 2025.11 has no build named for CVE-2026-133018, CVE-2026-133080, CVE-2026-133089, or CVE-2026-136858.
 2. TeamCity Cloud needs nothing from you.
 3. JetBrains publishes no workaround for this set.
 
 ## Verification
 
-- The Administration page shows 2026.2.2 or later, or 2026.1.6 or later. 2026.2.1 and 2026.1.5 still contain CVE-2026-133080 and CVE-2026-133089. 2025.11.8 still contains CVE-2026-132892, and no 2025.11 build is named for CVE-2026-133018, CVE-2026-133080, or CVE-2026-133089.
+- The Administration page shows 2026.3, 2026.2.3 or later, or 2026.1.7 or later. 2026.2.2 and 2026.1.6 still contain CVE-2026-136858 unless the security patch plugin is installed. 2026.2.1 and 2026.1.5 still contain CVE-2026-133080 and CVE-2026-133089. 2025.11.8 still contains CVE-2026-132892, and no 2025.11 build is named for CVE-2026-133018, CVE-2026-133080, CVE-2026-133089, or CVE-2026-136858.
 - A project still builds. Do not send a Mercurial root built to inject an argument.
 
 ## Compromise response
@@ -65,7 +65,9 @@ JetBrains does not report exploitation. A VCS root or an artifact-cache setting 
 - [JetBrains, fixed security issues](https://www.jetbrains.com/privacy-security/issues-fixed/) — the vendor's list of resolved issues and versions. CVE-2026-132892 is resolved only in 2026.2.
 - [CVE-2026-132892](https://www.cve.org/CVERecord?id=CVE-2026-132892) — JetBrains, published 2026-11-19. CVSS 3.1 8.1. Affected from 0 before 2026.2.
 - [Canadian Centre AV26-1176][ccc] — November 18, 2026. TeamCity before 2025.11.7 and before 2026.1.3.
-- [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) — catalog 2026.11.18, checked 2026-11-19. None of this set is listed.
+- [CVE-2026-136858](https://www.cve.org/CVERecord?id=CVE-2026-136858) — JetBrains, published 2026-12-02. CVSS 3.1 9.1. Authentication bypass during agent registration. Fixed before 2026.3, 2026.2.3, and 2026.1.7.
+- [JetBrains advisory](https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/) — December 2, 2026. Every on-premises version. A security patch plugin covers 2021.2 and later. Cloud needs nothing. No active exploitation known.
+- [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) — catalog 2026.11.30, checked 2026-12-03. None of this set is listed.
 
 [cve]: https://www.cve.org/CVERecord?id=CVE-2026-132234
 [ccc]: https://www.cyber.gc.ca/en/alerts-advisories/jetbrains-security-advisory-av26-1176

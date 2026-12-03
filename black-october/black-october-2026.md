@@ -12,6 +12,8 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## Table of contents
 
+- [vBulletin: vBulletin2Shell - an attachment tag runs a command](#vbulletin-vbulletin2shell---an-attachment-tag-runs-a-command)
+- [Android: the December patch, a local permission bypass and a video decoder](#android-the-december-patch-a-local-permission-bypass-and-a-video-decoder)
 - [Django: Django4Shell - a raster field writes a file, and a lookup runs SQL](#django-django4shell---a-raster-field-writes-a-file-and-a-lookup-runs-sql)
 - [phpMiniAdmin: a numeric password accepts a different string](#phpminiadmin-a-numeric-password-accepts-a-different-string)
 - [mcp-fetch-server: a mapped address skips the private-network check](#mcp-fetch-server-a-mapped-address-skips-the-private-network-check)
@@ -421,6 +423,8 @@ This report covers the major disclosures most relevant to developers and operato
 
 ## The short version
 
+- **New this update:** On a self-hosted [vBulletin](#vbulletin-vbulletin2shell---an-attachment-tag-runs-a-command), install **6.2.4 Patch Level 1**, or the patch level for the 6.2.3 or 6.2.2 line. VulnCheck rates [CVE-2026-137330](https://www.cve.org/CVERecord?id=CVE-2026-137330) CVSS 3.1 9.8 and CVSS 4.0 9.3: an attachment tag runs a command with no login. The vendor's November 19 notice names the same patches and does not name the CVE. vBulletin Cloud needs nothing. It is not in KEV.
+- **New this update:** Install the [Android](#android-the-december-patch-a-local-permission-bypass-and-a-video-decoder) update that sets the security patch level to **2026-12-01** or later, and reboot. Google rates [CVE-2026-45530](https://www.cve.org/CVERecord?id=CVE-2026-45530) Critical and publishes no number: a local permission bypass in the code that reads an APEX manifest. CISA's enrichment scores it 8.4. The same bulletin's video-decoder flaw, [CVE-2026-59024](https://www.cve.org/CVERecord?id=CVE-2026-59024), is High from Google and 9.8 from CISA. Neither is in KEV.
 - **New this update:** Upgrade [Django](#django-django4shell---a-raster-field-writes-a-file-and-a-lookup-runs-sql) to **6.1.4, 6.0.11, or 5.2.20**. The project rates two issues high. The CVE record scores [CVE-2026-132092](https://www.cve.org/CVERecord?id=CVE-2026-132092) CVSS 3.1 9.8 Critical: a `range` or `in` lookup runs SQL when an alias contains a percent sign. [CVE-2026-124827](https://www.cve.org/CVERecord?id=CVE-2026-124827) is 8.8: a GeoDjango raster field writes a file, and the researcher calls it Django4Shell. The releases are December 2. Neither is in KEV. The upgrade does not show whether a query already ran.
 - **New this update:** There is no fixed release of [phpMiniAdmin](#phpminiadmin-a-numeric-password-accepts-a-different-string). INCIBE rates [CVE-2026-129715](https://www.cve.org/CVERecord?id=CVE-2026-129715) CVSS 4.0 9.5 Critical: when the configured password is one PHP reads as a number, a different string logs in. **1.9.150108 through 1.9.240801** are affected. The notice is December 1. Take it off the internet. It is not in KEV.
 - **New this update:** Upgrade [mcp-fetch-server](#mcp-fetch-server-a-mapped-address-skips-the-private-network-check) to **1.2.0 or later**. GitHub rates [GHSA-rmj9-628v-jcc7](https://github.com/zcaceres/fetch-mcp/security/advisories/GHSA-rmj9-628v-jcc7) CVSS 3.1 8.6 High: an IPv4-mapped address skips the private-network check, and a fetch reads an internal host. VulnCheck scores [CVE-2026-141591](https://www.cve.org/CVERecord?id=CVE-2026-141591) 9.2. **1.1.0 through 1.1.2** are affected. The advisory is November 30. The record is December 2. It is not in KEV.
@@ -566,7 +570,7 @@ This report covers the major disclosures most relevant to developers and operato
 - **New this update (CISA KEV):** Update [vCenter](#vmware-vcenter-a-network-request-skips-login) to **9.1.1.0200, 9.0.2.0200, or 8.0 U3m**. Broadcom rates [CVE-2026-123890](https://www.cve.org/CVERecord?id=CVE-2026-123890) CVSS 3.1 9.8 Critical: a network request skips login and opens a session as `administrator@vsphere.local`. CISA added it on November 20, due November 23, and requires forensic triage. Google says ARMORY CASTLE used it in early September, before the patch. These builds are not a Quick Patch, and 8.0 U3m and 9.0.2.0200 block an upgrade to Cloud Foundation 9.1.1. VMware Tools for Windows goes to **13.1.5.0** on 13.x and **12.5.5** on 12.3.x, 12.4.x, and 12.5.x. The November 20 matrix does not list 11.x. vCenter 7.0 has no public fix. ESX does not need an update. A vCenter that was unpatched in September should be checked for an SSO account you did not create.
 - **New this update:** Upgrade [PHP](#php-the-november-19-security-releases) to **8.6.0, 8.5.13, 8.4.28, 8.3.37, or 8.2.36** and restart every worker. PHP rates seven flaws CVSS 4.0 9.2 Critical. Two are fixed only on 8.5 and 8.6. The October 21 builds leave all seven in place. Depthfirst says one of them, the interrupted session write, is still present. PHP's advisory says the fix truncates the file first. None of the seven is in KEV. This is not PHP2Shell.
 - **New this update:** Upgrade [SmarterMail](#smartermail-an-application-password-is-guessable) to a current build. **9817** is the installer. The Zero Day Initiative rates [CVE-2026-126969](https://www.cve.org/CVERecord?id=CVE-2026-126969) CVSS 3.0 9.1 Critical: application passwords were guessable, with no login. Two more are 8.8 and need a login. ZDI says Build 9735, from August 27, is the fix. Do not stop there. Application passwords from before 9735 have to be reissued. None is in KEV.
-- **New this update:** Upgrade on-premises [TeamCity](#teamcity-a-signed-in-user-runs-code-on-the-server) to **2026.2.2**, or to **2026.1.6** on the 2026.1 line. [CVE-2026-133080](https://www.cve.org/CVERecord?id=CVE-2026-133080) is CVSS 3.1 8.8: Maven repository settings run code. [CVE-2026-133089](https://www.cve.org/CVERecord?id=CVE-2026-133089) is 8.1: the TFS helper process exposes a command server with no login. 2026.2.1 and 2026.1.5 leave both. 2025.11 has no build named for either. None is in KEV.
+- **New this update:** Upgrade on-premises [TeamCity](#teamcity-a-signed-in-user-runs-code-on-the-server) to **2026.3**, **2026.2.3**, or **2026.1.7**. JetBrains rates [CVE-2026-136858](https://www.cve.org/CVERecord?id=CVE-2026-136858) CVSS 3.1 9.1 Critical: a request with no login impersonates an authorized build agent. 2026.2.2 and 2026.1.6 leave it. The security patch plugin covers 2021.2 and later. TeamCity Cloud needs nothing. It is not in KEV. The November floor, 2026.2.2 or 2026.1.6, still applies underneath: [CVE-2026-133080](https://www.cve.org/CVERecord?id=CVE-2026-133080) is CVSS 3.1 8.8: Maven repository settings run code. [CVE-2026-133089](https://www.cve.org/CVERecord?id=CVE-2026-133089) is 8.1: the TFS helper process exposes a command server with no login. 2026.2.1 and 2026.1.5 leave both. 2025.11 has no build named for either. None is in KEV.
 - **New this update:** [Emacs](#emacs-a-project-file-runs-code-when-a-file-opens) 31.1 runs code from a project's `.dir-locals.el` when a matching file is opened. MITRE rates [CVE-2026-131959](https://www.cve.org/CVERecord?id=CVE-2026-131959) CVSS 3.1 7.8 High. Emacs 30.2 is not affected. The fix is marked for 31.2, and that release is not out. Until then, open an untrusted project with directory-local variables off. It is not in KEV.
 - **New this update:** Upgrade [Drupal](#drupal-core-field-ui-remote-code-execution) to **11.4.14, 11.3.23, or 10.6.23**, then run `update.php`. Drupal rates [SA-CORE-2026-019](https://www.drupal.org/sa-core-2026-019) Highly critical, 21/25, and says [CVE-2026-136716](https://www.cve.org/CVERecord?id=CVE-2026-136716) is being exploited. CISA listed it on November 27, due November 30, and forensic triage is required. A site left in an unusual install state can still be taken over after last week's fix. Last week's floors leave this one in place. A site that already secured `install.php` is not vulnerable.
 - **New this update:** On [PAN-OS and Panorama](#nginx-configuration-dependent-memory-corruption-and-tls-session-forgery) with the HTTP/2 option on, install the hotfix for the branch. Palo Alto rates CVE-2026-123633 and CVE-2026-123007 Critical, CVSS-B 4.0 9.2. 12.2 goes to **12.2.4-h3**. 12.1 goes to **12.1.10-h6**, or **12.1.7-h15** where that build is out. 11.2 goes to **11.2.16-h3**, or **11.2.13-h6** or **11.2.10-h19** where those are out. Palo Alto's November 24 update says the last three are released. 12.1.4 and earlier, and 11.2.7 and earlier, need no action. HTTP/2 off is no longer the only option on those branches. Palo Alto knows of no malicious exploitation. The upstream NGINX floors are unchanged.
@@ -780,6 +784,51 @@ Each item links to a detailed operational guide. **Last updated** changes only w
 ### What CISA KEV means
 
 The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) lists CVEs with reliable evidence of active exploitation. Each item states its KEV status. **Listed** means CISA has evidence of in-the-wild exploitation; the “added” date is when CISA listed it, not when attacks began, and the due date binds U.S. federal civilian agencies only, though it is a useful urgency signal for everyone. **Not listed** does not mean safe or unexploited: CISA may not have evidence yet, other sources may report exploitation, and issues without a CVE cannot be listed. Statuses reflect the catalog version noted on each item.
+
+---
+
+## vBulletin: vBulletin2Shell - an attachment tag runs a command
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/vbulletin.md):** [Detection](details/vbulletin.md#detection) · [Remediation](details/vbulletin.md#remediation) · [Verification](details/vbulletin.md#verification) · [Timeline](details/vbulletin.md#timeline)
+
+Vulnerability Info Site: [vbulletin2shell.com](https://vbulletin2shell.com/)
+
+**CVEs:** [CVE-2026-137330](https://www.cve.org/CVERecord?id=CVE-2026-137330), [CVE-2026-137328](https://www.cve.org/CVERecord?id=CVE-2026-137328), [CVE-2026-137329](https://www.cve.org/CVERecord?id=CVE-2026-137329)
+
+**VulnCheck rates [CVE-2026-137330](https://www.cve.org/CVERecord?id=CVE-2026-137330) CVSS 3.1 9.8 Critical and CVSS 4.0 9.3 Critical.** VulnCheck is the CNA. The 3.1 vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`. Self-hosted vBulletin parses an `[ATTACH=CONFIG]` tag through `unserialize()` on the content-editor render endpoint, and a request with no login runs a command. The affected lines are anything before **6.2.2 Patch Level 1**, **6.2.3** before **6.2.3 Patch Level 1**, and **6.2.4** before **6.2.4 Patch Level 1**. The record, published December 2, tags a public exploit. vBulletin's own notice, from November 19, names the same three patch levels and describes only a data exposure in the search and private-messaging APIs. It names no CVE. Those are [CVE-2026-137328](https://www.cve.org/CVERecord?id=CVE-2026-137328), CVSS 4.0 8.7, a guest reads private messages, and [CVE-2026-137329](https://www.cve.org/CVERecord?id=CVE-2026-137329), CVSS 4.0 7.1, a guest reads another user's cached search. The CVE record is what connects that notice to this flaw. vBulletin Cloud was patched before the notice. NVD has not scored it.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-03). The record does not report exploitation in the wild. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Vendor patch | 2026-11-19 14:20 GMT-8 | The same three patch levels. No CVE named. |
+| **Public announcement** | **2026-12-02 16:29 UTC** | CVE-2026-137330. VulnCheck. 9.8 and 9.3. |
+| **Last updated** | **2026-12-03 06:15 EST (UTC−05:00)** | New item. |
+
+**Patch:** On a self-hosted site, install **6.2.4 Patch Level 1**, or the patch level for the 6.2.3 or 6.2.2 line you run. A release older than 6.2.2 moves to 6.2.4 Patch Level 1. vBulletin Cloud needs nothing. The patch does not show whether a command already ran.
+
+Sources: [CVE-2026-137330](https://www.cve.org/CVERecord?id=CVE-2026-137330), [vBulletin notice](https://forum.vbulletin.com/forum/vbulletin-announcements/vbulletin-announcements_aa/4513670-security-patch-released-for-self-hosted-vbulletin-6-2-4-6-2-3-and-6-2-2), [detailed guide](details/vbulletin.md).
+
+---
+
+## Android: the December patch, a local permission bypass and a video decoder
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/android-qpr2.md):** [Detection](details/android-qpr2.md#detection) · [Remediation](details/android-qpr2.md#remediation) · [Verification](details/android-qpr2.md#verification) · [Timeline](details/android-qpr2.md#timeline)
+
+**CVEs:** [CVE-2026-45530](https://www.cve.org/CVERecord?id=CVE-2026-45530), [CVE-2026-59024](https://www.cve.org/CVERecord?id=CVE-2026-59024)
+
+**Google rates [CVE-2026-45530](https://www.cve.org/CVERecord?id=CVE-2026-45530) Critical and publishes no numeric score.** Google's Android team is the CNA. The record describes a permission bypass in the code that reads an APEX manifest: local escalation of privilege, no extra privileges, and no user interaction. **CISA's enrichment scores it CVSS 3.1 8.4 High**, vector `CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`. The two ratings measure different things. Google's notes say its rating assumes the platform's mitigations are off or bypassed. The same bulletin, the Android 17 QPR2 notes published December 1, lists 85 flaws and rates the rest High. [CVE-2026-59024](https://www.cve.org/CVERecord?id=CVE-2026-59024) is one of those: an out-of-bounds write in the MPEG-2 decoder that Google calls remote code execution. **CISA's enrichment scores that one CVSS 3.1 9.8 Critical.** Both records name Android 17 QPR2 and say nothing about how an attacker reaches the code. A device is protected at security patch level **2026-12-01** or later. Google reports no active exploitation. NVD has not scored either.
+
+**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-03) for either CVE. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Public announcement** | **2026-12-01; time/TZ unknown** | Android 17 QPR2 security release notes. One Critical, 84 High. |
+| **Last updated** | **2026-12-03 06:15 EST (UTC−05:00)** | New item. |
+
+**Patch:** Install the update that sets the security patch level to **2026-12-01** or later, and reboot. A phone that already says Android 17 QPR2 can still be on a November patch level. A phone from another maker takes that maker's build. The update does not show whether the bypass was already used.
+
+Sources: [Android 17 QPR2 notes](https://source.android.com/docs/security/bulletin/android-17-qpr2), [CVE-2026-45530](https://www.cve.org/CVERecord?id=CVE-2026-45530), [detailed guide](details/android-qpr2.md).
 
 ---
 
@@ -1380,9 +1429,10 @@ Sources: [GHSA-76f6-wp5v-23c2](https://github.com/David-Crty/databasement/securi
 | Reported and made public | 2026-11-28; time unknown | Red Hat's timeline. |
 | Fix committed | 2026-11-28 03:09:09 UTC | Commit `7a5814cf`. No release contains it. |
 | **Public announcement** | **2026-11-30 14:03:20 UTC** | Red Hat published the record. CVSS 3.1 7.8. |
-| **Last updated** | **2026-11-30 19:05 EST (UTC−05:00)** | New item. No fixed release. |
+| RHEL 9 | 2026-12-01; time unknown | RHSA-2026:105998. `gimp-3.0.4-8.el9_9.10`. |
+| **Last updated** | **2026-12-03 06:15 EST (UTC−05:00)** | RHEL 9 has a package. No upstream release. |
 
-**Patch:** No fixed release. Do not open a PSD file from a source you do not trust. A build from commit `7a5814cf` or later includes the change. GIMP 3.2.8 does not.
+**Patch:** No upstream release. On RHEL 9, install `gimp-3.0.4-8.el9_9.10` from RHSA-2026:105998. Oracle Linux 9 and Rocky Linux 9 republish it. Elsewhere, do not open a PSD file from a source you do not trust. A build from commit `7a5814cf` or later includes the change. GIMP 3.2.8 does not. Debian and Ubuntu still have no package.
 
 Sources: [CVE-2026-138781](https://www.cve.org/CVERecord?id=CVE-2026-138781), [commit `7a5814cf`](https://gitlab.gnome.org/GNOME/gimp/-/commit/7a5814cf73a6cde176d1ed9c104504fa18b9c5a3), [detailed guide](details/gimp.md).
 
@@ -1724,9 +1774,10 @@ Sources: [GHSA-632c-gw75-99r3](https://github.com/hyperspy/hyperspy/security/adv
 | cPanel | 2026-11-27 19:22 UTC | The patched builds ship Exim 4.100.2. |
 | Ubuntu | 2026-11-30; page last updated that day | `exim4` is Not affected on every release Ubuntu lists. |
 | **Corrected fix** | **2026-12-01 12:00 UTC** | 4.100.2 was incomplete. Resolved in 4.100.3. |
-| **Last updated** | **2026-12-01 19:00 EST (UTC−05:00)** | The floor is 4.100.3. |
+| cPanel follow-up | 2026-12-02 17:52 UTC | cpanel-exim 4.100.2-2 already includes the 4.100.3 fix. |
+| **Last updated** | **2026-12-03 06:15 EST (UTC−05:00)** | cPanel's package already has the second fix. |
 
-**Patch:** Install **Exim 4.100.3** or later and restart the daemon. 4.100.2 does not fix it. On Debian, the November security packages are vulnerable to the extension, and the tracker lists sid fixed at `exim4` **4.100.1-6**. bookworm, trixie, and forky have no fixed package yet. On cPanel, the published builds still ship 4.100.2. There is no workaround. Ubuntu marks every release it lists as not affected. SUSE says the issue does not affect SUSE products.
+**Patch:** Install **Exim 4.100.3** or later and restart the daemon. 4.100.2 does not fix it. On Debian, the November security packages are vulnerable to the extension, and the tracker lists sid fixed at `exim4` **4.100.1-6**. bookworm, trixie, and forky have no fixed package yet. On cPanel, `cpanel-exim` **4.100.2-2** or later already includes the additional fix, so that server does not have to wait for a 4.100.3 package. There is no workaround. Ubuntu marks every release it lists as not affected. SUSE says the issue does not affect SUSE products.
 
 Sources: [Exim advisory](https://www.exim.org/static/doc/security/EXIM-Security-2026-11-19.1/EXIM-Security-2026-11-19.1.txt), [CVE-2026-137702](https://www.cve.org/CVERecord?id=CVE-2026-137702), [detailed guide](details/exim.md).
 
@@ -2011,11 +2062,11 @@ Sources: [CVE-2026-100051](https://www.cve.org/CVERecord?id=CVE-2026-100051), [D
 | Record updated | 2026-11-27 11:04:21 UTC | Same 9.8 score. |
 | RHEL 8 fix | 2026-11-26; time unknown | RHSA-2026:103817. `kernel-4.18.0-553.190.1.el8_10`. |
 | Debian bookworm fix | 2026-11-26; time unknown | `linux` 6.1.192-3, DLA-4942-1. |
-| RHEL 9.4 | 2026-11-30 | RHSA-2026:104677 is `kernel-5.14.0-427.166.1.el9_4`. The base RHEL 9 line still has none. |
+| RHEL 9.4 | 2026-11-30 | RHSA-2026:104677 is `kernel-5.14.0-427.166.1.el9_4`. The base RHEL 9 line is `kernel-5.14.0-741.29.1.el9_9` from RHSA-2026:105696, issued 2026-12-01. |
 | RHEL 10 | 2026-12-01 | RHSA-2026:105695 is `kernel-6.12.0-264.22.1.el10_3`. |
-| **Last updated** | **2026-12-01 19:00 EST (UTC−05:00)** | RHEL 10 base has an erratum. |
+| **Last updated** | **2026-12-03 06:15 EST (UTC−05:00)** | The base RHEL 9 line has an erratum. |
 
-**Patch:** Reboot into a kernel whose changelog names CVE-2026-99362. Upstream the fixed releases are **5.10.275**, **5.15.226**, **6.1.193**, **6.6.163**, **6.12.117**, **6.18.61**, and **7.3.2**. On RHEL 10, install `kernel-6.12.0-264.22.1.el10_3` (RHSA-2026:105695). On RHEL 8, install `kernel-4.18.0-553.190.1.el8_10` (RHSA-2026:103817) or the matching `kernel-rt` (RHSA-2026:103838). RHEL 10.0 EUS is `kernel-6.12.0-55.121.1.el10_0` and RHEL 10.2 EUS is `kernel-6.12.0-211.78.1.el10_2`. RHEL 9.4 is `kernel-5.14.0-427.166.1.el9_4` (RHSA-2026:104677). The base RHEL 9 line has no erratum. Debian bookworm security is `linux` 6.1.192-3, trixie is 6.12.117-1, and sid is 7.3.6-1. Amazon Linux 2023 is `kernel-6.1.190-237.446.amzn2023`. Ubuntu has no released package. AlmaLinux 8 and Rocky Linux 8 republish the RHEL 8 kernel. Installing the package does not fix a running host. Until the reboot, stop `nfs-server` on a host that does not need to share files, or allow TCP port 2049 only from clients you mean to serve. The reboot does not show whether a client already wrote past the buffer.
+**Patch:** Reboot into a kernel whose changelog names CVE-2026-99362. Upstream the fixed releases are **5.10.275**, **5.15.226**, **6.1.193**, **6.6.163**, **6.12.117**, **6.18.61**, and **7.3.2**. On RHEL 10, install `kernel-6.12.0-264.22.1.el10_3` (RHSA-2026:105695). On RHEL 8, install `kernel-4.18.0-553.190.1.el8_10` (RHSA-2026:103817) or the matching `kernel-rt` (RHSA-2026:103838). RHEL 10.0 EUS is `kernel-6.12.0-55.121.1.el10_0` and RHEL 10.2 EUS is `kernel-6.12.0-211.78.1.el10_2`. RHEL 9.4 is `kernel-5.14.0-427.166.1.el9_4` (RHSA-2026:104677). The base RHEL 9 line is `kernel-5.14.0-741.29.1.el9_9` (RHSA-2026:105696, issued 2026-12-01). Debian bookworm security is `linux` 6.1.192-3, trixie is 6.12.117-1, and sid is 7.3.6-1. Amazon Linux 2023 is `kernel-6.1.190-237.446.amzn2023`. Ubuntu has no released package. AlmaLinux 8 and Rocky Linux 8 republish the RHEL 8 kernel. Installing the package does not fix a running host. Until the reboot, stop `nfs-server` on a host that does not need to share files, or allow TCP port 2049 only from clients you mean to serve. The reboot does not show whether a client already wrote past the buffer.
 
 Sources: [CVE-2026-99362](https://www.cve.org/CVERecord?id=CVE-2026-99362), [Red Hat](https://access.redhat.com/security/cve/cve-2026-99362), [detailed guide](details/linux-nfs2root.md).
 
@@ -3540,9 +3591,10 @@ Sources: [TR-26-1588](https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/t
 | Debian testing fixed | 2026-11-25; time/TZ unknown | The tracker listed forky at `2.3.1-1`, fixed, with sid. |
 | Debian testing vulnerable again | Tracker read 2026-11-26 | Forky was `2.2.0-2`, vulnerable. Sid stayed `2.3.1-1`. |
 | Debian testing fixed again | Tracker read 2026-11-27 | Forky is `2.3.1-1`, fixed, with sid. |
-| **Last updated** | **2026-11-28 19:30 EST (UTC−05:00)** | The CVE record is published at 8.1. SUSE is In progress. RHEL still has no package. |
+| Ubuntu | 2026-12-02; time unknown | USN-9415-1. 22.04, 24.04, 26.04, and 26.10. |
+| **Last updated** | **2026-12-03 06:15 EST (UTC−05:00)** | RHEL 10 and Ubuntu have packages. SUSE does not. |
 
-**Patch:** Update the shared library to **GPGME 2.3.1**, or install **Gpg4win 5.1.2**. On Debian 13 install `1.24.2-3+deb13u1`; on Debian 12 install `1.18.0-3+deb12u1`. Restart what had the library loaded. Rebuild a program that links GPGME statically. The legacy line is **1.24.4**, and GnuPG says that line may not get every later patch. Debian testing is fixed again at `2.3.1-1`, with sid. Red Hat, Ubuntu, and Amazon Linux list the CVE and have shipped no RHEL or Ubuntu package. SUSE lists the supported lines as In progress. Red Hat's 8.1 is the CNA score. RHSA-2026:102781 covers Red Hat Hardened Images only. There is no configuration workaround. The update does not show whether an application already sent data it should not have.
+**Patch:** Update the shared library to **GPGME 2.3.1**, or install **Gpg4win 5.1.2**. On Debian 13 install `1.24.2-3+deb13u1`; on Debian 12 install `1.18.0-3+deb12u1`. Restart what had the library loaded. Rebuild a program that links GPGME statically. The legacy line is **1.24.4**, and GnuPG says that line may not get every later patch. Debian testing is fixed again at `2.3.1-1`, with sid. On RHEL 10, install `gpgme-1.23.2-6.el10_3.1` from RHSA-2026:104762. Ubuntu's USN-9415-1 covers 22.04, 24.04, 26.04, and 26.10. RHEL 9, 8, and 7, SUSE, and Amazon Linux still have no package. SUSE lists the supported lines as In progress. Red Hat's 8.1 is the CNA score. RHSA-2026:102781 covers Red Hat Hardened Images only. There is no configuration workaround. The update does not show whether an application already sent data it should not have.
 
 Sources: [GnuPG announcement](https://lists.gnupg.org/pipermail/gnupg-announce/2026q4/000517.html), [DSA-6646-1](https://www.debian.org/security/2026/dsa-6646), [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2026-129975), [detailed guide](details/gpgme.md).
 
@@ -3747,9 +3799,10 @@ Sources: [CVE-2026-99794](https://www.cve.org/CVERecord?id=CVE-2026-99794), [Deb
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | **Public announcement** | **2026-11-18 08:42:06 UTC** | CVE record. The stable kernels 7.3.5, 6.18.64, and 6.12.118 shipped November 17. |
-| **Last updated** | **2026-11-27 19:56 EST (UTC−05:00)** | Amazon Linux lists the kernel as pending a fix. SUSE has the SLES 15 SP7 kernel in QA. Neither has a package. |
+| Debian bookworm | 2026-12-03; tracker read that day | `linux-6.12` fixed at `6.12.118-1~deb12u1` (DLA-4961-1). The 6.1 kernel stays vulnerable. |
+| **Last updated** | **2026-12-03 06:15 EST (UTC−05:00)** | Bookworm's 6.12 kernel has the fix. |
 
-**Patch:** Reboot into a kernel that contains commit `c7c288d178cb`. Upstream, that is **7.3.5**, **6.18.64**, or **6.12.118**. Debian sid is fixed at **7.3.6-1**, forky at **7.3.5-1**, and Debian trixie security at **6.12.118-1** (DSA-6652-1). Bookworm security is **6.1.192-3** and is still vulnerable, and Ubuntu has none. Upstream added **5.15.226**, **6.1.193**, and **6.6.163** on November 23. Red Hat marks RHEL 9 and 10 affected, including RHEL 9 `kernel-rt`, and RHEL 7 and 8 not affected, with no erratum. SUSE marks SLES 15 SP7, 16.0, and 16.1 Affected. The SLES 15 SP7 kernel is in QA at 6.4.0-150700.53.95.1 and is not released. Amazon Linux, as of November 27, lists kernel-5.15 Extra, Amazon Linux 2023, kernel6.12, and kernel6.18 as Pending Fix, with no package. On Oracle Linux, the UEK packages are ELSA-2026-500643 and ELSA-2026-500644; the RHEL-compatible kernel has none. Until the reboot, set the `nested` parameter of `kvm_amd` to `0`. A guest operating system cannot carry this fix. DigitalOcean says its own Droplet hosts are already live-patched.
+**Patch:** Reboot into a kernel that contains commit `c7c288d178cb`. Upstream, that is **7.3.5**, **6.18.64**, or **6.12.118**. Debian sid is fixed at **7.3.6-1**, forky at **7.3.5-1**, and Debian trixie security at **6.12.118-1** (DSA-6652-1). Bookworm's `linux-6.12` is fixed at **6.12.118-1~deb12u1** (DLA-4961-1). Bookworm security's 6.1 kernel, **6.1.192-3**, is still vulnerable, and Ubuntu has none. Upstream added **5.15.226**, **6.1.193**, and **6.6.163** on November 23. Red Hat marks RHEL 9 and 10 affected, including RHEL 9 `kernel-rt`, and RHEL 7 and 8 not affected, with no erratum. SUSE marks SLES 15 SP7, 16.0, and 16.1 Affected. The SLES 15 SP7 kernel is in QA at 6.4.0-150700.53.95.1 and is not released. Amazon Linux, as of November 27, lists kernel-5.15 Extra, Amazon Linux 2023, kernel6.12, and kernel6.18 as Pending Fix, with no package. On Oracle Linux, the UEK packages are ELSA-2026-500643 and ELSA-2026-500644; the RHEL-compatible kernel has none. Until the reboot, set the `nested` parameter of `kvm_amd` to `0`. A guest operating system cannot carry this fix. DigitalOcean says its own Droplet hosts are already live-patched.
 
 Sources: [CVE-2026-99312](https://www.cve.org/CVERecord?id=CVE-2026-99312), [Terra](https://www.terra.security/blog/kvm-guest-to-host-escape), [detailed guide](details/linux-kvm-nested-init.md).
 
@@ -4064,9 +4117,10 @@ Sources: [ZDI-26-997](https://www.zerodayinitiative.com/advisories/ZDI-26-997), 
 |---|---|---|
 | **Public announcement** | **2026-11-18; time unknown** | Fixed before 2026.1.3 and 2025.11.7. |
 | Pull-request flaw | 2026-11-19; time/TZ unknown | CVE-2026-132891. Fixed in 2026.2, 2026.1.4, and 2025.11.8. |
-| **Last updated** | **2026-11-22 12:10 EST (UTC−05:00)** | 2026.2.1 and 2026.1.5 leave CVE-2026-133080 and CVE-2026-133089. The floor is 2026.2.2 or 2026.1.6. |
+| Agent registration | 2026-12-02; time unknown | CVE-2026-136858. CVSS 3.1 9.1. Fixed in 2026.3, 2026.2.3, and 2026.1.7. |
+| **Last updated** | **2026-12-03 06:15 EST (UTC−05:00)** | The floor is 2026.3, 2026.2.3, or 2026.1.7. |
 
-**Patch:** Upgrade on-premises TeamCity to **2026.2.2**, or to **2026.1.6** on the 2026.1 line. [CVE-2026-133080](https://www.cve.org/CVERecord?id=CVE-2026-133080), published November 19, is CVSS 3.1 8.8: Maven repository settings run code. [CVE-2026-133089](https://www.cve.org/CVERecord?id=CVE-2026-133089) is 8.1: the TFS helper exposes a command server with no login. 2026.2.1 and 2026.1.5 leave both. 2025.11.8 fixes the pull-request flaw and leaves the later flaws, and no 2025.11 build is named for these. The upgrade does not show whether a build already ran code.
+**Patch:** Upgrade on-premises TeamCity to **2026.3**, **2026.2.3**, or **2026.1.7**. [CVE-2026-136858](https://www.cve.org/CVERecord?id=CVE-2026-136858), published December 2, is CVSS 3.1 9.1: a request with no login impersonates an authorized build agent. 2026.2.2 and 2026.1.6 leave it. A server that cannot move installs the security patch plugin, which covers 2021.2 and later. The November floor still applies underneath: [CVE-2026-133080](https://www.cve.org/CVERecord?id=CVE-2026-133080), published November 19, is CVSS 3.1 8.8: Maven repository settings run code. [CVE-2026-133089](https://www.cve.org/CVERecord?id=CVE-2026-133089) is 8.1: the TFS helper exposes a command server with no login. 2026.2.1 and 2026.1.5 leave both. 2025.11.8 fixes the pull-request flaw and leaves the later flaws, and no 2025.11 build is named for these. The upgrade does not show whether a build already ran code.
 
 Sources: [CVE-2026-132234](https://www.cve.org/CVERecord?id=CVE-2026-132234), [JetBrains issues fixed](https://www.jetbrains.com/privacy-security/issues-fixed/), [detailed guide](details/teamcity.md).
 
@@ -4927,9 +4981,10 @@ Sources: [GHSA-gmhr-r4mc-w935](https://github.com/fastify/fastify-multipart/secu
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | **Public announcement** | **2026-11-16; NVD published 08:16 UTC** | The Qt Group's advisory shows the date and no time. |
-| **Last updated** | **2026-11-28 19:30 EST (UTC−05:00)** | Debian sid is now `qt6-5compat` 6.11.2-6. The other lines are unchanged. |
+| RHEL 10 | 2026-12-01; time unknown | RHSA-2026:105914. RHEL 8 and 9 still have none. |
+| **Last updated** | **2026-12-03 06:15 EST (UTC−05:00)** | RHEL 10 has a package. |
 
-**Patch:** Update to Qt **6.8.10, 6.11.3, or 6.12.1** or later and ship that build. On Qt 5, stop parsing untrusted documents with `QXmlSimpleReader`. On Debian sid, `qt6-5compat` **6.11.2-6** entered unstable on November 28; its changelog names CVE-2026-97845, and the tracker still lists it fixed for this flaw. Debian testing stays **6.11.2-5**. Debian bookworm and trixie, and Ubuntu, SUSE, and Red Hat, still have no package. SUSE and Red Hat rescore it CVSS 3.1 5.5; the Qt Group's 8.2 is the score above.
+**Patch:** Update to Qt **6.8.10, 6.11.3, or 6.12.1** or later and ship that build. On Qt 5, stop parsing untrusted documents with `QXmlSimpleReader`. On Debian sid, `qt6-5compat` **6.11.2-6** entered unstable on November 28; its changelog names CVE-2026-97845, and the tracker still lists it fixed for this flaw. Debian testing stays **6.11.2-5**. On RHEL 10, install `qt6-qt5compat-6.10.1-2.el10_3.1` from RHSA-2026:105914. Debian bookworm and trixie, Ubuntu, SUSE, and RHEL 8 and 9 still have no package. SUSE and Red Hat rescore it CVSS 3.1 5.5; the Qt Group's 8.2 is the score above.
 
 Sources: [Qt advisory](https://www.qt.io/blog/security-advisory-cve-2026-105925), [CVE-2026-105925](https://www.cve.org/CVERecord?id=CVE-2026-105925), [detailed guide](details/qt-qxml.md).
 
@@ -4951,9 +5006,10 @@ Sources: [Qt advisory](https://www.qt.io/blog/security-advisory-cve-2026-105925)
 | Patch released | 2026-10-09; time/TZ unknown | 2026.2.13526 and 2026.3.15909. |
 | **Public announcement** | **2026-11-16; time/TZ unknown** | Security Advisory 2026-28. The page shows the date and no time. |
 | Recommended build | 2026-11-26; time/TZ unknown | Downloads archive labels 2026.3.16249 Recommended. The advisory still names 2026.3.16117. |
-| **Last updated** | **2026-11-29 15:20 EST (UTC−05:00)** | Recommended self-hosted build is 2026.3.16249. |
+| Newer recommended build | 2026-12-03; page read that day | The downloads archive now calls 2027.0 build 13585 the recommended self-hosted release. The fixed floors are unchanged. |
+| **Last updated** | **2026-12-03 06:15 EST (UTC−05:00)** | The recommended self-hosted build moved to 2027.0. |
 
-**Patch:** Upgrade a self-hosted Octopus Server to **2026.3.16249**. A server that cannot move that far goes to **2026.2.13526** or later, and a 2026.3 server goes to **2026.3.15909** or later. Octopus Cloud needs nothing. The upgrade does not remove a permission already granted.
+**Patch:** Upgrade a self-hosted Octopus Server to **2027.0 build 13585**, which the downloads archive now calls the recommended release. A server that cannot move that far goes to **2026.2.13526** or later, and a 2026.3 server goes to **2026.3.15909** or later. The advisory itself still names 2026.3.16117. Octopus Cloud needs nothing. The upgrade does not remove a permission already granted.
 
 Sources: [Octopus advisory 2026-28](https://advisories.octopus.com/post/2026/sa2026-28/), [CVE-2026-116288](https://www.cve.org/CVERecord?id=CVE-2026-116288), [detailed guide](details/octopus-deploy.md).
 
@@ -11098,6 +11154,8 @@ flowchart TD
 
 | Your stack | Minimum action |
 |---|---|
+| **Self-hosted vBulletin before 6.2.2 Patch Level 1, 6.2.3 before its Patch Level 1, or 6.2.4 before its Patch Level 1** | Install 6.2.4 Patch Level 1, or the patch level for the line you run. VulnCheck rates CVE-2026-137330 9.8 and, on CVSS 4.0, 9.3: an attachment tag runs a command with no login. A release older than 6.2.2 moves to 6.2.4 Patch Level 1. vBulletin Cloud needs nothing. [Guide](details/vbulletin.md#remediation). |
+| **Android 17 QPR2 below security patch level 2026-12-01** | Install the update and reboot. Google rates CVE-2026-45530 Critical and publishes no number: a local permission bypass. CISA's enrichment scores it 8.4, and scores the video-decoder flaw CVE-2026-59024 9.8 where Google says High. [Guide](details/android-qpr2.md#remediation). |
 | **phpMiniAdmin 1.9.150108 through 1.9.240801** | No fixed release. INCIBE rates CVE-2026-129715 9.5: a numeric password accepts a different string. Take it off the internet. [Guide](details/phpminiadmin.md#remediation). |
 | **`mcp-fetch-server` 1.1.0 through 1.1.2** | Upgrade to 1.2.0 or later. GitHub rates GHSA-rmj9-628v-jcc7 8.6: a mapped address skips the private-network check. VulnCheck scores CVE-2026-141591 9.2. [Guide](details/mcp-fetch-server.md#remediation). |
 | **Dell Secure Connect Gateway - Virtual Edition before 5.36.00.16** | Update to 5.36.00.16 or later. Dell rates CVE-2026-81135 8.8: a low-privileged local user reaches a command injection. Thirteen more in the same bulletin are 7.0 or higher. [Guide](details/dell-scg.md#remediation). |
@@ -11125,12 +11183,12 @@ flowchart TD
 | **Rejetto HFS 3.0.0 through 3.2.0** | Upgrade to 3.2.1 or later and restart. VulnCheck rates CVE-2026-61500 9.3 on CVSS 4.0 and 9.8 on CVSS 3.1: the login reveals the session signing key, and a forged administrator cookie runs code. CISA listed it on November 30, due December 3. The current release is 3.4.2. HFS 2.x is not this flaw. [Guide](details/rejetto-hfs.md#remediation). |
 | **Tinyauth 5.0.5 through 5.1.3 in front of Nginx** | Upgrade to 5.2.0 or later and restart. GitHub rates CVE-2026-137182 9.1: `/api/auth/nginx` trusts a URL the client sends, and a request with no login reaches an application. Until then, clear `X-Original-URL` in the Nginx location that asks Tinyauth. A configuration that never sends that header is outside it. [Guide](details/tinyauth.md#remediation). |
 | **Apache Unomi before 3.1.0, or a 4.0 release candidate** | Upgrade to 3.1.0 or 4.0.0 and restart. Apache rates CVE-2026-126628 9.3: a GraphQL subscription opens with no login, and only when GraphQL is enabled. CVE-2026-126634 is 8.8 and applies either way. [Guide](details/apache-unomi.md#remediation). |
-| **Exim 4.100, 4.100.1, or 4.100.2** | Install Exim **4.100.3** or later and restart. 4.100.2 does not fix it. MITRE rates CVE-2026-137702 and CVE-2026-141382 8.1: a header write runs as root during SMTP reception. Debian's November security packages are vulnerable to the extension. On cPanel, the published builds still ship 4.100.2. There is no workaround. [Guide](details/exim.md#remediation). |
+| **Exim 4.100, 4.100.1, or 4.100.2** | Install Exim **4.100.3** or later and restart. 4.100.2 does not fix it. MITRE rates CVE-2026-137702 and CVE-2026-141382 8.1: a header write runs as root during SMTP reception. Debian's November security packages are vulnerable to the extension. On cPanel, `cpanel-exim` **4.100.2-2** or later already includes the second fix. There is no workaround. [Guide](details/exim.md#remediation). |
 | **Self-hosted n8n below the November 26 floor** | Upgrade and restart. GitHub rates GHSA-w6f8-8qh4-h3j4 7.7: a workflow expression runs code in the n8n process. Stable is 2.49.7, beta is 2.50.2, v3 is 3.4.1, and v1 is 1.123.102. The advisory's own floors are lower, npm 2.49.2 and Docker 3.4.0. n8n Cloud is already patched. This is not the credential-guard bypass. [Guide](details/n8n-sandbox.md#remediation). |
 | **Mitel OpenScape 4000 or OpenScape 4000 Manager below V11 R2.14** | Upgrade to V11 R2.14 or later. Mitel rates CVE-2026-137724 and CVE-2026-137721 10.0: a request with no login reaches the platform, and a second runs commands. CVE-2026-137723 is 9.6 and needs the adjacent network. V11 R1.26 takes PLT HF5. The notes are in KB000129263, which needs a Mitel login. This is not MiCollab. [Guide](details/mitel-openscape.md#remediation). |
 | **Mendix app with the OIDC Provider module before V6.0.0, or before V4.3.0 on Mendix 9** | Update the module and deploy the app again. Siemens rates CVE-2026-124981 8.7 and, on CVSS 4.0, 9.4: the introspection endpoint matches a token from its identifier alone. Mendix 10 and 11 go to V6.0.0. Mendix 9 goes to V4.3.0. Until then, a resource server should check the JWT signature itself. [Guide](details/mendix-oidc.md#remediation). |
 | **WordPress with WPMasterToolKit through 2.26.1, or MemberPress Discord Addon through 1.1.5** | Update WPMasterToolKit to 2.26.2 or later. Remove MemberPress Discord Addon: Patchstack names no patch. Patchstack rates CVE-2026-134963 9.9 and CVE-2026-136115 9.8. The second needs no login. The update does not remove a role already created. [Guide](details/wordpress-nov27.md#remediation). |
-| **Linux NFS server, NFSv4.1 or NFSv4.2** | Reboot into a kernel that names CVE-2026-99362. kernel.org rates it 9.8: a client that never logs in writes past a kernel buffer. RHEL 8 is `kernel-4.18.0-553.190.1.el8_10`. RHEL 9.4 is `kernel-5.14.0-427.166.1.el9_4`. The base RHEL 9 line has no erratum. Debian bookworm security is `linux` 6.1.192-3. Ubuntu has no package. A host that does not run `nfsd` is outside it. [Guide](details/linux-nfs2root.md#remediation). |
+| **Linux NFS server, NFSv4.1 or NFSv4.2** | Reboot into a kernel that names CVE-2026-99362. kernel.org rates it 9.8: a client that never logs in writes past a kernel buffer. RHEL 8 is `kernel-4.18.0-553.190.1.el8_10`. RHEL 9.4 is `kernel-5.14.0-427.166.1.el9_4`. The base RHEL 9 line is `kernel-5.14.0-741.29.1.el9_9` (RHSA-2026:105696). Debian bookworm security is `linux` 6.1.192-3. Ubuntu has no package. A host that does not run `nfsd` is outside it. [Guide](details/linux-nfs2root.md#remediation). |
 | **Iceburg CRM through 5.0.0** | No fixed release. Do not give an account to anyone who should not control the administrator. VulnCheck rates CVE-2026-137577 8.1: a signed-in user rewrites any account's email or password. 5.0.0 is the newest release, and the report is November 26. [Guide](details/iceburg-crm.md#remediation). |
 | **Twenty through 2.63.0 with multi-workspace mode on** | No fixed release. Revoke pending invitations, and send a new one only when the recipient can accept it the same day. GitHub rates GHSA-m4vm-35cw-44rq 7.4: a signup returns someone else's invitation token. VulnCheck scores CVE-2026-137584 9.1 on CVSS 4.0. A single-workspace install is outside it. [Guide](details/twenty.md#remediation). |
 | **Bazarr on Windows before v1.6.2** | Update to v1.6.2 or later and rotate the credentials in `config.yaml`. GitHub rates GHSA-v569-4w84-grxq 7.5: a request with no login reads that file. A beta install needs v1.6.1-beta.29 or later. An install that is not Windows is outside the advisory's claim. [Guide](details/bazarr.md#remediation). |

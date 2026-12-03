@@ -1,6 +1,6 @@
 # Qt: a document parsed by QXmlSimpleReader exhausts memory
 
-**Last updated:** 2026-11-28 (America/New_York)
+**Last updated:** 2026-12-03 (America/New_York)
 
 [Main Qt summary](../black-october-2026.md#qt-a-document-parsed-by-qxmlsimplereader-exhausts-memory) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -31,17 +31,18 @@ The Qt Group's blog published two related `QXmlSimpleReader` and codec advisorie
 | Distribution trackers | 2026-11-22; time unknown | Ubuntu, Debian, SUSE, and Red Hat now list the CVE. None names a released package. [Ubuntu][ubuntu] |
 | Debian unstable | 2026-11-21 02:32:57 UTC | `qt6-5compat` 6.11.2-5 entered sid. The changelog, dated 2026-11-20, names CVE-2026-105925. |
 | **Debian unstable** | **2026-11-28 00:19:04 UTC** | `qt6-5compat` 6.11.2-6 entered sid. The changelog names CVE-2026-97845, not CVE-2026-105925. The tracker still lists sid fixed for CVE-2026-105925 at 6.11.2-6, and forky stays 6.11.2-5. [Debian](https://tracker.debian.org/news/1829611/accepted-qt6-5compat-6112-6-source-into-unstable/) |
-| **Last updated** | **2026-11-28 (America/New_York)** | Debian sid moved to 6.11.2-6. The changelog for that upload names a different CVE. |
+| RHEL 10 | 2026-12-01; time unknown | RHSA-2026:105914. `qt6-qt5compat-6.10.1-2.el10_3.1`. RHEL 8 and 9 have none. |
+| **Last updated** | **2026-12-03 (America/New_York)** | RHEL 10 has a package. The other lines are unchanged. |
 
 ## Detection
 
-Read the Qt version the application actually loads, not the one a package manager happens to list first. `qmake -query QT_VERSION` or the version resource of `Qt6Core` answers for a build that ships its own Qt. A distribution package is a fix only on the line that shipped one. Checked 2026-11-28: Debian sid `qt6-5compat` is **6.11.2-6** and forky is **6.11.2-5**. The tracker lists both fixed for CVE-2026-105925. The 6.11.2-6 changelog, accepted November 28, names CVE-2026-97845 and not CVE-2026-105925. Debian bookworm and trixie are still vulnerable, and Debian's Qt 5 package is open on every line. Ubuntu marks `qt6-5compat` and `qtbase-opensource-src` Needs evaluation. SUSE marks every listed line Affected and the overall status Pending. Red Hat rates it Moderate, CVSS 3.1 5.5, and bug 2574015 was still NEW on 2026-11-17 with no erratum. SUSE and Red Hat rescore the same flaw 5.5. The Qt Group's 8.2 is the score this guide follows.
+Read the Qt version the application actually loads, not the one a package manager happens to list first. `qmake -query QT_VERSION` or the version resource of `Qt6Core` answers for a build that ships its own Qt. A distribution package is a fix only on the line that shipped one. Checked 2026-11-28: Debian sid `qt6-5compat` is **6.11.2-6** and forky is **6.11.2-5**. The tracker lists both fixed for CVE-2026-105925. The 6.11.2-6 changelog, accepted November 28, names CVE-2026-97845 and not CVE-2026-105925. Debian bookworm and trixie are still vulnerable, and Debian's Qt 5 package is open on every line. Ubuntu marks `qt6-5compat` and `qtbase-opensource-src` Needs evaluation. SUSE marks every listed line Affected and the overall status Pending. Red Hat rates it Moderate, CVSS 3.1 5.5. On 2026-12-01 Red Hat issued RHSA-2026:105914 for RHEL 10 only, `qt6-qt5compat-6.10.1-2.el10_3.1`. AlmaLinux, Rocky Linux, and Oracle Linux republish that package. RHEL 8 and RHEL 9 still have no erratum. SUSE and Red Hat rescore the same flaw 5.5. The Qt Group's 8.2 is the score this guide follows.
 
 An application that never calls `QXmlSimpleReader::parse()` does not reach the flaw. Confirm that before treating every Qt install as exposed.
 
 ## Remediation
 
-1. Update to **Qt 6.8.10, 6.11.3, or 6.12.1** or later, and ship that build. The advisory's patch archives are the alternative for a tree you compile yourself. On Debian sid, install `qt6-5compat` **6.11.2-6**. On Debian testing, **6.11.2-5** is the package the tracker lists as fixed. Debian bookworm and trixie, and Ubuntu, SUSE, and Red Hat, still have no package, so a distribution update on those lines does not move the library. Qt 5 has no package anywhere checked.
+1. Update to **Qt 6.8.10, 6.11.3, or 6.12.1** or later, and ship that build. The advisory's patch archives are the alternative for a tree you compile yourself. On Debian sid, install `qt6-5compat` **6.11.2-6**. On Debian testing, **6.11.2-5** is the package the tracker lists as fixed. On RHEL 10, install `qt6-qt5compat-6.10.1-2.el10_3.1` from RHSA-2026:105914. Debian bookworm and trixie, Ubuntu, SUSE, and RHEL 8 and 9 still have no package, so a distribution update on those lines does not move the library. Qt 5 has no package anywhere checked.
 2. On Qt 5, which has no release named here, stop parsing untrusted documents with `QXmlSimpleReader`.
 3. The update does not restart a process that already exhausted memory. Restart it.
 

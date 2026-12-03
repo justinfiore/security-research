@@ -1,6 +1,6 @@
 # Linux kernel: November 30 Critical fixes
 
-**Last updated:** 2026-12-02 (America/New_York)
+**Last updated:** 2026-12-03 (America/New_York)
 
 [Main summary](../black-october-2026.md#linux-kernel-fifteen-critical-fixes-from-november-30) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -51,7 +51,7 @@ Of the eleven the earlier read could not open, Red Hat scores two more Critical 
 | **Records published** | **2026-11-30 13:17–13:37 UTC** | kernel.org CNA. Fifteen records. |
 | Upstream stable tags | The CNA unaffected lines name 6.12.117 through 6.12.119, 6.18.63 through 6.18.65, and 7.3.4 or 7.3.6 | kernel.org released 6.12.119, 6.18.65, and 7.3.6 on 2026-11-23. A tag is not a distribution package. |
 | Debian security kernel | Tracker read 2026-12-01 | forky and sid `linux` 7.3.6-1 are fixed for all fifteen. trixie security 6.12.118-1 is fixed for six and vulnerable for nine. bookworm security 6.1.192-3 is vulnerable except for CVE-2026-100100, which Debian marks not affected. |
-| **Last updated** | **2026-12-02 (America/New_York)** | Red Hat scored the rest of the set. No new erratum. |
+| **Last updated** | **2026-12-03 (America/New_York)** | The three SUSE pages now exist and are Pending. No package. |
 
 ## Detection
 
@@ -77,7 +77,7 @@ Install a distribution kernel that names the CVE and reboot into it. Installing 
 | Debian | forky and sid `linux` 7.3.6-1 are fixed for all fifteen. trixie security 6.12.118-1 is fixed for CVE-2026-100051, CVE-2026-99858, CVE-2026-138816, CVE-2026-99895, CVE-2026-99891, and CVE-2026-138871. It is vulnerable for CVE-2026-139112, CVE-2026-139113, CVE-2026-139115, CVE-2026-139120, CVE-2026-139121, CVE-2026-139768, CVE-2026-99894, and CVE-2026-139281. trixie 6.12.117-1 is already fixed for CVE-2026-138816, CVE-2026-99895, CVE-2026-99891, and CVE-2026-138871. bookworm and bookworm security 6.1.192-3 are vulnerable for the rows bookworm contains. Debian marks bookworm and trixie not affected by CVE-2026-100100, which the CNA says is present from 6.16. | forky and sid: 7.3.6-1, then reboot. trixie: 6.12.118-1 covers six of the fifteen. bookworm: no security kernel yet. |
 | Ubuntu | The page for CVE-2026-139281, updated 2026-12-01, rates the priority Medium and marks 14.04 through 26.10 Needs evaluation. Needs evaluation is not a released package and not "not affected." The other fourteen were not each opened. | No package found for CVE-2026-139281. |
 | Red Hat | No erratum for any of the fifteen. CVE-2026-139281 is Critical, 9.1, with RHEL 6 through 10 Affected. CVE-2026-139120 is Critical, 9.8, with RHEL 7 through 10 Affected. CVE-2026-99895 is 7.5 on RHEL 7 through 10. CVE-2026-139112, CVE-2026-139113, CVE-2026-139115, and CVE-2026-138871 are Not affected on RHEL 6 through 10. CVE-2026-139768, CVE-2026-99894, CVE-2026-139121, and CVE-2026-99891 are Fix deferred. The four scores from December 1 are unchanged, and still have no package. | No package. Not affected on one record does not clear the set. |
-| SUSE | CVE-2026-100051 and CVE-2026-138816 now have pages, both Pending: SLES 15 SP7, 16.0, and 16.1 `kernel-default` are Affected, with no fixed package. CVE-2026-100100 is Resolved because every listed product is Not affected. The pages for CVE-2026-99858, CVE-2026-139112, and CVE-2026-139281 still returned 404. | No released package. |
+| SUSE | CVE-2026-100051 and CVE-2026-138816 now have pages, both Pending: SLES 15 SP7, 16.0, and 16.1 `kernel-default` are Affected, with no fixed package. CVE-2026-100100 is Resolved because every listed product is Not affected. The pages for CVE-2026-99858, CVE-2026-139112, and CVE-2026-139281 now exist, created 2026-12-02, and are Pending with no package. | No released package. |
 | Amazon Linux | The new pages list Pending Fix for several packages, including the Amazon Linux 2 `kernel` on CVE-2026-139281, and name no ALAS. | No package. |
 
 ## Verification

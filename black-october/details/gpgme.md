@@ -1,6 +1,6 @@
 # GPGME: a long OpenPGP user ID frees memory twice
 
-**Last updated:** 2026-12-01 (America/New_York)
+**Last updated:** 2026-12-03 (America/New_York)
 
 [Main GPGME summary](../black-october-2026.md#gpgme-a-long-openpgp-user-id-frees-memory-twice) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -45,7 +45,7 @@ A program that links GPGME statically, or ships its own copy, does not move when
 2. Rebuild anything linked against GPGME statically, against 2.3.1.
 3. The legacy line is **1.24.4**. GnuPG says it cannot guarantee that line will see every later security patch.
 4. If the library cannot be updated, the announcement carries a patch GnuPG says likely applies to old versions. There is no configuration workaround.
-5. Red Hat scores it CVSS 3.1 8.1. [RHSA-2026:104762](https://access.redhat.com/errata/RHSA-2026:104762), released 2026-12-01, fixes RHEL 10 at `gpgme-1.23.2-6.el10_3.1`. RHEL 9, 8, and 7 stay Affected with no erratum. RHSA-2026:102781 (2026-11-24) fixes `gpgme-main` in Red Hat Hardened Images at 2.3.1-1.hum1, and that is not a RHEL package. Ubuntu marks `gpgme1.0` Needs evaluation on 26.10, 26.04, 24.04, 22.04, and 20.04, priority Medium, page updated 25 November 2026. SUSE's page, last modified November 24, lists SLES 15 SP7, 16.0, and 16.1 `gpgme` as In progress, overall state Pending, and lists no SUSE security announcement. Amazon Linux 2 and 2023 are Pending Fix. AlmaLinux, Rocky, and Oracle have no public erratum. Debian testing is fixed again; see the tracker note below.
+5. Red Hat scores it CVSS 3.1 8.1. [RHSA-2026:104762](https://access.redhat.com/errata/RHSA-2026:104762), released 2026-12-01, fixes RHEL 10 at `gpgme-1.23.2-6.el10_3.1`. RHEL 9, 8, and 7 stay Affected with no erratum. RHSA-2026:102781 (2026-11-24) fixes `gpgme-main` in Red Hat Hardened Images at 2.3.1-1.hum1, and that is not a RHEL package. Ubuntu's USN-9415-1, dated 2026-12-02, fixes `libgpgme45` 2.1.2-1ubuntu0.1 on 26.10 and 2.0.1-2ubuntu0.1 on 26.04, `libgpgme11t64` 1.18.0-4.1ubuntu4.1 on 24.04, and `libgpgme11` 1.16.0-1.2ubuntu4.3 on 22.04. SUSE's page, last modified November 24, lists SLES 15 SP7, 16.0, and 16.1 `gpgme` as In progress, overall state Pending, and lists no SUSE security announcement. Amazon Linux 2 and 2023 are Pending Fix. AlmaLinux 10 and Rocky Linux 10 ship the RHEL 10 package; Oracle has no public erratum. Debian testing is fixed again; see the tracker note below.
 
 ## Verification
 

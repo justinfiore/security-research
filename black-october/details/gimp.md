@@ -1,6 +1,6 @@
 # GIMP: a Photoshop file reads past a buffer
 
-**Last updated:** 2026-11-30 (America/New_York)
+**Last updated:** 2026-12-03 (America/New_York)
 
 [Main GIMP summary](../black-october-2026.md#gimp-a-photoshop-file-reads-past-a-buffer) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -42,10 +42,10 @@ The version string does not say whether a distribution has backported `7a5814cf`
 
 ## Remediation
 
-There is no fixed release. Until one ships:
+There is still no upstream release. On RHEL 9, install `gimp-3.0.4-8.el9_9.10` from RHSA-2026:105998, issued 2026-12-01. Oracle Linux 9 and Rocky Linux 9 republish it. Until a build contains commit `7a5814cf`:
 
 1. Do not open a PSD file from a source you do not trust. That is Red Hat's mitigation, and it is not a fix.
-2. A build from the commit `7a5814cf` or later includes the change. GIMP 3.2.8 does not.
+2. A build from the commit `7a5814cf` or later includes the change. GIMP 3.2.8 does not. Debian bookworm, trixie, forky, and sid are still vulnerable, and Ubuntu has no package.
 
 ## Verification
 
