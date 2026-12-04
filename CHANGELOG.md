@@ -2,6 +2,10 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-04 — Linux kernel
+
+- **Linux kernel:** kernel.org rates [three flaws](black-october/details/linux-december-3.md#what-each-flaw-needs) CVSS 3.1 9.8, 9.8, and 9.3. A TCP peer sends a second FIN and the stack walks its out-of-order queue wrong. The other two need an NFS-over-RDMA client, or a confidential guest whose host breaks the KVM clock's page encryption. No distribution has a package, and Debian sid 7.3.7-1 is still vulnerable. Red Hat scores them 7.5, 7.5, and 8.2. None is in KEV. The same day's 99 High records are not in this item.
+
 ## 2026-12-03 06:15 EST (UTC−05:00) — vBulletin; Android; TeamCity; Qt; GIMP; GPGME; Exim; Octopus Deploy
 
 - **vBulletin:** On a self-hosted site, install [6.2.4 Patch Level 1](black-october/details/vbulletin.md#remediation), or the patch level for the 6.2.3 or 6.2.2 line. VulnCheck rates CVE-2026-137330 CVSS 3.1 9.8 and CVSS 4.0 9.3: an attachment tag runs a command with no login. A release older than 6.2.2 moves to 6.2.4 Patch Level 1. The same patches fix CVE-2026-137328, CVSS 4.0 8.7, a guest reads private messages, and CVE-2026-137329, CVSS 4.0 7.1, a guest reads a cached search. vBulletin's November 19 notice names the patches and does not name the CVEs. vBulletin Cloud needs nothing. It is not in KEV. The patch does not show whether a command already ran.

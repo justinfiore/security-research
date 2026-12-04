@@ -1,6 +1,6 @@
 # Black October: What Broke, What’s Exposed, and What to Patch
 
-**As of December 2, 2026**
+**As of December 4, 2026**
 
 [Security updates](../CHANGELOG.md) · [Maintenance process](MAINTENANCE.md)
 
@@ -36,6 +36,7 @@ This report covers the major disclosures most relevant to developers and operato
 - [Node.js: cross-spawn runs a command from a batch argument](#nodejs-cross-spawn-runs-a-command-from-a-batch-argument)
 - [WordPress: WP Remote Users Sync overwrites a password](#wordpress-wp-remote-users-sync-overwrites-a-password)
 - [Government of Canada: unauthorized activity, and the export-permit system](#government-of-canada-unauthorized-activity-and-the-export-permit-system)
+- [Linux kernel: three Critical fixes from December 3](#linux-kernel-three-critical-fixes-from-december-3)
 - [Linux kernel: USB2Shell - a USB device runs a command as root](#linux-kernel-usb2shell---a-usb-device-runs-a-command-as-root)
 - [D-Link and Tenda: a request runs a command before login](#d-link-and-tenda-a-request-runs-a-command-before-login)
 - [Umami: a report filter runs SQL](#umami-a-report-filter-runs-sql)
@@ -1315,6 +1316,28 @@ Sources: [CVE-2026-124997](https://www.cve.org/CVERecord?id=CVE-2026-124997), [w
 **Patch:** Nothing to install. A NEXCOL user waits for the department's own contact. Do not give a password to a message that cites this notice.
 
 Sources: [CIO statement, November 30](https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html), [The Hacker News, December 1](https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html), [detailed guide](details/canada-nexcol.md).
+
+---
+
+## Linux kernel: three Critical fixes from December 3
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/linux-december-3.md):** [Detection](details/linux-december-3.md#detection) · [Remediation](details/linux-december-3.md#remediation) · [Verification](details/linux-december-3.md#verification) · [Timeline](details/linux-december-3.md#timeline)
+
+**CVEs:** [CVE-2026-143152](https://www.cve.org/CVERecord?id=CVE-2026-143152), [CVE-2026-143156](https://www.cve.org/CVERecord?id=CVE-2026-143156), [CVE-2026-143211](https://www.cve.org/CVERecord?id=CVE-2026-143211)
+
+**kernel.org rates all three CVSS 3.1 Critical.** [CVE-2026-143152](https://www.cve.org/CVERecord?id=CVE-2026-143152) is 9.8: a TCP peer sends a second FIN that the stack folds into a segment that already carries one, and the out-of-order queue is then walked with the wrong end sequence. [CVE-2026-143156](https://www.cve.org/CVERecord?id=CVE-2026-143156) is 9.8 and needs an NFS client mounted over RDMA. [CVE-2026-143211](https://www.cve.org/CVERecord?id=CVE-2026-143211) is 9.3 and needs a confidential guest whose host can make the KVM clock's page-encryption change fail. Red Hat scores them 7.5, 7.5, and 8.2, and has no erratum. NVD has not scored them. The CNA does not report exploitation. The same day's 99 High records are not in this item. This is not the [November 30 set](#linux-kernel-fifteen-critical-fixes-from-november-30).
+
+**CISA KEV:** Not listed (catalog 2026.12.03, checked 2026-12-04). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Public records** | **2026-12-03; time unknown** | kernel.org CNA. |
+| Debian | Tracker read 2026-12-04 | bookworm, trixie, forky, and sid are all vulnerable, including sid at 7.3.7-1. |
+| **Last updated** | **2026-12-04 (America/New_York)** | New item. No distribution package. |
+
+**Patch:** No distribution kernel names these yet. Debian's newest, sid 7.3.7-1, is still vulnerable. Red Hat marks RHEL 6 through 10 affected by the TCP flaw and only RHEL 10 affected by the confidential-guest flaw. SUSE lists CVE-2026-143152 as Analysis. See the [per-CVE table](details/linux-december-3.md#what-each-flaw-needs).
+
+Sources: [CVE-2026-143152](https://www.cve.org/CVERecord?id=CVE-2026-143152), [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2026-143152), [detailed guide](details/linux-december-3.md).
 
 ---
 
