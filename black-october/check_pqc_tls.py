@@ -222,7 +222,9 @@ def main(argv=None):
     print("Testing TLS Versions: TLSv1.0, TLSv1.1, TLSv1.2, TLSv1.3 (not SSLv2 or SSLv3)",
           file=sys.stderr)
     status = 0
-    for name in names:
+    for index, name in enumerate(names):
+        if index:
+            print("—————————————", file=sys.stderr, flush=True)
         status |= check(args, name, pq_groups, classical)
     return status
 
