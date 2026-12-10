@@ -1,6 +1,6 @@
 # Black October: What Broke, What’s Exposed, and What to Patch
 
-**As of December 4, 2026**
+**As of December 10, 2026**
 
 [Security updates](../CHANGELOG.md) · [Maintenance process](MAINTENANCE.md)
 
@@ -36,6 +36,7 @@ This report covers the major disclosures most relevant to developers and operato
 - [Node.js: cross-spawn runs a command from a batch argument](#nodejs-cross-spawn-runs-a-command-from-a-batch-argument)
 - [WordPress: WP Remote Users Sync overwrites a password](#wordpress-wp-remote-users-sync-overwrites-a-password)
 - [Government of Canada: unauthorized activity, and the export-permit system](#government-of-canada-unauthorized-activity-and-the-export-permit-system)
+- [Linux kernel: three Critical fixes from December 7](#linux-kernel-three-critical-fixes-from-december-7)
 - [Linux kernel: three Critical fixes from December 3](#linux-kernel-three-critical-fixes-from-december-3)
 - [Linux kernel: USB2Shell - a USB device runs a command as root](#linux-kernel-usb2shell---a-usb-device-runs-a-command-as-root)
 - [D-Link and Tenda: a request runs a command before login](#d-link-and-tenda-a-request-runs-a-command-before-login)
@@ -1316,6 +1317,28 @@ Sources: [CVE-2026-124997](https://www.cve.org/CVERecord?id=CVE-2026-124997), [w
 **Patch:** Nothing to install. A NEXCOL user waits for the department's own contact. Do not give a password to a message that cites this notice.
 
 Sources: [CIO statement, November 30](https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html), [The Hacker News, December 1](https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html), [detailed guide](details/canada-nexcol.md).
+
+---
+
+## Linux kernel: three Critical fixes from December 7
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/linux-december-7.md):** [Detection](details/linux-december-7.md#detection) · [Remediation](details/linux-december-7.md#remediation) · [Verification](details/linux-december-7.md#verification) · [Timeline](details/linux-december-7.md#timeline)
+
+**CVEs:** [CVE-2026-143522](https://www.cve.org/CVERecord?id=CVE-2026-143522), [CVE-2026-143754](https://www.cve.org/CVERecord?id=CVE-2026-143754), [CVE-2026-143551](https://www.cve.org/CVERecord?id=CVE-2026-143551)
+
+**kernel.org rates all three CVSS 3.1 Critical.** [CVE-2026-143522](https://www.cve.org/CVERecord?id=CVE-2026-143522) is 9.8: decapsulating a packet enough times wraps the 16-bit header offsets, and the next header update points outside the buffer. [CVE-2026-143754](https://www.cve.org/CVERecord?id=CVE-2026-143754) is 9.8 and needs a Broadcom BCM4908 Ethernet device. [CVE-2026-143551](https://www.cve.org/CVERecord?id=CVE-2026-143551) is 9.4 and needs an RDMA peer talking to an SRP target. Red Hat scores all three 7.5 and has no erratum. Amazon Linux scores the first one 7.5 and lists it as pending. NVD has not scored them. The CNA does not report exploitation. The same day's 66 High records are not in this item. This is not the [December 3 set](#linux-kernel-three-critical-fixes-from-december-3).
+
+**CISA KEV:** Not listed (catalog 2026.12.09, checked 2026-12-10). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Public records** | **2026-12-07; time unknown** | kernel.org CNA. |
+| Debian security kernel | Tracker read 2026-12-10 | bookworm 6.1.194-1 and trixie 6.12.121-1 are fixed. forky 7.3.6-1 is not. |
+| **Last updated** | **2026-12-10 (America/New_York)** | New item. |
+
+**Patch:** Reboot into a kernel that names the CVE. Debian bookworm security is `linux` 6.1.194-1 and trixie security is 6.12.121-1. forky 7.3.6-1 is still vulnerable. Red Hat has no erratum and marks the BCM4908 flaw not present on RHEL 6 through 10. Amazon Linux lists the decapsulation flaw as pending, with no advisory. See the [per-CVE table](details/linux-december-7.md#what-each-flaw-needs).
+
+Sources: [CVE-2026-143522](https://www.cve.org/CVERecord?id=CVE-2026-143522), [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2026-143522), [detailed guide](details/linux-december-7.md).
 
 ---
 

@@ -2,6 +2,10 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-10 — Linux kernel
+
+- **Linux kernel:** kernel.org rates [three flaws](black-october/details/linux-december-7.md#what-each-flaw-needs) CVSS 3.1 9.8, 9.8, and 9.4. Decapsulating a packet enough times wraps the header offsets. The other two need a Broadcom BCM4908, or an RDMA peer talking to an SRP target. Debian bookworm security is `linux` 6.1.194-1 and trixie security is 6.12.121-1. forky 7.3.6-1 is still vulnerable. Red Hat scores all three 7.5 and has no erratum. None is in KEV. The same day's 66 High records are not in this item.
+
 ## 2026-12-04 — Linux kernel
 
 - **Linux kernel:** kernel.org rates [three flaws](black-october/details/linux-december-3.md#what-each-flaw-needs) CVSS 3.1 9.8, 9.8, and 9.3. A TCP peer sends a second FIN and the stack walks its out-of-order queue wrong. The other two need an NFS-over-RDMA client, or a confidential guest whose host breaks the KVM clock's page encryption. No distribution has a package, and Debian sid 7.3.7-1 is still vulnerable. Red Hat scores them 7.5, 7.5, and 8.2. None is in KEV. The same day's 99 High records are not in this item.
