@@ -1,12 +1,12 @@
 # Apache Tomcat: a cluster node joins without being checked
 
-**Last updated:** 2026-11-20 (America/New_York)
+**Last updated:** 2026-12-10 (America/New_York)
 
 [Main Tomcat summary](../black-october-2026.md#apache-tomcat-a-cluster-node-joins-without-being-checked) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
 Apache Tomcat is the Java application server. When several Tomcat servers run as a cluster, they share session state, and the cluster can be secured with TLS using a pre-shared key (TLS-PSK). On TLS 1.3 that key exchange does not check who the other node is.
 
-Apache rates [CVE-2026-133325](https://www.cve.org/CVERecord?id=CVE-2026-133325) **Critical**. Apache is the CNA. The record gives the word "critical" and no numeric CVSS score. A node that has no credential can join a cluster that is secured with TLS 1.3 and TLS-PSK. Apache says the flaw is a key exchange without entity authentication, CWE-322. The affected builds are **11.0.28 to 11.0.29**, **10.1.62**, and **9.0.124**. The fixes are **11.0.30**, **10.1.63**, and **9.0.125**, and Apache's security pages mark all three **not yet released**. Until they are, Apache says to switch the cluster to TLS 1.2.
+Apache rates [CVE-2026-133325](https://www.cve.org/CVERecord?id=CVE-2026-133325) **Critical**. Apache is the CNA. The record gives the word "critical" and no numeric CVSS score. A node that has no credential can join a cluster that is secured with TLS 1.3 and TLS-PSK. Apache says the flaw is a key exchange without entity authentication, CWE-322. The affected builds are **11.0.28 to 11.0.29**, **10.1.62**, and **9.0.124**. Apache now publishes the fixes: **11.0.30**, **10.1.63**, and **9.0.125**.
 
 A cluster that does not use TLS-PSK, and a cluster that uses TLS-PSK on TLS 1.2, is outside the condition Apache names. A Tomcat that is not in a cluster is outside it too. Tomcat 10.0 is end of life and is not in the affected list.
 
@@ -27,7 +27,8 @@ A cluster that does not use TLS-PSK, and a cluster that uses TLS-PSK on TLS 1.2,
 |---|---|---|
 | Reported to the Tomcat security team | 2026-11-16; time/TZ unknown | Reported by Mike Read (GitHub: Michael-JRead). [Apache][sec11] |
 | **Public announcement** | **2026-11-19; time/TZ unknown** | Apache's security pages list the flaw as Critical and the fixed builds as not yet released. [Apache][sec11] |
-| **Last updated** | **2026-11-20 (America/New_York)** | New item. Switch an affected cluster to TLS 1.2 until the fixed build ships. |
+| Fixed releases published | 2026-12-10; time/TZ unknown | Apache download directories list 11.0.30, 10.1.63, and 9.0.125. |
+| **Last updated** | **2026-12-10 (America/New_York)** | The fixed releases are available. Upgrade and restart the cluster. |
 
 ## Detection
 
@@ -39,13 +40,13 @@ The flaw only applies where the cluster is secured with TLS-PSK and that channel
 
 | Line | What Apache says | Source |
 |---|---|---|
-| 11.0.28 to 11.0.29 | Fixed in **11.0.30**, marked not yet released. Until then, switch the cluster to TLS 1.2. | [security-11][sec11] |
-| 10.1.62 | Fixed in **10.1.63**, marked not yet released. Until then, switch the cluster to TLS 1.2. | [security-10][sec10] |
-| 9.0.124 | Fixed in **9.0.125**, marked not yet released. Until then, switch the cluster to TLS 1.2. | [security-9][sec9] |
+| 11.0.28 to 11.0.29 | Upgrade to **11.0.30** and restart. | [security-11][sec11], [downloads][downloads11] |
+| 10.1.62 | Upgrade to **10.1.63** and restart. | [security-10][sec10], [downloads][downloads10] |
+| 9.0.124 | Upgrade to **9.0.125** and restart. | [security-9][sec9], [downloads][downloads9] |
 | Any other build | Apache's record marks it unaffected. | [CVE record][cve] |
 
-1. On an affected build, switch the cluster's TLS-PSK channel to **TLS 1.2** now, and restart the cluster. Apache's own recommendation is that switch. The fixed builds are not on the download pages yet: 11.0.30, 10.1.63, and 9.0.125 all return 404 from the download CDN.
-2. When 11.0.30, 10.1.63, or 9.0.125 is released, upgrade to it and restart. The CVE record text says "9.0.123 (when released)" and "TLS 1.2 and PLDS-PSK"; the security pages, which are newer than that text, say 9.0.125 and TLS 1.2. Follow the security pages.
+1. Upgrade an affected cluster to **11.0.30**, **10.1.63**, or **9.0.125**, as applicable, and restart it. Apache now publishes all three release artifacts.
+2. If an immediate upgrade is impossible, switch the cluster's TLS-PSK channel to **TLS 1.2** and restart the cluster. Apache's security guidance recommends that protocol change. The CVE record text says "9.0.123 (when released)" and "TLS 1.2 and PLDS-PSK"; the security pages, which are newer than that text, say 9.0.125 and TLS 1.2. Follow the security pages.
 3. Switching the protocol does not remove a node that already joined, and it does not undo a session that node already read or wrote.
 
 ## Verification
@@ -62,9 +63,9 @@ Look for a cluster member you did not deploy. The protocol change does not evict
 
 ## Sources
 
-- [Apache Tomcat 11 security][sec11] — "Critical: Cluster TLS-PSK configured to use TLS 1.3 does not validate peer." Affects 11.0.28 to 11.0.29. Fixed in 11.0.30, marked not yet released. Until then, switch to TLS 1.2. Reported 2026-11-16, made public 2026-11-19. Commit 2e6c85ba.
-- [Apache Tomcat 10 security][sec10] — the same text. Affects 10.1.62. Fixed in 10.1.63, marked not yet released. Commit 8dcddccc.
-- [Apache Tomcat 9 security][sec9] — the same text. Affects 9.0.124. Fixed in 9.0.125, marked not yet released. Commit 8dac862e.
+- [Apache Tomcat 11 security][sec11] — "Critical: Cluster TLS-PSK configured to use TLS 1.3 does not validate peer." Affects 11.0.28 to 11.0.29. Fixed in 11.0.30. Reported 2026-11-16, made public 2026-11-19. Commit 2e6c85ba.
+- [Apache Tomcat 10 security][sec10] — the same text. Affects 10.1.62. Fixed in 10.1.63. Commit 8dcddccc.
+- [Apache Tomcat 9 security][sec9] — the same text. Affects 9.0.124. Fixed in 9.0.125. Commit 8dac862e.
 - [CVE-2026-133325][cve] — Apache Software Foundation, CWE-322, severity given as the word "critical" with no CVSS score. Names 11.0.29, 10.1.62, and 9.0.124, and recommends TLS 1.2 or 11.0.30, 10.1.63, or 9.0.123 when released. Credit: Mike Read (GitHub: Michael-JRead).
 - [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) — catalog 2026.11.18, checked 2026-11-20. CVE-2026-133325 is not listed.
 
@@ -72,3 +73,6 @@ Look for a cluster member you did not deploy. The protocol change does not evict
 [sec10]: https://tomcat.apache.org/security-10.html
 [sec9]: https://tomcat.apache.org/security-9.html
 [cve]: https://www.cve.org/CVERecord?id=CVE-2026-133325
+[downloads11]: https://downloads.apache.org/tomcat/tomcat-11/v11.0.30/bin/
+[downloads10]: https://downloads.apache.org/tomcat/tomcat-10/v10.1.63/bin/
+[downloads9]: https://downloads.apache.org/tomcat/tomcat-9/v9.0.125/bin/

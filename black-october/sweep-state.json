@@ -20,6 +20,10 @@
       "last_checked": "2026-12-01T15:56:23Z",
       "hold": "none"
     },
+    "acronis-backup-december.md": {
+      "last_checked": "2026-12-10T23:42:55Z",
+      "hold": "awaiting-fix"
+    },
     "adobe-campaign-classic.md": {
       "last_checked": "2026-12-02T15:56:16Z",
       "hold": "none"
@@ -48,6 +52,10 @@
       "last_checked": "2026-11-26T15:56:20Z",
       "hold": "none"
     },
+    "android-qpr2.md": {
+      "last_checked": "2026-12-10T23:42:55Z",
+      "hold": "none"
+    },
     "ao3.md": {
       "last_checked": "2026-11-30T15:56:07Z",
       "hold": "none"
@@ -61,7 +69,7 @@
       "hold": "none"
     },
     "apache-http-server.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-10T23:42:55Z",
       "hold": "awaiting-distros"
     },
     "apache-mina.md": {
@@ -73,7 +81,7 @@
       "hold": "none"
     },
     "apache-roller.md": {
-      "last_checked": "2026-11-30T15:56:07Z",
+      "last_checked": "2026-12-10T23:42:55Z",
       "hold": "none"
     },
     "apache-shiro.md": {
@@ -84,13 +92,17 @@
       "last_checked": "2026-12-01T23:55:44Z",
       "hold": "none"
     },
+    "apache-submarine.md": {
+      "last_checked": "2026-12-10T23:42:55Z",
+      "hold": "awaiting-fix"
+    },
     "apache-thrift.md": {
       "last_checked": "2026-11-30T15:56:07Z",
       "hold": "none"
     },
     "apache-tomcat-cluster.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "awaiting-fix"
+      "last_checked": "2026-12-10T23:42:55Z",
+      "hold": "none"
     },
     "apache-unomi.md": {
       "last_checked": "2026-12-03T09:56:06Z",
@@ -105,7 +117,7 @@
       "hold": "none"
     },
     "argo-workflows.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-10T23:42:55Z",
       "hold": "awaiting-fix"
     },
     "aruba-aos.md": {
@@ -145,7 +157,7 @@
       "hold": "none"
     },
     "b3log-solo.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-10T23:42:55Z",
       "hold": "awaiting-fix"
     },
     "babelfish.md": {
@@ -264,6 +276,10 @@
       "last_checked": "2026-11-27T15:56:09Z",
       "hold": "none"
     },
+    "cisco-seg-december.md": {
+      "last_checked": "2026-12-10T23:42:55Z",
+      "hold": "none"
+    },
     "cisco-seg.md": {
       "last_checked": "2026-12-01T15:56:23Z",
       "hold": "none"
@@ -282,6 +298,10 @@
     },
     "cloudpaste.md": {
       "last_checked": "2026-12-02T15:56:16Z",
+      "hold": "awaiting-fix"
+    },
+    "codesys-december.md": {
+      "last_checked": "2026-12-10T23:42:55Z",
       "hold": "awaiting-fix"
     },
     "comodo.md": {
@@ -384,6 +404,10 @@
       "last_checked": "2026-12-01T15:56:23Z",
       "hold": "none"
     },
+    "dotnet-december.md": {
+      "last_checked": "2026-12-10T23:42:55Z",
+      "hold": "none"
+    },
     "dotnet-framework.md": {
       "last_checked": "2026-12-01T15:56:23Z",
       "hold": "none"
@@ -452,9 +476,21 @@
       "last_checked": "2026-12-01T23:55:44Z",
       "hold": "none"
     },
+    "exchange-december.md": {
+      "last_checked": "2026-12-10T23:42:55Z",
+      "hold": "awaiting-fix"
+    },
     "exim.md": {
       "last_checked": "2026-12-03T09:56:06Z",
       "hold": "awaiting-distros"
+    },
+    "f5-ai-guardrails.md": {
+      "last_checked": "2026-12-10T23:42:55Z",
+      "hold": "none"
+    },
+    "f5-bigip-apm-december.md": {
+      "last_checked": "2026-12-10T23:42:55Z",
+      "hold": "none"
     },
     "f5-bigip-nov18.md": {
       "last_checked": "2026-12-01T23:55:44Z",
@@ -509,7 +545,7 @@
       "hold": "awaiting-fix"
     },
     "frappe-framework-mail.md": {
-      "last_checked": "2026-11-30T15:56:07Z",
+      "last_checked": "2026-12-10T23:42:55Z",
       "hold": "none"
     },
     "frappe-ghost.md": {
@@ -559,6 +595,10 @@
     "give-peer-to-peer.md": {
       "last_checked": "2026-12-02T15:56:16Z",
       "hold": "none"
+    },
+    "glibc-december.md": {
+      "last_checked": "2026-12-10T23:42:55Z",
+      "hold": "awaiting-distros"
     },
     "glinet.md": {
       "last_checked": "2026-12-02T15:56:16Z",
@@ -638,6 +678,10 @@
     },
     "ifm-cameras.md": {
       "last_checked": "2026-12-01T23:55:44Z",
+      "hold": "none"
+    },
+    "iis2bleed.md": {
+      "last_checked": "2026-12-10T23:42:55Z",
       "hold": "none"
     },
     "imagemagick.md": {
@@ -792,6 +836,10 @@
       "last_checked": "2026-12-02T15:56:16Z",
       "hold": "awaiting-distros"
     },
+    "linux-reuseport-december.md": {
+      "last_checked": "2026-12-10T23:42:55Z",
+      "hold": "awaiting-distros"
+    },
     "linux-tcp-options.md": {
       "last_checked": "2026-12-02T15:56:16Z",
       "hold": "awaiting-distros"
@@ -813,7 +861,7 @@
       "hold": "none"
     },
     "litellm.md": {
-      "last_checked": "2026-11-30T15:56:07Z",
+      "last_checked": "2026-12-10T23:42:55Z",
       "hold": "none"
     },
     "live555.md": {
@@ -867,6 +915,10 @@
     "mistral-vibe.md": {
       "last_checked": "2026-11-26T15:56:20Z",
       "hold": "none"
+    },
+    "mitel-micollab-svi-december.md": {
+      "last_checked": "2026-12-10T23:42:55Z",
+      "hold": "awaiting-fix"
     },
     "mitel-openscape.md": {
       "last_checked": "2026-12-03T09:56:06Z",
@@ -936,6 +988,10 @@
       "last_checked": "2026-12-02T15:56:16Z",
       "hold": "awaiting-distros"
     },
+    "nodejs-december.md": {
+      "last_checked": "2026-12-10T23:42:55Z",
+      "hold": "none"
+    },
     "nodejs-november.md": {
       "last_checked": "2026-12-02T15:56:16Z",
       "hold": "none"
@@ -973,7 +1029,7 @@
       "hold": "none"
     },
     "openemr.md": {
-      "last_checked": "2026-11-30T15:56:07Z",
+      "last_checked": "2026-12-10T23:42:55Z",
       "hold": "none"
     },
     "opengear-console.md": {
@@ -1024,6 +1080,10 @@
       "last_checked": "2026-12-02T15:56:16Z",
       "hold": "awaiting-distros"
     },
+    "pan-os-saml-december.md": {
+      "last_checked": "2026-12-10T23:42:55Z",
+      "hold": "awaiting-fix"
+    },
     "pan-os.md": {
       "last_checked": "2026-11-27T15:56:09Z",
       "hold": "none"
@@ -1062,6 +1122,10 @@
     },
     "pillow.md": {
       "last_checked": "2026-11-28T15:56:27Z",
+      "hold": "none"
+    },
+    "pingidm-december.md": {
+      "last_checked": "2026-12-10T23:42:55Z",
       "hold": "none"
     },
     "plex2shell.md": {
@@ -1312,6 +1376,10 @@
       "last_checked": "2026-12-01T15:56:23Z",
       "hold": "none"
     },
+    "teamviewer-december.md": {
+      "last_checked": "2026-12-10T23:42:55Z",
+      "hold": "none"
+    },
     "teamviewer.md": {
       "last_checked": "2026-11-27T15:56:09Z",
       "hold": "none"
@@ -1372,12 +1440,20 @@
       "last_checked": "2026-12-01T23:55:44Z",
       "hold": "none"
     },
+    "vbulletin.md": {
+      "last_checked": "2026-12-10T23:42:55Z",
+      "hold": "none"
+    },
     "vcenter.md": {
       "last_checked": "2026-12-03T09:56:06Z",
       "hold": "awaiting-fix"
     },
     "veeam-backup.md": {
-      "last_checked": "2026-11-27T15:56:09Z",
+      "last_checked": "2026-12-10T23:42:55Z",
+      "hold": "none"
+    },
+    "veeam-service-provider-console.md": {
+      "last_checked": "2026-12-10T23:42:55Z",
       "hold": "none"
     },
     "velocloud.md": {
@@ -1421,7 +1497,7 @@
       "hold": "none"
     },
     "weblate.md": {
-      "last_checked": "2026-12-01T15:56:23Z",
+      "last_checked": "2026-12-10T23:42:55Z",
       "hold": "none"
     },
     "websocket-driver.md": {
@@ -1570,6 +1646,10 @@
     },
     "zenoh-pico.md": {
       "last_checked": "2026-12-01T15:56:23Z",
+      "hold": "none"
+    },
+    "zimbra-december.md": {
+      "last_checked": "2026-12-10T23:42:55Z",
       "hold": "none"
     },
     "zitadel.md": {

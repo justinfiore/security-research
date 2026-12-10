@@ -2,6 +2,10 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-10 18:42 EST (UTC−05:00) — Apache Tomcat
+
+- **Apache Tomcat:** Upgrade affected TLS-PSK clusters to [11.0.30, 10.1.63, or 9.0.125](black-october/details/apache-tomcat-cluster.md#remediation). The previously announced fixes are now published; restart the cluster after the upgrade.
+
 ## 2026-12-10 08:58 EST (UTC−05:00) — December exploited flaws; Exchange, PingIDM, Acronis, Zimbra and CODESYS; Apache, IIS, glibc and Azure
 
 - **FreeIPA:** Install the applicable [RHEL 9 or 10 `ipa` update and separate directory-server update](black-october/details/freeipa.md#remediation). Red Hat's `ipa` packages do not fix CVE-2026-115422. RHEL 8 `ipa` fix availability is unconfirmed.

@@ -4286,7 +4286,7 @@ Sources: [MPSA-268140](https://moxa.com/en/support/product-support/security-advi
 
 **CVEs:** [CVE-2026-133325](https://www.cve.org/CVERecord?id=CVE-2026-133325)
 
-**Apache rates [CVE-2026-133325](https://www.cve.org/CVERecord?id=CVE-2026-133325) Critical.** Apache is the CNA. The record gives the word "critical" and no numeric CVSS score. On a cluster secured with TLS-PSK, TLS 1.3 does not check who the other node is, and a node with no credential can join. Apache calls it a key exchange without entity authentication, CWE-322. The affected builds are **11.0.28 to 11.0.29**, **10.1.62**, and **9.0.124**. The fixes are **11.0.30**, **10.1.63**, and **9.0.125**, and Apache's security pages mark all three not yet released. Until they ship, switch the cluster to TLS 1.2. A cluster that does not use TLS-PSK is outside the condition Apache names, and so is a Tomcat that is not clustered. The CVE record text says "9.0.123 (when released)"; the security pages say 9.0.125. Follow the security pages. Apache does not report exploitation.
+**Apache rates [CVE-2026-133325](https://www.cve.org/CVERecord?id=CVE-2026-133325) Critical.** Apache is the CNA. The record gives the word "critical" and no numeric CVSS score. On a cluster secured with TLS-PSK, TLS 1.3 does not check who the other node is, and a node with no credential can join. Apache calls it a key exchange without entity authentication, CWE-322. The affected builds are **11.0.28 to 11.0.29**, **10.1.62**, and **9.0.124**. Apache now publishes the fixes: **11.0.30**, **10.1.63**, and **9.0.125**. A cluster that does not use TLS-PSK is outside the condition Apache names, and so is a Tomcat that is not clustered. The CVE record text says "9.0.123 (when released)"; the security pages say 9.0.125. Follow the security pages. Apache does not report exploitation.
 
 **CISA KEV:** Not listed (catalog 2026.11.18, checked 2026-11-20). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
@@ -4294,9 +4294,10 @@ Sources: [MPSA-268140](https://moxa.com/en/support/product-support/security-advi
 |---|---|---|
 | Reported | 2026-11-16; time/TZ unknown | Mike Read reported it to the Tomcat security team. |
 | **Public announcement** | **2026-11-19; time/TZ unknown** | Fixed builds marked not yet released. |
-| **Last updated** | **2026-11-20 11:10 EST (UTC−05:00)** | New item. Switch an affected cluster to TLS 1.2. |
+| Fixed releases published | 2026-12-10; time/TZ unknown | Apache download directories list 11.0.30, 10.1.63, and 9.0.125. |
+| **Last updated** | **2026-12-10 18:42 EST (UTC−05:00)** | The fixed releases are available. Upgrade and restart the cluster. |
 
-**Patch:** On 11.0.28, 11.0.29, 10.1.62, or 9.0.124, switch the cluster's TLS-PSK channel to **TLS 1.2** and restart. Upgrade to **11.0.30**, **10.1.63**, or **9.0.125** when Apache releases it. The protocol change does not remove a node that already joined.
+**Patch:** Upgrade 11.0.28/11.0.29 to **11.0.30**, 10.1.62 to **10.1.63**, or 9.0.124 to **9.0.125**, then restart. If an immediate upgrade is impossible, switch the cluster's TLS-PSK channel to **TLS 1.2** and restart. The protocol change does not remove a node that already joined.
 
 Sources: [Tomcat 11 security](https://tomcat.apache.org/security-11.html), [detailed guide](details/apache-tomcat-cluster.md).
 
