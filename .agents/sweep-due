@@ -3,11 +3,16 @@
 
 Usage:
   .agents/sweep-due <run_started_at>
-      Print one tab-separated line per detail guide, due items first:
-        DUE      <guide> <reason>
-        SKIP     <guide> <reason; next due time>
-        RETIRED  <guide> <reason>
-      then a SUMMARY line on stderr. Read-only.
+      Print one tab-separated line per detail guide:
+        DUE       <guide> <reason>   (this run sweeps these: at most CAP)
+        DEFERRED  <guide> <reason>   (due, but over the cap; next run)
+        SKIP      <guide> <reason; next due time>
+        RETIRED   <guide> <reason>
+      then a SUMMARY line on stderr. The most overdue guides are swept first.
+      It also writes the frozen sweep plan to PLAN_DIR: run.txt, due.txt and
+      group-NN.txt files of at most GROUP_SIZE guides. Running it again for
+      the same run_started_at prints that plan unchanged, so the selection
+      never drifts within a run.
   .agents/sweep-due --record <run_started_at> <hold> <guide>...
       After sweeping, record each guide as checked at <run_started_at> with
       <hold>: none, awaiting-fix or awaiting-distros.
@@ -32,6 +37,9 @@ HOLDS = ("none", "awaiting-fix", "awaiting-distros")
 # (quiet days below this bound, refresh interval in days)
 TIERS = ((7, 1), (12, 2), (19, 3), (26, 5), (41, 7))
 RETIRE_AFTER = 41
+CAP = 30  # guides swept per run
+GROUP_SIZE = 15  # guides per sweep subagent
+PLAN_DIR = ROOT / ".amp" / "in" / "orb-backup" / "sweep"
 SLACK = timedelta(hours=2)  # daily runs start a few minutes apart, and DST shifts them by an hour in UTC
 
 
@@ -50,7 +58,29 @@ def last_updated(path):
     return datetime.strptime(m.group(1), "%Y-%m-%d").date() if m else None
 
 
-def plan(run_at):
+INF = float("inf")
+
+
+def plan_files(run_at_text, picked):
+    """Freeze this run's selection, or return the one already frozen."""
+    run_file = PLAN_DIR / "run.txt"
+    if run_file.exists() and run_file.read_text().strip() == run_at_text:
+        return set((PLAN_DIR / "due.txt").read_text().split())
+    if PLAN_DIR.exists():
+        for old in PLAN_DIR.glob("*"):
+            old.unlink()
+    PLAN_DIR.mkdir(parents=True, exist_ok=True)
+    (PLAN_DIR / "due.txt").write_text("".join(f"{g}\n" for g in picked))
+    for i in range(0, len(picked), GROUP_SIZE):
+        group = picked[i:i + GROUP_SIZE]
+        (PLAN_DIR / f"group-{i // GROUP_SIZE + 1:02d}.txt").write_text(
+            "".join(f"black-october/details/{g}\n" for g in group))
+    run_file.write_text(run_at_text + "\n")
+    return set(picked)
+
+
+def plan(run_at_text):
+    run_at = parse_time(run_at_text)
     items = load_state()["items"]
     today = run_at.astimezone(ET).date()
     rows = []
@@ -61,28 +91,32 @@ def plan(run_at):
         checked = entry.get("last_checked")
         updated = last_updated(path)
         if updated is None:
-            rows.append(("DUE", name, "no Last updated date"))
+            rows.append(("DUE", name, "no Last updated date", INF))
             continue
         quiet = (today - updated).days
         if hold != "none":
             interval, why = 1, f"hold {hold}, quiet {quiet}d"
         elif quiet >= RETIRE_AFTER:
-            rows.append(("RETIRED", name, f"quiet {quiet}d since {updated}"))
+            rows.append(("RETIRED", name, f"quiet {quiet}d since {updated}", 0))
             continue
         else:
             interval = next(i for bound, i in TIERS if quiet < bound)
             why = f"quiet {quiet}d, every {interval}d"
         if not checked:
-            rows.append(("DUE", name, f"{why}; never recorded"))
+            rows.append(("DUE", name, f"{why}; never recorded", INF))
             continue
         next_due = parse_time(checked) + timedelta(days=interval) - SLACK
         if run_at >= next_due:
-            rows.append(("DUE", name, f"{why}; last checked {checked}"))
+            overdue = (run_at - next_due).total_seconds() + (1 if hold != "none" else 0)
+            rows.append(("DUE", name, f"{why}; last checked {checked}", overdue))
         else:
-            rows.append(("SKIP", name, f"{why}; next due {next_due:%Y-%m-%dT%H:%MZ}"))
-    order = {"DUE": 0, "SKIP": 1, "RETIRED": 2}
-    for row in sorted(rows, key=lambda r: order[r[0]]):
-        print("\t".join(row))
+            rows.append(("SKIP", name, f"{why}; next due {next_due:%Y-%m-%dT%H:%MZ}", 0))
+    due = sorted((r for r in rows if r[0] == "DUE"), key=lambda r: (-r[3], r[1]))
+    chosen = plan_files(run_at_text, [r[1] for r in due[:CAP]])
+    rows = [("DUE" if r[1] in chosen else "DEFERRED",) + r[1:] if r[0] == "DUE" else r for r in rows]
+    order = {"DUE": 0, "DEFERRED": 1, "SKIP": 2, "RETIRED": 3}
+    for row in sorted(rows, key=lambda r: (order[r[0]], -r[3], r[1])):
+        print("\t".join(row[:3]))
     counts = {k: sum(r[0] == k for r in rows) for k in order}
     print("SUMMARY: " + ", ".join(f"{v} {k.lower()}" for k, v in counts.items()), file=sys.stderr)
 
@@ -105,7 +139,7 @@ def record(run_at_text, hold, names):
 if __name__ == "__main__":
     args = sys.argv[1:]
     if len(args) == 1 and not args[0].startswith("-"):
-        plan(parse_time(args[0]))
+        plan(args[0])
     elif len(args) >= 4 and args[0] == "--record":
         record(args[1], args[2], args[3:])
     else:

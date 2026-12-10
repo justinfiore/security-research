@@ -4,9 +4,9 @@
 Usage: .agents/check-run-record <run_started_at>
 Checks black-october/runs/<run_started_at with ':' replaced by '-'>.md for the
 sections MAINTENANCE.md requires ("Run record"): a Result line starting with
-Complete, Partial or Blocked; a sweep table naming every guide that
-.agents/sweep-due --record marked as checked at this run_started_at; and a
-lead ledger whose every row has an allowed outcome. Exit 1 lists problems.
+Complete, Partial or Blocked; a sweep table naming every guide in this run's frozen sweep
+plan (.agents/sweep-due) and every guide .agents/sweep-due --record marked as
+checked at this run_started_at; and a lead ledger whose every row has an allowed outcome. Exit 1 lists problems.
 """
 import json
 import re
@@ -46,8 +46,11 @@ def main(run_at):
             problems.append("## Sweep coverage must include the .agents/sweep-due SUMMARY line")
         state = json.loads((ROOT / "black-october" / "sweep-state.json").read_text())["items"]
         swept = [g for g, e in state.items() if e.get("last_checked") == run_at]
+        plan = ROOT / ".amp" / "in" / "orb-backup" / "sweep"
+        if (plan / "run.txt").exists() and (plan / "run.txt").read_text().strip() == run_at:
+            swept += [g for g in (plan / "due.txt").read_text().split() if g not in swept]
         listed = {r[0].strip("`") for r in table_rows(sweep) if r}
-        problems += [f"swept guide missing from coverage table: {g}" for g in swept if g not in listed]
+        problems += [f"planned or swept guide missing from coverage table: {g}" for g in swept if g not in listed]
     ledger = section(text, "Lead ledger")
     if ledger is None:
         problems.append("missing ## Lead ledger")
