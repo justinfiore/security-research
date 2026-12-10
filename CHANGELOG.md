@@ -2,6 +2,44 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-10 08:58 EST (UTC−05:00) — December exploited flaws; Exchange, PingIDM, Acronis, Zimbra and CODESYS; Apache, IIS, glibc and Azure
+
+- **FreeIPA:** Install the applicable [RHEL 9 or 10 `ipa` update and separate directory-server update](black-october/details/freeipa.md#remediation). Red Hat's `ipa` packages do not fix CVE-2026-115422. RHEL 8 `ipa` fix availability is unconfirmed.
+- **Frappe Framework:** GHSA-vwqr-4mjv-ffrm is now assigned [CVE-2026-145061](black-october/details/frappe-framework-mail.md#remediation). Frappe reports exploitation; apply its documented fix.
+- **PAN-OS:** Check [SAML configuration and branch-specific fixes](black-october/details/pan-os-saml-december.md#remediation) for CVE-2026-0342. Palo Alto Networks reports exploit attempts.
+- **Node.js:** Install the applicable [December security release](black-october/details/nodejs-december.md#remediation) for four High vulnerabilities.
+- **TeamViewer:** Install the applicable [desktop, mobile or legacy update](black-october/details/teamviewer-december.md#remediation) for CVE-2026-125690. Server-side restrictions do not replace patching.
+- **Apache HTTP Server:** Upgrade to [2.4.72 or a supplier-confirmed fix](black-october/details/apache-http-server.md#remediation) for CVE-2026-137827. The previous 2.4.71 release does not fix it.
+- **IIS2Bleed:** Install the [Windows security update](black-october/details/iis2bleed.md#remediation); close the leak before rotating potentially exposed keys and secrets.
+- **glibc:** Install the [vendor update for CVE-2026-136270](black-october/details/glibc-december.md#remediation) and restart affected processes. Check the other two High flaws separately.
+- **Mitel MiCollab and MiVB SVI:** Apply the vendor's [service-impacting hardening](black-october/details/mitel-micollab-svi-december.md#remediation). Mitel reports exploitation; security updates are in development.
+- **Cisco Secure Email Gateway:** Update the [Anti-Spam engine](black-october/details/cisco-seg-december.md#remediation) to 3.13.3-118 or later. Cisco reports active exploitation and rates the advisory Critical; CISA added CVE-2026-131530 to KEV.
+- **F5 BIG-IP APM:** Apply the applicable [engineering hotfix](black-october/details/f5-bigip-apm-december.md#remediation) when APM and VDI are configured. CVE-2026-145717 is in KEV. Confirm the upgrade path and indicators with F5; its advisory did not load.
+- **F5 AI Guardrails:** Check the [configuration and upgrade path](black-october/details/f5-ai-guardrails.md#remediation) for CVE-2026-144435. The F5 CNA identifies an affected range ending before 10.160.5.1; its advisory did not load. The flaw is in KEV.
+- **.NET Framework:** Install the [OS-specific December security update](black-october/details/dotnet-december.md#remediation) and restart. CVE-2026-142748 is in KEV.
+- **Exchange Server:** Verify the [emergency mitigation](black-october/details/exchange-december.md#remediation) for CVE-2026-145693. It is in KEV; the mitigation is not a permanent fix and does not protect IE-mode sessions.
+- **Acronis Backup:** Update the [cPanel or Plesk plugin](black-october/details/acronis-backup-december.md#remediation). The cPanel 1.9.4 fix was pending; Acronis recommends the hotfixed 1.9.3 build. CVE-2026-87887 is in KEV.
+- **PingIDM:** Review [versions and policy configuration](black-october/details/pingidm-december.md#remediation) for CVE-2026-80325 and CVE-2026-80326. Both are in KEV. The exact fix for the second flaw could not be verified in the login-gated advisory.
+- **Linux kernel:** Install the vendor's fixed kernel package and reboot for [CVE-2026-52910](black-october/details/linux-reuseport-december.md#remediation), now in KEV. Some distribution statuses remain unconfirmed.
+- **Azure API Management:** Review [Microsoft's exposure guidance](black-october/details/azure-api-management.md#remediation) for Classic instances. Microsoft identifies the flaw as CVE-2026-139934, rates it Critical 9.8 and confirms exploitation; CISA added it to KEV. For exposed instances, rotate stored credentials and referenced Key Vault secrets. Secrets rotated after either MZK9-GH0 notification do not need another rotation.
+- **Mettler-Toledo:** Firmware 4.3.7 is a [mitigation, not a complete fix](black-october/details/mettler-toledo.md#remediation). The vendor says no fix is planned because the SevenExcellence line is being phased out. Leave Remote Control Mode off and restrict network access.
+- **Spring Web Services:** Spring now rates [CVE-2026-59349](black-october/details/spring-november.md#remediation) Medium. The open-source fix remains 5.0.4; older supported branches need the corresponding Enterprise fix.
+- **cross-spawn:** Upgrade to [7.1.1 or 6.0.8](black-october/details/cross-spawn.md#remediation). The earlier 7.1.0 and 6.0.7 fixes leave a separate Windows command-detection bypass, CVE-2026-137197.
+- **Zimbra:** Apply supported updates including [10.1.21 for the recovery-code flaw and 10.1.22 for separate NGINX fixes](black-october/details/zimbra-december.md#remediation). Rapid7 reports the remaining tracked application findings affected through 10.1.22 despite narrower CNA ranges; restrict exposure, track vendor fixes, and review persistent grants and forwarding.
+- **CODESYS:** Check [product-specific fixes](black-october/details/codesys-december.md#remediation) for five issues, including unauthenticated CVE-2026-127148. The 4.24.0.0 release is planned, not confirmed for every product.
+- **Veeam Service Provider Console:** Upgrade affected version 9 builds to [9.3.0.35057 or a later supported build](black-october/details/veeam-service-provider-console.md#remediation). Canada reports exploitation of two flaws; investigate agent activity and potentially exposed credentials.
+- **Apache Submarine:** [Migrate or restrict access](black-october/details/apache-submarine.md#remediation); Apache rates CVE-2026-129817 Critical and plans no fix for the retired project.
+- **Apache Roller:** Upgrade to [6.1.8](black-october/details/apache-roller.md#remediation); 6.1.6 and 6.1.7 remain vulnerable to CVE-2026-134176.
+- **Umami:** Upgrade to [3.5.1 or later](black-october/details/umami.md#remediation); the maintainer identifies it as fixed for the report-filter SQL injection.
+- **Weblate:** Upgrade to [2026.12.1 or later](black-october/details/weblate.md#remediation). Weblate's December advisory batch covers 35 High and Critical flaws with different prerequisites; 2026.12.1 adds further security fixes.
+- **VirtueMart:** Do not install `com_virtuemart.4.8.11.11802`. The vendor says a malicious package was advertised through compromised update infrastructure. [Investigate affected systems](black-october/details/virtuemart.md#compromise-response).
+- **N-central:** Upgrade on-premises servers to [HF5, build 2026.4.1.57](black-october/details/n-central.md#remediation). N-able says Agents and Probes already upgraded for HF4 need no further upgrade for HF5; other customers must upgrade them.
+- **GL.iNet:** Compare suspicious connections against the [vendor's narrowly scoped investigation and repair activity](black-october/details/glinet.md#detection); matching details do not establish a device is clean.
+- **Firefox:** The [verification check](black-october/details/firefox.md#verification) now requires Firefox 161, ESR 153.8 or ESR 115.46, matching the existing remediation for the November 24 fixes.
+- **OpenEMR:** Upgrade to [8.5.0 or later](black-october/details/openemr.md#remediation). VulnCheck adds five more High and Critical CVEs and recorded attacks against eight of the nine tracked flaws on deliberately vulnerable canaries; 8.4.0 covers only the original four.
+- **Veeam Backup & Replication:** Update to [13.1.2](black-october/details/veeam-backup.md#remediation). Veeam's December 1 bulletin update adds Critical CVE-2026-108144 and High CVE-2026-108146, which 13.0.3 does not fix and 12.x cannot fix.
+- **Penpot:** Upgrade self-hosted installs to [2.19.1 or later](black-october/details/penpot.md#remediation). 2.18.7 fixes the Critical cross-tenant file export (GHSA-9wg6-cgj3-jccq); 2.19.1 also fixes a later SVG sanitizer flaw.
+
 ## 2026-12-10 — Linux kernel
 
 - **Linux kernel:** kernel.org rates [three flaws](black-october/details/linux-december-7.md#what-each-flaw-needs) CVSS 3.1 9.8, 9.8, and 9.4. Decapsulating a packet enough times wraps the header offsets. The other two need a Broadcom BCM4908, or an RDMA peer talking to an SRP target. Debian bookworm security is `linux` 6.1.194-1 and trixie security is 6.12.121-1. forky 7.3.6-1 is still vulnerable. Red Hat scores all three 7.5 and has no erratum. None is in KEV. The same day's 66 High records are not in this item.

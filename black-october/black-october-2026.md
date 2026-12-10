@@ -11,7 +11,25 @@ The concern is justified: several flaws sit below application code, in runtimes,
 This report covers the major disclosures most relevant to developers and operators of personal infrastructure, plus related incidents that require credential rotation rather than a patch. It is not an exhaustive catalog of October CVEs. Some vulnerabilities were fixed earlier but received public technical disclosures or exploitation reports this month.
 
 ## Table of contents
+- [CODESYS Control: multiple vulnerabilities](#codesys-control-multiple-vulnerabilities)
+- [Apache Submarine: API authorization rules can be bypassed](#apache-submarine-api-authorization-rules-can-be-bypassed)
+- [Zimbra Collaboration Suite: mailbox and authentication flaws](#zimbra-collaboration-suite-mailbox-and-authentication-flaws)
+- [Veeam Service Provider Console: credential theft and code execution](#veeam-service-provider-console-credential-theft-and-code-execution)
 
+- [PAN-OS: SAML signature validation](#pan-os-saml-signature-validation)
+- [Node.js: December security releases](#nodejs-december-security-releases)
+- [TeamViewer: December security update](#teamviewer-december-security-update)
+- [Microsoft HTTP.sys: IIS2Bleed - information disclosure](#microsoft-httpsys-iis2bleed---information-disclosure)
+- [glibc: December security flaws](#glibc-december-security-flaws)
+- [Mitel MiCollab and MiVB SVI: exploited vulnerabilities](#mitel-micollab-and-mivb-svi-exploited-vulnerabilities)
+- [Cisco Secure Email Gateway: Anti-Spam engine command injection](#cisco-secure-email-gateway-anti-spam-engine-command-injection)
+- [F5 BIG-IP APM: VDI remote code execution](#f5-big-ip-apm-vdi-remote-code-execution)
+- [F5 AI Guardrails and Red Team: server-side request forgery](#f5-ai-guardrails-and-red-team-server-side-request-forgery)
+- [Microsoft .NET Framework: runtime compilation remote code execution](#microsoft-net-framework-runtime-compilation-remote-code-execution)
+- [Microsoft Exchange Server: OWA cross-site scripting](#microsoft-exchange-server-owa-cross-site-scripting)
+- [Acronis Backup plugins: unauthorized information disclosure](#acronis-backup-plugins-unauthorized-information-disclosure)
+- [PingIDM: policy execution and permission bypass](#pingidm-policy-execution-and-permission-bypass)
+- [Linux kernel: reuseport BPF race](#linux-kernel-reuseport-bpf-race)
 - [vBulletin: vBulletin2Shell - an attachment tag runs a command](#vbulletin-vbulletin2shell---an-attachment-tag-runs-a-command)
 - [Android: the December patch, a local permission bypass and a video decoder](#android-the-december-patch-a-local-permission-bypass-and-a-video-decoder)
 - [Django: Django4Shell - a raster field writes a file, and a lookup runs SQL](#django-django4shell---a-raster-field-writes-a-file-and-a-lookup-runs-sql)
@@ -424,7 +442,25 @@ This report covers the major disclosures most relevant to developers and operato
 - [What should I patch? A stack-based decision guide](#what-should-i-patch-a-stack-based-decision-guide)
 
 ## The short version
+- **CODESYS Control:** Install the applicable [product or OEM fix](#codesys-control-multiple-vulnerabilities); 4.24.0.0 is planned but its release is not confirmed for all products.
+- **Apache Submarine:** Migrate from the retired project or restrict it to trusted users; Apache reports all versions affected and [does not plan a fix](#apache-submarine-api-authorization-rules-can-be-bypassed).
+- **Zimbra:** Apply supported updates, including **10.1.21** for the recovery-code flaw and **10.1.22** for separate NGINX fixes. Rapid7 finds the other listed application flaws still affected through 10.1.22; [restrict exposure and inspect persistent grants](details/zimbra-december.md#remediation), and confirm subsequent fixes with Zimbra.
+- **Veeam Service Provider Console:** Update affected version 9 deployments to **9.3.0.35057 or a later supported build**; Canada reports exploitation of two flaws. Follow [Veeam's upgrade path](details/veeam-service-provider-console.md#remediation), then investigate potentially exposed agent credentials.
 
+- Update [PAN-OS and Panorama with active SAML profiles](#pan-os-saml-signature-validation) using the branch-specific fix. Palo Alto reports exploit attempts; some branch fixes have a December 16 ETA.
+- Upgrade [Node.js](#nodejs-december-security-releases) to 22.24.0, 24.24.0 or 26.15.0 on the respective supported line and restart. The release fixes four High flaws with distinct conditions.
+- Update [TeamViewer clients](#teamviewer-december-security-update) to the version for their platform and branch. The vendor rates the chain Critical and recommends stopping affected services if updating must wait.
+- Install the December Windows update for [IIS2Bleed](#microsoft-httpsys-iis2bleed---information-disclosure). Close the leak before rotating potentially exposed keys and secrets. The researchers demonstrated a conditional code-execution chain; the underlying disclosure is not in KEV.
+- Check each [glibc December flaw](#glibc-december-security-flaws) separately. Install the vendor update for CVE-2026-136270 and restart affected processes; that update does not necessarily fix the other two.
+- Apply Mitel's [MiCollab and MiVB SVI hardening](#mitel-micollab-and-mivb-svi-exploited-vulnerabilities). Mitel reports exploitation and says security updates are in development; the hardening affects service functionality.
+- **New this update:** Update the [Cisco Secure Email Gateway](#cisco-secure-email-gateway-anti-spam-engine-command-injection) Anti-Spam engine to **3.13.3-118 or later**. Cisco reports exploitation; a crafted message can run commands as root. Cisco rates the advisory Critical and the CVSS score 6.5. It is in KEV.
+- **New this update:** Apply the [F5 BIG-IP APM](#f5-big-ip-apm-vdi-remote-code-execution) branch-specific engineering hotfix when APM and a VDI profile are configured. F5 rates the flaw 9.8. It is in KEV.
+- **New this update:** Check [F5 AI Guardrails](#f5-ai-guardrails-and-red-team-server-side-request-forgery) version and the non-default private-URL setting, and confirm the upgrade path with F5. F5 rates the flaw CVSS 4.0 8.5 and reports exploitation. It is in KEV.
+- **New this update:** Install the OS-specific December [.NET Framework update](#microsoft-net-framework-runtime-compilation-remote-code-execution) and restart. Microsoft rates the ASP.NET runtime compilation flaw 9.8. It is in KEV.
+- **New this update:** Verify the emergency mitigation on [Exchange Server SE](#microsoft-exchange-server-owa-cross-site-scripting). It is not a permanent fix and does not protect Internet Explorer or Edge IE-mode sessions. Microsoft rates the flaw 9.3 and reports exploitation; it is in KEV.
+- **New this update:** Update affected [Acronis Backup plugins](#acronis-backup-plugins-unauthorized-information-disclosure). The cPanel 1.9.4 fix was pending; Acronis recommends the hotfixed 1.9.3 build meanwhile. It is in KEV.
+- **New this update:** Review [PingIDM](#pingidm-policy-execution-and-permission-bypass) version and configuration guidance for the two KEV-listed flaws. The vendor advisory is login-gated and the exact fix for the managed-object flaw was not verified.
+- **New this update:** Install the vendor-fixed [Linux kernel](#linux-kernel-reuseport-bpf-race) package and reboot. The local classic BPF race is in KEV; distribution status remains unconfirmed for some releases.
 - **New this update:** On a self-hosted [vBulletin](#vbulletin-vbulletin2shell---an-attachment-tag-runs-a-command), install **6.2.4 Patch Level 1**, or the patch level for the 6.2.3 or 6.2.2 line. VulnCheck rates [CVE-2026-137330](https://www.cve.org/CVERecord?id=CVE-2026-137330) CVSS 3.1 9.8 and CVSS 4.0 9.3: an attachment tag runs a command with no login. The vendor's November 19 notice names the same patches and does not name the CVE. vBulletin Cloud needs nothing. It is not in KEV.
 - **New this update:** Install the [Android](#android-the-december-patch-a-local-permission-bypass-and-a-video-decoder) update that sets the security patch level to **2026-12-01** or later, and reboot. Google rates [CVE-2026-45530](https://www.cve.org/CVERecord?id=CVE-2026-45530) Critical and publishes no number: a local permission bypass in the code that reads an APEX manifest. CISA's enrichment scores it 8.4. The same bulletin's video-decoder flaw, [CVE-2026-59024](https://www.cve.org/CVERecord?id=CVE-2026-59024), is High from Google and 9.8 from CISA. Neither is in KEV.
 - **New this update:** Upgrade [Django](#django-django4shell---a-raster-field-writes-a-file-and-a-lookup-runs-sql) to **6.1.4, 6.0.11, or 5.2.20**. The project rates two issues high. The CVE record scores [CVE-2026-132092](https://www.cve.org/CVERecord?id=CVE-2026-132092) CVSS 3.1 9.8 Critical: a `range` or `in` lookup runs SQL when an alias contains a percent sign. [CVE-2026-124827](https://www.cve.org/CVERecord?id=CVE-2026-124827) is 8.8: a GeoDjango raster field writes a file, and the researcher calls it Django4Shell. The releases are December 2. Neither is in KEV. The upgrade does not show whether a query already ran.
@@ -445,8 +481,8 @@ This report covers the major disclosures most relevant to developers and operato
 - **New this update:** Install firmware **4.3.7** on a [Mettler-Toledo SevenExcellence](#mettler-toledo-a-ph-meter-ships-a-remote-account) meter and leave Remote Control Mode off. CERT@VDE rates CVE-2026-129107 CVSS 3.1 9.8 Critical: the meter ships a remote account, and a request with no login reads the password out of exported data. 2.2.1 through 4.3.6 have the account on. The advisory is December 1. It is not in KEV.
 - **New this update:** Nothing to install for [pCloud Pass](#pcloud-pass-an-encrypted-copy-of-the-vault). pCloud told customers the attackers could see the account email and an encrypted copy of the vault, and that the Master Password was not taken. It signed everyone out. Turn on two-factor authentication, and change a Master Password that is also used anywhere else. No CVE is assigned. This guide did not read the notice on a pCloud page.
 - **New this update:** Upgrade [Movable Type](#movable-type-the-installer-runs-a-command) to **9.3.2, 9.0.12, or 8.8.8**, or delete `mt-wizard.cgi`. JPCERT/CC rates [CVE-2026-125615](https://www.cve.org/CVERecord?id=CVE-2026-125615) CVSS 3.0 9.8 Critical: a request with no login to the installer runs a command. Six Apart says attacks have been observed. 3.3 and later are affected, including end-of-life releases. Cloud Edition was fixed on December 1. It is not in KEV.
-- **New this update:** On RHEL 10, install [FreeIPA](#freeipa-four-flaws-in-the-directory-and-in-samba) `ipa-4.13.4-1.el10_3.2`. RHSA-2026:105882 fixes four of the flaws and not CVE-2026-115422. RHEL 8 and 9 still have no package. Red Hat rates [CVE-2026-115422](https://www.cve.org/CVERecord?id=CVE-2026-115422) CVSS 3.1 9.8 Critical. None is in KEV.
-- **New this update:** Upgrade [cross-spawn](#nodejs-cross-spawn-runs-a-command-from-a-batch-argument) to **7.1.0 or 6.0.7**. GitHub rates [CVE-2026-137199](https://www.cve.org/CVERecord?id=CVE-2026-137199) CVSS 4.0 9.2 Critical: on Windows, an argument to a batch file runs a command. Other platforms are outside it. The advisory is November 28. The record is November 30. It is not in KEV.
+- **New this update:** Install the applicable [FreeIPA](#freeipa-four-flaws-in-the-directory-and-in-samba) `ipa` update on RHEL 9 or 10 for four flaws, and the separate `389-ds-base` update for CVE-2026-115422. RHEL 8 `ipa` fix availability is unconfirmed. Red Hat rates [CVE-2026-115422](https://www.cve.org/CVERecord?id=CVE-2026-115422) CVSS 3.1 9.8 Critical. None is in KEV.
+- **New this update:** Upgrade [cross-spawn](#nodejs-cross-spawn-runs-a-command-from-a-batch-argument) to **7.1.1 or 6.0.8**. The earlier 7.1.0 and 6.0.7 fixes leave a separate Windows command-detection bypass. The tracked CVEs are not in KEV.
 - **New this update:** Update [WP Remote Users Sync](#wordpress-wp-remote-users-sync-overwrites-a-password) to **2.4.0 or later** on every connected site. Wordfence rates [CVE-2026-124997](https://www.cve.org/CVERecord?id=CVE-2026-124997) CVSS 3.1 9.8 Critical: a Subscriber pushes a password onto an Administrator with the same login name. Through 2.3.0 is affected. The current release is 2.4.1. The record is December 1. It is not in KEV.
 - **New this update:** Nothing to install for the [Government of Canada](#government-of-canada-unauthorized-activity-and-the-export-permit-system). On December 2 Global Affairs Canada said about 4,600 people or organizations and about 125,000 NEXCOL documents were affected, and that those people and organizations were contacted. No CVE is assigned.
 - **New this update:** Reboot into a kernel that fixes [USB2Shell](#linux-kernel-usb2shell---a-usb-device-runs-a-command-as-root). Red Hat rates [CVE-2026-98232](https://www.cve.org/CVERecord?id=CVE-2026-98232) CVSS 3.1 8.4 High: a USB device that says it supports Command Duration Limits makes the kernel scan it and run a command as root, with no login. kernel.org published the record October 6 and gives no score. Drivesec's write-up is November 30. On RHEL 9 the kernel is `5.14.0-741.24.1.el9_9`. Debian and the Ubuntu generic kernels are already fixed. Ubuntu's `linux-nvidia` on 26.04 is not. It is not in KEV.
@@ -518,7 +554,7 @@ This report covers the major disclosures most relevant to developers and operato
 - **New this update:** [Cloud Foundation 9.1.2](#vmware-vcenter-a-network-request-skips-login) lifts the block that kept vCenter 8.0 U3m and 9.0.2.0200 from moving to 9.1.1. The vCenter builds for CVE-2026-123890 are unchanged.
 - **New this update:** Update [VMware ESX](#vmware-esx-a-network-request-runs-code-on-the-host) and restart each host. Broadcom rates [CVE-2026-123910](https://www.cve.org/CVERecord?id=CVE-2026-123910) and [CVE-2026-123911](https://www.cve.org/CVERecord?id=CVE-2026-123911) CVSS 3.1 9.8 Critical: a request that can reach the host runs code on it. ESX 9.1 is **ESXi-9.1.2.0-25946735**, ESX 9.0 is **ESXi-9.0.2.0200-25953133**, and ESX 8.0 is **ESXi80U3m-25926933**. The updates are not eligible for ESX Live Patch. vCenter 9.1 moves to **9.1.2** and vCenter 9.0 to **9.0.2.0300** for a second Directory Service bypass, [CVE-2026-123903](https://www.cve.org/CVERecord?id=CVE-2026-123903), also 9.8. A vCenter already on 8.0 U3m does not move again. ESX 7.0 has no public build. None of the 23 is in KEV.
 - **New this update:** Update [ManageEngine DDI Central](#manageengine-ddi-central-a-dhcp-option-runs-a-command) to **build 6501 or later**. ManageEngine rates [CVE-2026-131964](https://www.cve.org/CVERecord?id=CVE-2026-131964) Critical and publishes no numeric score: a low-privileged operator changes a shared DHCP option, and that option can run a command on a managed ISC DHCP server. Build 6500 is the affected build. [CVE-2026-130508](https://www.cve.org/CVERecord?id=CVE-2026-130508) is High, in the same build, and runs a Cisco IOS command. Both CVE records are still reserved. Neither is in KEV.
-- **New this update:** If you run [Azure API Management](#microsoft-azure-api-management-stored-secrets-were-read) on a Classic Developer, Basic, Standard, or Premium tier, replace every secret it stored, at the system that issued it. Microsoft says a flaw let an unauthorized party read named values, identity-provider and OpenID Connect client secrets, subscription keys, and direct-management tokens before it closed the path on November 19. No CVE is assigned and no score is published. The fix does not revoke a credential already read. Consumption and v2 tiers are not affected. Norway's NSM says an unknown actor targeted those secrets, and names Equinor and Skagerak Energi.
+- **Azure API Management:** For exposed Classic Developer, Basic, Standard, or Premium instances, rotate stored credentials and referenced Key Vault secrets. Microsoft rates CVE-2026-139934 9.8 and confirms exploitation; CISA added it to KEV. The platform fix does not revoke previously exposed secrets. Secrets rotated after either MZK9-GH0 notification need not be rotated again. [Details](#microsoft-azure-api-management-stored-secrets-were-read).
 - **New this update:** Upgrade [Apache Allura](#apache-allura-a-ticket-runs-script-in-the-browser) to **1.23.0 or later**. Apache rates [CVE-2026-135660](https://www.cve.org/CVERecord?id=CVE-2026-135660) critical and publishes no numeric score: a ticket runs script in the browser. Allura before 1.23.0 is affected, and the release note says through 1.22.1. It is not in KEV.
 - **New this update:** Update self-hosted [WHMCS](#whmcs-the-shopping-cart-reads-the-database) to **9.1.2, 9.0.10, or 8.13.8**, then delete every email campaign and empty the template cache. HackerOne rates [CVE-2026-82981](https://www.cve.org/CVERecord?id=CVE-2026-82981) CVSS 4.0 8.7 High: the shopping cart reads client data and administrator password hashes with no login. [CVE-2026-93700](https://www.cve.org/CVERecord?id=CVE-2026-93700) is CVSS 3.1 9.0 Critical: a logged-in client reads configuration files and runs code, and the update alone does not close it. 8.0 through 8.12 has no backport. None is in KEV.
 - **New this update:** Update [Chrome](#google-chrome-critical-browser-security-fixes) to **158.0.8127.88 or later** and relaunch. Windows and Mac are 158.0.8127.88/.89 and Linux is 158.0.8127.88. Google rates [CVE-2026-134401](https://www.cve.org/CVERecord?id=CVE-2026-134401) Critical: a crafted page runs code outside the sandbox. The November 17 builds, 158.0.8127.36/.37, do not contain it. Google publishes no numeric score. It is not in KEV.
@@ -626,7 +662,7 @@ This report covers the major disclosures most relevant to developers and operato
 - **New this update:** Install the [PTC patch](#ptc-windchill-and-flexplm-a-new-deserialization-patch) for [CVE-2026-126325](https://www.cve.org/CVERecord?id=CVE-2026-126325). PTC rates it CVSS 3.1 9.0 and CVSS 4.0 9.2 Critical: deserializing untrusted data can run code in Windchill and FlexPLM. PTC-hosted systems are already patched. A system you host takes the patch from support article CS483249, which needs a PTC login, and that article is the only place that names the fixed build. It is not in KEV. The earlier Windchill flaws, CVE-2026-12569 and CVE-2026-77645, are different records.
 - **New this update:** Upgrade [Checkmk](#checkmk-a-monitored-host-writes-a-file-the-server-runs) to **2.5.0p19 or 2.4.0p40** or later. Checkmk rates [CVE-2026-120495](https://www.cve.org/CVERecord?id=CVE-2026-120495) CVSS 4.0 9.4 Critical: a monitored host that can write its own agent output can place an HTML file the Checkmk server then runs, and automatic service discovery has to be on. 2.3.0 is end of life and has no fix. It is not in KEV.
 - **New this update:** Upgrade [Apache Roller](#apache-roller-an-atom-entry-reads-a-file-and-a-link-creates-an-administrator) to **6.1.7 or later**. Apache rates [CVE-2026-105153](https://www.cve.org/CVERecord?id=CVE-2026-105153) CVSS 3.1 7.7 High: any account can submit an Atom entry that reads a file the server can read, and AtomPub does not have to be turned on. [CVE-2026-118411](https://www.cve.org/CVERecord?id=CVE-2026-118411) is 8.8: a link a logged-in administrator opens can create an administrator. The same release fixes thirteen more, and Apache rates none of those two scores or higher. It is not in KEV.
-- **New this update:** Upgrade [Apache HTTP Server](#apache-http-server-an-http2-request-can-run-code) to **2.4.71 or later** and restart it. Apache rates [CVE-2026-119618](https://www.cve.org/CVERecord?id=CVE-2026-119618) critical and publishes no number. Red Hat rates it CVSS 3.1 9.8: an HTTP/2 request can run code, on 2.4.55 through 2.4.70. A server that serves only HTTP/1.1 is not affected. It is not in KEV. Debian bookworm now has the fix in `apache2` 2.4.71-1~deb12u1, and Ubuntu and Amazon Linux shipped fixed packages on November 12. Forky and SUSE still have none. The upgrade does not show whether a request already ran code.
+- **Apache HTTP Server:** Upgrade to **2.4.72 or later** and restart. Apache rates the separate [CVE-2026-137827](https://www.cve.org/CVERecord?id=CVE-2026-137827) Critical: HTTP/2 and client reverse DNS lookups together can trigger a crash and possibly code execution. The older 2.4.71 fix addresses CVE-2026-119618, not this flaw. Check the [distribution-specific status](details/apache-http-server.md#remediation); a prior backport for the older CVE does not establish a fix for the new one.
 - **New this update:** Update [Zoom Workplace for Windows](#zoom-workplace-for-windows-a-network-request-raises-privileges) to **7.1.8 or later** and relaunch it. Zoom rates [CVE-2026-108186](https://www.cve.org/CVERecord?id=CVE-2026-108186) CVSS 3.1 9.6 Critical: a network request can raise privileges, and the person at the computer has to act. [CVE-2026-108187](https://www.cve.org/CVERecord?id=CVE-2026-108187) is 8.1 and is fixed at 7.1.5, so a build that stops there is still inside the 9.6 flaw. Zoom lists no workaround. Neither is in KEV. The update does not show whether a request already raised privileges.
 - **New this update:** Upgrade a [MongoDB](#mongodb-a-replica-set-primary-runs-code-before-login) replica set to **9.0.7, 8.3.16, 8.0.37, or 7.0.48** or later on that line, and restart every member. MongoDB rates [CVE-2026-118383](https://www.cve.org/CVERecord?id=CVE-2026-118383) CVSS 4.0 9.5 Critical: a request that needs no login can run code when a new primary finishes catch-up. A standalone server is not affected. MongoDB says it is not aware of exploitation. It is not in KEV. Atlas upgrades during maintenance. The restart does not show whether the process already ran code.
 - **New this update:** Upgrade [Ivanti Endpoint Manager](#ivanti-endpoint-manager-a-sql-query-runs-code-before-login) to **2024 SU8**, and Cloud Services Application 5.0.8 to **5.0.8.1**. Ivanti rates [CVE-2026-121653](https://www.cve.org/CVERecord?id=CVE-2026-121653) CVSS 3.1 9.8 Critical: SQL injection in EPM Core runs code with no login. [CVE-2026-121683](https://www.cve.org/CVERecord?id=CVE-2026-121683) is 9.4 and affects CSA 5.0.8 only. The CVE record marks 5.0.8 unaffected; the advisory says 5.0.8.1 is the fix. Ivanti says it has no evidence of exploitation. Neither is in KEV. The upgrade does not show whether a query already ran.
@@ -770,6 +806,8 @@ Interpret results in three steps: **is the component present; does its exact bui
 
 | File | Purpose | Requirements |
 |---|---|---|
+| **CODESYS Control and related runtime products** | Install the applicable supported package; check 3.5.22.50 and vendor or OEM availability for 4.24.0.0. [Guide](details/codesys-december.md#remediation). |
+| **Apache Submarine** | Migrate to a maintained alternative; Apache plans no fix. Restrict access to trusted users meanwhile. [Guide](details/apache-submarine.md#remediation). |
 | [stack-inventory.sh](stack-inventory.sh) | PHP settings, Node/Bun/Ruby versions, GitLab information, Nextcloud app list, or Go binary build metadata | POSIX shell and the selected product's tool |
 | [python-package-inventory.py](python-package-inventory.py) | Brotli, brotlicffi, Pillow, olefile, LiteLLM, SAP Cloud SDK for Python (`sap-cloud-sdk`), Prefab UI (`prefab-ui`), HyperSpy (`hyperspy`) and RosettaSciIO (`rosettasciio`) package metadata without importing them | Trusted Python 3.8+; no third-party dependencies |
 | [linux-service-inventory.sh](linux-service-inventory.sh) | KSMBD presence, SMB/Plex listeners, and visible RDMA devices | Linux; `ss` for listener inspection |
@@ -786,6 +824,364 @@ Each item links to a detailed operational guide. **Last updated** changes only w
 ### What CISA KEV means
 
 The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) lists CVEs with reliable evidence of active exploitation. Each item states its KEV status. **Listed** means CISA has evidence of in-the-wild exploitation; the “added” date is when CISA listed it, not when attacks began, and the due date binds U.S. federal civilian agencies only, though it is a useful urgency signal for everyone. **Not listed** does not mean safe or unexploited: CISA may not have evidence yet, other sources may report exploitation, and issues without a CVE cannot be listed. Statuses reflect the catalog version noted on each item.
+
+---
+
+## PAN-OS: SAML signature validation
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/pan-os-saml-december.md):** [Detection](details/pan-os-saml-december.md#detection) · [Remediation](details/pan-os-saml-december.md#remediation) · [Verification](details/pan-os-saml-december.md#verification) · [Timeline](details/pan-os-saml-december.md#timeline)
+
+**CVEs:** [CVE-2026-0342](https://www.cve.org/CVERecord?id=CVE-2026-0342).
+
+**Palo Alto Networks rates this High, CVSS 4.0 8.3.** A crafted SAML response can cause denial of service or unauthorized requests to internal services when a SAML authentication profile is configured and active. Palo Alto reports exploit attempts on unpatched devices without mitigations; it does not confirm successful compromise.
+
+**CISA KEV:** Not listed (catalog 2026.12.09, checked 2026-12-10). The vendor reports exploit attempts. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Discovery | Unknown | The vendor does not state a date. |
+| Public advisory | 2026-12-09; time/TZ unknown | [Vendor advisory](https://security.paloaltonetworks.com/CVE-2026-0342). Some branch fixes have a December 16 ETA. |
+| **Last updated** | **2026-12-10 05:40 EST (UTC−05:00)** | Added applicability, mitigation and branch-specific fixes. |
+
+**Patch:** Install the applicable [fixed branch build](details/pan-os-saml-december.md#branch-specific-fixes). Where a fix is pending, use the vendor's temporary mitigations, including alternative authentication profiles or applicable Threat Prevention signatures. Cloud NGFW is not affected.
+
+## Node.js: December security releases
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/nodejs-december.md):** [Detection](details/nodejs-december.md#detection) · [Remediation](details/nodejs-december.md#remediation) · [Verification](details/nodejs-december.md#verification) · [Timeline](details/nodejs-december.md#timeline)
+
+**CVEs:** [CVE-2026-143941](https://www.cve.org/CVERecord?id=CVE-2026-143941), [CVE-2026-143942](https://www.cve.org/CVERecord?id=CVE-2026-143942), [CVE-2026-143943](https://www.cve.org/CVERecord?id=CVE-2026-143943), [CVE-2026-143948](https://www.cve.org/CVERecord?id=CVE-2026-143948).
+
+**The Node.js project rates these four flaws High.** Depending on application configuration they can crash an HTTP/2 server, permit certificate identity confusion, or block the event loop during public-key parsing. The [advisory](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases) describes distinct conditions for each.
+
+**CISA KEV:** None is listed (catalog 2026.12.09, checked 2026-12-10). The project advisory does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Discovery | Unknown | Private report dates were not established. |
+| Release and disclosure | 2026-12-09; time/TZ unknown | Node.js published fixes for the three supported lines. |
+| **Last updated** | **2026-12-10 05:40 EST (UTC−05:00)** | Added the December High flaws. |
+
+**Patch:** Upgrade to **22.24.0, 24.24.0 or 26.15.0** on the respective branch, or a verified vendor backport, and restart affected processes. Update bundled runtimes and images separately.
+
+## TeamViewer: December security update
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/teamviewer-december.md):** [Detection](details/teamviewer-december.md#detection) · [Remediation](details/teamviewer-december.md#remediation) · [Verification](details/teamviewer-december.md#verification) · [Timeline](details/teamviewer-december.md#timeline)
+
+**CVEs:** [CVE-2026-125690](https://www.cve.org/CVERecord?id=CVE-2026-125690).
+
+**TeamViewer rates this chain Critical, CVSS 3.1 10.0.** It could permit code execution over a network. The vendor withheld technical details and reported no indication of exploitation at publication.
+
+**CISA KEV:** Not listed (catalog 2026.12.09, checked 2026-12-10). TeamViewer reported no indication of exploitation at publication. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Private report | Unknown | TeamViewer credits its bug bounty program. |
+| Advisory and fixes | 2026-12-07; time/TZ unknown | [TV-2026-1017](https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017) lists fixed versions. |
+| **Last updated** | **2026-12-10 05:40 EST (UTC−05:00)** | Added the distinct December chain. |
+
+**Patch:** Update desktop clients to **15.84.7** or the fixed release for the exact mobile or legacy client. Stop affected applications and services until updated if immediate installation is not possible. [Version table](details/teamviewer-december.md#remediation).
+
+## Microsoft HTTP.sys: IIS2Bleed - information disclosure
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/iis2bleed.md):** [Detection](details/iis2bleed.md#detection) · [Remediation](details/iis2bleed.md#remediation) · [Verification](details/iis2bleed.md#verification) · [Timeline](details/iis2bleed.md#timeline) · Vulnerability Info Site: [iis2bleed.com](https://iis2bleed.com/)
+
+**CVEs:** [CVE-2026-145705](https://www.cve.org/CVERecord?id=CVE-2026-145705).
+
+**Microsoft rates the disclosure Important, CVSS 3.1 7.5.** HTTP.sys can disclose memory over HTTP/2 or HTTP/3. Researchers demonstrated a conditional IIS chain that leaks an explicit machineKey and executes code as the application pool; that chain does not apply to every deployment.
+
+**CISA KEV:** Not listed (catalog 2026.12.09, checked 2026-12-10). Microsoft reported no known exploitation at original publication; researchers demonstrated a lab chain. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Private report | 2026-11-21; time/TZ unknown | Researchers reported the issue to Microsoft. |
+| Disclosure and updates | 2026-12-08; time/TZ unknown | Microsoft published Windows updates and researchers disclosed their analysis. |
+| **Last updated** | **2026-12-10 05:36 EST (UTC−05:00)** | Added the separate HTTP.sys flaw. |
+
+**Patch:** Install the applicable Windows security update and reboot if required. Until then, researchers recommend disabling both HTTP/2 and HTTP/3 in HTTP.sys, subject to service impact. After closing the leak, rotate potentially exposed keys and secrets. A short-name restriction alone does not stop the other disclosures or crashes. [Details](details/iis2bleed.md#remediation).
+
+## glibc: December security flaws
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/glibc-december.md):** [Detection](details/glibc-december.md#detection) · [Remediation](details/glibc-december.md#remediation) · [Verification](details/glibc-december.md#verification) · [Timeline](details/glibc-december.md#timeline)
+
+**CVEs:** [CVE-2026-136270](https://www.cve.org/CVERecord?id=CVE-2026-136270), [CVE-2026-146837](https://www.cve.org/CVERecord?id=CVE-2026-146837), [CVE-2026-146838](https://www.cve.org/CVERecord?id=CVE-2026-146838).
+
+**The glibc CNA rates these High: CVSS 3.1 7.8, 7.0 and 7.4, respectively.** The first can elevate local privileges via an environment variable. The others involve message catalog traversal and character conversion. The maintainer and CNA disagree on the third flaw's vector; see the detail guide.
+
+**CISA KEV:** None is listed (catalog 2026.12.09, checked 2026-12-10). Exploitation outside KEV was not independently established in this review. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Private discovery | Unknown | The reviewed disclosure does not establish the dates. |
+| Public disclosure | 2026-12-08 12:29:27 EST (UTC−05:00) | [Maintainer advisory](https://www.openwall.com/lists/oss-security/2026/12/08/8). |
+| **Last updated** | **2026-12-10 05:36 EST (UTC−05:00)** | Added the three High issues and distinct fix status. |
+
+**Patch:** Install the vendor's fixed package for CVE-2026-136270 and restart affected processes or reboot. Check the other two CVEs separately; the same package may not fix them. See the [distribution status](details/glibc-december.md#remediation).
+
+## Mitel MiCollab and MiVB SVI: exploited vulnerabilities
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/mitel-micollab-svi-december.md):** [Detection](details/mitel-micollab-svi-december.md#detection) · [Remediation](details/mitel-micollab-svi-december.md#remediation) · [Verification](details/mitel-micollab-svi-december.md#verification) · [Timeline](details/mitel-micollab-svi-december.md#timeline)
+
+**CVEs:** Mitel's advisory does not name an assigned CVE.
+
+**Mitel rates the advisory Critical and reports active exploitation.** It lists MiCollab 10.3 (10.3.0.18) and earlier, and MiVB SVI R2.1.0.9-2 and earlier; security updates are in development. The advisory does not identify the attack method or specific impact.
+
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. Mitel reports active exploitation. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Discovery | Unknown | Mitel does not say when exploitation began. |
+| Public advisory | 2026-12-02; time/TZ unknown | [MISA-2026-0015](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015). |
+| **Last updated** | **2026-12-10 05:36 EST (UTC−05:00)** | Added the advisory and hardening guidance. |
+
+**Patch:** Apply the vendor's service-impacting hardening and monitor for the security updates. The detailed KB was inaccessible in this review; contact Mitel or an authorized partner for its instructions. The listed current builds remain in the affected ranges. [Details](details/mitel-micollab-svi-december.md#remediation).
+
+## Cisco Secure Email Gateway: Anti-Spam engine command injection
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/cisco-seg-december.md):** [Detection](details/cisco-seg-december.md#detection) · [Remediation](details/cisco-seg-december.md#remediation) · [Verification](details/cisco-seg-december.md#verification) · [Timeline](details/cisco-seg-december.md#timeline)
+
+**CVEs:** [CVE-2026-131530](https://www.cve.org/CVERecord?id=CVE-2026-131530)
+
+**Cisco rates the advisory Critical, while its CVSS 3.1 score is 6.5.** An unauthenticated message through a physical or virtual gateway can run commands as root. Cisco says a chain of weaknesses accounts for the higher advisory rating and reports active exploitation.
+
+**CISA KEV:** Listed — added 2026-12-09, federal due date 2026-12-12. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public advisory | 2026-12-09 16:00 GMT | Cisco identifies Anti-Spam engine 3.13.3-118 and later as fixed. |
+| CISA KEV addition | 2026-12-09; time unknown | Federal due 2026-12-12. |
+| Last updated | 2026-12-10 05:22 EST (UTC−05:00) | New item. |
+
+**Patch:** Update the Anti-Spam engine to **3.13.3-118 or later** and verify each appliance. Cisco says no AsyncOS upgrade or restart is needed and its cloud gateway is protected. Preserve evidence if compromise is suspected; root access can hide indicators. [Cisco advisory](https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW).
+
+---
+
+## F5 BIG-IP APM: VDI remote code execution
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/f5-bigip-apm-december.md):** [Detection](details/f5-bigip-apm-december.md#detection) · [Remediation](details/f5-bigip-apm-december.md#remediation) · [Verification](details/f5-bigip-apm-december.md#verification) · [Timeline](details/f5-bigip-apm-december.md#timeline)
+
+**CVEs:** [CVE-2026-145717](https://www.cve.org/CVERecord?id=CVE-2026-145717)
+
+**F5 rates this Critical, CVSS 3.1 9.8 and CVSS 4.0 9.3.** An unauthenticated request can run code in the data plane when APM is provisioned and a VDI profile is configured. End-of-support versions were not evaluated.
+
+**CISA KEV:** Listed — added 2026-12-09, federal due date 2026-12-12. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public announcement | 2026-12-09 15:00 UTC | F5 CNA record. |
+| CISA KEV addition | 2026-12-09; time unknown | Federal due 2026-12-12. |
+| Last updated | 2026-12-10 05:22 EST (UTC−05:00) | New item. |
+
+**Patch:** Apply the [branch-specific engineering hotfix](details/f5-bigip-apm-december.md#remediation) with F5 support. The vendor advisory was inaccessible during this review; obtain its current indicators and confirm upgrade paths with F5. [F5 CNA record](https://cveawg.mitre.org/api/cve/CVE-2026-145717).
+
+---
+
+## F5 AI Guardrails and Red Team: server-side request forgery
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/f5-ai-guardrails.md):** [Detection](details/f5-ai-guardrails.md#detection) · [Remediation](details/f5-ai-guardrails.md#remediation) · [Verification](details/f5-ai-guardrails.md#verification) · [Timeline](details/f5-ai-guardrails.md#timeline)
+
+**CVEs:** [CVE-2026-144435](https://www.cve.org/CVERecord?id=CVE-2026-144435)
+
+**F5 rates this High, CVSS 4.0 8.5, and Medium, CVSS 3.1 6.5.** A high-level administrator can make requests to local-network services when the non-default `CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL=True` setting is enabled. F5 reports exploitation.
+
+**CISA KEV:** Listed — added 2026-12-09, federal due date 2026-12-23. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public announcement | 2026-12-09 15:00 UTC | F5 CNA record. |
+| CISA KEV addition | 2026-12-09; time unknown | Federal due 2026-12-23. |
+| Last updated | 2026-12-10 05:22 EST (UTC−05:00) | New item. |
+
+**Patch:** The CNA's affected range ends before **10.160.5.1**; confirm a supported upgrade path with F5. The vendor advisory did not load during this review. Restrict administrative access and investigate unexpected local-network requests. [F5 CNA record](https://cveawg.mitre.org/api/cve/CVE-2026-144435).
+
+---
+
+## Microsoft .NET Framework: runtime compilation remote code execution
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/dotnet-december.md):** [Detection](details/dotnet-december.md#detection) · [Remediation](details/dotnet-december.md#remediation) · [Verification](details/dotnet-december.md#verification) · [Timeline](details/dotnet-december.md#timeline)
+
+**CVEs:** [CVE-2026-142748](https://www.cve.org/CVERecord?id=CVE-2026-142748)
+
+**Microsoft rates this Critical, CVSS 3.1 9.8.** An unauthenticated request can run code through the ASP.NET runtime compilation pipeline with the application's permissions. .NET Core and .NET 5+ are not affected according to Microsoft.
+
+**CISA KEV:** Listed — added 2026-12-09, federal due date 2026-12-12. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public advisory and updates | 2026-12-08; time unknown | Microsoft publishes platform-specific updates. |
+| CISA KEV addition | 2026-12-09; time unknown | Federal due 2026-12-12. |
+| Last updated | 2026-12-10 05:22 EST (UTC−05:00) | New item. |
+
+**Patch:** Install the December .NET Framework security update for the exact OS and framework combination, then restart. Microsoft's original-publication assessment predates CISA's listing; do not treat it as a current absence of exploitation. [Microsoft advisory](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748).
+
+---
+
+## Microsoft Exchange Server: OWA cross-site scripting
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/exchange-december.md):** [Detection](details/exchange-december.md#detection) · [Remediation](details/exchange-december.md#remediation) · [Verification](details/exchange-december.md#verification) · [Timeline](details/exchange-december.md#timeline)
+
+**CVEs:** [CVE-2026-145693](https://www.cve.org/CVERecord?id=CVE-2026-145693)
+
+**Microsoft rates this Critical, CVSS 3.1 9.3, and reports exploitation.** A specially crafted message can run script in a user's Outlook on the web session when the user views it. Exchange Server Subscription Edition is affected; Exchange Online is not. Unsupported Exchange 2016 and 2019 should be considered permanently vulnerable.
+
+**CISA KEV:** Listed — added 2026-12-07, federal due date 2026-12-10. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public advisory | 2026-12-06; time unknown | Microsoft reports exploitation detected. |
+| CISA KEV addition | 2026-12-07; time unknown | Federal due 2026-12-10. |
+| Last updated | 2026-12-10 05:22 EST (UTC−05:00) | New item. |
+
+**Patch:** Verify Microsoft's emergency mitigation on each SE server; a permanent security update was not available in the reviewed guidance. The mitigation does not protect Internet Explorer or Edge IE-mode sessions. [Microsoft advisory](https://msrc.microsoft.com/security-guidance/advisory/CVE-2026-145693).
+
+---
+
+## Acronis Backup plugins: unauthorized information disclosure
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/acronis-backup-december.md):** [Detection](details/acronis-backup-december.md#detection) · [Remediation](details/acronis-backup-december.md#remediation) · [Verification](details/acronis-backup-december.md#verification) · [Timeline](details/acronis-backup-december.md#timeline)
+
+**CVEs:** [CVE-2026-87887](https://www.cve.org/CVERecord?id=CVE-2026-87887)
+
+**Acronis rates this High, CVSS 3.0 7.5.** Incorrect authorization exposes information in Linux Acronis Backup plugins for cPanel & WHM and Plesk. Acronis reports limited targeted exploitation against cPanel & WHM deployments.
+
+**CISA KEV:** Listed — added 2026-12-03, federal due date 2026-12-17. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public advisory and KEV | 2026-12-03; time unknown | Federal due 2026-12-17. |
+| Last updated | 2026-12-10 05:22 EST (UTC−05:00) | New item. |
+
+**Patch:** Update cPanel 1.9.3 to **1.9.3.1031** and Plesk to **1.8.12-659**. Acronis says 1.9.4 is affected and its fix is pending; it recommends downgrading to the fixed 1.9.3 build meanwhile. [Acronis advisory](https://security-advisory.acronis.com/advisories/SEC-12645).
+
+---
+
+## PingIDM: policy execution and permission bypass
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/pingidm-december.md):** [Detection](details/pingidm-december.md#detection) · [Remediation](details/pingidm-december.md#remediation) · [Verification](details/pingidm-december.md#verification) · [Timeline](details/pingidm-december.md#timeline)
+
+**CVEs:** [CVE-2026-80325](https://www.cve.org/CVERecord?id=CVE-2026-80325), [CVE-2026-80326](https://www.cve.org/CVERecord?id=CVE-2026-80326)
+
+**Ping Identity rates each Critical, CVSS 4.0 9.3.** An authenticated user can execute scripts through policy validation; a separate managed-object copy flaw bypasses field permissions. The affected version ranges differ.
+
+**CISA KEV:** Both listed — added 2026-12-04, federal due date 2026-12-07. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public announcement | 2026-12-01 17:00 UTC | Ping CNA records. |
+| CISA KEV addition | 2026-12-04; time unknown | Federal due 2026-12-07. |
+| Last updated | 2026-12-10 05:22 EST (UTC−05:00) | New item. |
+
+**Patch:** For CVE-2026-80325, follow Ping's version and [configuration guidance](details/pingidm-december.md#remediation), including on upgrades. The exact fix for CVE-2026-80326 could not be verified in the login-gated vendor advisory; contact Ping. Do not assume the policy change fixes the second flaw.
+
+---
+
+## Linux kernel: reuseport BPF race
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/linux-reuseport-december.md):** [Detection](details/linux-reuseport-december.md#detection) · [Remediation](details/linux-reuseport-december.md#remediation) · [Verification](details/linux-reuseport-december.md#verification) · [Timeline](details/linux-reuseport-december.md#timeline)
+
+**CVEs:** [CVE-2026-52910](https://www.cve.org/CVERecord?id=CVE-2026-52910)
+
+**The Linux CNA rates this High, CVSS 3.1 7.8; Red Hat rates it Moderate, 6.4.** A local user can race replacement of a classic BPF reuseport filter and trigger a use-after-free. CISA says exploitation may escalate privileges to root.
+
+**CISA KEV:** Listed — added 2026-12-09, federal due date 2026-12-12. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| CNA publication | 2026-06-19 14:43:33 UTC | Upstream fixes listed. |
+| CISA KEV addition | 2026-12-09; time unknown | Federal due 2026-12-12. |
+| Last updated | 2026-12-10 05:22 EST (UTC−05:00) | New item. |
+
+**Patch:** Install the distribution's fixed package for the running kernel flavor and reboot into it. [Distribution status](details/linux-reuseport-december.md#distribution-tracking) remains incomplete for some releases; disabling unprivileged eBPF alone does not establish protection for classic BPF.
+
+---
+
+## Zimbra Collaboration Suite: mailbox and authentication flaws
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/zimbra-december.md):** [Detection](details/zimbra-december.md#detection) · [Remediation](details/zimbra-december.md#remediation) · [Verification](details/zimbra-december.md#verification) · [Timeline](details/zimbra-december.md#timeline)
+
+**CVEs:** [CVE-2026-137834](https://www.cve.org/CVERecord?id=CVE-2026-137834), [CVE-2026-137835](https://www.cve.org/CVERecord?id=CVE-2026-137835), [CVE-2026-137836](https://www.cve.org/CVERecord?id=CVE-2026-137836), [CVE-2026-137837](https://www.cve.org/CVERecord?id=CVE-2026-137837), [CVE-2026-137838](https://www.cve.org/CVERecord?id=CVE-2026-137838), [CVE-2026-137839](https://www.cve.org/CVERecord?id=CVE-2026-137839), [CVE-2026-137840](https://www.cve.org/CVERecord?id=CVE-2026-137840), [CVE-2026-137841](https://www.cve.org/CVERecord?id=CVE-2026-137841), [CVE-2026-137843](https://www.cve.org/CVERecord?id=CVE-2026-137843), [CVE-2026-137844](https://www.cve.org/CVERecord?id=CVE-2026-137844), [CVE-2026-137845](https://www.cve.org/CVERecord?id=CVE-2026-137845), [CVE-2026-137847](https://www.cve.org/CVERecord?id=CVE-2026-137847), [CVE-2026-137848](https://www.cve.org/CVERecord?id=CVE-2026-137848), [CVE-2026-137849](https://www.cve.org/CVERecord?id=CVE-2026-137849), [CVE-2026-137850](https://www.cve.org/CVERecord?id=CVE-2026-137850), [CVE-2026-137851](https://www.cve.org/CVERecord?id=CVE-2026-137851), [CVE-2026-137852](https://www.cve.org/CVERecord?id=CVE-2026-137852), [CVE-2026-137853](https://www.cve.org/CVERecord?id=CVE-2026-137853), [CVE-2026-137854](https://www.cve.org/CVERecord?id=CVE-2026-137854), [CVE-2026-137856](https://www.cve.org/CVERecord?id=CVE-2026-137856), [CVE-2026-137857](https://www.cve.org/CVERecord?id=CVE-2026-137857)
+
+**Rapid7 rates four stored XSS flaws Critical, CVSS 3.1 9.3; the remaining 17 are High, 7.3–8.8.** The distinct issues include browser execution requiring user interaction, persistent mailbox delegation, authentication and delegated-administrator bypasses, local privilege escalation and unauthenticated denial of service. Prerequisites and affected versions differ; see the [finding-by-finding table](details/zimbra-december.md#findings-and-applicability).
+
+**CISA KEV:** Not listed (catalog 2026.12.04, checked 2026-12-06). Rapid7's research demonstrations do not establish in-the-wild exploitation. Absence from KEV is not evidence that exploitation has not occurred.
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Private discovery | Unknown | Rapid7 submitted reports on 2026-04-17 and 2026-08-19; these are not discovery dates for every CVE. |
+| Recovery-code fix | 2026-09-24, time/TZ unknown | 10.1.21 fixes 137847 according to Rapid7. |
+| Research disclosure and proxy release | 2026-12-02, time/TZ unknown | Rapid7 Part 2; 10.1.22 fixes separate NGINX issues. |
+| CNA records | 2026-12-03, time/TZ unknown | Publication distinct from research disclosure. |
+| **Last updated** | **2026-12-06 05:15 EST (UTC−05:00)** | New item. |
+
+**Patch:** Apply supported releases including **10.1.21** for 137847 and **10.1.22** for separate NGINX fixes. Rapid7's later package review finds the other listed issues remain affected through 10.1.22, despite narrower CNA ranges; 137853 can recur after extended permission repair. Confirm subsequent fixes with Zimbra, restrict exposed features and review `loginAs` grants, app passwords and forwarding rules. A password reset alone does not remove persistent grants.
+
+Sources: [Rapid7 disclosure](https://www.rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2/), [research tracker](https://github.com/jburgess-r7/zimbra-vulnerability-tracker#vulnerability-index), [Zimbra 10.1.22](https://wiki.zimbra.com/wiki/Zimbra_Releases/10.1.22), [detailed guide](details/zimbra-december.md).
+
+---
+
+## CODESYS Control: multiple vulnerabilities
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/codesys-december.md):** [Detection](details/codesys-december.md#detection) · [Remediation](details/codesys-december.md#remediation) · [Verification](details/codesys-december.md#verification) · [Timeline](details/codesys-december.md#timeline)
+
+**CVEs:** [CVE-2026-127148](https://www.cve.org/CVERecord?id=CVE-2026-127148), [CVE-2026-127149](https://www.cve.org/CVERecord?id=CVE-2026-127149), [CVE-2026-127147](https://www.cve.org/CVERecord?id=CVE-2026-127147), [CVE-2026-127150](https://www.cve.org/CVERecord?id=CVE-2026-127150), [CVE-2026-127146](https://www.cve.org/CVERecord?id=CVE-2026-127146)
+
+**CODESYS rates CVE-2026-127148 CVSS 3.1 9.8 Critical and CVE-2026-127149 7.1 High.** The first can allow unauthenticated network code execution; the second requires a low-privileged user and can disrupt PLC process control.
+
+**CISA KEV:** Not listed (catalog 2026.12.04, checked 2026-12-07). A public proof of concept is reported, not confirmed exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public advisory | 2026-11-30 11:00; timezone unknown | CERT@VDE and CODESYS. |
+| **Last updated** | **2026-12-07 05:18 EST (UTC−05:00)** | New item. |
+
+**Patch:** Confirm the applicable product or OEM package. Development System and RTE SL have **3.5.22.50**; the vendor identifies **4.24.0.0** for another product family, but availability is not confirmed. Restrict access while awaiting a supported fix.
+
+Sources: [CERT@VDE](https://certvde.com/en/advisories/VDE-2026-169), [detailed guide](details/codesys-december.md).
+
+---
+
+## Veeam Service Provider Console: credential theft and code execution
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/veeam-service-provider-console.md):** [Detection](details/veeam-service-provider-console.md#detection) · [Remediation](details/veeam-service-provider-console.md#remediation) · [Verification](details/veeam-service-provider-console.md#verification) · [Timeline](details/veeam-service-provider-console.md#timeline)
+
+**CVEs:** [CVE-2026-58073](https://www.cve.org/CVERecord?id=CVE-2026-58073), [CVE-2026-58072](https://www.cve.org/CVERecord?id=CVE-2026-58072), [CVE-2026-58067](https://www.cve.org/CVERecord?id=CVE-2026-58067), [CVE-2026-58071](https://www.cve.org/CVERecord?id=CVE-2026-58071)
+
+**Veeam rates 58073 Critical, CVSS 4.0 9.5, and 58072 Critical, 9.0.** An unauthenticated attacker can impersonate an agent to obtain its credentials; a separate low-privilege, prerequisite-dependent file write can lead to server code execution. The two other issues are High: unauthenticated memory exhaustion (8.7) and time-windowed Portal Administrator API access (8.2). Version 9 builds through 9.2.1.33875 are affected.
+
+**CISA KEV:** Not listed (catalog 2026.12.04, checked 2026-12-06). Canada's Cyber Centre reports exploitation of 58072 and 58073 based on open-source reporting. Absence from KEV is not evidence that exploitation has not occurred.
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Private discovery | Unknown | Two reported through HackerOne; two discovered internally. |
+| Fixed build | 2026-07-29, time/TZ unknown | 9.3.0.35057 released. |
+| Public advisory | 2026-08-04, time/TZ unknown | Veeam KB4893. |
+| Later build | 2026-09-04, time/TZ unknown | 9.3.0.35706. |
+| Exploitation report | 2026-12-02, time/TZ unknown | Canada reports exploitation of 58072 and 58073; start date unknown. |
+| **Last updated** | **2026-12-06 05:14 EST (UTC−05:00)** | New item. |
+
+**Patch:** Upgrade to **9.3.0.35057 or a later supported build** using the vendor's path; its cumulative patch requires 9.3 already installed. Review agent activity, server files and potentially exposed credentials; patching does not remove prior compromise.
+
+Sources: [Veeam KB4893](https://www.veeam.com/kb4893), [release information](https://www.veeam.com/kb4788), [Canadian Cyber Centre](https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777), [detailed guide](details/veeam-service-provider-console.md).
+
+---
+
+## Apache Submarine: API authorization rules can be bypassed
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/apache-submarine.md):** [Detection](details/apache-submarine.md#detection) · [Remediation](details/apache-submarine.md#remediation) · [Verification](details/apache-submarine.md#verification) · [Timeline](details/apache-submarine.md#timeline)
+
+**CVEs:** [CVE-2026-129817](https://www.cve.org/CVERecord?id=CVE-2026-129817)
+
+**Apache rates this Critical; CISA-ADP scores it CVSS 3.1 9.8.** API authorization rules can be bypassed in all versions of the retired project. Apache plans no fix.
+
+**CISA KEV:** Not listed (catalog 2026.12.04, checked 2026-12-07). Apache's advisory does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public advisory | 2026-11-27 13:32:52 UTC | Apache recommends an alternative or restriction to trusted users. |
+| **Last updated** | **2026-12-07 05:18 EST (UTC−05:00)** | New item. |
+
+**Patch:** No fix is planned. Migrate to a maintained alternative; meanwhile restrict access to trusted users.
+
+Sources: [Apache](https://www.openwall.com/lists/oss-security/2026/11/27/9), [detailed guide](details/apache-submarine.md).
 
 ---
 
@@ -1177,9 +1573,9 @@ Sources: [CVE-2026-140094](https://www.cve.org/CVERecord?id=CVE-2026-140094), [R
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | **Public announcement** | **2026-12-01 11:00; timezone not stated** | VDE-2026-172. CVSS 3.1 9.8. [Advisory](https://certvde.com/en/advisories/VDE-2026-172/) |
-| **Last updated** | **2026-12-01 12:15 EST (UTC−05:00)** | New item. |
+| **Last updated** | **2026-12-10 05:22 EST (UTC−05:00)** | Added the vendor's no-fix plan. |
 
-**Patch:** Install firmware **4.3.7** and leave Remote Control Mode off. Keep the meter off the public internet. Installing the firmware does not show whether the account was already used, and it does not undo a calibration change.
+**Patch:** Install firmware **4.3.7** and leave Remote Control Mode off. It is a mitigation, not a complete fix; the [vendor CSAF](https://mettler-toledo.csaf-tp.certvde.com/.well-known/csaf/white/2026/vde-2026-172.json) says no fix is planned because the product line is being phased out. Keep the meter off the public internet. Installing the firmware does not show whether the account was already used, and it does not undo a calibration change.
 
 Sources: [VDE-2026-172](https://certvde.com/en/advisories/VDE-2026-172/), [CVE-2026-129107](https://www.cve.org/CVERecord?id=CVE-2026-129107), [detailed guide](details/mettler-toledo.md).
 
@@ -1235,7 +1631,7 @@ Sources: [Six Apart, December 1](https://movabletype.org/news/2026/12/mt-932-rel
 
 **CVEs:** [CVE-2026-115422](https://www.cve.org/CVERecord?id=CVE-2026-115422), [CVE-2026-108122](https://www.cve.org/CVERecord?id=CVE-2026-108122), [CVE-2026-90958](https://www.cve.org/CVERecord?id=CVE-2026-90958), [CVE-2026-107934](https://www.cve.org/CVERecord?id=CVE-2026-107934), [CVE-2026-109159](https://www.cve.org/CVERecord?id=CVE-2026-109159)
 
-**Red Hat rates [CVE-2026-115422](https://www.cve.org/CVERecord?id=CVE-2026-115422) CVSS 3.1 9.8 Critical on Identity Management.** An anonymous client uses a Virtual List View count to recover Kerberos key material and authenticate as the realm administrator. The same flaw on a standalone 389 Directory Server, where VLV already requires a login, is **6.5 Medium**. [CVE-2026-108122](https://www.cve.org/CVERecord?id=CVE-2026-108122) is 9.8: when NT hash generation is turned off and Active Directory trust is installed, a password change stores an all-zero hash and Samba accepts it. A default deployment and FIPS mode are outside it. [CVE-2026-90958](https://www.cve.org/CVERecord?id=CVE-2026-90958) is 9.1: SMB logins never increment the Kerberos lockout counter, and only when Active Directory trust is installed. [CVE-2026-107934](https://www.cve.org/CVERecord?id=CVE-2026-107934) is 9.1: a host that can already edit principals adds a name that differs from `admin` only by spaces, and the KDC issues the administrator's ticket. Red Hat says that one has no mitigation. [CVE-2026-109159](https://www.cve.org/CVERecord?id=CVE-2026-109159) is 8.2, not Critical: a principal that can add entries creates a service with unconstrained delegation. [RHSA-2026:105882](https://access.redhat.com/errata/RHSA-2026:105882), issued 2026-12-01, fixes the four FreeIPA flaws on RHEL 10 in `ipa-4.13.4-1.el10_3.2`. It does not fix CVE-2026-115422. RHEL 8 and RHEL 9 still have no `ipa` erratum. RHSA-2026:105342 fixes CVE-2026-115422 only on RHEL 7 Extended Lifecycle Support, in `389-ds-base-1.3.11.1-16.el7_9`.
+**Red Hat rates [CVE-2026-115422](https://www.cve.org/CVERecord?id=CVE-2026-115422) CVSS 3.1 9.8 Critical on Identity Management.** An anonymous client uses a Virtual List View count to recover Kerberos key material and authenticate as the realm administrator. The same flaw on a standalone 389 Directory Server, where VLV already requires a login, is **6.5 Medium**. [CVE-2026-108122](https://www.cve.org/CVERecord?id=CVE-2026-108122) is 9.8: when NT hash generation is turned off and Active Directory trust is installed, a password change stores an all-zero hash and Samba accepts it. A default deployment and FIPS mode are outside it. [CVE-2026-90958](https://www.cve.org/CVERecord?id=CVE-2026-90958) is 9.1: SMB logins never increment the Kerberos lockout counter, and only when Active Directory trust is installed. [CVE-2026-107934](https://www.cve.org/CVERecord?id=CVE-2026-107934) is 9.1: a host that can already edit principals adds a name that differs from `admin` only by spaces, and the KDC issues the administrator's ticket. Red Hat says that one has no mitigation. [CVE-2026-109159](https://www.cve.org/CVERecord?id=CVE-2026-109159) is 8.2, not Critical: a principal that can add entries creates a service with unconstrained delegation. Red Hat issued `ipa` updates for these four flaws on RHEL 9 and 10, and separate `389-ds-base` updates for CVE-2026-115422 on RHEL 7 ELS, 8, 9 and 10. RHEL 8 `ipa` fix availability is unconfirmed; see the [branch-specific guidance](details/freeipa.md#remediation).
 
 **CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-01) for any of the five. Red Hat does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
@@ -1244,9 +1640,10 @@ Sources: [Six Apart, December 1](https://movabletype.org/news/2026/12/mt-932-rel
 | RHEL 7 erratum | 2026-11-30; time unknown | RHSA-2026:105342. Directory flaw only. [Erratum](https://access.redhat.com/errata/RHSA-2026:105342) |
 | **Public announcement** | **2026-11-30; time/TZ unknown** | Red Hat published the CVE pages. |
 | RHEL 10 erratum | 2026-12-01; time unknown | RHSA-2026:105882. `ipa-4.13.4-1.el10_3.2`. Not CVE-2026-115422. |
-| **Last updated** | **2026-12-02 11:56 EST (UTC−05:00)** | RHEL 10 has an `ipa` package. RHEL 8 and 9 do not. |
+| RHEL 9 erratum | 2026-12-01; time unknown | [RHSA-2026:105881](https://access.redhat.com/errata/RHSA-2026:105881). `ipa-4.13.4-1.el9_9.2`. Not CVE-2026-115422. |
+| **Last updated** | **2026-12-10 05:41 EST (UTC−05:00)** | Separate `ipa` and `389-ds-base` updates cover different flaws. |
 
-**Patch:** On RHEL 10, install `ipa-4.13.4-1.el10_3.2`. That does not fix CVE-2026-115422, and RHEL 8 and 9 still have no package. Change the VLV ACI from `ldap:///anyone` to `ldap:///all`. Turn NT hashes back on and reset passwords if they were disabled on a server with Active Directory trust. Remove that trust if CVE-2026-90958's path is not needed. CVE-2026-107934 has no mitigation on the lines without the erratum. On RHEL 7 only, install `389-ds-base-1.3.11.1-16.el7_9`. Closing the count does not revoke a key already recovered.
+**Patch:** Install the applicable `ipa` package on RHEL 9 or 10, and the separate `389-ds-base` update for CVE-2026-115422; see [branch-specific versions](details/freeipa.md#remediation). RHEL 8 `ipa` fix availability is unconfirmed. Pending the backend fix, restrict LDAP reachability and change the VLV ACI from `ldap:///anyone` to `ldap:///all` after compatibility review. Turn NT hashes back on and reset passwords if they were disabled on a server with Active Directory trust. Remove that trust if CVE-2026-90958's path is not needed. CVE-2026-107934 has no mitigation on lines without the erratum. Closing the count does not revoke a key already recovered.
 
 Sources: [CVE-2026-115422](https://access.redhat.com/security/cve/CVE-2026-115422), [CVE-2026-108122](https://access.redhat.com/security/cve/CVE-2026-108122), [CVE-2026-90958](https://access.redhat.com/security/cve/CVE-2026-90958), [CVE-2026-107934](https://access.redhat.com/security/cve/CVE-2026-107934), [RHSA-2026:105342](https://access.redhat.com/errata/RHSA-2026:105342), [detailed guide](details/freeipa.md).
 
@@ -1256,19 +1653,19 @@ Sources: [CVE-2026-115422](https://access.redhat.com/security/cve/CVE-2026-11542
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/cross-spawn.md):** [Detection](details/cross-spawn.md#detection) · [Remediation](details/cross-spawn.md#remediation) · [Verification](details/cross-spawn.md#verification) · [Timeline](details/cross-spawn.md#timeline)
 
-**CVEs:** [CVE-2026-137199](https://www.cve.org/CVERecord?id=CVE-2026-137199)
+**CVEs:** [CVE-2026-137199](https://www.cve.org/CVERecord?id=CVE-2026-137199), [CVE-2026-137197](https://www.cve.org/CVERecord?id=CVE-2026-137197), [CVE-2026-137198](https://www.cve.org/CVERecord?id=CVE-2026-137198)
 
-**GitHub rates [CVE-2026-137199](https://www.cve.org/CVERecord?id=CVE-2026-137199) CVSS 4.0 9.2 Critical.** On Windows, `cross-spawn` runs a batch file through `cmd.exe` and only escaped the second parse for a shim inside `node_modules/.bin`. An argument to `npm.cmd`, a global shim, or another batch file can leave its quotes and run a command. Trailing dots or spaces in the command name bypassed the check. Below **6.0.7**, and **7.0.0 until 7.1.0**, are affected. **6.0.7** and **7.1.0** are the fixes. Linux, macOS, and `options.shell` are outside it. The advisory is November 28. The record is November 30. The same releases fix CVE-2026-137198 (8.3) and CVE-2026-137197 (8.1). A batch file that uses `%~1` unquoted still cannot be escaped.
+**GitHub rates [CVE-2026-137199](https://www.cve.org/CVERecord?id=CVE-2026-137199) CVSS 4.0 9.2 Critical.** On Windows, `cross-spawn` runs a batch file through `cmd.exe`; a crafted argument can run a command. The original fix is **6.0.7** or **7.1.0**. A separate command-detection bypass, CVE-2026-137197, remains in those releases and is fixed in **6.0.8** and **7.1.1**. The vendor rates that issue High, CVSS 3.1 8.1. Linux, macOS, and `options.shell` are outside the original issue. A batch file that uses `%~1` unquoted still cannot be escaped.
 
-**CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-12-01). The advisory does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+**CISA KEV:** None of the three CVEs is listed (catalog 2026.12.09, checked 2026-12-10). The advisories do not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | **Advisory** | **2026-11-28; time/TZ unknown** | GHSA-ghv9-86vm-4v8m. Critical, CVSS 4.0 9.2. [Advisory](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m) |
 | **Public CVE record** | **2026-11-30 21:17:25 UTC** | NVD. GitHub is the CNA. |
-| **Last updated** | **2026-12-01 07:01 EST (UTC−05:00)** | New item. |
+| **Last updated** | **2026-12-10 05:22 EST (UTC−05:00)** | Added the separate command-detection bypass and its fix. |
 
-**Patch:** Upgrade `cross-spawn` to **7.1.0 or later**, or to **6.0.7 or later** on the 6.x line, and redeploy. Until then, call an executable directly instead of a batch file.
+**Patch:** Upgrade `cross-spawn` to **7.1.1 or later**, or to **6.0.8 or later** on the 6.x line, and redeploy. Versions before 6.0.0 are no longer maintained. Until then, call an executable directly instead of a batch file.
 
 Sources: [GHSA-ghv9-86vm-4v8m](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m), [GitHub Advisory Database](https://github.com/advisories/GHSA-ghv9-86vm-4v8m), [detailed guide](details/cross-spawn.md).
 
@@ -1422,7 +1819,7 @@ Sources: [CVE-2026-138226](https://www.cve.org/CVERecord?id=CVE-2026-138226), [D
 
 **CVEs:** [CVE-2026-138445](https://www.cve.org/CVERecord?id=CVE-2026-138445)
 
-**VulnCheck (CNA) rates [CVE-2026-138445](https://www.cve.org/CVERecord?id=CVE-2026-138445) CVSS 4.0 9.4 Critical and CVSS 3.1 9.9 Critical.** The vector is `CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H`. NVD has not scored it. A report share token, or a signed-in user, sends a filter whose `prefix` is copied into the SQL. The query can read or change rows beyond that website. Through **3.5.0** is affected. The fix is commit `98937e7`, committed November 25, and the latest tag is still 3.5.0, which does not contain it. The record names no fixed release.
+**VulnCheck (CNA) rates [CVE-2026-138445](https://www.cve.org/CVERecord?id=CVE-2026-138445) CVSS 4.0 9.4 Critical and CVSS 3.1 9.9 Critical.** The vector is `CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H`. NVD has not scored it. A report share token, or a signed-in user, sends a filter whose `prefix` is copied into the SQL. The query can read or change rows beyond that website. Through **3.5.0** is affected. The fix is commit `98937e7`, committed November 25. The maintainer identifies **3.5.1** as fixed.
 
 **CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-11-30). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
@@ -1430,11 +1827,12 @@ Sources: [CVE-2026-138226](https://www.cve.org/CVERecord?id=CVE-2026-138226), [D
 |---|---|---|
 | Fix committed | 2026-11-25 18:54:31 UTC | Commit `98937e7`. Not in v3.5.0. |
 | **Public announcement** | **2026-11-29 22:54:54 UTC** | VulnCheck. CVSS 4.0 9.4. |
-| **Last updated** | **2026-11-30 23:05 EST (UTC−05:00)** | New item. No fixed release. |
+| Fixed release | 2026-12-02 23:12:08 UTC | v3.5.1. |
+| **Last updated** | **2026-12-09 05:22 EST (UTC−05:00)** | Added the fixed release. |
 
-**Patch:** No fixed release. Deploy a build that contains commit `98937e7` or later. Until then, remove report share links you do not need.
+**Patch:** Upgrade to **3.5.1 or later**. Until then, remove report share links you do not need.
 
-Sources: [CVE-2026-138445](https://www.cve.org/CVERecord?id=CVE-2026-138445), [commit `98937e7`](https://github.com/umami-software/umami/commit/98937e71bd776a44c58190051a58cdac811a5daf), [detailed guide](details/umami.md).
+Sources: [CVE-2026-138445](https://www.cve.org/CVERecord?id=CVE-2026-138445), [commit `98937e7`](https://github.com/umami-software/umami/commit/98937e71bd776a44c58190051a58cdac811a5daf), [maintainer advisory](https://github.com/umami-software/umami/security/advisories/GHSA-4c59-5rxv-66rp), [detailed guide](details/umami.md).
 
 ## Databasement: a toast icon runs PHP
 
@@ -2399,11 +2797,12 @@ Sources: [GHSA-572g-g8hc-w8c9](https://github.com/LibreChat-AI/LibreChat/securit
 | Loader fix | 2026-11-19; time/TZ unknown | 4.8.8. Its Security fixes list is other issues and does not name the controller fallback or a CVE. |
 | Vendor notice | 2026-11-24; time/TZ unknown | 4.8.10. A hotfix covers 4.0 and above. |
 | **Public announcement** | **2026-11-25; time/TZ unknown** | The Joomla! Project published the three records. |
-| **Last updated** | **2026-11-30 23:05 EST (UTC−05:00)** | The 4.8.8 note lists other fixes and does not name the loader flaw. |
+| Update infrastructure incident | 2026-12-08; time/TZ unknown | Vendor warns against malicious package 4.8.11.11802. |
+| **Last updated** | **2026-12-09 05:22 EST (UTC−05:00)** | Added the malicious update warning. |
 
-**Patch:** Install the full **4.8.10** package. 4.8.8 leaves the PayPal flaw in place. The vendor's hotfix covers 4.0 and above and does not change the reported version. VirtueMart 3 has no named fix. Compare PayPal Checkout orders with the PayPal account. The update does not show whether a file was already included.
+**Patch:** Install the full **4.8.10** package from a trusted, verified source. **Do not install `com_virtuemart.4.8.11.11802`**; the vendor says it is malicious. Investigate systems that installed it and rebuild affected systems from trusted sources. 4.8.8 leaves the PayPal flaw in place. The vendor's hotfix covers 4.0 and above and does not change the reported version. VirtueMart 3 has no named fix. Compare PayPal Checkout orders with the PayPal account.
 
-Sources: [CVE-2026-133335](https://www.cve.org/CVERecord?id=CVE-2026-133335), [4.8.10 notice](https://virtuemart.net/news/important-security-fix-4-8-10-update-directly-hotfixes-provided), [detailed guide](details/virtuemart.md).
+Sources: [CVE-2026-133335](https://www.cve.org/CVERecord?id=CVE-2026-133335), [4.8.10 notice](https://virtuemart.net/news/important-security-fix-4-8-10-update-directly-hotfixes-provided), [malicious update notice](https://virtuemart.net/news/important-security-fix-4-8-11-update-directly-hotfixes-provided), [detailed guide](details/virtuemart.md).
 
 ---
 
@@ -2890,26 +3289,28 @@ Sources: [CVE-2026-131964](https://www.manageengine.com/dns-dhcp-ipam/security-u
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/azure-api-management.md):** [Detection](details/azure-api-management.md#detection) · [Remediation](details/azure-api-management.md#remediation) · [Verification](details/azure-api-management.md#verification) · [Timeline](details/azure-api-management.md#timeline)
 
-**CVEs:** No CVE is assigned. Do not use [CVE-2026-35425](https://www.cve.org/CVERecord?id=CVE-2026-35425) for this incident. That is a different API Management flaw, from July 2026.
+**CVEs:** [CVE-2026-139934](https://www.cve.org/CVERecord?id=CVE-2026-139934). CVE-2026-35425 is a different API Management flaw, from July 2026.
 
-**No vendor or CNA has published a CVSS score.** Microsoft told customers, in Azure Service Health advisory **MZK9-GH0**, that it found a flaw in Azure API Management on November 18 and closed the access path on November 19. The advisory is not published as a public MSRC page. The Register describes it as critical, which is a description of the notice and not a score. An unauthorized party could read secrets stored in a **Classic Developer, Basic, Standard, or Premium** instance that was not configured to Microsoft's recommended practices. Microsoft lists secrets in named values, client secrets for identity providers and OpenID Connect providers, subscription keys, and tokens for the direct management API. The Classic **Consumption** tier and every **v2** tier are not affected. Microsoft says the fix is deployed to hosted instances, rotated Microsoft-controlled keys, and does not revoke a customer credential that was read before November 19.
+**Microsoft rates CVE-2026-139934 CVSS 3.1 9.8 Critical and confirms exploitation.** Microsoft told customers in Azure Service Health advisory **MZK9-GH0** that it found the flaw on November 18 and closed the access path on November 19. An unauthorized party could read secrets stored in a **Classic Developer, Basic, Standard, or Premium** instance that was not configured to Microsoft's recommended practices. Microsoft lists secrets in named values, client secrets for identity providers and OpenID Connect providers, subscription keys, and tokens for the direct management API. The **Consumption** and **v2** tiers are not affected. The platform fix does not revoke a customer credential already exposed.
+
+**CISA KEV:** [CVE-2026-139934](https://www.cve.org/CVERecord?id=CVE-2026-139934) listed — added 2026-12-04, federal due date 2026-12-07. [What KEV means](#what-cisa-kev-means)
 
 Norway's National Security Authority says an unknown actor actively targeted access tokens, secrets, and named values, that Norway's energy sector found it first, and that Equinor and Skagerak Energi are among the affected organizations. Equinor disclosed an attack on November 17 and later said it found no data theft. That statement is about Equinor.
-
-**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | Equinor discloses an attack | 2026-11-17; time unknown | A day before Microsoft says it identified the flaw. |
-| Microsoft identifies the flaw | 2026-11-18; time unknown | Service Health advisory MZK9-GH0. Not a public MSRC advisory. |
+| Microsoft identifies the flaw | 2026-11-18; time unknown | Service Health advisory MZK9-GH0. |
 | **Access path closed** | **2026-11-19; time unknown** | Microsoft says customer credentials already read stay valid. |
 | NSM advisory | 2026-11-20; time unknown | Updated 2026-11-23. Runtime floors: 31936 on 0.52.x, 31938 on 0.53.x. |
 | **Public report** | **2026-11-23 14:42 EST (UTC−05:00)** | BleepingComputer quotes the advisory. The page prints 02:42 PM and no zone. |
-| **Last updated** | **2026-11-24 07:30 EST (UTC−05:00)** | New item. Rotate the credentials at their issuer. |
+| MSRC advisory | 2026-12-03; time unknown | Microsoft assigns CVE-2026-139934 and confirms exploitation. |
+| CISA KEV addition | 2026-12-04; time unknown | Federal due date 2026-12-07. |
+| **Last updated** | **2026-12-10 05:13 EST (UTC−05:00)** | Added CVE, KEV and Microsoft's customer guidance. |
 
-**Patch:** Nothing to install. On every Classic Developer, Basic, Standard, and Premium instance, confirm the gateway runtime and then replace every stored credential at the system that issued it. NSM's check is `https://<gateway>/internal-status-0123456789abcdef`: 0.52.x is patched at **31936** or higher, and 0.53.x at **31938** or higher. A version like `0.53.4608.0` is v2 or Consumption and is not in scope. Replacing the value inside API Management does not revoke the old one. Set **Enable Management REST API** to **No** unless you still call the direct management API. The rotation does not show whether a secret was already used.
+**Patch:** Nothing to install. On every Classic Developer, Basic, Standard, and Premium instance, confirm the gateway runtime and review MZK9-GH0. For exposed instances, rotate stored credentials and referenced Azure Key Vault secrets at their issuer; Microsoft says secrets rotated after either notification need not be rotated again. NSM's check is `https://<gateway>/internal-status-0123456789abcdef`: 0.52.x is patched at **31936** or higher, and 0.53.x at **31938** or higher. A version like `0.53.4608.0` is v2 or Consumption and is not in scope. Replacing the value inside API Management does not revoke the old one. Set **Enable Management REST API** to **No** unless you still call the direct management API. The rotation does not show whether a secret was already used.
 
-Sources: [NSM](https://nsm.no/aktuelt/nsm-deler-tiltak-mot-sarbarhet-i-azure-api-management), [BleepingComputer](https://www.bleepingcomputer.com/news/security/microsoft-azure-flaw-exploited-to-steal-customers-api-credentials/), [Microsoft rotation guide](https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478), [detailed guide](details/azure-api-management.md).
+Sources: [Microsoft MSRC](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934-1), [CISA KEV](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json), [NSM](https://nsm.no/aktuelt/nsm-deler-tiltak-mot-sarbarhet-i-azure-api-management), [BleepingComputer](https://www.bleepingcomputer.com/news/security/microsoft-azure-flaw-exploited-to-steal-customers-api-credentials/), [Microsoft rotation guide](https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478), [detailed guide](details/azure-api-management.md).
 
 ---
 
@@ -3214,6 +3615,8 @@ Sources: [OSA-2026-19](https://otrs.com/release-notes/otrs-security-advisory-202
 
 **[GHSA-rg57-5c8r-3p43](https://github.com/WeblateOrg/weblate/security/advisories/GHSA-rg57-5c8r-3p43) is also CVSS 3.1 9.1 Critical, and has no CVE.** A project administrator can keep a GitHub App push setting, and the installation token is sent to a host the administrator chose. Affected is 2026.7 before **2026.11.2**. A site that does not use a GitHub App is outside it. 2026.11.1 does not close it.
 
+Weblate published [35 additional High and Critical advisories](details/weblate.md#december-advisories) on December 4. Their affected ranges and prerequisites differ; some can lead to service-user code execution, credential disclosure or denial of service. Weblate 2026.12 fixes these issues, and [2026.12.1](https://github.com/WeblateOrg/weblate/releases/tag/weblate-2026.12.1) adds further security fixes.
+
 **CISA KEV:** Not listed (catalog 2026.11.25, checked 2026-11-25). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
@@ -3221,9 +3624,10 @@ Sources: [OSA-2026-19](https://otrs.com/release-notes/otrs-security-advisory-202
 | 2026.11 | 2026-11-02 18:55:03 UTC | The release notes list the email fix. |
 | 2026.11.1 | 2026-11-05 08:40:14 UTC | Adds the lookalike-identity check. Leaves the GitHub App flaw. |
 | **Public announcement** | **2026-11-13; time/TZ unknown** | Both Critical advisories. The email CVE record is 2026-11-22. |
-| **Last updated** | **2026-11-25 12:00 EST (UTC−05:00)** | 2026.11.2 is the floor. |
+| December security releases | 2026-12-01 and 2026-12-04; time/TZ unknown | 2026.12 fixes the advisory batch; 2026.12.1 adds further security fixes. |
+| **Last updated** | **2026-12-09 05:32 EST (UTC−05:00)** | December advisories and security releases. |
 
-**Patch:** Upgrade to **Weblate 2026.11.2 or later** and run the migrations. Then remove lookalike identities the upgrade check lists, and reset those passwords. Review GitHub App activity if a project administrator could have set a push host. Requiring a second factor limits the reset chain. It does not replace the upgrade.
+**Patch:** Upgrade to **Weblate 2026.12.1 or later** and run the migrations. Then remove lookalike identities the upgrade check lists, and reset those passwords. Review GitHub App activity if a project administrator could have set a push host. Requiring a second factor limits the reset chain. It does not replace the upgrade.
 
 Sources: [GHSA-6hph-c9x9-4mcv](https://github.com/WeblateOrg/weblate/security/advisories/GHSA-6hph-c9x9-4mcv), [CVE-2026-134838](https://www.cve.org/CVERecord?id=CVE-2026-134838), [detailed guide](details/weblate.md).
 
@@ -3720,16 +4124,17 @@ Sources: [ASUS advisory](https://www.asus.com/security-advisory), [CVE-2026-1142
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/frappe-framework-mail.md):** [Detection](details/frappe-framework-mail.md#detection) · [Remediation](details/frappe-framework-mail.md#remediation) · [Verification](details/frappe-framework-mail.md#verification) · [Timeline](details/frappe-framework-mail.md#timeline)
 
-**CVEs:** No CVE is assigned. Frappe's advisory is [GHSA-vwqr-4mjv-ffrm](https://github.com/frappe/frappe/security/advisories/GHSA-vwqr-4mjv-ffrm).
+**CVEs:** [CVE-2026-145061](https://www.cve.org/CVERecord?id=CVE-2026-145061). Frappe's advisory is [GHSA-vwqr-4mjv-ffrm](https://github.com/frappe/frappe/security/advisories/GHSA-vwqr-4mjv-ffrm).
 
 **Frappe rates it CVSS 3.1 8.5 High.** The vector is `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:H/A:N`. A signed-in user, including a Website User, sends mail through the site's account, makes it look like another sender, and can attach files they should not read. Frappe says it has been exploited in the wild and names no sites. Affected builds are **before 15.127.1** and **16.0.0 through 16.60.0**. The fixes are **15.127.1** and **16.60.1**. There is no workaround. ERPNext sits on Frappe. This is not [Frappe Ghost](#frappe-ghost-a-guest-session-becomes-any-account).
 
-**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. Frappe says the flaw has been exploited. [What KEV means](#what-cisa-kev-means)
+**CISA KEV:** Not listed (catalog 2026.12.09, checked 2026-12-10). Frappe says the flaw has been exploited. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | **Public announcement and fixes** | **2026-11-19; time/TZ unknown** | GHSA-vwqr-4mjv-ffrm. |
-| **Last updated** | **2026-11-20 23:11 EST (UTC−05:00)** | New item. Upgrade Frappe. |
+| CVE published | 2026-12-04 16:10:29 UTC | VulnCheck assigned CVE-2026-145061. |
+| **Last updated** | **2026-12-10 05:39 EST (UTC−05:00)** | Added the CVE assignment and checked KEV. |
 
 **Patch:** Upgrade to **15.127.1 or 16.60.1** or later and restart. The upgrade does not show whether a message was already sent.
 
@@ -3768,7 +4173,7 @@ Sources: [CVE-2026-121385](https://www.cve.org/CVERecord?id=CVE-2026-121385), [P
 
 [CVE-2026-59367](https://www.cve.org/CVERecord?id=CVE-2026-59367) is the other Critical, in `spring-ldap-test`: `EmbeddedLdapServer` listens on every interface with a fixed administrative password. Spring's vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L`, which is 9.4. It applies when a test starts that server on a reachable host. The open-source fixes are Spring LDAP **4.1.3** and **4.0.7**.
 
-Ten more from the same day are High. [CVE-2026-123886](https://www.cve.org/CVERecord?id=CVE-2026-123886) is 8.8: a string `@Query` in Spring Data Elasticsearch evaluates an argument as SpEL. The fixes are **6.1.3** and **6.0.9**. The rest are access checks and denial of service, in Spring Security, Spring AI, and Spring Web Services. Spring AI **2.0.3** is the open-source floor for the five AI flaws. Spring Web Services **5.0.4** is the floor for the unbounded message. Spring does not report exploitation of any of them.
+Nine more from the same day are High. [CVE-2026-123886](https://www.cve.org/CVERecord?id=CVE-2026-123886) is 8.8: a string `@Query` in Spring Data Elasticsearch evaluates an argument as SpEL. The fixes are **6.1.3** and **6.0.9**. The rest include access checks and denial of service. Spring AI **2.0.3** is the open-source floor for the five AI flaws. Spring now rates the Spring Web Services unbounded-message flaw CVE-2026-59349 Medium; **5.0.4** remains its open-source fix. Spring does not report exploitation of any of them.
 
 **CISA KEV:** Not listed (catalog 2026.11.20, checked 2026-11-20) for any CVE in this batch. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
@@ -3776,7 +4181,7 @@ Ten more from the same day are High. [CVE-2026-123886](https://www.cve.org/CVERe
 |---|---|---|
 | **Public announcement and fixes** | **2026-11-19; time/TZ unknown** | Spring's advisory index. Open-source floors above. |
 | **Rescored** | **2026-11-23; time/TZ unknown** | CVE-2026-59273 is now Medium, CVSS 3.1 6.0. The floors did not change. |
-| **Last updated** | **2026-11-24 07:30 EST (UTC−05:00)** | The matcher flaw is no longer Critical. The LDAP flaw still is. |
+| **Last updated** | **2026-12-10 05:22 EST (UTC−05:00)** | Spring now rates the Web Services message-size flaw Medium. |
 
 **Patch:** Upgrade Spring Security to **7.1.3 or 7.0.9**, Spring LDAP to **4.1.3 or 4.0.7**, Spring Data Elasticsearch to **6.1.3 or 6.0.9**, Spring AI to **2.0.3**, and Spring Web Services to **5.0.4**, then restart. Lines older than those open-source floors are Enterprise Support only. An application that never binds input to a `RequestMatcher`, and a build that never starts `EmbeddedLdapServer`, is outside those two conditions. The upgrade does not show whether an expression already ran.
 
@@ -4411,13 +4816,17 @@ Sources: [Oracle CSPU, November 2026](https://www.oracle.com/security-alerts/csp
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
-| **Security incident** | **2026-11-20; time unknown** | Cloud vulnerability used to install malware on a subset of routers and KVM devices. |
+| Unauthorized activity | 2026-11-19 01:32 UTC | GL.iNet later identified incident activity in its GoodCloud logs. |
+| **Security incident detected** | **2026-11-20 03:08 UTC** | Cloud vulnerability used to install malware on a subset of routers and KVM devices. |
 | Notice updated | 2026-11-21 04:25 UTC | Cloud path closed. Firmware update still being prepared. |
 | **Staff guidance** | **2026-11-21; time unknown (UTC)** | Names the process indicator, the KVM beta builds, and stable firmware on November 22. |
 | **Stable firmware** | **2026-11-22 and 2026-11-23; time/TZ unknown** | Builds in the patch line. |
 | **Notice updated** | **2026-11-23 (UTC); time unknown** | Firmware removes the known malware. A factory reset alone does not install the fixes. CVE identifiers pending. |
 | November 24 advisories | 2026-11-24; time unknown | Several router floors move up one build. A NAS login bypass is added, with no score. |
-| **Last updated** | **2026-11-26 03:06 EST (UTC−05:00)** | The November 24 floors replace the incident notice's. |
+| Investigation update | 2026-12-04; time/TZ unknown | GL.iNet identifies a narrowly defined set of investigation and remediation connections. |
+| **Last updated** | **2026-12-07 05:17 EST (UTC−05:00)** | Added incident timeline and investigation-connection clarification. |
+
+GL.iNet says certain [reverse-shell connections](details/glinet.md#detection) from November 20 19:13 to November 21 12:57 UTC were its investigation and repair activity, but only when the destination and ports match its published details. This does not clear other connections or establish that a device is clean.
 
 **Patch:** Install the security firmware for the exact model. The November 24 advisory, read again on November 30, raises the floors to **4.11.3** (GL-MT3000, GL-MT6000) and **4.11.2** (GL-MG1300), **4.10.4** (GL-E5800), **4.10.3** (GL-BE3600, GL-BE9300), **4.9.4** (GL-BE14000), **4.9.2** (GL-BE6500, GL-MT3600BE, GL-MT5000), **4.8.8** (GL-BE10000), **4.8.5** (GL-AX1800, GL-AXT1800, GL-SFT1200, GL-X3000, GL-XE3000), and **4.7.15** (GL-MT2500, GL-X2000). **4.5.24** (GL-A1300, GL-X300B), **4.3.31** (GL-AP1300, GL-AR300M NAND, GL-AR300M16, GL-AR750, GL-AR750S-EXT, GL-B1300, GL-E750, GL-MT1300, GL-MT300N-V2, GL-X750, GL-XE300), **1.10.3** (RM1, RM1V2, RM10, RM10RC, RM1PE, RM4PE), and **1.8.7** (RMQ1) did not move. The same page adds a NAS login bypass, vdb-submit-1113491, with no CVE and no score. The release notes do not all name the incident flaws: GL-AXT1800 4.8.5 names only the NAS bypass. A model with no row has no build named here. If access is known or suspected, install it without keeping settings. A device that connected to GoodCloud should replace passwords and keys stored on it. The cloud fix does not update the device.
 
@@ -5554,11 +5963,13 @@ Sources: [Werk 22624](https://checkmk.com/werk/22624), [CVE-2026-120495](https:/
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/apache-roller.md):** [Detection](details/apache-roller.md#detection) · [Remediation](details/apache-roller.md#remediation) · [Verification](details/apache-roller.md#verification) · [Timeline](details/apache-roller.md#timeline)
 
-**CVEs:** [CVE-2026-105153](https://www.cve.org/CVERecord?id=CVE-2026-105153), [CVE-2026-118411](https://www.cve.org/CVERecord?id=CVE-2026-118411), [CVE-2026-129448](https://www.cve.org/CVERecord?id=CVE-2026-129448), [CVE-2026-82384](https://www.cve.org/CVERecord?id=CVE-2026-82384). The November 11 release fixes thirteen more. Apache rates three of those fifteen Important and the rest Moderate or Low.
+**CVEs:** [CVE-2026-134176](https://www.cve.org/CVERecord?id=CVE-2026-134176), [CVE-2026-105153](https://www.cve.org/CVERecord?id=CVE-2026-105153), [CVE-2026-118411](https://www.cve.org/CVERecord?id=CVE-2026-118411), [CVE-2026-129448](https://www.cve.org/CVERecord?id=CVE-2026-129448), [CVE-2026-82384](https://www.cve.org/CVERecord?id=CVE-2026-82384). The November 11 release fixes thirteen more; the December release fixes 22 additional issues.
 
 **Apache rates [CVE-2026-129448](https://www.cve.org/CVERecord?id=CVE-2026-129448) CVSS 3.1 9.8 Critical, CVE-2026-105153 CVSS 3.1 7.7 High, and CVE-2026-118411 CVSS 3.1 8.8 High.** The 9.8 advisory, dated November 17, says it is the same flaw as CVE-2026-82384 and that it is being actively exploited. The XML-RPC endpoint deserializes a request before checking who sent it. CVE-2026-82384 listed only 6.1.5. CVE-2026-129448 covers 4.0.0 through 6.1.4, so every release through 6.1.5 is inside it. 6.1.6 is the floor Apache names, and 6.1.7 is the release that also fixes the November 11 flaws. Turning XML-RPC off in the administration UI does not close it. The 7.7 flaw is in 4.0 through 6.1.6: an account with no weblog permissions submits an Atom entry, the parser follows an external entity, and the server reads a file or makes a request. The 8.8 flaw is in 5.0.1 through 6.1.6: the token check covered POST only, and a logged-in administrator who opens a link runs an administrative action, including creating an administrator. [CVE-2026-123374](https://www.cve.org/CVERecord?id=CVE-2026-123374), deserialization of a weblog-update ping response, is the third one Apache rates Important, and that advisory gives no number.
 
-**CISA KEV:** Listed — [CVE-2026-129448](https://www.cve.org/CVERecord?id=CVE-2026-129448) was added 2026-11-20, federal due date 2026-11-23. CISA requires forensic triage under BOD 26-04. CVE-2026-82384 is the same flaw on 6.1.5 and is not listed separately. CVE-2026-105153 and CVE-2026-118411 are not listed (catalog 2026.11.20, checked 2026-11-20). [What KEV means](#what-cisa-kev-means)
+Apache also rates **CVE-2026-134176 Critical, CVSS 3.1 9.8**: 6.1.6 and 6.1.7 allow unauthenticated command execution even after setup is complete. Apache recommends 6.1.8 for all installations.
+
+**CISA KEV:** Listed — [CVE-2026-129448](https://www.cve.org/CVERecord?id=CVE-2026-129448) was added 2026-11-20, federal due date 2026-11-23. CISA requires forensic triage under BOD 26-04. CVE-2026-82384 is the same flaw on 6.1.5 and is not listed separately. CVE-2026-105153, CVE-2026-118411 and CVE-2026-134176 are not listed (catalog 2026.12.04, checked 2026-12-07). [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
@@ -5566,9 +5977,10 @@ Sources: [Werk 22624](https://checkmk.com/werk/22624), [CVE-2026-120495](https:/
 | **Public announcement and fix** | **2026-11-11 03:14 UTC** | The CVE-2026-105153 advisory. 6.1.7 is the fix for that batch. |
 | **CVE-2026-129448** | **2026-11-17 11:02:58 UTC** | Apache says the same flaw as CVE-2026-82384 covers 4.0.0 through 6.1.4 and is being actively exploited. |
 | **CISA KEV** | **2026-11-20; catalog released 17:48:39 UTC** | CVE-2026-129448. Federal due date 2026-11-23. |
-| **Last updated** | **2026-11-20 15:10 EST (UTC−05:00)** | KEV listing. The upgrade stays 6.1.7. |
+| Fixed release | 2026-12-02; time/TZ unknown | Apache releases 6.1.8. |
+| **Last updated** | **2026-12-07 05:15 EST (UTC−05:00)** | Added 6.1.8 and CVE-2026-134176. |
 
-**Patch:** Upgrade to **6.1.7 or later**. 6.1.6 fixes the deserialization flaw and leaves the November 11 flaws. Until the upgrade, set `enabledForExtensions` to `false` in `WEB-INF/web.xml`, or remove the `/roller-services/xmlrpc` mapping, and restart. That does not close the Atom flaw. Read the release notes first: Planet is off by default after the upgrade, and the entry editor applies the Limited role to each entry. Rebuild the search index so it no longer holds commenter email addresses. The upgrade does not show whether a request already ran code.
+**Patch:** Upgrade to **6.1.8**. Until the upgrade, set `enabledForExtensions` to `false` in `WEB-INF/web.xml`, or remove the `/roller-services/xmlrpc` mapping, and restart. That does not close the Atom flaw or establish protection against CVE-2026-134176. Read the release notes first and investigate possible prior compromise.
 
 Sources: [CVE-2026-105153 advisory](https://lists.apache.org/thread/w7dsz19261myrcwx8ssbwr67hc1wfosj), [project post](https://rollerweblogger.org/project/entry/apache-roller-6-1-7), [detailed guide](details/apache-roller.md).
 
@@ -5580,11 +5992,13 @@ Sources: [CVE-2026-105153 advisory](https://lists.apache.org/thread/w7dsz19261my
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/apache-http-server.md):** [Detection](details/apache-http-server.md#detection) · [Remediation](details/apache-http-server.md#remediation) · [Verification](details/apache-http-server.md#verification) · [Timeline](details/apache-http-server.md#timeline)
 
-**CVEs:** [CVE-2026-119618](https://www.cve.org/CVERecord?id=CVE-2026-119618). The same release also fixes [CVE-2026-106023](https://www.cve.org/CVERecord?id=CVE-2026-106023), which Apache rates important, and [CVE-2026-109163](https://www.cve.org/CVERecord?id=CVE-2026-109163), which Apache rates low.
+**CVEs:** [CVE-2026-119618](https://www.cve.org/CVERecord?id=CVE-2026-119618), [CVE-2026-137827](https://www.cve.org/CVERecord?id=CVE-2026-137827). The 2.4.71 release also fixes [CVE-2026-106023](https://www.cve.org/CVERecord?id=CVE-2026-106023), which Apache rates important, and [CVE-2026-109163](https://www.cve.org/CVERecord?id=CVE-2026-109163), which Apache rates low.
 
 **Apache rates CVE-2026-119618 critical and publishes no number. Red Hat rates it CVSS 3.1 9.8 Critical.** A race in `mod_http2` lets a request with no login corrupt heap memory and run code, on **2.4.55 through 2.4.70**. Red Hat says it needs HTTP/2 (`h2` or `h2c`). A server that serves only HTTP/1.1 is not affected. NVD had not scored it on November 12. Red Hat says public research demonstrated a reliable exploit and does not link it. Wiz says no exploit is available and no exploitation in the wild has been reported. Those two disagree. Red Hat rates its own Enterprise Linux 9 and 10 packages Important rather than Critical, because each HTTP/2 stream has its own allocator. Enterprise Linux 8 and earlier do not contain the code.
 
-**CISA KEV:** Not listed (catalog 2026.11.17, checked 2026-11-18). Singapore's Cyber Security Agency said on November 17 that attackers are exploiting it, and it cites a public proof of concept without naming a victim. CISA has not added it. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+Apache rates **CVE-2026-137827 Critical** and recommends 2.4.72. Versions 2.4.17–2.4.71 need both HTTP/2 and client reverse DNS lookups for this separate race. Red Hat assigns a preliminary CVSS 3.1 9.8; its reported code-execution demonstration used a lab with ASLR disabled and prior memory knowledge. The CVE record was reserved when checked. See the [conditions and package status](details/apache-http-server.md#detection).
+
+**CISA KEV:** None of the four CVEs above is listed (catalog 2026.12.09, checked 2026-12-10). Singapore's Cyber Security Agency reported exploitation of CVE-2026-119618, not necessarily CVE-2026-137827. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
@@ -5593,9 +6007,10 @@ Sources: [CVE-2026-105153 advisory](https://lists.apache.org/thread/w7dsz19261my
 | Debian bookworm, Ubuntu, Amazon Linux | 2026-11-12; time/TZ unknown | DLA-4902-1 for bookworm. USN-9090-1 for Ubuntu. ALAS advisories for Amazon Linux 2 and 2023. |
 | Singapore CSA alert | 2026-11-17; time unknown | Says attackers are exploiting it. Names no victim. [AL-2026-164](https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-164/) |
 | VMware Aria Operations and HCX | 2026-11-19; time/TZ unknown | VMSA-2026-0010. No build yet. |
-| **Last updated** | **2026-11-20 03:08 EST (UTC−05:00)** | Aria Operations and HCX bundle this flaw and have no patch. |
+| CVE-2026-137827 fixed | 2026-12-09; time/TZ unknown | Apache released 2.4.72. |
+| **Last updated** | **2026-12-10 05:35 EST (UTC−05:00)** | Added the separate 2.4.72 flaw and distinguished its fix. |
 
-**Patch:** Upgrade to **2.4.71 or later** and restart the server. On VMware Aria Operations 8.18.x, Cloud Foundation Operations 9.x, and VCF Operations HCX 9.1.x, [VMSA-2026-0010](https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39625) says the patch is pending: turn HTTP/2 off with [KB463005](https://knowledge.broadcom.com/external/article/463005) or [KB463022](https://knowledge.broadcom.com/external/article/463022), and check again after every upgrade. On Red Hat Enterprise Linux 9 and 10, install the November 11 `mod_http2` erratum instead of the upstream tarball. Rocky Linux and AlmaLinux published those same builds on November 13 and November 16. On Debian bookworm, install `apache2` **2.4.71-1~deb12u1**; on trixie, **2.4.71-1~deb13u1** from the security pocket; sid and forky are fixed at 2.4.71-1. Ubuntu 22.04 through 26.10 and Amazon Linux 2 and 2023 have fixed packages. SLES 16.1 is now `apache2` 2.4.71-160100.1.1. openSUSE Leap 16.0 and 16.1 still have none, and Oracle Linux has no erratum. Until a package is in, remove `h2` and `h2c` from `Protocols`. That does not fix the `mod_md` crash, CVE-2026-106023, which does not need HTTP/2. The upgrade does not show whether a request already ran code.
+**Patch:** Upgrade upstream to **2.4.72 or later** and restart. For CVE-2026-137827, Debian lists bookworm security `2.4.72-1~deb12u1` and trixie security `2.4.72-1~deb13u1`; Ubuntu lists releases as needing evaluation and Red Hat says fixes are being prepared. Check the exact supplier advisory for each deployment. The older 2.4.71 packages and November `mod_http2` errata address CVE-2026-119618 and do not establish a fix for the newer flaw. On VMware Aria Operations and HCX, [VMSA-2026-0010](https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39625) gives workarounds for the earlier flaw; confirm separately with the supplier for the newer one. Disabling HTTP/2 removes a stated exposure condition but does not fix other flaws. The upgrade does not show whether a request already ran code.
 
 Sources: [Apache 2.4 vulnerabilities](https://httpd.apache.org/security/vulnerabilities_24.html), [Red Hat](https://access.redhat.com/security/cve/cve-2026-119618), [detailed guide](details/apache-http-server.md).
 
@@ -5896,7 +6311,9 @@ On November 16 N-able posted **2026.4 HF3, build 2026.4.1.39**. The [release not
 
 On November 17 N-able published the seventeen records the notes listed, CVE-2026-129271 through CVE-2026-129287. **Three are CVSS 4.0 Critical.** [CVE-2026-129272](https://www.cve.org/CVERecord?id=CVE-2026-129272) is 9.3: a predictable appliance passcode lets an attacker with no login impersonate an Agent or Probe, which is why an Agent left on an older build is still exposed. [CVE-2026-129280](https://www.cve.org/CVERecord?id=CVE-2026-129280) is 9.3: SOAP operations skip the session check and, in some cases with no login, read another customer's data and test user passwords. [CVE-2026-129286](https://www.cve.org/CVERecord?id=CVE-2026-129286) is 9.2: software-update metadata writes a file outside the download directory, and the attacker has to be able to change that metadata. Eight more are High, from 8.7 down to 7.1, and six are Medium. All seventeen say "before 2026.4.1 HF3," except [CVE-2026-129271](https://www.cve.org/CVERecord?id=CVE-2026-129271), which is the Patch Management Engine before 2.14.4.5829. Huntress says proof-of-concept code for all seventeen appeared the evening of November 16, and that it has not seen them used.
 
-**CISA KEV:** Listed — [CVE-2026-90436](https://www.cve.org/CVERecord?id=CVE-2026-90436) added 2026-11-18, federal due date 2026-11-21. Ransomware use Unknown. Forensic triage is required. The seven November 10 CVEs and the seventeen November 17 CVEs are not listed (catalog 2026.11.18). Huntback reports 21 production servers mining Monero at 12:50 UTC on November 12, 19 of them already on 2026.4.1.26. That report is Huntback's, from a public mining pool, not N-able's count. [What KEV means](#what-cisa-kev-means)
+On December 7 N-able released [HF5, build 2026.4.1.57](https://status.n-able.com/2026/12/07/n-central-2026-4-hf5-release-notes/). It fixes [CVE-2026-125958](https://www.cve.org/CVERecord?id=CVE-2026-125958), described as root RCE via an unsigned upgrade package, and other CVEs whose details were not yet published.
+
+**CISA KEV:** Listed — [CVE-2026-90436](https://www.cve.org/CVERecord?id=CVE-2026-90436) added 2026-11-18, federal due date 2026-11-21. Ransomware use Unknown. Forensic triage is required. CVE-2026-125958 is not listed (catalog 2026.12.07, checked 2026-12-08); the seven November 10 CVEs and the seventeen November 17 CVEs were not listed in catalog 2026.11.18. Huntback reports 21 production servers mining Monero at 12:50 UTC on November 12, 19 of them already on 2026.4.1.26. That report is Huntback's, from a public mining pool, not N-able's count. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
@@ -5911,9 +6328,10 @@ On November 17 N-able published the seventeen records the notes listed, CVE-2026
 | **HF3** | **2026-11-16; time/TZ unknown** | Build 2026.4.1.39. Legacy API permanently removed. Agents and Probes must move too. |
 | Seventeen more CVE records | 2026-11-17 11:44 to 11:48 UTC | Three CVSS 4.0 Critical: 9.3, 9.3, and 9.2. |
 | **CISA KEV** | **2026-11-18; time/TZ unknown** | CVE-2026-90436 added. Federal due date 2026-11-21. The seven and the seventeen are not listed. |
-| **Last updated** | **2026-11-21 11:10 EST (UTC−05:00)** | HF4 is 2026.4.1.40. Remote control and Intune are back on. |
+| **HF5** | **2026-12-07; time/TZ unknown** | Build 2026.4.1.57 fixes CVE-2026-125958 and supersedes HF4. |
+| **Last updated** | **2026-12-08 05:13 EST (UTC−05:00)** | N-able published HF5. |
 
-**Patch:** On premises, upgrade to **2026.4.1.40** and upgrade every Agent and Probe to that build, and the Patch Management Engine to 2.14.4.5829 or later. HF4, posted November 21, turns remote control and the Intune integration back on and updates Java for CVE-2026-114938. HF3's removal of the Legacy API stays. N-able says a CMMC build of HF4 is not ready. An Agent left on an older build can still be impersonated: that is CVE-2026-129272, scored 9.3. Upgrade Agents before Probes. Hosted servers are upgraded by N-able; their Agents and Probes are still the customer's. The upgrade does not remove a miner or undo a script that already ran.
+**Patch:** On premises, upgrade to **2026.4.1.57** (HF5). N-able says customers who already upgraded Agents and Probes for HF4 do not need to repeat that upgrade; others must upgrade both, Agents before Probes. Upgrade the Patch Management Engine to 2.14.4.5829 or later. Hosted servers are upgraded by N-able. Confirm the CMMC-specific upgrade path with N-able. The upgrade does not remove a miner or undo a script that already ran.
 
 Sources: [N-able status, incident 202584](https://uptime.n-able.com/event/202584), [release notes](https://status.n-able.com/2026/11/10/n-central-2026-4-hf2-release-notes/), [detailed guide](details/n-central.md).
 
@@ -6098,16 +6516,21 @@ Sources: [WPScan, Userplace](https://wpscan.com/vulnerability/c30f71d3-2ec4-4bee
 
 **GitHub rates [GHSA-8qqw-wm58-45v7](https://github.com/penpot/penpot/security/advisories/GHSA-8qqw-wm58-45v7) CVSS 3.1 9.9 Critical.** The body of the same page says 9.6, and 10.0 when self-registration is on, which the project says is the default. From v1.20 on, a logged-in user calls `import-binfile` with another file's id, overwrites it, and moves it into their own project. The header says the patch is 2.18.0. Four more advisories published the same day are High and say no CVE is known. [GHSA-pf4p-35w6-gcqc](https://github.com/penpot/penpot/security/advisories/GHSA-pf4p-35w6-gcqc) is 7.7 and is the one that needs **2.18.6**: a thumbnail request reads a file off the server, including the session-signing key. The other three are fixed in 2.18.2 or 2.18.3. An older flaw, [CVE-2026-105691](https://www.cve.org/CVERecord?id=CVE-2026-105691), is also 9.9: a text fill color is passed to a shell when the file is exported as SVG. The header says patched in 1.17.2. The body says 2.17.2, which is the release that exists. 2.17.2 does not fix the November set.
 
+Penpot rates [GHSA-9wg6-cgj3-jccq](https://github.com/penpot/penpot/security/advisories/GHSA-9wg6-cgj3-jccq) Critical: an authenticated user can import a forged library relation and export another team's file. Versions 2.4.0 through 2.18.6 are affected; 2.18.7 and 2.19.0 are fixed. No CVE is named.
+
 **CISA KEV:** Not listed (catalog 2026.11.06, checked 2026-11-08). The November advisories say no CVE is known, so they cannot be listed. The advisories do not report exploitation. Absence from KEV is not evidence that exploitation has not occurred.
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | Exporter advisory | 2026-09-25; time/TZ unknown | GitHub published the command-injection advisory and named CVE-2026-105691. |
-| Penpot 2.18.6 | 2026-11-04 17:11 UTC | Current release. The thumbnail advisory names this as the fix. |
+| Penpot 2.18.6 | 2026-11-04 17:11 UTC | The thumbnail advisory names this as the fix. |
 | **Public announcement** | **2026-11-05; time/TZ unknown** | The project published the file-takeover advisory and four High advisories. |
-| **Last updated** | **2026-11-08 15:40 EST (UTC−05:00)** | New item. Upgrade Penpot. |
+| Penpot 2.18.7 | 2026-11-09 09:45 UTC | Fixes the cross-tenant import flaw. |
+| Penpot 2.19.1 | 2026-11-11 10:03 UTC | Fixes an incomplete SVG sanitizer fix, which Penpot rates Moderate (GHSA-qwhj-rchj-58mg). |
+| Cross-tenant advisory | 2026-11-16; time/TZ unknown | Penpot publishes GHSA-9wg6-cgj3-jccq. |
+| **Last updated** | **2026-12-09 05:32 EST (UTC−05:00)** | Raised the recommended floor to 2.19.1 for the later SVG sanitizer fix. |
 
-**Patch:** **2.18.6 or later**, frontend, backend, and exporter together. Penpot Cloud is the vendor's to patch. The advisories list no workaround. The upgrade does not return a file that was already taken, and it does not show whether an export already ran a command. Rotate `PENPOT_SECRET_KEY` if any account could log in before 2.18.6.
+**Patch:** **2.19.1 or later**, frontend, backend, and exporter together. 2.18.7 fixes the Critical cross-tenant flaw; 2.19.1 also fixes the later Moderate SVG sanitizer issue. Penpot Cloud is the vendor's to patch. The advisories list no workaround. The upgrade does not return a file that was already taken, and it does not show whether an export already ran a command. Rotate `PENPOT_SECRET_KEY` if any account could log in before 2.18.6.
 
 Sources: [GHSA-8qqw-wm58-45v7](https://github.com/penpot/penpot/security/advisories/GHSA-8qqw-wm58-45v7), [GHSA-pf4p-35w6-gcqc](https://github.com/penpot/penpot/security/advisories/GHSA-pf4p-35w6-gcqc), [detailed guide](details/penpot.md).
 
@@ -6139,11 +6562,13 @@ Sources: [Apache announcement](https://lists.apache.org/thread/7b2syzksp7klt9fvh
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/openemr.md):** [Detection](details/openemr.md#detection) · [Remediation](details/openemr.md#remediation) · [Verification](details/openemr.md#verification) · [Timeline](details/openemr.md#timeline)
 
-**CVEs:** [CVE-2026-124445](https://www.cve.org/CVERecord?id=CVE-2026-124445), [CVE-2026-124450](https://www.cve.org/CVERecord?id=CVE-2026-124450), [CVE-2026-124469](https://www.cve.org/CVERecord?id=CVE-2026-124469), [CVE-2026-124490](https://www.cve.org/CVERecord?id=CVE-2026-124490)
+**CVEs:** [CVE-2026-124445](https://www.cve.org/CVERecord?id=CVE-2026-124445), [CVE-2026-124450](https://www.cve.org/CVERecord?id=CVE-2026-124450), [CVE-2026-124469](https://www.cve.org/CVERecord?id=CVE-2026-124469), [CVE-2026-124490](https://www.cve.org/CVERecord?id=CVE-2026-124490), [CVE-2026-124446](https://www.cve.org/CVERecord?id=CVE-2026-124446), [CVE-2026-124488](https://www.cve.org/CVERecord?id=CVE-2026-124488), [CVE-2026-126443](https://www.cve.org/CVERecord?id=CVE-2026-126443), [CVE-2026-24849](https://www.cve.org/CVERecord?id=CVE-2026-24849), [CVE-2026-32238](https://www.cve.org/CVERecord?id=CVE-2026-32238)
 
 **The project rates four flaws Critical.** VulnCheck assigned the CVE records on November 8 and scores the highest CVSS 3.1 9.9 and CVSS 4.0 9.4. [CVE-2026-124445](https://www.cve.org/CVERecord?id=CVE-2026-124445) is fixed in **8.4.0**: before that, a one-time patient-portal token ignores the one-time and max-use flags, so a captured link works until it expires, which the project says can be 14 days, and the invoice PIN can be guessed. The other three are fixed in **8.3.0**. [CVE-2026-124450](https://www.cve.org/CVERecord?id=CVE-2026-124450) and [CVE-2026-124490](https://www.cve.org/CVERecord?id=CVE-2026-124490) let a logged-in user read and write files through the fax module, including the database password. [CVE-2026-124469](https://www.cve.org/CVERecord?id=CVE-2026-124469) puts a Fee Sheet field into an `ORDER BY`. The project scores that 9.9 and also prints 7.7 for a read-only reading. 8.3.0 does not fix the token.
 
-**CISA KEV:** Not listed (catalog 2026.11.06, checked 2026-11-08). The advisories do not report exploitation. Absence from KEV is not evidence that exploitation has not occurred.
+VulnCheck's December 4 report adds five more flaws it rates High or Critical, fixed between 7.0.4 and **8.5.0**, and recorded 1,053 attacks against eight of the nine CVEs on deliberately vulnerable canaries from November 9 to 27, including credential reads and webshell writes. That is not evidence of compromised production systems. [Details](details/openemr.md).
+
+**CISA KEV:** Not listed (catalog 2026.12.04, checked 2026-12-07). VulnCheck reports attacks against eight CVEs on its canaries. Absence from KEV is not evidence that exploitation has not occurred.
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
@@ -6151,9 +6576,10 @@ Sources: [Apache announcement](https://lists.apache.org/thread/7b2syzksp7klt9fvh
 | **Public announcement** | **2026-08-18; time/TZ unknown** | The project published those two Critical advisories. |
 | OpenEMR 8.4.0 | 2026-09-13; time/TZ unknown | Fixes the token replay and the PIN guess. |
 | CVE records | 2026-11-08 13:15 UTC | VulnCheck published all four. |
-| **Last updated** | **2026-11-08 11:05 EST (UTC−05:00)** | New item. Upgrade OpenEMR. |
+| VulnCheck report | 2026-12-04; time/TZ unknown | Five more CVEs and canary attacks against eight of the nine. |
+| **Last updated** | **2026-12-07 05:18 EST (UTC−05:00)** | Added VulnCheck's five CVEs, canary attacks and the 8.5.0 floor. |
 
-**Patch:** **8.4.0 or later.** 8.3.0 leaves the token flaw in place. The advisories list no workaround. The upgrade does not expire a token already issued and does not delete a file already written.
+**Patch:** **8.5.0 or later** covers all nine; 8.4.0 covers the original four. 8.3.0 leaves the token flaw in place. The advisories list no workaround. The upgrade does not expire a token already issued and does not delete a file already written.
 
 Sources: [GHSA-xg3m-9pfq-c8r6](https://github.com/openemr/openemr/security/advisories/GHSA-xg3m-9pfq-c8r6), [CVE-2026-124445](https://www.cve.org/CVERecord?id=CVE-2026-124445), [detailed guide](details/openemr.md).
 
@@ -6349,7 +6775,7 @@ On November 10 Mozilla published [MFSA 2026-125](https://www.mozilla.org/en-US/s
 | **Firefox 160** | **2026-11-10; time/TZ unknown** | MFSA 2026-125. 57 issues Mozilla rates high. |
 | Firefox 161 | 2026-11-24; time/TZ unknown | MFSA 2026-131. Includes CVE-2026-135500, a WebGPU privilege escalation Mozilla rates high. |
 | **Thunderbird 161** | **2026-11-24; time/TZ unknown** | MFSA 2026-134, impact critical. CVE-2026-136226 spoofs the sender of a signed OpenPGP message. CVE-2026-136227 injects IMAP commands when a crafted message is opened. Thunderbird 153.8 carries the same two. |
-| **Last updated** | **2026-11-25 11:30 EST (UTC−05:00)** | Thunderbird 161 is the new floor. Firefox stays at 161. |
+| **Last updated** | **2026-12-04 05:07 EST (UTC−05:00)** | Corrected the detail guide's verification floors. |
 
 **Patch:** Update Firefox to **161 or later** and relaunch. Update Firefox ESR to **153.8 or 115.46**. Update Thunderbird to **161 or later**, or Thunderbird ESR to **153.8**. Thunderbird 160 does not contain the November 24 mail flaws. The update does not show whether a page or a message already ran code.
 
@@ -8484,18 +8910,21 @@ Sources: [TianoCore GHSA-99cj-7hg9-mp4m](https://github.com/tianocore/edk2/secur
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/veeam-backup.md):** [Detection](details/veeam-backup.md#detection) · [Remediation](details/veeam-backup.md#remediation) · [Verification](details/veeam-backup.md#verification) · [Timeline](details/veeam-backup.md#timeline)
 
-**CVEs:** [CVE-2026-108142](https://www.cve.org/CVERecord?id=CVE-2026-108142), [CVE-2026-105477](https://www.cve.org/CVERecord?id=CVE-2026-105477). Veeam also fixed the related Medium path-traversal CVEs CVE-2026-108140 and CVE-2026-108141 in the same Backup & Replication builds.
+**CVEs:** [CVE-2026-108142](https://www.cve.org/CVERecord?id=CVE-2026-108142), [CVE-2026-105477](https://www.cve.org/CVERecord?id=CVE-2026-105477), [CVE-2026-108146](https://www.cve.org/CVERecord?id=CVE-2026-108146), [CVE-2026-108144](https://www.cve.org/CVERecord?id=CVE-2026-108144), [CVE-2026-108145](https://www.cve.org/CVERecord?id=CVE-2026-108145), and the [other issues in Veeam's bulletin](details/veeam-backup.md#additional-issues).
 
 **Veeam rates CVE-2026-108142 CVSS 4.0 9.1 Critical and CVE-2026-105477 CVSS 4.0 7.3 High.** The Critical issue lets an unauthenticated attacker bypass authorization on the CDP Coordinator Service in affected Windows-based Backup & Replication and Veeam Software Appliance deployments. The High issue is a local privilege escalation on managed Veeam Agent for Linux installations.
+
+Veeam's December 1 additions include CVE-2026-108144, rated 9.5 Critical, and CVE-2026-108146, rated 8.5 High. The latter also affects 12.x and has no 12.x fix; the 13.0.3 patch for the original issue does not fix the newly added 13.x issues.
 
 **CISA KEV:** Not listed (catalog 2026.10.27, checked 2026-10-28) for either CVE. Veeam's bulletin does not report active exploitation. Absence from KEV is not evidence that exploitation has not occurred.
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | Public bulletin and fixed releases | 2026-10-27; time/TZ unknown | Veeam published KB4948 and the fixed Backup & Replication and Agent builds. |
-| **Last updated** | **2026-10-28 12:00 EDT (UTC−04:00)** | Added from Veeam's security bulletin. |
+| Bulletin update | 2026-12-01; time/TZ unknown | Veeam adds issues addressed in the October release. |
+| **Last updated** | **2026-12-07 05:22 EST (UTC−05:00)** | Added later issues and branch-specific fix limits. |
 
-**Patch:** Update affected Backup & Replication deployments to **13.1.2 (build 13.1.2.57)** or **13.0.3 (build 13.0.3.63)**, and managed Veeam Agent for Linux to **13.1.2 (build 13.1.2.11)**. Limit backup-management access to trusted administrative networks until every affected instance is updated; network restriction is not a substitute for the patch.
+**Patch:** Update affected Backup & Replication deployments to **13.1.2 (build 13.1.2.57)** and managed Veeam Agent for Linux to **13.1.2 (build 13.1.2.11)**. Some 12.x issues have a P4 fix, but CVE-2026-108146 does not. Restrict backup-management access until patched.
 
 Sources: [Veeam KB4948](https://www.veeam.com/kb4948), [CVE-2026-108142](https://www.cve.org/CVERecord?id=CVE-2026-108142), [CVE-2026-105477](https://www.cve.org/CVERecord?id=CVE-2026-105477), [CISA KEV feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json).
 
@@ -11064,11 +11493,12 @@ The corrected postmortem identifies an **exposed, unrevoked master key**, follow
 | Later releases | 2026-10-25 09:32:43 UTC (1.106.4); 2026-10-27 (1.106.5) | 1.106.5 with 1.105.6, 1.104.8 and 1.103.10 backports is later than 1.106.4; no release is designated as a malware-cleanup patch. |
 | Cleanup patch | Not applicable | 1.106.2 is a clean rollback target, not host recovery. |
 | Microsoft detection content | 2026-10-23; time/TZ unknown | Defender signatures, TVM-2026-0003 and hunting queries. |
-| **Last updated** | **2026-10-31 08:30 EDT (UTC−04:00)** | Previous cosign key treated as exposed; recovery steps are otherwise unchanged. |
+| Keyless signing | 2026-11-15; time/TZ unknown | From v1.111.0-dev.3, release images and the Helm chart use keyless cosign. |
+| **Last updated** | **2026-12-09 05:32 EST (UTC−05:00)** | Updated image-signing verification guidance. |
 
 Microsoft publishes [Defender detections, hunting queries and file hashes](https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/) for this incident. Inspect **historical** dependency manifests, CI install logs, registry digests, and deployment records for **1.107.0** and the malicious image digests in the incident guidance. A floating tag or today's package version cannot establish what ran during the incident. On a clean analysis host, run `python3 -I -S python-package-inventory.py /mnt/snapshot/path/to/site-packages` against a read-only mounted snapshot; use the clean host's interpreter, not the snapshot's. Do not run ordinary `python`, `pip`, or the LiteLLM CLI inside a suspected infected environment. Metadata/version matches identify candidates, not trustworthy integrity; compare artifact hashes with the vendor's indicators. If a malicious artifact executed, treat reachable secrets as exposed even when logs show no obvious exfiltration.
 
-PyPI, GHCR and Docker Hub have different removal windows, and **cached artifacts remain dangerous after removal**. The vendor excludes its private enterprise release, not every public image used by an enterprise. The attacker used a signed official pipeline: signing alone did not establish trustworthy source or content. From 1.106.3 (and its backports), [verify images with the vendor's **new cosign key**](details/litellm.md#verification) from commit `e82a3c6` and update pinned keys in admission policies. On October 30 the vendor said the private half of the previous key was exposed. Trust an old-key signature only on an image published before the 1.107.0 release, and still check the digest: the compromised images were signed with that key.
+PyPI, GHCR and Docker Hub have different removal windows, and **cached artifacts remain dangerous after removal**. The vendor excludes its private enterprise release, not every public image used by an enterprise. The attacker used a signed official pipeline: signing alone did not establish trustworthy source or content. [Verify images using the signing method for their release](details/litellm.md#verification): earlier replacement-key releases use the vendor's new cosign key, while release images and Helm charts from v1.111.0-dev.3 use keyless cosign. On October 30 the vendor said the private half of the previous key was exposed. Trust an old-key signature only on an image published before the 1.107.0 release, and still check the digest: the compromised images were signed with that key.
 
 **Remediation:** Isolate affected environments and preserve evidence, then rebuild from verified clean artifacts and revoke reachable secrets at their issuers from a clean system. **Do not start with ordinary Python or `pip` in the suspected environment:** startup hooks can rerun malware. **1.106.2** was identified as a clean rollback target, **not a malware cleanup patch**; recovery must also cover detached loaders, poisoned caches, host/shared-mount access and already issued sessions.
 
@@ -11216,10 +11646,10 @@ flowchart TD
 | **Movable Type 9.3.1 or earlier, 9.0.11 or earlier, or 8.8.7 or earlier, including Premium and end-of-life releases from 3.3** | Upgrade to 9.3.2, 9.0.12, or 8.8.8, or delete `mt-wizard.cgi`. JPCERT/CC rates CVE-2026-125615 9.8: the installer runs a command with no login. Six Apart says attacks have been observed. Premium MT8 goes to 2.20. Cloud Edition is already fixed. [Guide](details/movable-type.md#remediation). |
 | **Node `websocket-driver` below 0.8.0, or the Ruby gem below 0.9.0** | Upgrade to 0.8.0 or 0.9.0 and restart. GitHub rates CVE-2026-140004 and CVE-2026-140016 9.1: three bytes on an old WebSocket draft duplicate a message or crash the server. [Guide](details/websocket-driver.md#remediation). |
 | **OpenShift Container Platform 4 or 5** | No erratum. Red Hat rates CVE-2026-140094 9.9, preliminary: a template request names its own administrator group. Remove template creation from roles that do not need it. [Guide](details/openshift-templates.md#remediation). |
-| **Mettler-Toledo SevenExcellence, firmware 2.2.1 through 4.3.6** | Install 4.3.7 and leave Remote Control Mode off. CERT@VDE rates CVE-2026-129107 9.8: the meter ships a remote account. [Guide](details/mettler-toledo.md#remediation). |
+| **Mettler-Toledo SevenExcellence, firmware 2.2.1 through 4.3.7** | Install 4.3.7 and leave Remote Control Mode off. The account remains in that version, and the vendor plans no complete fix. Restrict network access. [Guide](details/mettler-toledo.md#remediation). |
 | **pCloud Pass** | Nothing to install. pCloud says an encrypted copy of the vault was visible and the Master Password was not taken. Turn on two-factor authentication and change a reused Master Password. [Guide](details/pcloud-pass.md#remediation). |
-| **FreeIPA or Red Hat Identity Management** | On RHEL 10, install `ipa-4.13.4-1.el10_3.2` (RHSA-2026:105882). It does not fix CVE-2026-115422, which Red Hat rates 9.8: change the VLV ACI from `ldap:///anyone` to `ldap:///all`. RHEL 8 and 9 still have no package. RHEL 7 ELS is `389-ds-base-1.3.11.1-16.el7_9` for the directory flaw only. [Guide](details/freeipa.md#remediation). |
-| **Node.js `cross-spawn` below 6.0.7, or 7.0.0 through 7.0.6, on Windows** | Upgrade to 7.1.0 or 6.0.7 and redeploy. GitHub rates CVE-2026-137199 9.2: an argument to a batch file runs a command. Linux and macOS are outside it. [Guide](details/cross-spawn.md#remediation). |
+| **FreeIPA or Red Hat Identity Management** | Install the applicable RHEL 9 or 10 `ipa` update for four flaws and the separate `389-ds-base` update for CVE-2026-115422. RHEL 8 `ipa` fix availability is unconfirmed. [Guide](details/freeipa.md#remediation). |
+| **Node.js `cross-spawn` before 6.0.8 or 7.1.1 on Windows** | Upgrade to 7.1.1 or 6.0.8 and redeploy. The earlier 7.1.0 and 6.0.7 releases leave a separate command-detection bypass. [Guide](details/cross-spawn.md#remediation). |
 | **WordPress with WP Remote Users Sync through 2.3.0** | Update to 2.4.0 or later on every connected site. The current release is 2.4.1. Wordfence rates CVE-2026-124997 9.8: a Subscriber overwrites the password of an Administrator with the same login name. [Guide](details/wordpress-wprus.md#remediation). |
 | **Cacti through 1.2.31** | Apply commit `8910e2a` on the 1.2.31 tag, or install 1.2.32 when it exists. Set Guest User to No User. Previdian counted 1,684 attempts from November 27 through November 30 and has not confirmed a command ran. [Guide](details/cacti.md#remediation). |
 | **D-Link R95 at 1.04B04Beta, R15 through 1.22, R18 at 1.20.B01, or Tenda W12 at 3.0.0.7** | No fixed firmware. Take the administration page off the internet. VulDB rates CVE-2026-138226 and nine more 10.0: a request with no login runs a command or overflows a buffer. D-Link's open R95 notice links a 1.04.B04 file for a different flaw. Replace a DIR-629; D-Link says it is end of support. [Guide](details/consumer-routers-nov29.md#remediation). |
@@ -11275,6 +11705,7 @@ flowchart TD
 | **JTL-Shop below 5.8.5, 5.7.7, 5.6.7, or 5.5.6** | Update to those builds. The November 12 floors leave four November 24 notes. JTL rates CVE-2026-133939 and CVE-2026-133938 9.3: a link runs script in a logged-in backend browser. Block `export/backup` on the server too. [Guide](details/jtl-shop.md#remediation). |
 | **pam-mysql, any released version** | On Debian 13 install 0.8.2-2.1+deb13u1, on Debian 12 install 0.8.2-2+deb12u1, and restart `sshd`. The researcher rates CVE-2026-124749 9.8: a NULL password row accepts any password. Do not set `PermitEmptyPasswords yes`. Ubuntu's page names no package, and the 1.0 betas have none. [Guide](details/pam-mysql.md#remediation). |
 | **F5 BIG-IP 21.1.0, 17.5.0–17.5.1, or 17.1.0–17.1.3 with one of six iRules or an APM policy, or BIG-IP CNF 2.2–2.4** | Install the engineering hotfix F5 names for that flaw. F5 rates all six 9.8: a request with no login crashes the traffic process. CNF 2.4.0–2.4.2, 2.3.0–2.3.4, and 2.2.0–2.2.5 are fixed in 2.4.2-EHF1, 2.3.4-EHF1, and 2.2.5-EHF1. A virtual server without that configuration is outside that flaw. There is no workaround. [Guide](details/f5-bigip-nov18.md#remediation). |
+| **F5 BIG-IP APM with VDI, or F5 AI Guardrails and Red Team** | Apply the relevant engineering hotfix for the APM VDI flaw; verify the AI product's version and configuration and confirm its upgrade path with F5. Both flaws are in KEV. [APM](details/f5-bigip-apm-december.md#remediation) · [AI Guardrails](details/f5-ai-guardrails.md#remediation). |
 | **REDCap 13.3.0 or higher** | Upgrade to 16.0.49 LTS, 17.3.10 LTS, or 17.4.4 Standard or later. Securifera rates CVE-2026-90817 9.8: one public survey hash reaches Data Import and runs code. CISA listed it on November 18, due November 21. Unit 42 says the same flaw deployed XMRig miners; the upgrade does not remove the miner, the crontab, or the SSH key. [Guide](details/redcap.md#remediation). |
 | **LiteLLM proxy before v1.83.14-stable** | Upgrade to v1.83.14-stable or later and restart. MITRE rates CVE-2026-40217 8.8: the custom-code guardrail runs caller code. CISA listed it on November 18, due December 2. Until then, deny `POST /guardrails/test_custom_code`. This is not the 1.107.0 release. [Guide](details/litellm-guardrail.md#remediation). |
 | **TYPO3 10.0.0–10.4.62, 11.0.0–11.5.56, 12.0.0–12.4.51, 13.0.0–13.4.39, or 14.0.0–14.3.11** | Update to 14.3.12, 13.4.40, 12.4.52, 11.5.57, or 10.4.63. TYPO3 rates CVE-2026-119623 9.4: a `FIRST_INSTALL` file reopens the installer with no login. Delete those files and review administrator accounts. [Guide](details/typo3.md#remediation). |
@@ -11321,10 +11752,15 @@ flowchart TD
 | **PTC Windchill or FlexPLM, not hosted by PTC** | Install the CVE-2026-126325 patch from support article CS483249. PTC-hosted systems are already patched. The article needs a PTC login and is the only place that names the fixed build. [Guide](details/windchill.md#remediation). |
 | **Checkmk 2.4 or 2.5** | Upgrade to 2.4.0p40 or 2.5.0p19 or later. A monitored host that can write its own agent output can otherwise place a file the server runs. 2.3.0 is end of life and has no fix. [Guide](details/checkmk.md#remediation). |
 | **Apache Roller through 6.1.6** | Upgrade to 6.1.7 or later. CISA added CVE-2026-129448 on November 20, due November 23: the XML-RPC deserialization flaw is being exploited on 4.0.0 through 6.1.5, and turning XML-RPC off in the admin UI does not close it. Any account can also submit an Atom entry that reads a file. Rebuild the search index after the upgrade. [Guide](details/apache-roller.md#remediation). |
+| **Apache HTTP Server with HTTP/2 and client reverse DNS lookups** | Upgrade upstream to 2.4.72 or a supplier-confirmed fix for CVE-2026-137827 and restart. The older 2.4.71 fixes a separate flaw. [Guide](details/apache-http-server.md#remediation). |
+| **Windows HTTP.sys services** | Install the applicable December update for CVE-2026-145705. Close the leak before rotating exposed secrets; disabling HTTP/2 and HTTP/3 is a temporary researcher mitigation with service impact. [Guide](details/iis2bleed.md#remediation). |
+| **Linux hosts and containers using glibc** | Install the vendor fix for CVE-2026-136270 and restart affected processes or reboot. Check the other two December CVEs separately. [Guide](details/glibc-december.md#remediation). |
+| **Mitel MiCollab or MiVB SVI** | Apply vendor hardening and monitor for security updates. The hardening affects services, and the vendor KB was inaccessible in this review. [Guide](details/mitel-micollab-svi-december.md#remediation). |
 | **Zoom Workplace for Windows** | Update to 7.1.8 or later and relaunch. Zoom rates CVE-2026-108186 9.6: a network request can raise privileges, and the person at the computer has to act. 7.1.5 fixes only the 8.1 flaw. Zoom lists no workaround. [Guide](details/zoom-workplace.md#remediation). |
 | **Synology DSM or BeeStation OS 1.5** | Install 7.4.1-90080-2, 7.3.2-86009-6, 7.2.2-72806-11, 7.2.1-69057-14, 7.1.1-42962-10, or BeeStation OS 1.5.6-68000 or above, and reboot. Until that build is running, deactivate the OAuth Service package: the November 10 builds leave CVE-2026-120382 in place. Those builds still close the Auth and rsync flaws. [Guide](details/synology-dsm-nov11.md#remediation). |
 | **FortiClient Windows, FortiClient Mac 7.4, or FortiClient Windows PAM** | Upgrade to 7.4.8 or later, or to 7.2.15 or later on the 7.2 Windows line. A web page can otherwise run code through the agent's local API. The 8.0 builds and FortiClient Mac 7.2 are not affected. There is no virtual patch. [Guide](details/forticlient-nov11.md#remediation). |
 | **Windows, especially a server running Exchange** | Install the November 10 cumulative update and reboot. Microsoft rates CVE-2026-116928 9.8: an email attachment runs code when Exchange indexes it, and the recipient never opens it. The same update fixes CVE-2026-118737, which Microsoft rates 8.1: a race in the RPC runtime runs code. Windows Server 2022 is KB5131090, build 10.0.20348.5870. Some third-party NTLM sign-on proxies fail after the update. Neither is in KEV. [Search](details/windows-search.md#remediation) · [RPC](details/windows-rpc.md#remediation). |
+| **Exchange Server SE with Outlook on the web** | Verify the emergency mitigation for CVE-2026-145693. It is in KEV; the mitigation is not a permanent fix and does not protect IE-mode sessions. [Guide](details/exchange-december.md#remediation). |
 | **iPhone, iPad, Mac, Apple Watch, or Apple Vision Pro** | Install the November 9 update and restart. CISA-ADP scores an iMessage group-join flaw 7.5 and a Bluetooth memory-corruption flaw 8.8. Apple publishes no score. iOS 18.7.12 fixes the Bluetooth flaw only. [Guide](details/apple-november.md#remediation). |
 | **SAP NetWeaver, Web Dispatcher, SAP Gateway, or BusinessObjects** | Apply the November 10 SAP Security Notes, starting with the four 10.0 notes on anything reachable from the internet. The notes need an SAP login and name the correction. Until then, restrict access to Gateway, Web Dispatcher, and ICM ports. Restart the component after a kernel update. [Guide](details/sap-november.md#remediation). |
 | **N-central, hosted or on premises** | Upgrade on premises to 2026.4.1.40, and upgrade every Agent, Probe, and the Patch Management Engine (2.14.4.5829 or later). HF4 turns remote control and Intune back on. A CMMC build is not ready. HF3's removal of the Legacy API stays. Hosted servers are upgraded by N-able. [Guide](details/n-central.md#remediation). |
@@ -11336,10 +11772,10 @@ flowchart TD
 | **WordPress with Contact Form 7 6.2 through 6.2.3, Ecommerce Affiliate through 1.0.0, or Turisbook Booking System through 1.3.8** | Update Contact Form 7 to 6.2.4 or later. A form with a file field can otherwise leave a file in the uploads directory, and on a stock Debian or Ubuntu Apache setup that file can run. Remove Ecommerce Affiliate and Turisbook. WPScan says neither has a fix. [Guide](details/wordpress-plugins-nov9b.md#remediation). |
 | **WordPress with Frontend Admin through 3.30.1** | Update `acf-frontend-form-element` to 3.30.2 or later. Patchstack rates the unauthenticated privilege escalation 9.1. The update does not remove a role already granted. This is not the November 6, 7, 8, or 9 plugin set and not LatePoint. [Guide](details/wordpress-plugins-frontend-admin.md#remediation). |
 | **WordPress with Userplace through 1.2.0, or Productive Commerce before 1.1.54** | Remove Userplace. WPScan rates the unauthenticated administrator creation 9.8 and says there is no fix. Update Productive Commerce to 1.1.54 or later. WPScan rates the unauthenticated SQL injection 8.6, and Patchstack scores it 9.3. This is not the November 6, 7, or 8 plugin set and not LatePoint. [Guide](details/wordpress-plugins-nov9.md#remediation). |
-| **Self-hosted Penpot below 2.18.6** | Upgrade frontend, backend, and exporter to 2.18.6 or later and recreate the containers. A logged-in user can otherwise overwrite any file and take it. Before 2.18.6 a thumbnail request can read the session-signing key. Rotate `PENPOT_SECRET_KEY` if any account could log in. Penpot Cloud is not a version you upgrade. [Guide](details/penpot.md#remediation). |
+| **Self-hosted Penpot below 2.19.1** | Upgrade frontend, backend, and exporter to 2.19.1 or later and recreate the containers. Before 2.18.7 a logged-in user can export another team's file. A logged-in user can otherwise overwrite any file and take it. Before 2.18.6 a thumbnail request can read the session-signing key. Rotate `PENPOT_SECRET_KEY` if any account could log in. Penpot Cloud is not a version you upgrade. [Guide](details/penpot.md#remediation). |
 | **Apache OFBiz before 24.09.08** | Upgrade to 24.09.08 or later and restart. An unauthenticated request can run code, and a captured `externalLoginKey` is a session. End sessions after the upgrade. On 24.09.06 or 24.09.07 that kept an old `security.properties`, replace `security.token.key`. [Guide](details/apache-ofbiz.md#remediation). |
 | **WordPress with Registration Form for WooCommerce through 1.1.4, Naimur Email OTP through 2.1.0, or Checkout Field Editor Pro through 3.8.0** | Update that plugin: Registration Form 1.1.5, Naimur 2.1.1, Checkout Field Editor Pro 3.8.1, or later. All three need no login. This is not the November 6 or November 7 plugin set and not LatePoint. [Guide](details/wordpress-plugins-nov8.md#remediation). |
-| **OpenEMR before 8.4.0** | Upgrade to 8.4.0 or later. 8.3.0 fixes the file read and write and the Fee Sheet SQL injection, and it does not fix the patient-portal token, which can be replayed until it expires. Rotate the database password if a version before 8.3.0 was reachable by a logged-in user. [Guide](details/openemr.md#remediation). |
+| **OpenEMR before 8.5.0** | Upgrade to 8.5.0 or later, which covers all nine tracked CVEs; 8.4.0 covers the original four. 8.3.0 fixes the file read and write and the Fee Sheet SQL injection, and it does not fix the patient-portal token, which can be replayed until it expires. Rotate the database password if a version before 8.3.0 was reachable by a logged-in user. [Guide](details/openemr.md#remediation). |
 | **IBM Aspera Faspex 5.0.0 through 5.0.19** | Run `faspexctl setup` as root and confirm `faspex-core` is `5.0.19 (1ce4b13, Fix Pack: 1)` or a later Fix Pack. A logged-in user can otherwise gain full administrative privileges. IBM lists no workaround. The RPM does not have to move. The image update does not undo an account that already became an administrator. [Guide](details/aspera-faspex.md#remediation). |
 | **Hickory DNS below 0.26.2** | Upgrade `hickory-resolver`, `hickory-proto`, `hickory-net`, and `hickory-recursor` to 0.26.3 and rebuild. 0.26.2 is the security floor and has regressions 0.26.3 fixes. One signed zone can otherwise sign a record in another zone. Restart the resolver so it drops its cache. [Guide](details/hickory-dns.md#remediation). |
 | **OpenAM through 16.1.3** | Upgrade to 16.1.4 or later and recreate the container. With agent notifications on, anyone who can reach the server can read live session tokens. The same release fixes an unsigned SAML assertion and a self-registration path to an administrator. A customised `web.xml` has to take the new dispatcher elements. [Guide](details/openam.md#remediation). |
@@ -11400,7 +11836,7 @@ flowchart TD
 | **Microsoft Edge** | Confirm every install, including VDI images and kiosks, is on 148.0.3967.70 or later and relaunch. [Guide](details/edge-pwn2own.md#remediation). |
 | **Telegram Desktop / Android / iOS** | Update Desktop to 7.2.9+ and Android to 12.10.4+ and restart; iOS fix status is unconfirmed. [Guide](details/telegram-clients.md#remediation). |
 | **Google MCP Toolbox for Databases with the Cloud Storage source** | Upgrade to 1.10.0+ (latest 1.15.0) and set `allowedBuckets` and `allowedLocalRoots` on every `cloud-storage` source (upgrading alone keeps allow-all defaults; the prebuilt config sets neither), or remove the upload/download tools; run as an unprivileged user on localhost or stdio and restart. [Guide](details/google-mcp-toolbox.md#remediation). |
-| **Veeam Backup & Replication / Veeam Software Appliance / managed Veeam Agent for Linux** | Update affected Backup & Replication installations to 13.1.2 (build 13.1.2.57) or 13.0.3 (build 13.0.3.63), and managed Linux agents to 13.1.2 (build 13.1.2.11). Restrict backup-management services to trusted administrative networks while rolling out the update. [Guide](details/veeam-backup.md#remediation). |
+| **Veeam Backup & Replication / Veeam Software Appliance / managed Veeam Agent for Linux** | Update affected Backup & Replication installations to 13.1.2 (build 13.1.2.57); 13.0.3 and 12.3.2 P4 do not fix the issues Veeam added on December 1. Update managed Linux agents to 13.1.2 (build 13.1.2.11). Restrict backup-management services to trusted administrative networks while rolling out the update. [Guide](details/veeam-backup.md#remediation). |
 | **Vertiv Avocent ACS8000 / ACS800 console servers** | Restrict the web UI (HTTP/HTTPS) to a management network now, or disable web access in the Security Profile; no fixed version is confirmed, so treat 2.32.5 and earlier as affected and 2.32.6 as unknown until Vertiv confirms a fix, and review appliance accounts and configuration. [Guide](details/vertiv-avocent-acs.md#remediation). |
 | **Elixir/Phoenix apps served by Bandit (Phoenix 1.7.11+ default adapter)** | Upgrade `bandit` to 1.14.1+ (no backports), rebuild and redeploy every node, and test the new HTTP/2 stream and header-size defaults; until then disable HTTP/2 (`http_2_options: [enabled: false]`) and lower `max_fragmented_message_size`. [Guide](details/elixir-bandit.md#remediation). |
 | **WolfVision Cynap collaboration devices** | Update to v2.00c/v2.00d (Pure Next Gen, Bridge), v1.78a (Pro, Core Pro, Receiver, Pure, Pure Mini, Pure Pro) or v1.72e (Videobar), updating all Matrix stations together; restrict TCP 50915/50917/80/443 and 50930 to trusted hosts; decommission or isolate the unfixed Cynap, Cynap Core and Cynap Pure SDM. [Guide](details/wolfvision-cynap.md#remediation). |
@@ -11416,6 +11852,7 @@ flowchart TD
 | **Signal (Android, iOS, Desktop) and RingRTC embedders** | Update to Android 8.27.0+, iOS 8.30.0+ or Desktop 8.29.0+ (RingRTC 2.72.0+) and restart the app; until then avoid calls with untrusted contacts. [Guide](details/signal.md#remediation). |
 | **OVHcloud CLI (ovhcloud) installed 2026-10-19** | Do not run it. Check the binary's MD5 against the advisory and look for envchecker-* temp folders. If affected, rotate every secret on that machine, delete the binary and install v0.16.0+. [Guide](details/ovhcloud-cli.md#remediation). |
 | **Windows with .NET Framework 3.5/4.x, especially WDAC/App Control-managed devices** | Install the October 2026 .NET Framework update for your OS (e.g. KB5127690 for Windows 11 24H2/25H2 and Server 2025) and confirm it is installed. [Guide](details/dotnet-framework.md#remediation). |
+| **Windows with ASP.NET on .NET Framework** | Install the OS-specific December .NET Framework update and restart for CVE-2026-142748, now in KEV. [Guide](details/dotnet-december.md#remediation). |
 | **Windows with Microsoft Paint before 11.2609.401.0** | Update Paint to 11.2609.401.0 or later through the Microsoft Store. The November 6 CVE record and the product row both name that build. 11.2605.91.0 is still affected. Microsoft's November 7 revision says the attack is local and needs a user to open a file. This is the Store app, not a Windows cumulative update. [Guide](details/windows-paint.md#remediation). |
 | **WordPress with LatePoint through 5.7.6** | Update to 5.7.7 or later. Wordfence rates the unauthenticated customer-password reset 9.1. The directory version on November 7 is 5.7.8. The update does not restore a password already changed. This is not the November 6 or November 7 plugin sets, and not the core upgrade-window flaw. [Guide](details/wordpress-plugins-latepoint.md#remediation). |
 | **SAP NetWeaver Visual Composer (VC70RUNTIME 7.50)** | Apply SAP Note 3797111 for your support package, or enable Visual Composer Secure Mode and restart com.sap.visualcomposer as the interim workaround, then review the backend destinations Visual Composer can reach. [Guide](details/sap-netweaver-visual-composer.md#remediation). |
@@ -11449,7 +11886,7 @@ flowchart TD
 | **Barracuda appliances** | Apply the named patch: ESG BNSF-40425 or BNSF-40430, ADC and WAF BNADC-16586, Message Archiver BNMA-32468, WAF Control Center BNWF-60060, Web Security Gateway BNYF-24789. Email Security Gateway before 9.4.0.030 can have its configuration replaced without a login. Barracuda's November 5 revision says the attacker must be able to reach the administrative interface. Keep that interface off the internet. [Guide](details/barracuda.md#remediation). |
 | **Siemens Software Center on Windows** | Update Siemens Software Center to V4.0.9.8+, block the Siemens IOCs, and hunt for SiemensSoftwareCenter.exe under AppData\Local\Programs on PCs that never installed it. [Guide](details/siemens-software-center.md#remediation). |
 | **Palo Alto Networks PAN-OS / Panorama** | Restrict the management interface to trusted IPs now and upgrade to the fixed PAN-OS hotfix for your branch (e.g. 11.1.16-h3, 11.2.16, 12.1.10-h2). [Guide](details/pan-os.md#remediation). |
-| **Cisco Secure Email Gateway** | Update Content Scanner Tools to 25.3.0.5525+ (or AsyncOS 15.5.5-014/16.5.0-780) and run Cisco's System Security log check on every cluster member. [Guide](details/cisco-seg.md#remediation). |
+| **Cisco Secure Email Gateway** | Update Content Scanner Tools to 25.3.0.5525+ (or AsyncOS 15.5.5-014/16.5.0-780) for the earlier flaw. Separately update Anti-Spam to 3.13.3-118+ for CVE-2026-131530, now in KEV, and check every cluster member. [Earlier flaw](details/cisco-seg.md#remediation) · [Anti-Spam](details/cisco-seg-december.md#remediation). |
 | **SiteGuard Server Edition** | Download diagnostic info first, then update to Ver8.00 Update 5 (FreeBSD: Ver7.00 Update 6), apply the vendor patch, or disable the statistics feature. [Guide](details/siteguard.md#remediation). |
 | **Windows clients and servers** | Install the October 2026 cumulative update (e.g. KB5127648 for 24H2/25H2) and confirm the OS build is at or above the fixed UBR. [Guide](details/windows-shell.md#remediation). |
 | **Ivanti Connect Secure** | Update to **25.1.1.3** or **22.8R2.6** (ISA4500/6500/8500: 25.1.3.0/25.1.3.1). 25.1.1.2 and 22.8R2.5 fix only the original bypass. Do memory/network forensics (the Integrity Checker may miss this chain); 22.7 is not affected. [Guide](details/ivanti-connect-secure.md#remediation). |

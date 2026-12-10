@@ -1,6 +1,6 @@
 # Spring: an expression matcher runs code
 
-**Last updated:** 2026-11-24 (America/New_York)
+**Last updated:** 2026-12-10 (America/New_York)
 
 [Main Spring summary](../black-october-2026.md#spring-an-expression-matcher-runs-code) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -8,7 +8,7 @@ On 2026-11-19 Spring published a batch of advisories. One is still Critical. [CV
 
 [CVE-2026-59367](https://www.cve.org/CVERecord?id=CVE-2026-59367) is in the `spring-ldap-test` artifact. `EmbeddedLdapServer` listens on every interface and accepts a fixed administrative password. Spring's vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L`, which is 9.4. It matters when a test or a shared CI agent starts that server on a reachable host. A production application that never starts it is outside the condition Spring names.
 
-Ten more in the same batch are High. The one that runs code is [CVE-2026-123886](https://www.cve.org/CVERecord?id=CVE-2026-123886) in Spring Data Elasticsearch: an argument to a string `@Query` is substituted before SpEL runs, so untrusted input is evaluated. Spring's vector is `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H`, which is 8.8. The fixes are **6.1.3** and **6.0.9**. The other nine are access-control and denial-of-service flaws; their floors are in the remediation table. Spring does not report exploitation of any of them.
+Nine more in the same batch are High. The one that runs code is [CVE-2026-123886](https://www.cve.org/CVERecord?id=CVE-2026-123886) in Spring Data Elasticsearch: an argument to a string `@Query` is substituted before SpEL runs, so untrusted input is evaluated. Spring's vector is `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H`, which is 8.8. The fixes are **6.1.3** and **6.0.9**. Spring now rates the Spring Web Services message-size flaw CVE-2026-59349 Medium; the batch's other flaws are access-control and denial-of-service issues, with floors in the remediation table. Spring does not report exploitation of any of them.
 
 The open-source floors are Spring Security **7.1.3** and **7.0.9** for CVE-2026-59273, and Spring LDAP **4.1.3** and **4.0.7** for the remaining Critical flaw. Lines 6.5, 6.4, 5.8, 5.7, and the older LDAP lines are fixed only in Enterprise Support builds.
 
@@ -43,7 +43,7 @@ Read the resolved dependency versions, not the Spring Boot version alone. A Boot
 2. On 6.5, 6.4, 5.8, and 5.7, the Security fixes are Enterprise Support only: **6.5.13**, **6.4.20**, **5.8.29**, and **5.7.27**.
 3. Upgrade Spring LDAP to **4.1.3 or 4.0.7** or later. Older lines are Enterprise Support only: **3.3.10**, **3.2.20**, and **2.4.7**. Until then, do not start `EmbeddedLdapServer` on a host an untrusted party can reach.
 4. Upgrade Spring Data Elasticsearch to **6.1.3 or 6.0.9** or later. Until then, reject input that contains `#{` before it reaches a string `@Query`, or build the query with `CriteriaQuery` or `NativeQuery`.
-5. The other High floors, all published the same day:
+5. The remaining floors, all published the same day:
 
 | CVE | Project | Affected | Open-source fix |
 |---|---|---|---|
@@ -76,7 +76,7 @@ Spring does not report exploitation. An application that bound external input to
 - [CVE-2026-123886](https://spring.io/security/cve-2026-123886) — Spring, published 2026-11-19. High. Spring Data Elasticsearch. Fixes 6.1.3 and 6.0.9.
 - [CVE-2026-59330](https://spring.io/security/cve-2026-59330), [CVE-2026-59331](https://spring.io/security/cve-2026-59331), [CVE-2026-59333](https://spring.io/security/cve-2026-59333) — Spring Security, High, same date.
 - [CVE-2026-59338](https://spring.io/security/cve-2026-59338), [CVE-2026-59339](https://spring.io/security/cve-2026-59339), [CVE-2026-59344](https://spring.io/security/cve-2026-59344), [CVE-2026-59345](https://spring.io/security/cve-2026-59345), [CVE-2026-59361](https://spring.io/security/cve-2026-59361) — Spring AI, High, same date. Open-source fix 2.0.3.
-- [CVE-2026-59349](https://spring.io/security/cve-2026-59349) — Spring Web Services, High, same date. Open-source fix 5.0.4.
+- [CVE-2026-59349](https://spring.io/security/cve-2026-59349) — Spring Web Services, now rated Medium; Spring reviewed its scope and score on November 25. Open-source fix 5.0.4.
 - [Spring advisory index][idx] — the batch listing, read 2026-11-20.
 - [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) — catalog 2026.11.20, released 2026-11-20T17:48:39.1516Z, checked 2026-11-20. None of these CVEs is listed.
 

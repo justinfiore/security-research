@@ -1,6 +1,6 @@
 # Mettler-Toledo: a pH meter ships a remote account
 
-**Last updated:** 2026-12-01 (America/New_York)
+**Last updated:** 2026-12-10 (America/New_York)
 
 [Main Mettler-Toledo summary](../black-october-2026.md#mettler-toledo-a-ph-meter-ships-a-remote-account) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -37,6 +37,8 @@ The meter is a SevenExcellence model in the list above. Firmware below **4.3.7**
 1. Install firmware **4.3.7**. In that version the remote account is off by default, and only an administrator can turn Remote Control Mode on. Leave it off.
 2. Keep the meter off the public internet. The advisory says to limit reach with a firewall, an access list, a VPN, or a management network.
 3. Install firmware only from Mettler-Toledo.
+
+The [vendor CSAF advisory](https://mettler-toledo.csaf-tp.certvde.com/.well-known/csaf/white/2026/vde-2026-172.json) says no fix is planned because the product line is being phased out. Version 4.3.7 is a mitigation, not a complete fix.
 
 ## Verification
 

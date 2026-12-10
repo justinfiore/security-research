@@ -1,12 +1,12 @@
 # Umami: a report filter runs SQL
 
-**Last updated:** 2026-11-30 (America/New_York)
+**Last updated:** 2026-12-09 (America/New_York)
 
 [Main guide](../black-october-2026.md#umami-a-report-filter-runs-sql)
 
 **VulnCheck (CNA) rates [CVE-2026-138445](https://www.cve.org/CVERecord?id=CVE-2026-138445) CVSS 4.0 9.4 Critical and CVSS 3.1 9.9 Critical.** The CVSS 4.0 vector is `CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H`. The weakness is CWE-89. A report share token, or a signed-in user, sends a filter object to `/api/reports/`. Through **3.5.0**, the conversion copied the client's object into the query and then overwrote only some fields. `prefix` and `column` are concatenated into the SQL text. A crafted value reads or changes rows beyond the website that token was meant to see. NVD has not scored it.
 
-The fix is commit `98937e7`, committed 2026-11-25 by Francis Cao. It keeps only `operator` and `value` from the client and takes `prefix` from the server. The latest tagged release, read November 30, is still **v3.5.0**, published November 12, which is before that commit. The record names no fixed release. A checkout that contains the commit is past the flaw. A deploy of the 3.5.0 tag is not.
+The fix is commit `98937e7`, committed 2026-11-25 by Francis Cao. It keeps only `operator` and `value` from the client and takes `prefix` from the server. The [maintainer advisory][advisory] identifies **v3.5.1** as fixed. A deploy of the 3.5.0 tag is not fixed.
 
 **CISA KEV:** Not listed (catalog 2026.11.30, checked 2026-11-30). The record does not say the flaw has been exploited. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
@@ -26,7 +26,8 @@ The fix is commit `98937e7`, committed 2026-11-25 by Francis Cao. It keeps only 
 | Fix committed | 2026-11-25 18:54:31 UTC | Commit `98937e7`. Not in the v3.5.0 tag. [Commit][commit] |
 | Latest release | 2026-11-12 02:57:20 UTC | v3.5.0. Still the latest tag on 2026-11-30. [Release][rel] |
 | **Public announcement** | **2026-11-29 22:54:54 UTC** | VulnCheck published the record. CVSS 4.0 9.4. [CVE][cve] |
-| **Last updated** | **2026-11-30 (America/New_York)** | New item. No fixed release. |
+| Fixed release | 2026-12-02 23:12:08 UTC | v3.5.1. The maintainer advisory identifies it as fixed. [Advisory][advisory] · [Release][rel351] |
+| **Last updated** | **2026-12-09 (America/New_York)** | Added the fixed release. |
 
 ## Detection
 
@@ -37,13 +38,13 @@ The fix is commit `98937e7`, committed 2026-11-25 by Francis Cao. It keeps only 
 
 ## Remediation
 
-1. There is no fixed release. Deploy a build that contains commit `98937e7` or later, and restart the process. v3.5.0 does not contain it.
+1. Upgrade to **v3.5.1 or later** and restart the process. The maintainer identifies v3.5.1 as fixed; v3.5.0 is affected.
 2. Until that build is running, remove report share links you do not need and limit who can open reports. That reduces the path. It does not fix the query.
 3. The database is PostgreSQL in the record's description. A different database does not make the concatenation safe, and this guide did not test one.
 
 ## Verification
 
-- The running build contains commit `98937e7`, or a later release whose notes name this fix.
+- The running build is v3.5.1 or later, or a verified build containing commit `98937e7`.
 - Report share links you removed stay removed.
 - A normal report still returns the website it should. Do not send a crafted filter to a production instance.
 
@@ -55,10 +56,14 @@ If a share token or an account you do not trust could reach reports while a vuln
 
 - [CVE-2026-138445][cve] — VulnCheck, published 2026-11-29. CVSS 4.0 9.4 and CVSS 3.1 9.9. Through 3.5.0. No fixed release named.
 - [Commit `98937e7`][commit] — 2026-11-25. Object filters keep only operator and value.
+- [Maintainer advisory][advisory] — published 2026-12-03; identifies v3.5.1 as fixed.
+- [Umami v3.5.1][rel351] — published 2026-12-02.
 - [Umami v3.5.0][rel] — published 2026-11-12. Still the latest tag on 2026-11-30, and it does not contain the commit.
 - [CISA KEV JSON][kev] — catalog 2026.11.30, checked 2026-11-30. Not listed.
 
 [cve]: https://www.cve.org/CVERecord?id=CVE-2026-138445
 [commit]: https://github.com/umami-software/umami/commit/98937e71bd776a44c58190051a58cdac811a5daf
+[advisory]: https://github.com/umami-software/umami/security/advisories/GHSA-4c59-5rxv-66rp
+[rel351]: https://github.com/umami-software/umami/releases/tag/v3.5.1
 [rel]: https://github.com/umami-software/umami/releases/tag/v3.5.0
 [kev]: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json

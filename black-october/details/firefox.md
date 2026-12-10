@@ -1,6 +1,6 @@
 # Firefox: a layout bug can run code from a web page
 
-**Last updated:** 2026-11-29 (America/New_York)
+**Last updated:** 2026-12-04 (America/New_York)
 
 [Back to Firefox summary](../black-october-2026.md#firefox-a-layout-bug-can-run-code-from-a-web-page) · [Changelog](../../CHANGELOG.md)
 
@@ -46,7 +46,7 @@ On 2026-11-10 Mozilla published [MFSA 2026-125][mfsa160], impact high, fixed in 
 
 ## Verification
 
-- Help, About Firefox reports **160 or later** on the Release channel, **153.7 or later** on ESR 153, or **115.45 or later** on ESR 115. A package-manager version and a separately installed binary can disagree; check the one that is running.
+- Help, About Firefox reports **161 or later** on the Release channel, **153.8 or later** on ESR 153, or **115.46 or later** on ESR 115. A package-manager version and a separately installed binary can disagree; check the one that is running.
 
 ## Compromise response
 

@@ -1,6 +1,6 @@
 # LiteLLM 1.107.0: malicious release and credential recovery
 
-**Last updated:** 2026-10-31 (America/New_York)
+**Last updated:** 2026-12-09 (America/New_York)
 
 [Back to LiteLLM summary](../black-october-2026.md#litellm) · [Changelog](../../CHANGELOG.md)
 
@@ -36,6 +36,7 @@ All times below are UTC. Publication/removal windows describe vendor registries,
 | 2026-10-25 09:32:43 (PyPI); 09:39:15 (GitHub release) | **1.106.4** released (its startup fix is also in 1.104.7 and 1.105.5): startup `ImportError` fix, and fixes for image scans flagging brotli 1.2.0, the emSign ECC Root CA - G3 and unused lockfile packages. No vendor statement designates it a malware-removal patch. |
 | 2026-10-27 | **1.106.5**, with 1.105.6, 1.104.8 and 1.103.10 backports, released. These releases contain logging/GCS changes; they are later supported releases, not newly designated malware-cleanup releases. [PyPI history][pypi] |
 | 2026-10-30 | Vendor incident post: the private half of the previous cosign key is believed exposed in the token theft. The new key's fingerprint is now on that post. Trust a signature from the old key only on an image published before the 1.107.0 release on October 21, and still check digests: the compromised 1.107.0 images also carry a valid signature from the old key. [Incident post][post] |
+| 2026-11-15; time/TZ unknown | Starting with **v1.111.0-dev.3**, release images and the Helm chart use keyless cosign instead of a stored key. Earlier releases retain their key signatures. [Incident post][post] |
 
 **Corrected finding:** The initial token came from an exposed, unrevoked Agent Platform master key, not Claude Code response logs, a demonstrated gateway vulnerability, or compromised IDE extensions. Owner-level OAuth access bypassed branch protections; other stolen tokens approved the release and deleted logs. Signing by the official release pipeline did not make the attacker-selected source trustworthy.
 
@@ -73,7 +74,9 @@ Treat an affected installation with outbound access conservatively as successful
 
 ## Verification
 
-- Check deployed image digests, wheel hashes, provenance source **and** expected builder/revision against approved clean artifacts. The attack used a signed official pipeline with the lookalike source `Berri-AI/litellm`; signature verification alone would not have rejected it. For 1.106.3/1.103.8/1.104.6/1.105.4 and later, use the vendor's new `cosign.pub` from commit `e82a3c6` (published SHA-256 `e3fe3e08c44b16407fe0b37c43b4f8b603b3a0f4ee74c29e647bc022d762c2c0`) and update pinned keys in verification scripts and admission policies. The vendor now says the private half of the previous key was exposed. Trust an old-key signature only on an image published before the 1.107.0 release on October 21, and still match the digest: the compromised 1.107.0 images also carry a valid signature from that key.
+- Check deployed image digests, wheel hashes, provenance source **and** expected builder/revision against approved clean artifacts. The attack used a signed official pipeline with the lookalike source `Berri-AI/litellm`; signature verification alone would not have rejected it.
+- For releases signed with the replacement key before `v1.111.0-dev.3`, including the first such releases 1.106.3/1.103.8/1.104.6/1.105.4, use the vendor's `cosign.pub` from commit `e82a3c6` (published SHA-256 `e3fe3e08c44b16407fe0b37c43b4f8b603b3a0f4ee74c29e647bc022d762c2c0`). The vendor says the private half of the previous key was exposed. Trust an old-key signature only on an image published before the 1.107.0 release on October 21, and still match the digest: the compromised 1.107.0 images also carry a valid signature from that key. Consult the vendor's [signing announcement](https://github.com/BerriAI/litellm/discussions/48242) for the release-to-key list.
+- Starting with `v1.111.0-dev.3`, verify release images with keyless cosign, checking both the exact certificate identity `https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main` and OIDC issuer `https://token.actions.githubusercontent.com`; `cosign verify --key` cannot verify these releases. The vendor also signs the Helm chart keylessly. Update verification scripts and admission policies to support the correct signing method for each release, while retaining provenance and digest checks. See the [vendor command and guidance][post].
 - Re-run isolated metadata inventory on the replacement's package directories and compare complete image contents with the clean baseline. Confirm hooks/bytecode and detached loader processes are absent; missing three files alone does not rule out second-stage persistence.
 - Confirm no jobs, floating tags, saved manifests, or autoscaling templates can restore malicious artifacts. Check currently running instances, not just the desired deployment configuration.
 - Confirm replacement credentials work with least privilege and old credentials are revoked at each issuing service. Test revocation only through a safe authenticated check/provider status; do not put secrets in shell history, logs, or this report.
@@ -91,11 +94,12 @@ Treat an affected installation with outbound access conservatively as successful
 ## Sources
 
 - [Canonical October 23 attack-chain postmortem](https://docs.litellm.ai/blog/security-incident-oct-21-2026-attack-chain): authoritative corrected entry point and timeline.
-- [Vendor incident and response post](https://docs.litellm.ai/blog/security-incident-oct-21-2026): affected artifacts, registry windows, private-registry exception, and rollback advice. Its retained early root-cause theories are explicitly superseded; this guide does **not** follow its unsafe `pip show` suggestion on suspected hosts.
+- [Vendor incident and response post][post]: affected artifacts, registry windows, private-registry exception, rollback advice, and key rotation and keyless-signing guidance. Its retained early root-cause theories are explicitly superseded; this guide does **not** follow its unsafe `pip show` suggestion on suspected hosts.
 - [v1.106.3 release notes](https://github.com/BerriAI/litellm/releases/tag/v1.106.3) and [v1.106.4 release notes](https://github.com/BerriAI/litellm/releases/tag/v1.106.4), with [PyPI release history][pypi]: signing-key change, eMudhra root removal, and later releases.
 - [Microsoft Security Blog, 2026-10-23](https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/): Defender detections, hunting queries and file hashes.
 - [Researcher issue #47826 and later vendor comments](https://github.com/BerriAI/litellm/issues/47826): payload evidence, hashes, image mappings, updated marker behavior, and October 24 clarifications. The 1.107.0 sdist had tampered build metadata even though it lacked the payload files; do not treat it as a safe fallback.
 
 [pypi]: https://pypi.org/project/litellm/#history
+[post]: https://docs.litellm.ai/blog/security-incident-oct-21-2026
 
-Sources freshly read on the update date. No malicious artifacts were downloaded or executed, no attacker endpoints were contacted, and no customer snapshots or audit logs were available. No universal later “cleanup version” or final completion time for every vendor credential revocation was established.
+The vendor incident post was freshly read on the update date; other sources were not rechecked for this update. No malicious artifacts were downloaded or executed, no attacker endpoints were contacted, and no customer snapshots or audit logs were available. No universal later “cleanup version” or final completion time for every vendor credential revocation was established.

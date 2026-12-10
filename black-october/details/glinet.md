@@ -1,10 +1,10 @@
 # GL.iNet: the cloud service installed malware on routers and KVMs
 
-**Last updated:** 2026-11-30 (America/New_York)
+**Last updated:** 2026-12-07 (America/New_York)
 
 [Main summary](../black-october-2026.md#glinet-the-cloud-service-installed-malware-on-routers-and-kvms) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
-GL.iNet makes routers and KVM devices, the boxes that control a computer remotely. On November 20 it said an unauthorized party used a vulnerability in its cloud remote management service, GoodCloud, to install malware on some of those devices. The November 23 update of the notice says the identified cloud path was blocked that day, and that the security firmware disables the known malware and removes the related files and traces.
+GL.iNet makes routers and KVM devices, the boxes that control a computer remotely. On November 20 it said an unauthorized party used a vulnerability in its cloud remote management service, GoodCloud, to install malware on some of those devices. Its later timeline says it blocked the identified cloud path on November 20 at 05:44 UTC. The November 23 notice says the security firmware disables the known malware and removes the related files and traces.
 
 **No CVE is assigned, and no vendor or CNA has published a CVSS score.** The notice, updated November 23, 2026 (UTC), says GL.iNet has submitted CVE reports and that the identifiers are pending. It names the cause: GoodCloud's MQTT messaging service, deployed with EMQX, had a configuration error in message authorization, so a client could send management messages to other users' devices. The [GoodCloud report](https://github.com/gl-inet/CVE-issues/blob/main/GoodCloud/EMQX%20Authorization%20Bypass%20Leading%20to%20Remote%20Code%20Execution.md) says GoodCloud **v3.19.13** is affected and **v3.19.14** is fixed. That is a fix on GL.iNet's service, not a claim about every EMQX install.
 
@@ -25,12 +25,14 @@ A second report, linked from the same notice, says an AstroWarp/SD-WAN field run
 
 | Event | Date and time (timezone) | Notes and source |
 |---|---|---|
-| **Security incident** | **2026-11-20; time unknown** | Unauthorized access to some GoodCloud-connected routers and KVM devices. The identified cloud path was blocked the same day. [Notice][notice] |
+| Unauthorized activity | 2026-11-19 01:32 UTC | Subsequent GoodCloud log review identified activity associated with the incident at this time. [Timeline update][timeline-update] |
+| **Security incident detected** | **2026-11-20 03:08 UTC** | Monitoring detected abnormal GoodCloud connections; the cloud-side attack path was blocked at 05:44 UTC. [Timeline update][timeline-update] |
 | Notice updated | 2026-11-21 04:25 UTC | Earlier update. Cloud path closed. Firmware still being prepared. |
 | Notice updated | 2026-11-22 (UTC); time unknown | Community security check added. |
 | **Notice updated** | **2026-11-23 (UTC); time unknown** | Pending CVE reports, the EMQX authorization error, and the recovery change: the firmware removes the known malware, and a factory reset alone does not install the fixes. |
 | Forum notice adds models | 2026-11-24 04:04 UTC | The staff post's download table adds fourteen router models: GL-A1300 and GL-X300B at 4.5.24, and twelve models at 4.3.31. [Forum][forum] |
 | **November 24 advisories** | **2026-11-24; time unknown** | A separate page raises the floor on several models and adds a NAS login bypass. No CVE and no score. [Advisories][adv24] |
+| Investigation update | 2026-12-04; time/TZ unknown | GL.iNet confirmed a narrowly defined set of investigation and remediation connections, including reverse shells. [Timeline update][timeline-update] |
 
 ## Detection
 
@@ -39,6 +41,8 @@ The November 23 notice says updating is the primary action, and that a check is 
 1. GL.iNet's first choice for a broader check is the [community security check](https://gl-i.net/security/csa-2026-01/fix/), in check-only mode. It is a third-party script. Read it before running it.
 2. For a KVM, the notice points at a [forum quick check](https://forum.gl-inet.com/t/quickly-check-if-your-kvm-is-under-attack/73069/1). A negative result does not rule out compromise.
 3. The earlier staff post named a process running `crond -i /tmp/.log`. That check is no longer on the notice. A line that is only the `grep` command is not a match.
+
+When reviewing logs, GL.iNet [confirmed][timeline-update] that outbound investigation and remediation connections, including reverse shells, were conducted by it between **2026-11-20 19:13 UTC and 2026-11-21 12:57 UTC**, to destination **170.39.226.219** on device-initiated TCP ports **5088, 30000–46005, 50000 or 50001**. Port 5088 was used for device repair. This confirmation applies only to activity matching those details; do not treat other reverse shells as benign or a matching connection as proof the device is clean. Investigate other evidence of unauthorized access and follow the recovery guidance below.
 
 ## Remediation
 
@@ -84,9 +88,11 @@ A device GL.iNet identified, or one with evidence of unauthorized access, was re
 - [RTTY report](https://github.com/gl-inet/CVE-issues/blob/main/common/Root%20Access%20via%20Rtty%20Configuration%20Modification%20and%20TLS%20Certificate%20Verification%20Bypass.md) — linked from the notice. KVM fixed at 1.10.3 and RMQ1 1.8.7.
 - [GL.iNet forum announcement][forum] — the earlier staff post. The notice now points KVM checks here.
 - [November 24 advisories][adv24] — no clock time on the page. Raises the router floors by one build and adds vdb-submit-1113491, a NAS login-timestamp bypass. No CVE and no score.
+- [GoodCloud incident timeline and update, 2026-12-04][timeline-update] — read 2026-12-07. Defines the time, destination and ports of vendor-confirmed investigation and remediation connections.
 - [CISA KEV JSON][kev] — catalog 2026.11.25, checked 2026-11-26. No CVE to match.
 
 [notice]: https://www.gl-inet.com/en-us/blogs/blog/glinet-security-notice-2026-11-20/
 [adv24]: https://www.gl-inet.com/en-us/blogs/security-updates/security-advisories-vulnerabilities-and-cves-nov-24-2026
 [forum]: https://forum.gl-inet.com/t/2026-11-20-gl-inet-security-notice-goodcloud-kvm-routers/73056
+[timeline-update]: https://www.gl-inet.com/blogs/blog/goodcloud-security-incident-timeline-and-update-2026-12-04
 [kev]: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
