@@ -48,7 +48,7 @@ This file defines the complete job for one maintenance run. Execute it in the cu
    - `applied` with the changed guide;
    - `already covered` with the guide section that already says it;
    - `excluded` with the specific reason (for example "Low 2.7 per Broadcom VMSA-…" or "not a security issue");
-   - `open` with the concrete blocker from step 7.
+   - `open — blocker: <external blocker>` with the concrete blocker from step 7, such as "no vendor fix or advisory published yet" or "vendor page returns 403 and no other primary source exists". Work the run can do itself, such as writing a guide, reading a source or assessing admission, is never a blocker: do it. `.agents/check-run-record` rejects an open line without `blocker:` or whose blocker is such work.
    A lead read in a source but missing from the ledger, or a ledger line without an outcome, makes the run **Partial**. "No change" from a sweep subagent covers only leads that subagent was given; leads found elsewhere still need their own line. Post the ledger in full before committing, re-check it against the guides after editing, and do not report **Complete** until every line has one of the outcomes above. Copy it into the [run record](#run-record).
 
 ### Existing-item refresh backoff

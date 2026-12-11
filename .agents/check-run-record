@@ -15,6 +15,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTCOMES = ("applied", "already covered", "excluded", "open")
+# An open lead must name an external blocker. Work the run could do itself
+# (writing a guide, reading a source, assessing admission) is not a blocker.
+SELF_WORK = re.compile(
+    r"remain\w* to be (authored|written|added|created|drafted|done)|to be authored|still need|needs? (to be )?"
+    r"(read|reading|written|writing|authored|added|assess|review|research)|not yet (written|authored|added|read|reviewed|assessed)"
+    r"|pending (authoring|review|assessment|write-?up)|ran out of time|time budget|no time|deferred to (a )?(later|next) run|follow[- ]up later",
+    re.I)
 
 
 def section(text, title):
@@ -59,8 +66,14 @@ def main(run_at):
         if not rows and "no leads" not in ledger.lower():
             problems.append("lead ledger has no rows (write 'No leads' if there truly were none)")
         for r in rows:
-            if not r[-1].lower().strip("`* ").startswith(OUTCOMES):
+            outcome = r[-1].strip("`* ")
+            if not outcome.lower().startswith(OUTCOMES):
                 problems.append(f"ledger row without an allowed outcome: {' | '.join(r)}")
+            elif outcome.lower().startswith("open"):
+                if not re.search(r"blocker:\s*\S", outcome, re.I):
+                    problems.append(f"open lead must say 'blocker: <external blocker>': {' | '.join(r)}")
+                elif SELF_WORK.search(outcome):
+                    problems.append(f"open lead's blocker is work this run must do itself (Research step 7): {' | '.join(r)}")
     if problems:
         print("FAIL:\n- " + "\n- ".join(problems))
         sys.exit(1)
