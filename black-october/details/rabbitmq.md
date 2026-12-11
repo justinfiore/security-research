@@ -1,10 +1,10 @@
 # RabbitMQ: the management login mints a token for anyone who asks
 
-**Last updated:** 2026-11-30 (America/New_York)
+**Last updated:** 2026-12-11 (America/New_York)
 
 [Main guide](../black-october-2026.md#rabbitmq-the-management-login-mints-a-token-for-anyone-who-asks)
 
-The RabbitMQ project rates [GHSA-cfvg-5q96-8mhm][ghsa] **Critical, CVSS 4.0 9.1**. The vector is `CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N`. Attack requirements are Present. No CVE is assigned. The weakness is CWE-306, missing authentication for a critical function. The reporter's suggested CVSS 3.1 score of 9.8 is not the project's score.
+The RabbitMQ project rates [GHSA-cfvg-5q96-8mhm][ghsa] **Critical, CVSS 4.0 9.1**. The vector is `CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N`. Attack requirements are Present. [CVE-2026-144233][cve], published 2026-12-03, has CVSS 3.1 7.4. The weakness is CWE-306, missing authentication for a critical function.
 
 The management plugin proxies the OAuth 2 token request for the management login. On the affected releases that proxy answers a caller who never authenticated, appends the broker's stored client secret when the caller did not send one, and forwards the requested scope unchanged. A request with no credentials can therefore come back with a token signed by the identity provider. What that token can do is what the provider grants the broker's own client. The project's reference setups grant that client administrator scopes, and the advisory treats that as the documented setup, not a misconfiguration.
 
@@ -16,7 +16,7 @@ The project does not report exploitation. The reporter, shanz0ng, demonstrated i
 
 The same day's release also fixes [GHSA-c22p-g5xq-x5jm](https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-c22p-g5xq-x5jm), which the project rates CVSS 4.0 7.6 High. The management API accepts a `text/plain` body on a state-changing request that the browser will send cross-origin, authenticated with cached HTTP Basic credentials. A page the operator opens can publish or consume within that operator's permissions. That one reaches 4.1 and 3.13 as well. Four more advisories published the same minute are below 7.0 and are named in the sources.
 
-**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. The project does not report exploitation. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
+**CISA KEV:** CVE-2026-144233 is not listed. The project does not report exploitation. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
 ## Table of contents
 
@@ -33,8 +33,9 @@ The same day's release also fixes [GHSA-c22p-g5xq-x5jm](https://github.com/rabbi
 |---|---|---|
 | Fix merged | 2026-10-22 00:16:03 UTC | PR [#17937](https://github.com/rabbitmq/rabbitmq-server/pull/17937). The proxy then accepts only `authorization_code` and `refresh_token`. |
 | **Fix released** | **2026-11-16** | [4.4.1](https://github.com/rabbitmq/rabbitmq-server/releases/tag/v4.4.1) at 20:08:31 UTC and [4.3.8](https://github.com/rabbitmq/rabbitmq-server/releases/tag/v4.3.8) at 19:45 UTC. The release notes do not name the advisory. |
-| **Public announcement** | **2026-11-27 07:04:01 UTC** | [GHSA-cfvg-5q96-8mhm][ghsa]. CVSS 4.0 9.1. No CVE. The other five advisories are the same minute. |
-| **Last updated** | **2026-11-30 (America/New_York)** | New item. The advisory is November 27. |
+| **Public announcement** | **2026-11-27 07:04:01 UTC** | [GHSA-cfvg-5q96-8mhm][ghsa]. CVSS 4.0 9.1. The other five advisories are the same minute. |
+| **CVE published** | **2026-12-03** | [CVE-2026-144233][cve], CVSS 3.1 7.4. |
+| **Last updated** | **2026-12-11 (America/New_York)** | Added the CVE and confirmed KEV does not list it. |
 
 ## Detection
 
@@ -73,12 +74,14 @@ The project does not report exploitation. On a broker that was exposed, list use
 
 ## Sources
 
-- [GHSA-cfvg-5q96-8mhm][ghsa] — RabbitMQ project, published 2026-11-27 07:04:01 UTC. CVSS 4.0 9.1. Affected: 4.4.0, 4.3.3 through 4.3.7, 4.2.9 through 4.2.12. Fixed in 4.4.1, 4.3.8, and 4.2.13. No CVE. No exploitation statement.
+- [GHSA-cfvg-5q96-8mhm][ghsa] — RabbitMQ project, published 2026-11-27 07:04:01 UTC. CVSS 4.0 9.1. Affected: 4.4.0, 4.3.3 through 4.3.7, 4.2.9 through 4.2.12. Fixed in 4.4.1, 4.3.8, and 4.2.13. No exploitation statement.
+- [CVE-2026-144233][cve] — published 2026-12-03. CVSS 3.1 7.4.
 - [GHSA-c22p-g5xq-x5jm](https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-c22p-g5xq-x5jm) — same publisher, 2026-11-27 07:04:04 UTC. CVSS 4.0 7.6. Fixed in 4.4.1, 4.3.8, 4.2.13, 4.1.18, and 3.13.22.
 - [PR #17937](https://github.com/rabbitmq/rabbitmq-server/pull/17937) — merged 2026-10-22 00:16:03 UTC.
 - [RabbitMQ 4.4.1](https://github.com/rabbitmq/rabbitmq-server/releases/tag/v4.4.1) — published 2026-11-16 20:08:31 UTC. [4.3.8](https://github.com/rabbitmq/rabbitmq-server/releases/tag/v4.3.8) is 19:45 UTC the same day. The community tag list has no 4.2.13, 4.1.18, or 3.13.22.
 - [Release information](https://www.rabbitmq.com/release-information) — community support for 4.2 ended 2026-07-31, for 4.1 on 2026-01-31, and for 3.13 on 2024-09-30. The newest community builds listed there are 4.2.9, 4.1.8, and 3.13.7.
 - [TNZ-2026-1245](https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39853) — Broadcom, issued 2026-11-27. Critical, CVSS 4.0 9.1, the project's score. Tanzu RabbitMQ fixed in 4.2.13, 4.3.8, and 4.4.1.
-- [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) — catalog 2026.11.27, checked 2026-11-30. No RabbitMQ entry was added, and this flaw has no CVE to list.
+- [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) — checked 2026-12-11. CVE-2026-144233 is not listed.
 
 [ghsa]: https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm
+[cve]: https://www.cve.org/CVERecord?id=CVE-2026-144233

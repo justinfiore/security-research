@@ -2,6 +2,12 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-11 11:00 EST (UTC−05:00) — Vendor security updates
+
+- **ZITADEL:** [4.20.8](black-october/details/zitadel.md#remediation) fixes a Login V2 MFA bypass and two privilege escalations; perform its documented breaking security checks.
+- **ASUS and Dell:** Added five ASUS router advisories and four Dell Secure Connect Gateway High findings; install the latest supported ASUS firmware and SCG 5.36.00.16. [ASUS](black-october/details/asus-routers.md#remediation) · [Dell](black-october/details/dell-scg.md#remediation)
+- **Canada, MCP Fetch, PowerCMS, and RabbitMQ:** Clarified the NEXCOL incident scope; added MCP Fetch's companion SSRF advisory, PowerCMS-specific patches, and RabbitMQ CVE-2026-144233. [Details](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)
+
 ## 2026-12-11 10:45 EST (UTC−05:00) — Qt, Umami, vCenter, and WordPress fixes
 
 - **Qt:** RHEL 8 and Ubuntu Pro ESM now have [Qt 5 package fixes](black-october/details/qt-qxml.md#remediation) for CVE-2026-105925.

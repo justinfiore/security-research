@@ -1,6 +1,6 @@
 # Dell Secure Connect Gateway: a local user runs a command
 
-**Last updated:** 2026-12-02 (America/New_York)
+**Last updated:** 2026-12-11 (America/New_York)
 
 [Main Dell summary](../black-october-2026.md#dell-secure-connect-gateway-a-local-user-runs-a-command) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -11,6 +11,9 @@ The same release fixes more that Dell rates 7.0 or higher. The scores below are 
 | CVE | Score | Who | Dell's result |
 |---|---|---|---|
 | [CVE-2026-81135](https://www.cve.org/CVERecord?id=CVE-2026-81135) | 8.8 | low-privileged local | script injection |
+| [CVE-2026-81216](https://www.cve.org/CVERecord?id=CVE-2026-81216) | 8.6 | unauthenticated local | unauthorized access |
+| [CVE-2026-81137](https://www.cve.org/CVERecord?id=CVE-2026-81137) | 8.4 | unauthenticated local | command execution |
+| [CVE-2026-81219](https://www.cve.org/CVERecord?id=CVE-2026-81219) | 8.1 | low-privileged remote | command execution |
 | [CVE-2026-80268](https://www.cve.org/CVERecord?id=CVE-2026-80268) | 7.8 | low-privileged local | remote execution |
 | [CVE-2026-81057](https://www.cve.org/CVERecord?id=CVE-2026-81057) | 7.8 | low-privileged local | elevation of privileges |
 | [CVE-2026-80448](https://www.cve.org/CVERecord?id=CVE-2026-80448) | 7.7 | unauthenticated local | unauthorized access |
@@ -21,6 +24,7 @@ The same release fixes more that Dell rates 7.0 or higher. The scores below are 
 | [CVE-2026-80505](https://www.cve.org/CVERecord?id=CVE-2026-80505) | 7.3 | low-privileged local | information disclosure |
 | [CVE-2026-81075](https://www.cve.org/CVERecord?id=CVE-2026-81075) | 7.1 | low-privileged local | server-side request forgery |
 | [CVE-2026-81086](https://www.cve.org/CVERecord?id=CVE-2026-81086) | 7.1 | low-privileged local | elevation of privileges |
+| [CVE-2026-81143](https://www.cve.org/CVERecord?id=CVE-2026-81143) | 7.1 | low-privileged local | remote execution |
 | [CVE-2026-81106](https://www.cve.org/CVERecord?id=CVE-2026-81106) | 7.1 | unauthenticated local | information disclosure |
 | [CVE-2026-81136](https://www.cve.org/CVERecord?id=CVE-2026-81136) | 7.1 | unauthenticated local | information disclosure |
 | [CVE-2026-80508](https://www.cve.org/CVERecord?id=CVE-2026-80508) | 7.1 | unauthenticated local | filesystem access |

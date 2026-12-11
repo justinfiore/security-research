@@ -17,7 +17,7 @@
       "hold": "awaiting-fix"
     },
     "abb-edgenius.md": {
-      "last_checked": "2026-12-02T11:56:10Z",
+      "last_checked": "2026-12-11T15:42:17Z",
       "hold": "none"
     },
     "acf-extended.md": {
@@ -77,7 +77,7 @@
       "hold": "awaiting-distros"
     },
     "apache-mina.md": {
-      "last_checked": "2026-11-27T15:56:09Z",
+      "last_checked": "2026-12-11T15:42:17Z",
       "hold": "none"
     },
     "apache-ofbiz.md": {
@@ -145,7 +145,7 @@
       "hold": "none"
     },
     "asus-routers.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T15:42:17Z",
       "hold": "none"
     },
     "atlassian-dc.md": {
@@ -233,7 +233,7 @@
       "hold": "awaiting-fix"
     },
     "canada-nexcol.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T15:42:17Z",
       "hold": "none"
     },
     "cboard.md": {
@@ -409,11 +409,11 @@
       "hold": "none"
     },
     "dell-scg.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T15:42:17Z",
       "hold": "none"
     },
     "django-dec2.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T15:42:17Z",
       "hold": "none"
     },
     "docker-hub-ghostpat.md": {
@@ -769,7 +769,7 @@
       "hold": "none"
     },
     "jetbrains-ides.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T15:42:17Z",
       "hold": "none"
     },
     "joomla.md": {
@@ -945,7 +945,7 @@
       "hold": "none"
     },
     "mcp-fetch-server.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T15:42:17Z",
       "hold": "none"
     },
     "mendix-oidc.md": {
@@ -993,7 +993,7 @@
       "hold": "none"
     },
     "movable-type.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T15:42:17Z",
       "hold": "none"
     },
     "moxa-switches.md": {
@@ -1065,7 +1065,7 @@
       "hold": "none"
     },
     "nukeviet.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T15:42:17Z",
       "hold": "none"
     },
     "nvidia-brev.md": {
@@ -1177,7 +1177,7 @@
       "hold": "awaiting-fix"
     },
     "phpmyfaq.md": {
-      "last_checked": "2026-12-02T11:56:10Z",
+      "last_checked": "2026-12-11T15:42:17Z",
       "hold": "none"
     },
     "pillow.md": {
@@ -1229,7 +1229,7 @@
       "hold": "awaiting-distros"
     },
     "rabbitmq.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T15:42:17Z",
       "hold": "none"
     },
     "rackspace-spot.md": {
@@ -1289,7 +1289,7 @@
       "hold": "awaiting-distros"
     },
     "rubygems.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T15:42:17Z",
       "hold": "none"
     },
     "s2member.md": {
@@ -1725,7 +1725,7 @@
       "hold": "none"
     },
     "zitadel.md": {
-      "last_checked": "2026-12-02T11:56:10Z",
+      "last_checked": "2026-12-11T15:42:17Z",
       "hold": "none"
     },
     "zodia-custody.md": {
@@ -1741,7 +1741,7 @@
       "hold": "none"
     },
     "zyxel-aps.md": {
-      "last_checked": "2026-11-27T15:56:09Z",
+      "last_checked": "2026-12-11T15:42:17Z",
       "hold": "none"
     },
     "zyxel-cpe-nov17.md": {
