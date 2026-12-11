@@ -201,7 +201,7 @@
       "hold": "none"
     },
     "bolo.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T09:55:50Z",
       "hold": "awaiting-fix"
     },
     "bookit.md": {
@@ -213,15 +213,15 @@
       "hold": "none"
     },
     "brotli.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "awaiting-distros"
+      "last_checked": "2026-12-11T09:55:50Z",
+      "hold": "none"
     },
     "btcpay-server.md": {
       "last_checked": "2026-11-28T15:56:27Z",
       "hold": "none"
     },
     "cacti.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T09:55:50Z",
       "hold": "awaiting-fix"
     },
     "canada-nexcol.md": {
@@ -297,7 +297,7 @@
       "hold": "none"
     },
     "cloudpaste.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T09:55:50Z",
       "hold": "awaiting-fix"
     },
     "codesys-december.md": {
@@ -341,19 +341,19 @@
       "hold": "none"
     },
     "curl.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "awaiting-distros"
+      "last_checked": "2026-12-11T09:55:50Z",
+      "hold": "none"
     },
     "cursor-claude-code.md": {
       "last_checked": "2026-12-01T23:55:44Z",
       "hold": "none"
     },
     "cyrus-sasl.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T09:55:50Z",
       "hold": "awaiting-fix"
     },
     "danfoss-ak-sm800a.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T09:55:50Z",
       "hold": "awaiting-fix"
     },
     "databasement.md": {
@@ -433,11 +433,11 @@
       "hold": "none"
     },
     "edk2-pxe.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T09:55:50Z",
       "hold": "awaiting-distros"
     },
     "elecbrakes.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T09:55:50Z",
       "hold": "awaiting-fix"
     },
     "electrum.md": {
@@ -449,12 +449,12 @@
       "hold": "none"
     },
     "emacs.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T09:55:50Z",
       "hold": "awaiting-fix"
     },
     "emudhra.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "awaiting-distros"
+      "last_checked": "2026-12-11T09:55:50Z",
+      "hold": "none"
     },
     "entra-connect-health.md": {
       "last_checked": "2026-12-03T09:56:06Z",
@@ -465,8 +465,8 @@
       "hold": "none"
     },
     "erlang-otp.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "awaiting-distros"
+      "last_checked": "2026-12-11T09:55:50Z",
+      "hold": "none"
     },
     "estatik.md": {
       "last_checked": "2026-12-02T15:56:16Z",
@@ -529,32 +529,32 @@
       "hold": "none"
     },
     "fortimail.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T09:55:50Z",
       "hold": "awaiting-fix"
     },
     "fortinet-october.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "awaiting-fix"
+      "last_checked": "2026-12-11T09:55:50Z",
+      "hold": "none"
     },
     "fortisandbox.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "awaiting-fix"
+      "last_checked": "2026-12-11T09:55:50Z",
+      "hold": "none"
     },
     "fortisiem.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "awaiting-fix"
+      "last_checked": "2026-12-11T09:55:50Z",
+      "hold": "none"
     },
     "frappe-framework-mail.md": {
       "last_checked": "2026-12-10T23:42:55Z",
       "hold": "none"
     },
     "frappe-ghost.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T09:55:50Z",
       "hold": "awaiting-fix"
     },
     "freeipa.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "awaiting-distros"
+      "last_checked": "2026-12-11T09:55:50Z",
+      "hold": "none"
     },
     "freeswitch.md": {
       "last_checked": "2026-11-30T15:56:07Z",
@@ -565,7 +565,7 @@
       "hold": "none"
     },
     "ghostscript.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T09:55:50Z",
       "hold": "awaiting-distros"
     },
     "gimp.md": {
@@ -605,11 +605,11 @@
       "hold": "none"
     },
     "go1cms.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "awaiting-fix"
+      "last_checked": "2026-12-11T09:55:50Z",
+      "hold": "none"
     },
     "goahead-tls.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T09:55:50Z",
       "hold": "awaiting-fix"
     },
     "google-mcp-toolbox.md": {
@@ -633,7 +633,7 @@
       "hold": "none"
     },
     "header-accordions.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T09:55:50Z",
       "hold": "awaiting-fix"
     },
     "hexpm.md": {
@@ -649,7 +649,7 @@
       "hold": "none"
     },
     "hitachi-virtage.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T09:55:50Z",
       "hold": "awaiting-fix"
     },
     "hpe-central-onprem.md": {
@@ -669,11 +669,11 @@
       "hold": "none"
     },
     "iceburg-crm.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T09:55:50Z",
       "hold": "awaiting-fix"
     },
     "idunno-anticsrf.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T09:55:50Z",
       "hold": "awaiting-fix"
     },
     "ifm-cameras.md": {
@@ -685,7 +685,7 @@
       "hold": "none"
     },
     "imagemagick.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T09:55:50Z",
       "hold": "awaiting-distros"
     },
     "imgproxy.md": {
@@ -693,8 +693,8 @@
       "hold": "none"
     },
     "incus.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "awaiting-distros"
+      "last_checked": "2026-12-11T09:55:50Z",
+      "hold": "none"
     },
     "ivanti-connect-secure.md": {
       "last_checked": "2026-11-26T15:56:20Z",
@@ -705,7 +705,7 @@
       "hold": "none"
     },
     "java4shell.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T09:55:50Z",
       "hold": "awaiting-distros"
     },
     "jenkins-november.md": {
@@ -753,11 +753,11 @@
       "hold": "none"
     },
     "keycloak.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "awaiting-fix"
+      "last_checked": "2026-12-11T09:55:50Z",
+      "hold": "none"
     },
     "ksmbd.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T09:55:50Z",
       "hold": "awaiting-distros"
     },
     "kubeflow-pipelines.md": {
