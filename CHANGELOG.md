@@ -2,6 +2,16 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-11 09:20 EST (UTC−05:00) — Linux distribution fixes and unresolved vendor releases
+
+- **PwnEscape/Vghost:** Added [Ubuntu kernel package floors](black-october/details/pwnescape.md#vghost-applicability); install the applicable package and reboot into the fixed kernel.
+- **Linux skb_zerocopy:** Ubuntu 26.10 and 26.04 have fixed kernels; other tracked Ubuntu and SUSE lines still need vendor packages. [Guide](black-october/details/skb-zerocopy-lpe.md#fixed-kernels-and-live-patches)
+- **ScreenConnect:** Clarified ConnectWise's completed on-premises containment: disable affected extensions and update ScreenConnect; no RMM+ extension fix is published. [Guide](black-october/details/screenconnect-rmm.md#remediation)
+- **Telegram:** Added Debian 12 and Ubuntu Pro ESM Telegram Desktop package fixes for CVE-2026-107181; rlottie remediation for CVE-2026-111105 remains unconfirmed. [Guide](black-october/details/telegram-clients.md#remediation)
+- **Twenty and VoAPI:** Twenty v2.69.0 still returns the vulnerable personal invitation token, and VoAPI v1.0.8 remains in CVE-2026-129540's affected range. Neither is a published fix. [Twenty](black-october/details/twenty.md#remediation) · [VoAPI](black-october/details/voapi.md#remediation)
+- **VeloCloud Orchestrator:** Updated the temporary [NoisyTCP mitigation](black-october/details/velocloud.md#remediation) to Arista's revised receive-queue and SYN-cookie guidance; no fixed VCO release is named.
+- **Avocent ACS:** Vertiv lists V2.34.2, but has not confirmed it remediates CVE-2026-65184; keep [web access restricted](black-october/details/vertiv-avocent-acs.md#remediation).
+
 ## 2026-12-11 08:41 EST (UTC−05:00) — Distribution fixes and nginx December release
 
 - **Libreswan and libslirp:** Added the fixed [RHEL 10 Libreswan](black-october/details/libreswan.md#remediation) and [SUSE libslirp](black-october/details/libslirp.md#remediation) packages; remaining distributions stay explicitly unresolved.

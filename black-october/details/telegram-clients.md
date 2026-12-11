@@ -1,6 +1,6 @@
 # Telegram clients: rlottie sticker code execution and Desktop one-click file theft
 
-**Last updated:** 2026-10-30 (America/New_York)
+**Last updated:** 2026-12-11 (America/New_York)
 
 [Main Telegram summary](../black-october-2026.md#telegram-clients-rlottie-sticker-code-execution-and-desktop-one-click-file-theft) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -51,14 +51,18 @@ This item covers two High-rated Telegram client flaws with different platforms, 
 | Sticker zero-click research presented | 2026-10-28; time/TZ unknown | OffensiveCon Tokyo. [Abstract][talk] |
 | Telegram statement on rlottie | 2026-10-28 20:50 (X display time; TZ not established) | "It was a flaw in the rLottie library itself… already been fixed with tLottie." [Telegram on X][telegram-x] |
 | NebuSec Android call-flaw disclosure | 2026-10-29 00:26 (X display time; TZ not established) | [NebuSec on X][nebusec] |
+| Debian 12 Desktop package | 2026-11-06; time/TZ unknown | DLA-4886-1 fixes CVE-2026-107181 in `telegram-desktop 4.6.5+ds-2+deb12u1`. [DLA-4886-1][debian-dla] |
+| Ubuntu Pro ESM Desktop packages | 2026-12-07; time/TZ unknown | USN-9699-1 provides CVE-2026-107181 packages for 22.04 and 18.04. [USN-9699-1][ubuntu-usn] |
 
 ## Patch status by client
 
-Telegram has published **no security advisory** for any issue in this item. For CVE-2026-111105, the evidence below comes from Telegram's public client source. A renderer change in source is not a vendor-confirmed CVE fix.
+Telegram has published **no security advisory** for any issue in this item. For CVE-2026-111105, the evidence below comes from Telegram's public client source. A renderer change in source is not a vendor-confirmed CVE fix. The Debian and Ubuntu packages below remediate the Desktop IPC flaw, CVE-2026-107181, only; they do not establish a fix for CVE-2026-111105 in rlottie.
 
 | Client | Minimum version to run | Basis |
 |---|---|---|
-| Desktop (Windows, macOS, Linux) | **7.2.9+** | Fixes CVE-2026-107181 (CNA record). It also includes the tlottie switch (from 7.2.7). Current at review: 7.3.4 (2026-10-29). |
+| Desktop (Windows, macOS, Linux) | **7.2.9+** | Canonical upstream fix for CVE-2026-107181 (CNA record). It also includes the tlottie switch (from 7.2.7). Current at review: 7.3.4 (2026-10-29). |
+| Debian 12 (bookworm) Desktop | `telegram-desktop 4.6.5+ds-2+deb12u1` | DLA-4886-1 fixes CVE-2026-107181. It does **not** confirm remediation of CVE-2026-111105 in rlottie. [DLA-4886-1][debian-dla] |
+| Ubuntu Pro ESM Desktop | 22.04: `3.6.1+ds-2ubuntu0.1~esm1`; 18.04: `1.2.17-1ubuntu0.1~esm1` | USN-9699-1 provides these Ubuntu Pro ESM Apps packages for CVE-2026-107181 only. It does **not** confirm remediation of CVE-2026-111105 in rlottie. [USN-9699-1][ubuntu-usn] |
 | Android | **12.10.4+** | 12.10.0+ renders with tlottie instead of rlottie. NebuSec names 12.10.4 as the fix for its unscored call flaw. |
 | iOS / macOS (Swift app) | Current release; **fix unconfirmed** | The iOS source still includes rlottie, and the server can switch rendering back to it. This guide did not review the separate macOS client. |
 | Third-party clients and other rlottie users | Check each vendor | Telegram says the flaw is in rLottie itself, so its client changes do not cover them. |
@@ -71,10 +75,11 @@ Telegram has published **no security advisory** for any issue in this item. For 
 
 ## Remediation
 
-1. Update Desktop to **7.2.9 or later** and Android to **12.10.4 or later** (current releases preferred), then restart the app.
-2. On iOS/macOS, stay on the current release and watch for a Telegram statement. No fix version is established there.
-3. Until Desktop is updated, apply the researcher's interim mitigations: enable **Ask where to save each file**, which stops automatic downloads, and allow only contacts to add you to groups.
-4. High-risk users can also limit who can message and call them under **Settings → Privacy and Security** and decline calls from unknown accounts. These are mitigations, not patches.
+1. Update Desktop to the canonical upstream **7.2.9 or later** and Android to **12.10.4 or later** (current releases preferred), then restart the app.
+2. On Debian 12, install `telegram-desktop 4.6.5+ds-2+deb12u1` or later. On Ubuntu Pro ESM Apps, install the applicable USN-9699-1 package: 22.04 `3.6.1+ds-2ubuntu0.1~esm1` or 18.04 `1.2.17-1ubuntu0.1~esm1`, then restart Desktop. Those downstream packages remediate CVE-2026-107181 only; CVE-2026-111105 rlottie remediation remains unconfirmed.
+3. On iOS/macOS, stay on the current release and watch for a Telegram statement. No fix version is established there.
+4. Until Desktop is updated, apply the researcher's interim mitigations: enable **Ask where to save each file**, which stops automatic downloads, and allow only contacts to add you to groups.
+5. High-risk users can also limit who can message and call them under **Settings → Privacy and Security** and decline calls from unknown accounts. These are mitigations, not patches.
 
 ## Verification
 
@@ -89,6 +94,7 @@ If a Desktop install older than 7.2.9 may have been targeted, assume its session
 
 - [ZDI-26-757][zdi] and [CVE-2026-111105][cve-sticker] / [NVD][nvd-sticker] — rlottie flaw, score, conditions, vendor responses, NVD status.
 - [CVE-2026-107181][cve-desktop], [VulnCheck advisory][vulncheck], [researcher write-up][beaksec], [fix commit][desktop-fix], [7.2.9 release][desktop-729] — Desktop flaw, scores, affected/fixed versions, timeline, mitigations.
+- [Debian DLA-4886-1][debian-dla] and [Ubuntu USN-9699-1][ubuntu-usn] — downstream packages for CVE-2026-107181 only.
 - [OffensiveCon abstract][talk], [Telegram on X][telegram-x], [NebuSec on X][nebusec] — unscored research and vendor statement.
 - Telegram source: [Android 12.10.0][android-tlottie], [Android 12.10.4][android-12104], [Desktop lib_lottie][desktop-tlottie], [Desktop 7.2.7][desktop-727], [iOS tlottie killswitch][ios-commit].
 - [CISA KEV JSON feed][kev] — catalog 2026.10.29 status.
@@ -101,6 +107,8 @@ If a Desktop install older than 7.2.9 may have been targeted, assume its session
 [beaksec]: https://beaksec.github.io/posts/telegram-desktop-one-click-account-takeover/
 [desktop-fix]: https://github.com/telegramdesktop/tdesktop/commit/db3405699f8fc3ae28a58d2348b7d13a43c0590a
 [desktop-729]: https://github.com/telegramdesktop/tdesktop/releases/tag/v7.2.9
+[debian-dla]: https://lists.debian.org/debian-lts-announce/2026/11/msg00013.html
+[ubuntu-usn]: https://ubuntu.com/security/notices/USN-9699-1
 [desktop-727]: https://github.com/telegramdesktop/tdesktop/releases/tag/v7.2.7
 [desktop-tlottie]: https://github.com/desktop-app/lib_lottie/commit/46e0f003a13a29402a80e19bc88eabcbd4f8d65d
 [android-tlottie]: https://github.com/DrKLO/Telegram/commit/4e1a61eca6c9b6ee3aa9c35cf8c70554750f2439

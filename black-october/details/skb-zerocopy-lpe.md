@@ -1,6 +1,6 @@
 # Linux kernel: skb_zerocopy page-cache write gives local root despite the Dirty Frag fix
 
-**Last updated:** 2026-11-27 (America/New_York)
+**Last updated:** 2026-12-11 (America/New_York)
 
 [Main guide](../black-october-2026.md#linux-kernel-skbzerocopy-page-cache-write-gives-local-root-despite-the-dirty-frag-fix) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -14,7 +14,7 @@
 - **Worst case:** any shell account, CI job, compromised web application or container with the prerequisites becomes root on the host. On shared hosts this reaches every tenant. [CloudLinux][cl] [TuxCare][tux]
 - **Exploit code:** the ZDI report was posted to public kernel mailing lists with PoC source. CloudLinux/TuxCare obtained root with it on AlmaLinux 8, 9 and 10, CloudLinux 9 and 10, Debian 12 and 13 and Ubuntu 24.04 and 26.04, bypassing Ubuntu's AppArmor user-namespace restriction. CentOS 6 and 7 kernels are not affected. [CloudLinux][cl] [TuxCare][tux]
 
-**CISA KEV:** Not listed (catalog 2026.11.06, checked 2026-11-08). A working public PoC exists; no in-the-wild exploitation had been reported as of TuxCare's October 23 update or Sysdig's October 24 analysis. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means). [TuxCare][tux] [Sysdig][sysdig]
+**CISA KEV:** Not listed (catalog 2026.12.10, checked 2026-12-11). A working public PoC exists; no in-the-wild exploitation had been reported as of TuxCare's October 23 update or Sysdig's October 24 analysis. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means). [TuxCare][tux] [Sysdig][sysdig]
 
 ## Table of contents
 
@@ -61,6 +61,7 @@
 | RHEL 7 Extended Lifecycle Support | 2026-11-05; time/TZ unknown | [RHSA-2026:95556][rhsa7] ships `kernel-3.10.0-1160.169.1.el7`. The fixes list names ZDI-CAN-33367 with an empty CVE field (BZ 2559835). This is the ELS kernel, not CentOS 7. |
 | Linux 7.4-rc1 | Tagged 2026-11-01 21:26:31 UTC | `skb_zerocopy()` on tag `v7.4-rc1` copies `SKBFL_SHARED_FRAG`. A release candidate, not a stable kernel. [v7.4-rc1 skbuff.c][v74] |
 | CVE assignment | None as of this review | CloudLinux (updated 2026-10-26) and AlmaLinux say no CVE is assigned. The kernel CNA assigns CVEs after a fix reaches a stable tree. No Debian or Ubuntu tracker entry or notice was found. [CloudLinux][cl] [Kernel CVE process][kernelcve] |
+| Ubuntu tracker and USN-9765-1 | 2026-12-10; time/TZ unknown | Generic `linux` is fixed in 26.10 at `7.3.0-15.15` and 26.04 at `7.0.0-44.44`; 24.04 and 22.04 remain work in progress, and 20.04 and 18.04 remain vulnerable. [Ubuntu tracker][ubuntu] [USN-9765-1][usn9765] |
 
 ## Detection
 
@@ -121,7 +122,7 @@ The existing [Linux inventory script](../linux-service-inventory.sh) checks only
 
 The fix is a two-line change in `net/core/skbuff.c` that copies `SKBFL_SHARED_FRAG` to the destination buffer. It is in the netdev `net` tree as `79dc34beb1fd`, stable **Linux 7.2.15** (2026-11-01) backports it as `d7d6ff98d5d1`, and **Linux 7.3.2** (2026-11-06) backports it as `1a9c180cd843`. **Linux 7.4-rc1** (tagged 2026-11-01 21:26:31 UTC) contains the same line in `skb_zerocopy()`. **Linux 7.3 (2026-10-18) and stable 7.3.1 (2026-10-30) do not.** A 7.3 kernel is not fixed by moving to 7.3.1. Move it to 7.3.2 or later. 7.4-rc1 is a release candidate, not a kernel to deploy. Use a vendor build, or 7.2.15 if that is the line you run; do not apply maintainer-tree commits to production kernels yourself. [Fix commit][commit] [kernel.org releases][releases] [v7.3 history][v73] [ChangeLog-7.2.15][cl7215] [v7.4-rc1 skbuff.c][v74]
 
-| Distribution / product | Fixed build or status (as of 2026-10-29) | Channel | Source |
+| Distribution / product | Fixed build or status (as of 2026-12-11) | Channel | Source |
 |---|---|---|---|
 | AlmaLinux 8 | `kernel-4.18.0-553.178.1.el8_10` or later | Production repository | [AlmaLinux][alma] |
 | AlmaLinux 9 | `kernel-5.14.0-687.60.1.el9_8` or later | Production repository | [AlmaLinux][alma] |
@@ -159,7 +160,8 @@ The fix is a two-line change in `net/core/skbuff.c` that copies `SKBFL_SHARED_FR
 | Debian 13 (trixie) | `linux` 6.12.116-1 (fixed from 6.12.115-1) | trixie security, accepted 2026-11-08. | [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2026-99284) |
 | Debian 12 (bookworm), default kernel | `linux` 6.1.192-2, still vulnerable | The default bookworm kernel is not fixed. | [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2026-99284) |
 | Debian 12 (bookworm), optional `linux-6.12` | `linux-6.12` 6.12.117-1~deb12u1 | [DLA-4904-1](https://lists.debian.org/debian-lts-announce/2026/11/msg00029.html), 2026-11-13. Fixed from 6.12.115-2~deb12u1. This is a separate backport, not the default bookworm kernel. | [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2026-99284) |
-| Ubuntu | 26.04 generic `linux` fixed in **7.0.0-44.44** (USN-9166-1, 2026-11-19). [USN-9190-1](https://ubuntu.com/security/notices/USN-9190-1), 2026-11-24, also fixes `linux-realtime` on 26.04 at **7.0.0-44.44.1**, plus the oracle, azure-fde, and raspi flavors on that release. [USN-9190-2](https://ubuntu.com/security/notices/USN-9190-2), 2026-11-26, fixes `linux-hwe-7.0` on 24.04 at **7.0.0-44.44~24.04.1**. 26.10, 24.04 generic, 22.04, and 20.04 generic are still Vulnerable. | Tracker last updated 2026-11-27. | [Ubuntu](https://ubuntu.com/security/CVE-2026-99284) |
+| Ubuntu generic `linux` | **26.10:** `7.3.0-15.15` or later; **26.04:** `7.0.0-44.44` or later. **24.04:** Vulnerable, work in progress in `6.8.0-163.163`; **22.04:** Vulnerable, work in progress in `5.15.0-217.227`; **20.04** and **18.04:** Vulnerable. | Tracker/USN state, 2026-12-10. Install the package for the installed flavour; the tracker statuses above do not establish fixes for every flavour. | [Ubuntu tracker][ubuntu] [USN-9765-1][usn9765] |
+| SUSE Linux Enterprise Server 15 SP7, 16.0, and 16.1; SLES 15 SP4–SP6 LTSS and 12 SP5/LTSS | Affected (`kernel-default` and/or `kernel-source`); no fixed package is listed. | SUSE tracker, unresolved as checked 2026-12-11. | [SUSE tracker][suse] |
 
 - Install the fixed kernel and **reboot into it**. AlmaLinux's original testing builds are superseded by regular production updates; disable `almalinux-testing` again if it was enabled for this issue (`dnf config-manager --disable almalinux-testing`). [AlmaLinux][alma]
 - Keep the previous kernel as a boot fallback; if you roll back, reapply the temporary mitigations below before returning the host to service.
@@ -227,6 +229,8 @@ Do not force-unload modules that an active IPsec tunnel or tooling depends on; s
 - [RHSA-2026:93436][rhsa8z] — RHEL 8 kernel issued 2026-11-02, `kernel-4.18.0-553.181.1.el8_10`. The fixes list names ZDI-CAN-33367 (bug 2559835) and leaves the CVE field empty. It does not list CVE-2026-98432.
 - [RHSA-2026:93437][rhsa8rt] — RHEL 8 real-time kernel issued 2026-11-02, `kernel-rt-4.18.0-553.181.1.rt7.522.el8_10`. Same empty-CVE ZDI-CAN-33367 bullet.
 - [OSV CLSA-2026-1792751700][osv] — TuxCare ELS AlmaLinux 9.2 ESU kernel.
+- [Ubuntu CVE tracker][ubuntu] and [USN-9765-1][usn9765] — 26.10 and 26.04 generic package floors; 24.04 and 22.04 work in progress; 20.04 and 18.04 vulnerable.
+- [SUSE tracker][suse] — affected SLES products and unresolved packages.
 - [The Hacker News, updated 2026-10-26][thn] — secondary summary; no new primary facts.
 - [kernel.org releases][releases] and [kernel CVE process][kernelcve] — release and CVE status.
 
@@ -267,3 +271,6 @@ Do not force-unload modules that an active IPsec tunnel or tooling depends on; s
 [kernelcve]: https://docs.kernel.org/process/cve.html
 [almarepo]: https://repo.almalinux.org/almalinux/8/BaseOS/x86_64/os/Packages/
 [cve99284]: https://www.cve.org/CVERecord?id=CVE-2026-99284
+[ubuntu]: https://ubuntu.com/security/CVE-2026-99284
+[usn9765]: https://ubuntu.com/security/notices/USN-9765-1
+[suse]: https://www.suse.com/security/cve/CVE-2026-99284.html

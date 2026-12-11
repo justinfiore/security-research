@@ -1,6 +1,6 @@
 # Vertiv Avocent ACS8000 and ACS800 console servers: unauthenticated root command injection via the wsserver terminal WebSocket
 
-**Last updated:** 2026-10-26 (America/New_York)
+**Last updated:** 2026-12-11 (America/New_York)
 
 [Main Avocent ACS summary](../black-october-2026.md#vertiv-avocent-acs8000-and-acs800-console-servers-unauthenticated-root-command-injection-via-the-wsserver-terminal-websocket) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -34,7 +34,8 @@
 | ACS8xxx firmware 2.32.5 released | 2026-08-10 (time/TZ unknown) | OpenSSH 10.4p1 and functional fixes. Released **before** runZero notified Vertiv, and its notes mention no wsserver or viewer security change. Not a confirmed fix. [2.32.5 release notes][rn5] |
 | Vendor notified | 2026-08-27 (time/TZ unknown) | runZero timeline. [runZero advisory][rz] |
 | Vendor acknowledged receipt | 2026-09-02 (time/TZ unknown) | runZero timeline. [runZero advisory][rz] |
-| ACS8xxx firmware 2.32.6 released | 2026-09-15 (time/TZ unknown) | Current latest release on Vertiv's download page. Its notes list "Security enhancements to the serial viewer subsystem" but do not name CVE-2026-65184, wsserver or `/termviewer`. **Whether 2.32.6 fixes this CVE is unconfirmed.** [2.32.6 release notes][rn6] [Downloads][dl] |
+| ACS8xxx firmware 2.32.6 released | 2026-09-15 (time/TZ unknown) | Its notes list "Security enhancements to the serial viewer subsystem" but do not name CVE-2026-65184, wsserver or `/termviewer`. **Whether 2.32.6 fixes this CVE is unconfirmed.** [2.32.6 release notes][rn6] [Downloads][dl] |
+| ACS8xxx firmware 2.34.2 available | 2026-11-20 (time/TZ unknown) | Vertiv's download page lists V2.34.2. Its release notes do not name CVE-2026-65184, `wsserver`, `/termviewer`, or Terminal Viewer, so it is **not a vendor-confirmed fix**. [Downloads][dl] |
 | **Public announcement**: runZero advisory and Lights Out blog update | 2026-10-26; CNA `datePublic` 14:00:00 UTC | The CVE record's `datePublic` is 2026-10-26T14:00:00Z. The advisory page shows "Updated October 26, 2026, 12:00am EDT"; the blog's "October 26, 2026 update" has no time. [runZero advisory][rz] [Lights Out blog][blog] [CVE JSON][cve] |
 | CVE record published | 2026-10-26 14:07:08 UTC | runZero CNA. Affected: ACS8000 0 through 2.32.4. [CVE JSON][cve] |
 | NVD record published | 2026-10-26 15:16:41 (NVD API, UTC) | Status "Received"; NVD shows only runZero's 9.8. [NVD][nvd] |
@@ -55,6 +56,7 @@
    | 2.32.4 and earlier (ACS800) | **Treat as affected.** The CVE record names only ACS8000, but runZero's blog names ACS800 and Vertiv ships one image for both. |
    | 2.32.5 | **Unknown, treat as affected.** Released before the vendor was notified; no relevant security change listed. |
    | 2.32.6 | **Unknown.** "Security enhancements to the serial viewer subsystem" may or may not address this flaw; neither Vertiv nor runZero ties the release to the CVE. |
+   | 2.34.2 | **Unknown.** Available from Vertiv on 2026-11-20, but its release notes do not name CVE-2026-65184, `wsserver`, `/termviewer`, or Terminal Viewer. Neither Vertiv nor runZero confirms it fixes the CVE. [Downloads][dl] |
 
 4. Network asset-discovery tools can help find console servers you did not know about. A result that only reports a model or version string is inventory evidence, not proof of exploitability or of a fix.
 
@@ -77,7 +79,7 @@ A clean review does **not** prove the unit was not compromised. Root access lets
 ## Remediation
 
 1. **Restrict web access now.** Allow the appliance's HTTP/HTTPS ports only from a dedicated management network or jump host, using upstream firewalls and the appliance's IP filter tables. Do not expose the web UI to the internet. Where the web UI is not needed, consider disabling HTTP/HTTPS access in the Security Profile and managing the unit over SSH, the serial console or your management software. runZero says the only prerequisite is network reach to the web port, so removing web reachability should block this path; that is an inference from runZero's description, not a vendor-validated mitigation. Changing the security profile or IP filters **changes state** and can lock you out: keep console or out-of-band access available. [Installer/user guide][guide]
-2. **Patch availability is unconfirmed.** No source reviewed names a fixed version. Vertiv's latest release, **2.32.6** (2026-09-15), lists "Security enhancements to the serial viewer subsystem" and is the newest firmware available. Moving to 2.32.6 is reasonable, but do not treat it as remediation of CVE-2026-65184 or relax network restrictions until Vertiv or runZero confirms the fix. Ask Vertiv support (or your reseller) for a written statement of the fixed version. [2.32.6 release notes][rn6] [Vertiv security][vsec]
+2. **Patch availability is unconfirmed.** No source reviewed names a fixed version. Vertiv lists **V2.34.2** as available (2026-11-20), but its release notes do not name CVE-2026-65184, `wsserver`, `/termviewer`, or Terminal Viewer. Moving to V2.34.2 is reasonable, but do not treat it as remediation of CVE-2026-65184 or relax network restrictions until Vertiv or runZero confirms the fix. Ask Vertiv support (or your reseller) for a written statement of the fixed version. [Downloads][dl] [Vertiv security][vsec]
 3. Follow Vertiv's upgrade path: the 2.32.x release notes say the firmware must be upgraded from **2.14.4 or later**; units on 2.0.3 or earlier must step through 2.12.4 and 2.14.4, and units on 2.4.2–2.12.4 through 2.14.4. Download firmware only from Vertiv and check the published SHA-256 checksum. Back up the configuration first and expect a reboot, which interrupts console sessions. [2.32.6 release notes][rn6] [Downloads][dl]
 4. Patching or filtering prevents new exploitation through this path. It does not remove accounts, keys or other changes an attacker already made. Preserve logs and a configuration backup before you upgrade a unit you suspect.
 

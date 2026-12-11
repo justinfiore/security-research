@@ -1221,7 +1221,7 @@
       "hold": "none"
     },
     "pwnescape.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:02:03Z",
       "hold": "awaiting-distros"
     },
     "qt-qxml.md": {
@@ -1285,7 +1285,7 @@
       "hold": "none"
     },
     "ruby-november.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:02:03Z",
       "hold": "awaiting-distros"
     },
     "rubygems.md": {
@@ -1313,7 +1313,7 @@
       "hold": "none"
     },
     "screenconnect-rmm.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:02:03Z",
       "hold": "awaiting-fix"
     },
     "seppmail.md": {
@@ -1333,7 +1333,7 @@
       "hold": "none"
     },
     "siemens-iot2050.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:02:03Z",
       "hold": "awaiting-fix"
     },
     "siemens-software-center.md": {
@@ -1361,7 +1361,7 @@
       "hold": "none"
     },
     "skb-zerocopy-lpe.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:02:03Z",
       "hold": "awaiting-distros"
     },
     "smartermail.md": {
@@ -1381,7 +1381,7 @@
       "hold": "none"
     },
     "sonicwall-gms.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:02:03Z",
       "hold": "awaiting-fix"
     },
     "sophos-utm.md": {
@@ -1393,7 +1393,7 @@
       "hold": "none"
     },
     "spring-november.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:02:03Z",
       "hold": "awaiting-fix"
     },
     "ssm-agent.md": {
@@ -1401,7 +1401,7 @@
       "hold": "none"
     },
     "supermicro-bmc.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:02:03Z",
       "hold": "awaiting-fix"
     },
     "surrealdb.md": {
@@ -1453,7 +1453,7 @@
       "hold": "none"
     },
     "telegram-clients.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:02:03Z",
       "hold": "awaiting-distros"
     },
     "tensei.md": {
@@ -1473,7 +1473,7 @@
       "hold": "none"
     },
     "twenty.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:02:03Z",
       "hold": "awaiting-fix"
     },
     "typo3.md": {
@@ -1489,7 +1489,7 @@
       "hold": "none"
     },
     "ultralytics-parse-model.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:02:03Z",
       "hold": "awaiting-fix"
     },
     "umami.md": {
@@ -1525,11 +1525,11 @@
       "hold": "none"
     },
     "velocloud.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:02:03Z",
       "hold": "awaiting-fix"
     },
     "vertiv-avocent-acs.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:02:03Z",
       "hold": "awaiting-fix"
     },
     "virtuemart.md": {
@@ -1541,7 +1541,7 @@
       "hold": "awaiting-fix"
     },
     "voapi.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:02:03Z",
       "hold": "awaiting-fix"
     },
     "vsrm.md": {
@@ -1609,7 +1609,7 @@
       "hold": "none"
     },
     "wolfvision-cynap.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:02:03Z",
       "hold": "awaiting-fix"
     },
     "wordpress-bp-restrict.md": {

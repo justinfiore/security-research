@@ -1,6 +1,6 @@
 # Linux kernel: PwnEscape - guest-to-host escape via IPv4 checksum metadata
 
-**Last updated:** 2026-12-01 (America/New_York)
+**Last updated:** 2026-12-11 (America/New_York)
 
 [Main PwnEscape summary](../black-october-2026.md#linux-kernel-pwnescape---guest-to-host-escape-via-ipv4-checksum-metadata) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -88,6 +88,7 @@ The bug is in the **host kernel's IPv4 networking stack**, not in KVM. Malformed
 | Red Hat fixed kernels | 2026-10-19 to 2026-10-24 (dates only) | RHEL 10 RHSA-2026:85321 (`kernel-6.12.0-211.67.1.el10_2`, 10-19); RHEL 9 RHSA-2026:86033 (`kernel-5.14.0-687.59.1.el9_8`, 10-20); RHEL 7 ELS RHSA-2026:88206 (10-22); RHEL 8 RHSA-2026:89083 (`kernel-4.18.0-553.178.1.el8_10`, 10-24); plus EUS/SAP streams. [Red Hat][rhapi] |
 | AlmaLinux production kernels | 2026-10-23 17:16 UTC | `kernel-4.18.0-553.177.1.el8_10`, `kernel-5.14.0-687.59.1.el9_8`, `kernel-6.12.0-211.67.1.el10_2`. AlmaLinux warns that `kernel-5.14.0-687.58.1.el9_8` is newer than its testing kernel but lacks the fix. [AlmaLinux][alma] |
 | CISA ADP SSVC updated | 2026-10-29 03:57 UTC | Exploitation changed from "none" (2026-10-16) to "poc", timestamp 2026-10-28. Not in KEV. [CNA ADP][cve-vg] |
+| Ubuntu generic/Pro kernel fixes | 2026-12-10; time/TZ unknown | Ubuntu's CVE page was last updated and USN-9778-1/USN-9779-1 were published. The fixed floors are package- and flavour-specific; see the downstream table. [Ubuntu CVE][ubuntu-vg] [USN-9778-1][usn-9778] [USN-9779-1][usn-9779] |
 | CISA KEV addition | Not listed | Catalog 2026.10.23, checked 2026-10-26. [KEV][kev] |
 
 ## Detection
@@ -167,6 +168,18 @@ No matches does not show that a host was not targeted. The leak primitive produc
 - **Guest path:** QEMU guests whose virtio devices sit behind a vIOMMU with `iommu_platform=on` (device-IOTLB mode). The guest uses `VIRTIO_F_RING_RESET` to reach the QEMU heap. Guests without a vIOMMU and `iommu_platform` are not exposed through this path, according to Tencent. [Tencent][tencent]
 - **Fixed upstream:** 5.10.265, 5.15.216, 6.1.183, 6.6.152, 6.12.104, 6.18.45, 7.1.9 and 7.2. The affected range starts at 4.11. Distribution kernels need their vendor's backport. When Tencent wrote its post, Amazon Linux and Oracle Linux (ELSA-2026-500248) had published fixes. As with PwnEscape, `uname -r` does not prove a backport is present. [CNA][cve-vg] [Tencent][tencent]
 
+  **Ubuntu downstream packages (status last updated 2026-12-10):**
+
+  | Ubuntu release | Package/channel | Fixed package floor |
+  |---|---|---|
+  | 26.04 LTS | `linux` generic | `7.0.0-42.42` |
+  | 24.04 LTS | `linux` generic | `6.8.0-149.149` |
+  | 22.04 LTS | `linux` generic | `5.15.0-198.208` |
+  | 20.04 LTS | `linux` generic (Ubuntu Pro) | `5.4.0-248.268` |
+  | 18.04 LTS | `linux` generic (Ubuntu Pro) | `4.15.0-264.276` |
+
+  These are `linux` generic package floors, not a claim that every Ubuntu kernel flavour is fixed. Check the exact installed package/flavour and channel against Ubuntu's CVE status and applicable USN; cloud, HWE, OEM, lowlatency, FIPS and other flavour packages have independent status. [Ubuntu CVE][ubuntu-vg] [USN-9778-1][usn-9778] [USN-9779-1][usn-9779]
+
 Read-only exposure check, run as an ordinary user. It was not exercised on production. `DOMAIN` is a placeholder for a libvirt domain name.
 
 ```sh
@@ -193,6 +206,7 @@ Also review container runtime configuration for vhost devices passed into contai
 ### Vghost remediation
 
 - **Install a fixed kernel** (upstream release or vendor backport) and reboot into it.
+- **Ubuntu:** install the fixed update for the exact installed package, flavour and channel; the generic/Pro floors above do not clear an unlisted flavour. Reboot into the installed fixed kernel before treating the host as remediated. [Ubuntu CVE][ubuntu-vg] [USN-9778-1][usn-9778] [USN-9779-1][usn-9779]
 - **Until then,** follow the researchers' recommendations: [oss-security][oss-vg] [Tencent][tencent]
   - Remove world access to every `/dev/vhost-*` node.
   - Treat the `kvm` group and other device-owning groups as privileged.
@@ -226,7 +240,7 @@ Also review container runtime configuration for vhost devices passed into contai
 - [oss-security 2026-10-15][oss]; [researcher's netdev v4 patch series][netdev-v4]; [upstream fix `6785011f8b16`][fix].
 - Vendor trackers: [Red Hat][rh] ([security data API][rhapi]), [Ubuntu][ubuntu], [Amazon Linux][alas], [AlmaLinux][alma], [Debian][debian], [Oracle Linux][oracle].
 - [kernel.org releases][kreleases] and [stable ChangeLog files][korg] (upload times).
-- Vghost: [kernel.org CNA record CVE-2026-74580][cve-vg], [NVD][nvd-vg], [Tencent Zhuque Lab write-up][tencent], [oss-security 2026-10-14][oss-vg], [Linux CVE announcement][lore-vg].
+- Vghost: [kernel.org CNA record CVE-2026-74580][cve-vg], [NVD][nvd-vg], [Tencent Zhuque Lab write-up][tencent], [oss-security 2026-10-14][oss-vg], [Linux CVE announcement][lore-vg], [Ubuntu CVE status][ubuntu-vg], [USN-9778-1][usn-9778] and [USN-9779-1][usn-9779].
 
 [cve]: https://cveawg.mitre.org/api/cve/CVE-2026-99999
 [nvd]: https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-99999
@@ -250,3 +264,6 @@ Also review container runtime configuration for vhost devices passed into contai
 [tencent]: https://matrix.tencent.com/en/2026/10/12/vghost-cve-2026-74580
 [oss-vg]: https://www.openwall.com/lists/oss-security/2026/10/14/2
 [lore-vg]: https://lore.kernel.org/linux-cve-announce/2026082158-CVE-2026-74580-5db9@gregkh/
+[ubuntu-vg]: https://ubuntu.com/security/CVE-2026-74580
+[usn-9778]: https://ubuntu.com/security/notices/USN-9778-1
+[usn-9779]: https://ubuntu.com/security/notices/USN-9779-1
