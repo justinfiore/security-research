@@ -2,6 +2,15 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-11 08:02 EST (UTC−05:00) — December exploited vulnerabilities and confirmed incidents
+
+- **FortiManager and FortiAnalyzer:** Upgrade affected appliances to [8.0.3+ or 7.6.9+](black-october/details/fortimanager-auth-bypass.md#remediation). Fortinet confirms exploitation of CVE-2026-147577; it is in CISA KEV and needs forensic triage.
+- **Microsoft IIS and SharePoint:** Install the applicable [IIS out-of-band update](black-october/details/iis-path-equivalence.md#remediation) and [SharePoint fixed build](black-october/details/sharepoint-cve-2026-56164.md#remediation), then restart. Both are KEV-listed with active exploitation reported.
+- **Citrix, Hikvision, Ivanti, and WatchGuard:** Apply the current [NetScaler](black-october/details/citrix-netscaler-december.md#remediation), [HikCentral](black-october/details/hikcentral-professional.md#remediation), [Ivanti ITSM](black-october/details/ivanti-itsm-december.md#remediation), and [System Manager](black-october/details/watchguard-system-manager.md#remediation) vendor updates.
+- **Linux and gVisor:** Install the vendor-fixed [kernel](black-october/details/linux-local-root-december.md#remediation) and [gVisor](black-october/details/gvisor-december.md#remediation) releases, then reboot affected hosts.
+- **Confirmed incidents:** Added response guidance for [Nestlé](black-october/details/nestle.md), [Bunnings](black-october/details/bunnings.md), [GitHub](black-october/details/github-may-incident.md), [HCP Terraform](black-october/details/hcp-terraform.md), and other confirmed incidents.
+- **Distribution fixes:** Refreshed [EDK II](black-october/details/edk2-pxe.md#remediation), [Ghostscript](black-october/details/ghostscript.md#remediation), [ImageMagick](black-october/details/imagemagick.md#remediation), [Java4Shell](black-october/details/java4shell.md#remediation), and [KSMBD](black-october/details/ksmbd.md#remediation) status.
+
 ## 2026-12-10 18:42 EST (UTC−05:00) — Apache Tomcat
 
 - **Apache Tomcat:** Upgrade affected TLS-PSK clusters to [11.0.30, 10.1.63, or 9.0.125](black-october/details/apache-tomcat-cluster.md#remediation). The previously announced fixes are now published; restart the cluster after the upgrade.

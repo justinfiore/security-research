@@ -1,6 +1,6 @@
 # Linux KSMBD: establish exposure and verify kernel-vendor fixes
 
-**Last updated:** 2026-12-02 (America/New_York)
+**Last updated:** 2026-12-11 (America/New_York)
 
 [Main guide](../black-october-2026.md#7-linux-ksmbd-serious-kernel-level-reports-but-not-every-linux-server) · [Changelog](../../CHANGELOG.md)
 
@@ -40,8 +40,10 @@
 | Both fixes in stable Linux 7.3.2 and 6.18.61 | 2026-11-06 | ChangeLog-7.3.2 (tagged Fri Nov 6 12:10:54 2026 -0500) backports the negotiation wait as `d4a52e78378a` and the SMB Direct length check as `956968544ae6` (`Reported-by: … # ZDI-CAN-33549`). ChangeLog-6.18.61 (tagged the same day, 12:06:15 -0500) backports them as `49675f7bc0e1` and `1f5c774488fa`. Linux 6.18.62, tagged later the same day, does not add them; it is a one-commit release on top of 6.18.61. No distribution or NAS package naming either report was found. [ChangeLog-7.3.2][cl732] [ChangeLog-6.18.61][cl61861] |
 | Red Hat applicability statement (RHSB-2026-014) | 2026-10-24 18:31; TZ not stated | “No supported versions of Red Hat Enterprise Linux are affected by these vulnerabilities. The affected kernel modules are not built or the vulnerable features are not enabled.” [Red Hat][rhsb] |
 | CVE assignment | 2026-11-19; time/TZ unknown | Kernel.org published [CVE-2026-99388](https://www.cve.org/CVERecord?id=CVE-2026-99388) for the SMB Direct underflow, CVSS 3.1 8.8, and [CVE-2026-99565](https://www.cve.org/CVERecord?id=CVE-2026-99565) for the negotiation-wait fix. The second record has no score. ZDI-26-998 lists CVE-2026-99388 and scores 9.0. |
+| Current stable releases | 2026-12-06 | Kernel.org lists 7.3.8, 6.18.67, 6.12.121, 6.6.164, and 6.1.194. All are later than the CVE records' fixed stable versions for both reports: 7.3.2, 6.18.61, 6.12.117, 6.6.163, and 6.1.193. [Kernel CVE records][cve99388] [CVE-2026-99565][cve99565] [kernel.org release list][releases] |
+| Ubuntu tracker update | 2026-12-10 | Ubuntu marks generic `linux` fixed for both reports on 26.10 at 7.3.0-15.15. On 26.04, CVE-2026-99565 is fixed at 7.0.0-44.44 and CVE-2026-99388 at 7.0.0-48.48; 24.04 and 22.04 generic kernels remain Vulnerable/work in progress. [Ubuntu CVE-2026-99565][ubuntu99565] [Ubuntu CVE-2026-99388][ubuntu99388] |
 
-The October 26 news update points to existing maintainer work. Both fix commits are in the **7.4-rc1** tag. That tag is not a stable kernel. Stable **Linux 7.3.2** and **Linux 6.18.61**, both tagged 2026-11-06, backport both fixes. Stable **Linux 7.2.15** (2026-11-01) backports only the ZDI-CAN-33774 fix, as `aaf8a64a3fbf`, and Linux 7.2 is marked EOL. Debian trixie `linux` 6.12.117-1, forky 7.3.4-1, sid 7.3.5-1, and bookworm's optional `linux-6.12` 6.12.117-1~deb12u1 (DLA-4927-1) are fixed for CVE-2026-99388, and that upload also carries the ZDI-CAN-33774 fix. Bookworm's default `linux` 6.1.192-2 is still vulnerable. Ubuntu generic on 26.04 is fixed for CVE-2026-99565 at `linux` **7.0.0-44.44** ([USN-9190-1](https://ubuntu.com/security/notices/USN-9190-1), 2026-11-24), and 24.04 HWE `linux-hwe-7.0` is **7.0.0-44.44~24.04.1**. CVE-2026-99388 is still vulnerable on Ubuntu, including 26.10 (`7.3.0-12.13`, work in progress) and 26.04 (`7.0.0-45.45`, work in progress). Do not boot 7.4-rc1, or 7.2.15 unless that is already your line, to get the fix. None of these facts certifies your running kernel. [Updated reporting][news] [ChangeLog-7.2.15][cl7215]
+The October 26 news update points to existing maintainer work. Both fix commits are in the **7.4-rc1** tag. That tag is not a stable kernel. Stable **Linux 7.3.2** and **Linux 6.18.61**, both tagged 2026-11-06, backport both fixes; the kernel CVE records also identify **6.12.117**, **6.6.163**, and **6.1.193** as fixed for both reports. Current kernel.org releases on those lines are 7.3.8, 6.18.67, 6.12.121, 6.6.164, and 6.1.194 (2026-12-06). Stable **Linux 7.2.15** (2026-11-01) backports only the ZDI-CAN-33774 fix, as `aaf8a64a3fbf`, and Linux 7.2 is marked EOL. Debian trixie `linux` 6.12.117-1, forky 7.3.4-1, sid 7.3.5-1, and bookworm's optional `linux-6.12` 6.12.117-1~deb12u1 (DLA-4927-1) are fixed for CVE-2026-99388, and that upload also carries the ZDI-CAN-33774 fix. Bookworm's default `linux` 6.1.192-2 is still vulnerable. Ubuntu generic `linux` is now fixed for both reports on 26.10 at **7.3.0-15.15**; on 26.04, the respective fixed versions are **7.0.0-44.44** (CVE-2026-99565) and **7.0.0-48.48** (CVE-2026-99388). Ubuntu lists 24.04 and 22.04 generic kernels as Vulnerable/work in progress. Do not boot 7.4-rc1, or 7.2.15 unless that is already your line, to get the fix. None of these facts certifies your running kernel. [Updated reporting][news] [Kernel CVE records][cve99388] [CVE-2026-99565][cve99565] [Ubuntu CVE-2026-99388][ubuntu99388] [ChangeLog-7.2.15][cl7215]
 
 ## Detection
 
@@ -90,7 +92,7 @@ The reports tested **7.3-rc3**; that is a tested version, not a complete affecte
 ### Obtain a release that covers both reports
 
 - Ask the distribution/NAS supplier to map the **exact running build** to ZDI-CAN-33774 and ZDI-CAN-33549, including backport identifiers and relevant kernel configuration.
-- For 33774, supply commit `68f410faedaf`; for 33549, supply `7193241a49c9`. Both are in the Linux 7.4-rc1 tag (2026-11-01). Stable Linux 7.2.15 backports only `68f410faedaf`, as `aaf8a64a3fbf`, and that line is EOL. **Linux 7.3.2** (2026-11-06) backports both: the negotiation wait as `d4a52e78378a`, and the SMB Direct length check as `956968544ae6`. **Linux 6.18.61** the same day backports both as `49675f7bc0e1` and `1f5c774488fa`. Linux 6.18.62 does not; its changelog is a later one-commit release. Require a stable or vendor package that names the report you actually run. Do not install 7.4-rc1 as the remediation.
+- For 33774, supply commit `68f410faedaf`; for 33549, supply `7193241a49c9`. Both are in the Linux 7.4-rc1 tag (2026-11-01). Stable Linux 7.2.15 backports only `68f410faedaf`, as `aaf8a64a3fbf`, and that line is EOL. **Linux 7.3.2** (2026-11-06) backports both: the negotiation wait as `d4a52e78378a`, and the SMB Direct length check as `956968544ae6`. **Linux 6.18.61** the same day backports both as `49675f7bc0e1` and `1f5c774488fa`. The CVE records also mark 6.12.117, 6.6.163, and 6.1.193 fixed for both; current kernel.org releases 7.3.8, 6.18.67, 6.12.121, 6.6.164, and 6.1.194 are later on those lines. Require a stable or vendor package that names the report you actually run. Do not install 7.4-rc1 as the remediation.
 - Install the supported kernel/firmware and reboot into it, following storage-cluster/failover procedures. A `ksmbd-tools` update alone does not establish that kernel code changed.
 - A live patch is acceptable only with explicit vendor coverage for the relevant functions and a verified applied state; do not assume other Linux patches cover these reports.
 
@@ -116,6 +118,7 @@ The reports tested **7.3-rc3**; that is a tested version, not a complete affecte
 - [Red Hat RHSB-2026-014][rhsb] and [TuxCare][tuxcare] — distribution build and applicability statements.
 - [The Hacker News, updated October 26][news] — newer context; no universal distribution fix version.
 - [`ksmbd-for-7.4-rc1` mainline merge][merge], [ZDI-CAN-33774 fix commit][fix33774], [ZDI-CAN-33549 fix commit][fix33549], [kernel.org release list][releases] and [kernel CVE process][kernelcve] — fix landing, release and CVE status as of 2026-10-26.
+- [Kernel CVE records for CVE-2026-99388][cve99388] and [CVE-2026-99565][cve99565] — fixed stable-version ranges; [Ubuntu CVE-2026-99388][ubuntu99388] and [CVE-2026-99565][ubuntu99565] — current Ubuntu package status.
 
 [dispatch]: https://lore.kernel.org/lkml/BYAPR01MB383076AC412E19C48CFBEAE980662@BYAPR01MB3830.prod.exchangelabs.com/
 [discussion]: https://lists.samba.org/archive/samba-technical/2026-October/141179.html
@@ -132,5 +135,9 @@ The reports tested **7.3-rc3**; that is a tested version, not a complete affecte
 [cl61861]: https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.61
 [releases]: https://www.kernel.org/releases.json
 [kernelcve]: https://docs.kernel.org/process/cve.html
+[cve99388]: https://www.cve.org/CVERecord?id=CVE-2026-99388
+[cve99565]: https://www.cve.org/CVERecord?id=CVE-2026-99565
+[ubuntu99388]: https://ubuntu.com/security/CVE-2026-99388
+[ubuntu99565]: https://ubuntu.com/security/CVE-2026-99565
 [rhsb]: https://access.redhat.com/security/vulnerabilities/RHSB-2026-014
 [tuxcare]: https://tuxcare.com/blog/zdi-ksmbd-bugs-cve/

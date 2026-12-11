@@ -1,6 +1,6 @@
 # OpenJDK: Java4Shell - a Base64 string corrupts memory
 
-**Last updated:** 2026-11-29 (America/New_York)
+**Last updated:** 2026-12-11 (America/New_York)
 
 [Main Java4Shell summary](../black-october-2026.md#openjdk-java4shell---a-base64-string-corrupts-memory) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -17,6 +17,8 @@ The same OpenJDK advisory lists four more flaws at 7.0 or higher: [CVE-2026-1149
 Oracle's download page lists the replacement builds **17.0.21.1**, **21.0.13.1**, **25.0.5.1**, **27.0.1.1**, and **8u513**. The 17.0.21.1 release notes are dated November 17, 2026, and the security baseline for the 17 family is `17.0.21.1+4`. A runtime bundled inside an application or a container image does not move when the system JDK does.
 
 Other distributions now name their own builds. Amazon Corretto's changelogs, dated November 17, list **17.0.21.1.2**, **21.0.13.1.2**, **25.0.5.1.2**, and **27.0.1.1.4**, and each table includes CVE-2026-114938. Microsoft's November 18 post says **17.0.21.1**, **21.0.13.1**, and **25.0.5.1** contain the fix; Microsoft does not ship 27. Adoptium says the Temurin builds with the fix are **17.0.21.1+2**, **21.0.13.1+2**, **25.0.5.1+2**, and **27.0.1.1+4**, and that binaries are published as testing completes. Azul says the November 17 Zulu builds fix it in 17, 21, 25, and 27, and names Prime **26.08.110.0** and **26.02.510.0**. Red Hat rates the same flaw Critical, CVSS 3.0 **9.8** (`CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`). Its CVE page, read November 20, marks the RHEL OpenJDK packages Fixed, with errata issued November 18: RHEL 8 `java-17-openjdk` **17.0.21.1.2-2.1.el8** and `java-21-openjdk` ([RHSA-2026:100563](https://access.redhat.com/errata/RHSA-2026:100563)); RHEL 9 `java-17-openjdk` **17.0.21.1.2-2.2.el9**, `java-21-openjdk`, and `java-25-openjdk` **25.0.5.1.2** ([RHSA-2026:100564](https://access.redhat.com/errata/RHSA-2026:100564)); RHEL 10 `java-21-openjdk` **21.0.13.1.2-1.2.el10** and `java-25-openjdk` **25.0.5.1.2-1.1.el10** ([RHSA-2026:100568](https://access.redhat.com/errata/RHSA-2026:100568)). RHEL 8 has no `java-25` package and RHEL 10 has no `java-17` package. RHSB-2026-018, updated November 20, still says fixes are being expedited and does not name these errata. Red Hat build of Keycloak, JBoss EAP 7 and 8 images, and the Hardened Images are still listed Affected. OpenJDK 8 and 11 do not contain the path.
+
+AWS's bulletin, last updated December 10, says Amazon Corretto 17.0.21.1.2, 21.0.13.1.2, 25.0.5.1.2, and 27.0.1.1.4 and corrected Amazon Linux 2, 2023, and 2027 Preview packages are available. It says Graviton workloads are not affected, while customers operating self-managed Java on affected x86-64 compute must update and restart. AWS WAF KnownBadInputs Managed Rule Group version 1.28 adds Java4Shell rules; AWS says to first review them in Count mode, then change them to Block, and that they are partial coverage rather than a substitute for patching. [AWS bulletin][aws]
 
 **CISA KEV:** Not listed (catalog 2026.11.20, checked 2026-11-21). CISA published an alert on November 17 and did not add the CVE. GreyNoise, as of early November 19, reports more than 150 Java4Shell-shaped requests from five addresses and no successful intrusion on its sensors. Previdian reports nine attempts from six addresses, in China, Germany, Romania, and the United States, on November 18 and 19, and says its sensors cannot show that a target was compromised. Cloudflare's blog, published November 18, says it has seen no indication the flaw was exploited on Cloudflare's own Java. Cloudforce One said on November 18 that one address sent both ARTEX traffic and a Java4Shell attempt, and later that one address returned with a Chrome User-Agent; neither post says the attempt succeeded. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
@@ -42,7 +44,7 @@ Other distributions now name their own builds. Amazon Corretto's changelogs, dat
 | Exploit-shaped requests | 2026-11-18 through 2026-11-19 | GreyNoise reports more than 150 requests from five addresses and no successful intrusion. Previdian reports nine attempts from six addresses and says that does not show a compromise. Cloudforce One reports one address sending ARTEX and a Java4Shell attempt. None of this is a KEV listing. [GreyNoise][grey] |
 | Ubuntu and Debian packages | 2026-11-18 and 2026-11-20; time/TZ unknown | USN-9155-1 through USN-9158-1, and the CRaC notices USN-9178-1 through USN-9180-1. Debian DLA-4917-1, DSA-6639-1, and DSA-6640-1. Forky has none. |
 | **SLES 16 packages** | **2026-11-28; time unknown** | SUSE's page, last modified 2026-11-28, marks SLES 16.0 and 16.1 Java 17, 21, and 25 Released. |
-| **Last updated** | **2026-11-29 (America/New_York)** | SLES 16.0 and 16.1 now have packages. |
+| **AWS bulletin update** | **2026-12-10 13:30 PST** | Updated AWS service impact and mitigation status; WAF KnownBadInputs version 1.28 is partial coverage. [AWS bulletin][aws] |
 
 ## Detection
 
@@ -65,6 +67,7 @@ Other distributions now name their own builds. Amazon Corretto's changelogs, dat
 4. Until that build is running, Calif says start the JVM with `-XX:-UseBASE64Intrinsics`, or with `-XX:UseAVX=2` on x86-64 only. OpenJDK on ARM does not recognize the second flag and fails to start. Oracle's advisory and the OpenJDK advisory do not mention either flag.
 5. CISA's temporary control is to restrict and validate Base64 at the application boundary and limit unauthenticated access. That is not the fix.
 6. The restart does not show whether a request already corrupted memory.
+7. For AWS WAF customers unable to update immediately, AWS says to pin KnownBadInputs to **1.28**, observe the new Java4Shell rules in Count mode, and change them to Block after reviewing matches. AWS explicitly says this has partial coverage; update the JDK first. [AWS bulletin][aws]
 
 ## Verification
 
@@ -92,6 +95,7 @@ The update does not show whether a request already ran code. A service Calif lis
 - [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2026-114938) — bookworm, trixie, and sid fixed. Forky still vulnerable: openjdk-21 21.0.13.0.3+1-1 and openjdk-25 25.0.5+8-1.
 - [SUSE CVE-2026-114938](https://www.suse.com/security/cve/CVE-2026-114938.html) — last modified 2026-11-28. SLES 15 SP7, 16.0, and 16.1 Java 17, 21, and 25 are Released.
 - [Amazon Linux](https://explore.alas.aws.amazon.com/CVE-2026-114938.html) — fixed 2026-11-17. ALAS2-2026-4123 and ALAS2023-2026-3478 through 3481.
+- [AWS security bulletin 2026-189-AWS][aws] — last updated 2026-12-10. AWS service status, Amazon Linux 2/2023/2027 package versions, Graviton scope, and the WAF KnownBadInputs 1.28 interim step.
 - [AlmaLinux ALSA-2026:100568](https://errata.almalinux.org/10/ALSA-2026-100568.html) — 2026-11-19. AlmaLinux 8 and 9 are ALSA-2026:100563 and ALSA-2026:100564.
 - [Rocky Linux RLSA-2026:100563](https://errata.rockylinux.org/api/v2/advisories/RLSA-2026:100563) — published 2026-11-19, Rocky Linux 8 only. No Rocky 9 or 10 advisory.
 - [Amazon Corretto 17 changelog][corretto] — 17.0.21.1.2, November 17, 2026. The CVE table includes CVE-2026-114938 at 8.1. The 21, 25, and 27 changelogs name 21.0.13.1.2, 25.0.5.1.2, and 27.0.1.1.4.
@@ -109,6 +113,7 @@ The update does not show whether a request already ran code. A service Calif lis
 [oracle]: https://www.oracle.com/security-alerts/cspunov2026.html
 [calif]: https://calif.io/java4shell/
 [cisa]: https://www.cisa.gov/news-events/alerts/2026/11/17/critical-java-vulnerability-requires-immediate-patching
+[aws]: https://aws.amazon.com/security/security-bulletins/2026-189-aws
 [kev]: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
 [corretto]: https://github.com/corretto/corretto-17/blob/develop/CHANGELOG.md
 [ms]: https://devblogs.microsoft.com/java/java-openjdk-november-2026-critical-patch-update

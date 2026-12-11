@@ -1,6 +1,6 @@
 # Black October: What Broke, What’s Exposed, and What to Patch
 
-**As of December 10, 2026**
+**As of December 11, 2026**
 
 [Security updates](../CHANGELOG.md) · [Maintenance process](MAINTENANCE.md)
 
@@ -11,6 +11,24 @@ The concern is justified: several flaws sit below application code, in runtimes,
 This report covers the major disclosures most relevant to developers and operators of personal infrastructure, plus related incidents that require credential rotation rather than a patch. It is not an exhaustive catalog of October CVEs. Some vulnerabilities were fixed earlier but received public technical disclosures or exploitation reports this month.
 
 ## Table of contents
+- [FortiManager and FortiAnalyzer: administrative-interface authentication bypass](#fortimanager-and-fortianalyzer-administrative-interface-authentication-bypass)
+- [Microsoft IIS: path-equivalence access-restriction bypass](#microsoft-iis-path-equivalence-access-restriction-bypass)
+- [WatchGuard System Manager: an exposed management endpoint accepts no login](#watchguard-system-manager-an-exposed-management-endpoint-accepts-no-login)
+- [Microsoft SharePoint Server: missing authentication elevation of privilege](#microsoft-sharepoint-server-missing-authentication-elevation-of-privilege)
+- [Citrix NetScaler: December ADC, Gateway, and SVM vulnerabilities](#citrix-netscaler-december-adc-gateway-and-svm-vulnerabilities)
+- [HikCentral Professional: critical access control and command injection flaws](#hikcentral-professional-critical-access-control-and-command-injection-flaws)
+- [Ivanti IT Service Management: December 2026 vulnerabilities](#ivanti-it-service-management-december-2026-vulnerabilities)
+- [gVisor: Sentry code execution and CUSE host-root escape](#gvisor-sentry-code-execution-and-cuse-host-root-escape)
+- [Linux kernel: qualifying Copy Fail, Dirty Frag, Fragnesia, DirtyClone, and pedit COW](#linux-kernel-qualifying-copy-fail-dirty-frag-fragnesia-dirtyclone-and-pedit-cow)
+- [Nestlé: unauthorized access to company data](#nestlé-unauthorized-access-to-company-data)
+- [Bunnings: customer and supplier data breach](#bunnings-customer-and-supplier-data-breach)
+- [Czechia: Citizen Portal and eDoklady outage after cyberattack](#czechia-citizen-portal-and-edoklady-outage-after-cyberattack)
+- [GitHub: May internal-repository security incident](#github-may-internal-repository-security-incident)
+- [HashiCorp HCP Terraform: unauthorized access and service suspension](#hashicorp-hcp-terraform-unauthorized-access-and-service-suspension)
+- [Abacus Research: AI-assisted cyberattack disrupted EDI services](#abacus-research-ai-assisted-cyberattack-disrupted-edi-services)
+- [MSI: suspected unauthorized access to membership service](#msi-suspected-unauthorized-access-to-membership-service)
+- [Hargreaves Lansdown: unauthorized party obtained client data](#hargreaves-lansdown-unauthorized-party-obtained-client-data)
+- [US water utilities: internet-facing PLC attacks disrupted operations](#us-water-utilities-internet-facing-plc-attacks-disrupted-operations)
 - [CODESYS Control: multiple vulnerabilities](#codesys-control-multiple-vulnerabilities)
 - [Apache Submarine: API authorization rules can be bypassed](#apache-submarine-api-authorization-rules-can-be-bypassed)
 - [Zimbra Collaboration Suite: mailbox and authentication flaws](#zimbra-collaboration-suite-mailbox-and-authentication-flaws)
@@ -826,6 +844,134 @@ Each item links to a detailed operational guide. **Last updated** changes only w
 The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) lists CVEs with reliable evidence of active exploitation. Each item states its KEV status. **Listed** means CISA has evidence of in-the-wild exploitation; the “added” date is when CISA listed it, not when attacks began, and the due date binds U.S. federal civilian agencies only, though it is a useful urgency signal for everyone. **Not listed** does not mean safe or unexploited: CISA may not have evidence yet, other sources may report exploitation, and issues without a CVE cannot be listed. Statuses reflect the catalog version noted on each item.
 
 ---
+
+<a name="fortimanager-and-fortianalyzer-administrative-interface-authentication-bypass-cve-2026-147577"></a>
+## FortiManager and FortiAnalyzer: administrative-interface authentication bypass
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/fortimanager-auth-bypass.md):** [Detection](details/fortimanager-auth-bypass.md#detection) · [Remediation](details/fortimanager-auth-bypass.md#remediation) · [Verification](details/fortimanager-auth-bypass.md#verification) · [Timeline](details/fortimanager-auth-bypass.md#timeline)
+
+**CVEs:** [CVE-2026-147577](https://www.cve.org/CVERecord?id=CVE-2026-147577).
+
+**Fortinet rates this CVSS 3.1 9.6 Critical and reports exploitation on FortiManager.** Upgrade affected 8.0.1–8.0.2 builds to 8.0.3 or later and 7.6.8 to 7.6.9 or later; 7.4 and 7.2 are not affected. **CISA KEV:** Listed — added 2026-12-10, federal due date 2026-12-13. Review Fortinet’s published indicators and complete forensic triage. [Guide](details/fortimanager-auth-bypass.md).
+
+<a name="microsoft-iis-path-equivalence-access-restriction-bypass-cve-2026-105519"></a>
+## Microsoft IIS: path-equivalence access-restriction bypass
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/iis-path-equivalence.md):** [Detection](details/iis-path-equivalence.md#detection) · [Remediation](details/iis-path-equivalence.md#remediation) · [Verification](details/iis-path-equivalence.md#verification) · [Timeline](details/iis-path-equivalence.md#timeline)
+
+**CVEs:** [CVE-2026-105519](https://www.cve.org/CVERecord?id=CVE-2026-105519).
+
+**Microsoft rates this Critical, CVSS 3.1 8.1.** An unauthenticated request can bypass IIS application restrictions where ASP.NET Forms authentication and configuration-based restrictions protect an endpoint. Install the December 10 out-of-band update and restart. **CISA KEV:** Listed — added 2026-12-10, federal due date 2026-12-13. [Guide](details/iis-path-equivalence.md).
+
+## WatchGuard System Manager: an exposed management endpoint accepts no login
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/watchguard-system-manager.md):** [Detection](details/watchguard-system-manager.md#detection) · [Remediation](details/watchguard-system-manager.md#remediation) · [Verification](details/watchguard-system-manager.md#verification) · [Timeline](details/watchguard-system-manager.md#timeline)
+
+**CVEs:** [CVE-2026-142511](https://www.cve.org/CVERecord?id=CVE-2026-142511).
+
+**WatchGuard rates this CVSS 4.0 9.9 Critical.** Upgrade System Manager 12.0 through before 2026.5 to 2026.5 or later and keep the Management Server agent interface off untrusted networks. It is not in KEV. [Guide](details/watchguard-system-manager.md).
+
+## Microsoft SharePoint Server: missing authentication elevation of privilege
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/sharepoint-cve-2026-56164.md):** [Detection](details/sharepoint-cve-2026-56164.md#detection) · [Remediation](details/sharepoint-cve-2026-56164.md#remediation) · [Verification](details/sharepoint-cve-2026-56164.md#verification) · [Timeline](details/sharepoint-cve-2026-56164.md#timeline)
+
+**CVEs:** [CVE-2026-56164](https://www.cve.org/CVERecord?id=CVE-2026-56164).
+
+**NVD rates this CVSS 3.1 9.8 Critical; Microsoft rates it 5.3 Medium.** Patch SharePoint Server 2016, 2019, or Subscription Edition to the listed fixed build and enable full AMSI request-body scanning. **CISA KEV:** Listed — active exploitation reported. [Guide](details/sharepoint-cve-2026-56164.md).
+
+## Citrix NetScaler: December ADC, Gateway, and SVM vulnerabilities
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/citrix-netscaler-december.md):** [Detection](details/citrix-netscaler-december.md#detection) · [Remediation](details/citrix-netscaler-december.md#remediation) · [Verification](details/citrix-netscaler-december.md#verification) · [Timeline](details/citrix-netscaler-december.md#timeline)
+
+**CVEs:** [CVE-2026-141110](https://www.cve.org/CVERecord?id=CVE-2026-141110) through [CVE-2026-141121](https://www.cve.org/CVERecord?id=CVE-2026-141121).
+
+**Citrix rates its December bulletin Critical.** Customer-managed NetScaler ADC, Gateway, and SVM appliances require the corresponding fixed 14.1 or 13.1 build; Citrix-managed services are provider-patched. No listed CVE is in KEV. [Guide](details/citrix-netscaler-december.md).
+
+## HikCentral Professional: critical access control and command injection flaws
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/hikcentral-professional.md):** [Detection](details/hikcentral-professional.md#detection) · [Remediation](details/hikcentral-professional.md#remediation) · [Verification](details/hikcentral-professional.md#verification) · [Timeline](details/hikcentral-professional.md#timeline)
+
+**CVEs:** [CVE-2026-57591](https://www.cve.org/CVERecord?id=CVE-2026-57591), [CVE-2026-57592](https://www.cve.org/CVERecord?id=CVE-2026-57592), [CVE-2026-57593](https://www.cve.org/CVERecord?id=CVE-2026-57593).
+
+**Hikvision rates the three flaws Critical.** Obtain the applicable V2.0–V3.1.1 patch from Hikvision or regional support because the advisory names no fixed build. None is in KEV. [Guide](details/hikcentral-professional.md).
+
+## Ivanti IT Service Management: December 2026 vulnerabilities
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/ivanti-itsm-december.md):** [Detection](details/ivanti-itsm-december.md#detection) · [Remediation](details/ivanti-itsm-december.md#remediation) · [Verification](details/ivanti-itsm-december.md#verification) · [Timeline](details/ivanti-itsm-december.md#timeline)
+
+**CVEs:** [CVE-2026-126124](https://www.cve.org/CVERecord?id=CVE-2026-126124), [CVE-2026-126125](https://www.cve.org/CVERecord?id=CVE-2026-126125), [CVE-2026-126126](https://www.cve.org/CVERecord?id=CVE-2026-126126), [CVE-2026-126127](https://www.cve.org/CVERecord?id=CVE-2026-126127).
+
+**Ivanti rates CVE-2026-126124 CVSS 10.0 Critical.** Cloud was updated November 8; on-premises 2025.3, 2025.4, 2026.1, and 2026.2 need their matching November Security Patch. [Guide](details/ivanti-itsm-december.md).
+
+## gVisor: Sentry code execution and CUSE host-root escape
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/gvisor-december.md):** [Detection](details/gvisor-december.md#detection) · [Remediation](details/gvisor-december.md#remediation) · [Verification](details/gvisor-december.md#verification) · [Timeline](details/gvisor-december.md#timeline)
+
+**CVEs:** [CVE-2026-95702](https://www.cve.org/CVERecord?id=CVE-2026-95702), [CVE-2026-96812](https://www.cve.org/CVERecord?id=CVE-2026-96812).
+
+Upgrade Linux gVisor to 20260831.0 or later and remove unnecessary `/dev/cuse` access from container deployments. Both flaws are High and not in KEV. [Guide](details/gvisor-december.md).
+
+## Linux kernel: qualifying Copy Fail, Dirty Frag, Fragnesia, DirtyClone, and pedit COW
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/linux-local-root-december.md):** [Detection](details/linux-local-root-december.md#detection) · [Remediation](details/linux-local-root-december.md#remediation) · [Verification](details/linux-local-root-december.md#verification) · [Timeline](details/linux-local-root-december.md#timeline)
+
+**CVEs:** [CVE-2026-31431](https://www.cve.org/CVERecord?id=CVE-2026-31431), [CVE-2026-43284](https://www.cve.org/CVERecord?id=CVE-2026-43284), [CVE-2026-43500](https://www.cve.org/CVERecord?id=CVE-2026-43500), [CVE-2026-46300](https://www.cve.org/CVERecord?id=CVE-2026-46300), [CVE-2026-43503](https://www.cve.org/CVERecord?id=CVE-2026-43503), [CVE-2026-46331](https://www.cve.org/CVERecord?id=CVE-2026-46331).
+
+Install the vendor-fixed kernel and reboot. The tracked local-root families are High; disable the affected modules only as a temporary mitigation. [Guide](details/linux-local-root-december.md).
+
+## Nestlé: unauthorized access to company data
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/nestle.md):** [Detection](details/nestle.md#detection) · [Remediation](details/nestle.md#remediation) · [Verification](details/nestle.md#verification) · [Timeline](details/nestle.md#timeline)
+
+Nestlé confirms unauthorized access to company data including employee and some consumer and partner information. Follow verified notices and treat unsolicited incident outreach as phishing. [Guide](details/nestle.md).
+
+## Bunnings: customer and supplier data breach
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/bunnings.md):** [Detection](details/bunnings.md#detection) · [Remediation](details/bunnings.md#remediation) · [Verification](details/bunnings.md#verification) · [Timeline](details/bunnings.md#timeline)
+
+Bunnings reports access to about 70,000 contact records and says passwords and payment data were not accessed. Watch for phishing. [Guide](details/bunnings.md).
+
+## Czechia: Citizen Portal and eDoklady outage after cyberattack
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/czechia-edoklady.md):** [Detection](details/czechia-edoklady.md#detection) · [Remediation](details/czechia-edoklady.md#remediation) · [Verification](details/czechia-edoklady.md#verification) · [Timeline](details/czechia-edoklady.md#timeline)
+
+Czech DIA reported an attack and precautionary service withdrawal; it did not establish a data breach. Use official status updates and alternatives. [Guide](details/czechia-edoklady.md).
+
+## GitHub: May internal-repository security incident
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/github-may-incident.md):** [Detection](details/github-may-incident.md#detection) · [Remediation](details/github-may-incident.md#remediation) · [Verification](details/github-may-incident.md#verification) · [Timeline](details/github-may-incident.md#timeline)
+
+GitHub says a malicious Nx Console release stole an internal OAuth token and about 4,300 internal repositories were copied. Rotate credentials on affected installations and follow GitHub notifications. [Guide](details/github-may-incident.md).
+
+## HashiCorp HCP Terraform: unauthorized access and service suspension
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/hcp-terraform.md):** [Detection](details/hcp-terraform.md#detection) · [Remediation](details/hcp-terraform.md#remediation) · [Verification](details/hcp-terraform.md#verification) · [Timeline](details/hcp-terraform.md#timeline)
+
+HashiCorp suspended HCP Terraform following unauthorized access. Self-managed products and published releases were outside the reported impact; await targeted credential-rotation instructions. [Guide](details/hcp-terraform.md).
+
+## Abacus Research: AI-assisted cyberattack disrupted EDI services
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/abacus.md):** [Detection](details/abacus.md#detection) · [Remediation](details/abacus.md#remediation) · [Verification](details/abacus.md#verification) · [Timeline](details/abacus.md#timeline)
+
+Abacus reports an ongoing internal-network attack and EDI disruption; it says customer ERP, DeepServices, and AbaService were unaffected. [Guide](details/abacus.md).
+
+## MSI: suspected unauthorized access to membership service
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/msi-membership.md):** [Detection](details/msi-membership.md#detection) · [Remediation](details/msi-membership.md#remediation) · [Verification](details/msi-membership.md#verification) · [Timeline](details/msi-membership.md#timeline)
+
+MSI is investigating suspected membership-service access and has not confirmed data types, scope, or exfiltration. Follow only verified MSI notices. [Guide](details/msi-membership.md).
+
+## Hargreaves Lansdown: unauthorized party obtained client data
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/hargreaves-lansdown.md):** [Detection](details/hargreaves-lansdown.md#detection) · [Remediation](details/hargreaves-lansdown.md#remediation) · [Verification](details/hargreaves-lansdown.md#verification) · [Timeline](details/hargreaves-lansdown.md#timeline)
+
+Hargreaves Lansdown confirms an unauthorized party obtained some client data, but its public statement leaves scope and categories unknown. Follow verified notices and be alert for phishing. [Guide](details/hargreaves-lansdown.md).
+
+## US water utilities: internet-facing PLC attacks disrupted operations
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/us-water-plcs.md):** [Detection](details/us-water-plcs.md#detection) · [Remediation](details/us-water-plcs.md#remediation) · [Verification](details/us-water-plcs.md#verification) · [Timeline](details/us-water-plcs.md#timeline)
+
+FBI and EPA report disruptions after attacks on internet-facing Rockwell PLCs. Remove direct exposure, rotate controller credentials, and validate clean controller images. [Guide](details/us-water-plcs.md).
 
 ## PAN-OS: SAML signature validation
 

@@ -1,6 +1,6 @@
 # ImageMagick: stack buffer overflow when reading bzip2-compressed images
 
-**Last updated:** 2026-11-24 (America/New_York)
+**Last updated:** 2026-12-11 (America/New_York)
 
 [Main ImageMagick summary](../black-october-2026.md#imagemagick-stack-buffer-overflow-when-reading-bzip2-compressed-images) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -42,6 +42,8 @@
 | Debian forky and sid package | Tracker read 2026-11-02 | `8:7.1.2.34+dfsg1-1` is fixed for forky and sid. [Debian tracker][debian] |
 | Debian 13 trixie fix | 2026-11-04 21:44:32 UTC | [DSA-6611-1][dsa6611]. `8:7.1.1.43+dfsg1-1+deb13u14`. The advisory lists CVE-2026-116149 among the fixed issues. |
 | Ubuntu tracker record | Last updated 2026-10-28 | Priority Medium. Every listed release, including 26.10, 26.04, 24.04, and 22.04, is "Needs evaluation." No fixed package. [Ubuntu][ubuntu] |
+| Upstream releases 7.1.2-37 and 6.9.13-62 | 2026-12-06 | Current upstream release archives. Both are later than the releases that introduced this CVE's fix; the advisory's minimum fixed versions remain 7.1.2-33 and 6.9.13-58. [ImageMagick changelog][imchangelog] [release archive][archive] [GHSA][ghsa] |
+| Ubuntu packages | 2026-12-07; tracker last updated 2026-12-08 | USN-9585-1 covers the issue. 26.04, 24.04, and 22.04 have Ubuntu Pro ESM Apps fixes; 26.10 remains Vulnerable. [Ubuntu][ubuntu] |
 
 ## Detection
 
@@ -64,7 +66,7 @@ Checked 2026-10-26; recheck before relying on it.
 |---|---|---|
 | Debian | **Bookworm (Debian 12 LTS)** is fixed in `8:6.9.11.60+dfsg-1.6+deb12u15` ([DLA-4875-1][dla], October 31, 2026). **Trixie (Debian 13)** is fixed in `8:7.1.1.43+dfsg1-1+deb13u14` ([DSA-6611-1][dsa6611], November 4, 2026). **Forky and unstable (sid)** are fixed in `8:7.1.2.34+dfsg1-1` (tracker read 2026-11-02; unstable's first fix was `8:7.1.2.33+dfsg1-1`). | [Debian tracker][debian] |
 | Red Hat | Important. **RHEL 7 ELS** is fixed in `ImageMagick-6.9.10.68-17.el7_9.1` ([RHSA-2026:102880](https://access.redhat.com/errata/RHSA-2026:102880), 2026-11-24). **RHEL 6** is Not affected. | [Red Hat][redhat] |
-| Ubuntu | Priority **Medium**. Every listed release, including 26.10, 26.04 LTS, 24.04 LTS, and 22.04 LTS, is "Needs evaluation." No fixed package and no USN (page last updated 2026-10-28). | [Ubuntu][ubuntu] |
+| Ubuntu | Priority **Medium**. **26.10** remains Vulnerable. Ubuntu lists ESM Apps fixes for **26.04** `8:7.1.2.18+dfsg1-1ubuntu0.1~esm7`, **24.04** `8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18`, and **22.04** `8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5+esm19`; USN-9585-1 was published December 7. | [Ubuntu][ubuntu] |
 | SUSE Linux Enterprise 15 SP7 | Fixed in `ImageMagick-7.1.1.43-150700.3.101.1` ([SUSE-SU-2026:5357-1](https://www.suse.com/support/update/announcement/2026/suse-su-20265357-1/), 2026-11-18). The note names this CVE. | [SUSE](https://www.suse.com/support/update/announcement/2026/suse-su-20265357-1/) |
 | Others (Alpine, Fedora, Homebrew, EPEL) | Not checked for this guide. | — |
 
@@ -78,7 +80,7 @@ No crash or no `BZh` file found does **not** prove the flaw was not triggered: w
 
 ## Remediation
 
-1. Upgrade to **ImageMagick 7.1.2-33 or later**, or **6.9.13-58 or later** for ImageMagick 6. The newest upstream releases when checked on 2026-10-30, **7.1.2-34** and **6.9.13-59** (2026-10-14), also contain this fix; they do not raise the minimum for this CVE, but 7.1.2-34 also fixes two Low ImageMagick 7 issues. On Debian 12, install `8:6.9.11.60+dfsg-1.6+deb12u15` or later ([DLA-4875-1][dla]). On Debian 13, install `8:7.1.1.43+dfsg1-1+deb13u14` or later ([DSA-6611-1][dsa6611]). On Debian forky, install `8:7.1.2.34+dfsg1-1` or later. On Amazon Linux 2023, install `ImageMagick` **6.9.13.60-1.amzn2023** ([ALAS2023-2026-3490](https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3490.html), 2026-11-19), which names CVE-2026-116149. Amazon Linux 2 was already fixed. Red Hat still had no fixed package when its page was read on 2026-11-05. Ubuntu lists the CVE but has no fixed package. [GHSA][ghsa] [Debian tracker][debian] [Red Hat][redhat] [Ubuntu][ubuntu]
+1. Upgrade to **ImageMagick 7.1.2-33 or later**, or **6.9.13-58 or later** for ImageMagick 6. Current upstream releases are **7.1.2-37** and **6.9.13-62** (2026-12-06); they do not raise the minimum for this CVE. On Debian 12, install `8:6.9.11.60+dfsg-1.6+deb12u15` or later ([DLA-4875-1][dla]). On Debian 13, install `8:7.1.1.43+dfsg1-1+deb13u14` or later ([DSA-6611-1][dsa6611]). On Debian forky, install `8:7.1.2.34+dfsg1-1` or later. On Amazon Linux 2023, install `ImageMagick` **6.9.13.60-1.amzn2023** ([ALAS2023-2026-3490](https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3490.html), 2026-11-19), which names CVE-2026-116149. Amazon Linux 2 was already fixed. Ubuntu has ESM Apps fixes for 26.04, 24.04, and 22.04; 26.10 remains Vulnerable. [GHSA][ghsa] [ImageMagick changelog][imchangelog] [Debian tracker][debian] [Red Hat][redhat] [Ubuntu][ubuntu]
 2. Rebuild container images and products that bundle ImageMagick, then **restart** every long-running process that loaded the old library (PHP-FPM pools, application servers, queue workers). An updated package does not replace a library already mapped into a running process.
 3. **Interim measures (not vendor-validated for this CVE):** until you can upgrade, reject untrusted input files whose first three bytes are `BZh` before they reach ImageMagick, or decompress bzip2 yourself in a separate, sandboxed step. Run image processing as an unprivileged user in a sandbox or container with no secrets and limited network access. Keep a restrictive `policy.xml` that disables coders you do not need. That reduces general attack surface, but this guide has not confirmed that any policy setting blocks this bzip2 path. These measures are this guide's inference, not ImageMagick guidance.
 
@@ -101,12 +103,12 @@ No crash or no `BZh` file found does **not** prove the flaw was not triggered: w
 - [NVD][nvd] — status "Undergoing Analysis" (2026-10-30); displays VulnCheck's scores and no NVD score.
 - [VulnCheck advisory][vulncheck] — third-party advisory referenced by the CVE record.
 - Fix commits: [ImageMagick 7 `cf40ce9`][fix7], [ImageMagick 6 `9b4d4e0`][fix6]; [`blob.c` at 7.1.2-33][blob] — bzip2 detection and read path.
-- Releases: [7.1.2-33][rel7], [6.9.13-58][rel6]; later releases [7.1.2-34][rel7-34] and [6.9.13-59][rel6-59] with their Low advisories [GHSA-x48p-6655-8qgv][ghsa-morph] and [GHSA-g5j8-ff59-wp88][ghsa-tiff].
+- Releases: [7.1.2-33][rel7], [6.9.13-58][rel6]; later releases [7.1.2-34][rel7-34] and [6.9.13-59][rel6-59] with their Low advisories [GHSA-x48p-6655-8qgv][ghsa-morph] and [GHSA-g5j8-ff59-wp88][ghsa-tiff]. [ImageMagick's changelog][imchangelog] and [release archive][archive] show current 7.1.2-37 and 6.9.13-62 releases (2026-12-06).
 - [CISA ADP SSVC in the CVE record][cve] — Exploitation none, Automatable no, Technical Impact partial (2026-10-29).
 - [Debian security tracker][debian] and [Red Hat CVE data][redhat] — distribution status and Red Hat's rating.
 - [DSA-6611-1][dsa6611] — November 4, 2026, 21:44:32 UTC. Debian 13 trixie `imagemagick` `8:7.1.1.43+dfsg1-1+deb13u14`. The advisory lists CVE-2026-116149.
 - [CISA KEV JSON feed][kev] — not listed (catalog 2026.11.04, checked 2026-11-05).
-- [Ubuntu CVE page][ubuntu] — priority Medium, every listed release "Needs evaluation" (page last updated 2026-10-28).
+- [Ubuntu CVE page][ubuntu] — priority Medium; 26.10 Vulnerable and ESM Apps fixes for 26.04, 24.04, and 22.04 (page last updated 2026-12-08; USN-9585-1).
 
 [ghsa]: https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-pwpf-8799-94cj
 [cve]: https://cveawg.mitre.org/api/cve/CVE-2026-116149
@@ -119,6 +121,8 @@ No crash or no `BZh` file found does **not** prove the flaw was not triggered: w
 [rel6]: https://github.com/ImageMagick/ImageMagick6/releases/tag/6.9.13-58
 [rel7-34]: https://github.com/ImageMagick/ImageMagick/releases/tag/7.1.2-34
 [rel6-59]: https://github.com/ImageMagick/ImageMagick6/releases/tag/6.9.13-59
+[imchangelog]: https://imagemagick.org/changelog/
+[archive]: https://download.imagemagick.org/archive/releases/
 [ghsa-morph]: https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-x48p-6655-8qgv
 [ghsa-tiff]: https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-g5j8-ff59-wp88
 [debian]: https://security-tracker.debian.org/tracker/CVE-2026-116149
