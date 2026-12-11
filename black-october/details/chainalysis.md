@@ -41,6 +41,7 @@ Chainalysis does not say how the actor got in, does not name the actor, and does
 | KYT offline | 2026-11-04 10:30 EST (UTC−05:00) | After abnormal activity. Login page offline too. |
 | Restoration started | 2026-11-06 03:30 EST (UTC−05:00) | KYT and Address Screening, in phases. Password and API-key reset required. |
 | Reactor, KYT, and Address Screening online | 2026-11-07 13:50 EST (UTC−05:00) | Extra security measures. Reconnection instructions by email. Data Solutions is not in this update. |
+| Data Solutions online | 2026-11-10 03:00 EST (UTC−05:00) | Chainalysis says Data Solutions is back online and it is bringing customers back as quickly as it can; customers receive instructions by email. [Incident update][update] |
 | **Attestation letter** | **2026-11-20; time unknown** | A third-party firm says the access paths are closed and that it found no remaining access and no sign of modified data or code. [Incident page][update] |
 
 ## Detection
@@ -61,7 +62,7 @@ This is Chainalysis's platform, not software you patch.
 ## Verification
 
 - Each user can sign in only after a password reset, and each API integration works only after the key was rotated.
-- KYT, Address Screening, or Reactor access returns only through the reconnection steps in the November 7 email, from an address you submitted. Data Solutions is not in that update, so it can still be offline.
+- KYT, Address Screening, or Reactor access returns only through the reconnection steps in the November 7 email, from an address you submitted. Data Solutions returned on November 10; follow the customer instructions Chainalysis sent for its restoration. [Incident update][update]
 
 ## Compromise response
 
@@ -72,9 +73,11 @@ Chainalysis says it has no evidence that investigation content was accessed or t
 - Review Chainalysis audit history for searches and cases you did not run, once the product is back. Absence of a mail from Chainalysis is not proof your account was untouched.
 
 
-Chainalysis's [incident update](https://www.chainalysis.com/incident-update/), dated November 13, 2026, adds dates the earlier posts did not: the campaign began on 2026-08-20 through an unnamed third-party zero-day, a Data Solutions API endpoint returned folder metadata on 2026-10-15, and the internal system named in the October posts was reached on 2026-10-24. It says no unauthorized actor access has been seen since November 4, 2026, and that it has no evidence the actor modified attribution data, investigation content, transaction data, or query results. It also asks customers to enable MFA and review workspace access.
+Chainalysis's [incident update][update] adds dates the earlier posts did not: the campaign began on 2026-08-20 through an unnamed third-party zero-day, a Data Solutions API endpoint returned folder metadata on 2026-10-15, and the internal system named in the October posts was reached on 2026-10-24. It says no unauthorized actor access has been seen since November 4, 2026, and that it has no evidence the actor modified attribution data, investigation content, transaction data, or query results. It also asks customers to enable MFA and review workspace access.
 ## Sources
 
 - [Chainalysis security incident notice][notice] — the vendor's page. Updates on 2026-10-30, 2026-11-02, 2026-11-04 (three), 2026-11-06 03:30 EST, and 2026-11-07 13:50 EST. Read 2026-11-07.
+- [Chainalysis incident update][update] — vendor incident page, including the November 10, 2026 03:00 EST Data Solutions restoration update. Read 2026-12-11.
 
 [notice]: https://www.chainalysis.com/blog/security-incident-october-30/
+[update]: https://www.chainalysis.com/incident-update/

@@ -471,6 +471,11 @@ This report covers the major disclosures most relevant to developers and operato
 - **MCP Fetch:** Upgrade to **1.2.0** or later for the companion DNS-rebinding, redirect, multi-record DNS, and proxy SSRF gaps. [Guide](details/mcp-fetch-server.md#remediation)
 - **PowerCMS:** Apply Alfasado's product-specific patch files for the affected PowerCMS branches; Movable Type upgrades do not remediate PowerCMS. [Guide](details/movable-type.md#powercms)
 - **RabbitMQ:** The OAuth token-proxy flaw is now [CVE-2026-144233](details/rabbitmq.md#remediation); the existing 4.4.1, 4.3.8, and 4.2.13 fixed floors remain.
+- **Aruba AOS:** HPE advisory rev.2 corrects the inventory to 76 CVEs, including CVE-2026-95787 through CVE-2026-95791; apply the product-specific update, including the documented AP-5xx FIPS floor. [Guide](details/aruba-aos.md#remediation)
+- **Chainalysis:** Data Solutions returned November 10; password resets and API-key rotation remain required. [Guide](details/chainalysis.md)
+- **Hex:** Upgrade Hex to **2.8.0** and rebar3 to **3.28.1** for the new signing design. Gleam and older clients should keep using `repo.hex.pm`; Hex found no database reads, though an interactive shell was not recorded. [Guide](details/hexpm.md#remediation)
+- **Hickory DNS:** The GHSA now has [CVE-2026-147657](details/hickory-dns.md#remediation); **0.26.4** remains the fixed floor.
+- **OTRS:** The CVE record now carries OTRS's CVSS 4.0 **8.7** score; **2026.8.2** remains the remediation. [Guide](details/otrs.md#remediation)
 
 - Update [PAN-OS and Panorama with active SAML profiles](#pan-os-saml-signature-validation) using the branch-specific fix. Palo Alto reports exploit attempts; some branch fixes have a December 16 ETA.
 - Upgrade [Node.js](#nodejs-december-security-releases) to 22.24.0, 24.24.0 or 26.15.0 on the respective supported line and restart. The release fixes four High flaws with distinct conditions.

@@ -1,7 +1,7 @@
 {
   "items": {
     "1password.md": {
-      "last_checked": "2026-12-01T15:56:23Z",
+      "last_checked": "2026-12-11T15:56:05Z",
       "hold": "none"
     },
     "3dexperience.md": {
@@ -93,7 +93,7 @@
       "hold": "none"
     },
     "apache-solr.md": {
-      "last_checked": "2026-12-01T23:55:44Z",
+      "last_checked": "2026-12-11T15:56:05Z",
       "hold": "none"
     },
     "apache-submarine.md": {
@@ -125,7 +125,7 @@
       "hold": "awaiting-fix"
     },
     "aruba-aos.md": {
-      "last_checked": "2026-12-01T15:56:23Z",
+      "last_checked": "2026-12-11T15:56:05Z",
       "hold": "none"
     },
     "aspera-faspex.md": {
@@ -241,7 +241,7 @@
       "hold": "none"
     },
     "chainalysis.md": {
-      "last_checked": "2026-12-01T15:56:23Z",
+      "last_checked": "2026-12-11T15:56:05Z",
       "hold": "none"
     },
     "checkmk.md": {
@@ -401,7 +401,7 @@
       "hold": "none"
     },
     "dell-enterprise-sonic.md": {
-      "last_checked": "2026-12-01T15:56:23Z",
+      "last_checked": "2026-12-11T15:56:05Z",
       "hold": "none"
     },
     "dell-powerstore.md": {
@@ -517,7 +517,7 @@
       "hold": "none"
     },
     "fastify-multipart.md": {
-      "last_checked": "2026-12-02T19:57:20Z",
+      "last_checked": "2026-12-11T15:56:05Z",
       "hold": "none"
     },
     "fincen.md": {
@@ -673,11 +673,11 @@
       "hold": "awaiting-fix"
     },
     "hexpm.md": {
-      "last_checked": "2026-12-01T15:56:23Z",
-      "hold": "none"
+      "last_checked": "2026-12-11T15:56:05Z",
+      "hold": "awaiting-fix"
     },
     "hickory-dns.md": {
-      "last_checked": "2026-12-01T15:56:23Z",
+      "last_checked": "2026-12-11T15:56:05Z",
       "hold": "none"
     },
     "hikcentral-professional.md": {
@@ -797,7 +797,7 @@
       "hold": "none"
     },
     "kerberos-agent.md": {
-      "last_checked": "2026-12-01T15:56:23Z",
+      "last_checked": "2026-12-11T15:56:05Z",
       "hold": "none"
     },
     "keycloak.md": {
@@ -1129,7 +1129,7 @@
       "hold": "none"
     },
     "otrs.md": {
-      "last_checked": "2026-12-01T15:56:23Z",
+      "last_checked": "2026-12-11T15:56:05Z",
       "hold": "none"
     },
     "ovhcloud-cli.md": {
@@ -1349,11 +1349,11 @@
       "hold": "none"
     },
     "silverstripe.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T15:56:05Z",
       "hold": "none"
     },
     "simple-git.md": {
-      "last_checked": "2026-12-01T15:56:23Z",
+      "last_checked": "2026-12-11T15:56:05Z",
       "hold": "none"
     },
     "siteguard.md": {
@@ -1581,7 +1581,7 @@
       "hold": "none"
     },
     "wiki-js.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T15:56:05Z",
       "hold": "none"
     },
     "windchill.md": {
@@ -1625,7 +1625,7 @@
       "hold": "none"
     },
     "wordpress-nov23.md": {
-      "last_checked": "2026-12-01T15:56:23Z",
+      "last_checked": "2026-12-11T15:56:05Z",
       "hold": "none"
     },
     "wordpress-nov26.md": {
@@ -1685,7 +1685,7 @@
       "hold": "none"
     },
     "wordpress-wprus.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T15:56:05Z",
       "hold": "none"
     },
     "wpsplinter.md": {

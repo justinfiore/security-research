@@ -2,6 +2,12 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-11 11:15 EST (UTC−05:00) — Advisory and incident corrections
+
+- **Aruba AOS:** Corrected HPE advisory rev.2 to 76 CVEs, including the replacement CVE-2026-95787 and four additions. [Guide](black-october/details/aruba-aos.md#remediation)
+- **Chainalysis and Hex:** Added Chainalysis Data Solutions restoration and Hex 2.8.0/rebar3 3.28.1 signing guidance; Gleam remains pending. [Chainalysis](black-october/details/chainalysis.md) · [Hex](black-october/details/hexpm.md#remediation)
+- **Hickory DNS and OTRS:** Added CVE-2026-147657 and the OTRS CVSS 4.0 8.7 record update; existing remediation floors are unchanged. [Hickory](black-october/details/hickory-dns.md#remediation) · [OTRS](black-october/details/otrs.md#remediation)
+
 ## 2026-12-11 11:00 EST (UTC−05:00) — Vendor security updates
 
 - **ZITADEL:** [4.20.8](black-october/details/zitadel.md#remediation) fixes a Login V2 MFA bypass and two privilege escalations; perform its documented breaking security checks.

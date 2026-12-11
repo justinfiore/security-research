@@ -1,10 +1,10 @@
 # OTRS: a survey link reads the database
 
-**Last updated:** 2026-11-23 (America/New_York)
+**Last updated:** 2026-12-08 (America/New_York)
 
 [Main plugin summary](../black-october-2026.md#otrs-a-survey-link-reads-the-database) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
-On 2026-11-23 EasyVista-OTRS published [OSA-2026-19][osa] for [CVE-2026-93584](https://www.cve.org/CVERecord?id=CVE-2026-93584). OTRS is the CNA. The advisory rates it **CVSS 3.1 8.6 High** and **CVSS 4.0 8.7 High**. The CVE record carries only the CVSS 3.1 score. The CVSS 3.1 vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N`. The CVSS 4.0 vector on the advisory is `CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/AU:Y/R:A/RE:M/U:Red`. NVD has not scored it.
+On 2026-11-23 EasyVista-OTRS published [OSA-2026-19][osa] for [CVE-2026-93584](https://www.cve.org/CVERecord?id=CVE-2026-93584). OTRS is the CNA. OSA-2026-19 rates it **CVSS 3.1 8.6 High** and **CVSS 4.0 8.7 High**. On 2026-12-08, the CVE record added OTRS's **CVSS 4.0 8.7 High** score alongside its CVSS 3.1 score. The CVSS 3.1 vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N`. The CVSS 4.0 vector is `CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/AU:Y/R:A/RE:M/U:Red`. NVD has not scored it.
 
 The Survey add-on's `Kernel::System::Survey::Request::RequestGet()` puts the survey key from the request straight into an SQL statement. A request with no login, no valid key, and no existing survey request can read ticket data and run a blind SQL injection against whatever the OTRS database account can read. The external frontend has to be reachable. The advisory does not say the injection writes or deletes.
 
@@ -26,6 +26,7 @@ The Survey add-on's `Kernel::System::Survey::Request::RequestGet()` puts the sur
 | Event | Date and time (timezone) | Notes and source |
 |---|---|---|
 | **Public announcement** | **2026-11-23; time/TZ unknown** | OSA-2026-19. CVSS 3.1 8.6 and CVSS 4.0 8.7. Fixed in 2026.8.2. [Advisory][osa] |
+| **CVE record update** | **2026-12-08; time/TZ unknown** | The CVE record added OTRS's CVSS 4.0 8.7 score alongside CVSS 3.1. [CVE-2026-93584](https://www.cve.org/CVERecord?id=CVE-2026-93584) |
 
 ## Detection
 
@@ -49,7 +50,7 @@ No source read for this entry reports an incident. The database account can read
 ## Sources
 
 - [OSA-2026-19][osa] — EasyVista-OTRS, dated 2026-11-23. CVSS 3.1 8.6 and CVSS 4.0 8.7. Fixed in 2026.8.2. Affected 2024.3.1, 2025.x, and 2026.x before 2026.8.2.
-- [CVE-2026-93584](https://www.cve.org/CVERecord?id=CVE-2026-93584) — EasyVista-OTRS, published 2026-11-23. CVSS 3.1 8.6 only. The record repeats the affected range.
+- [CVE-2026-93584](https://www.cve.org/CVERecord?id=CVE-2026-93584) — OTRS CNA record, published 2026-11-23 and updated 2026-12-08. It carries OTRS's CVSS 3.1 8.6 and CVSS 4.0 8.7 scores and repeats the affected range.
 - [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) — catalog 2026.11.20, released 2026-11-20T17:48:39.1516Z, checked 2026-11-23. Not listed.
 
 [osa]: https://otrs.com/release-notes/otrs-security-advisory-2026-19/

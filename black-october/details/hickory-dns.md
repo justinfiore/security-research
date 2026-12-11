@@ -1,6 +1,6 @@
 # Hickory DNS: a signed record from one zone is accepted for another
 
-**Last updated:** 2026-11-25 (America/New_York)
+**Last updated:** 2026-12-08 (America/New_York)
 
 [Main Hickory DNS summary](../black-october-2026.md#hickory-dns-a-signed-record-from-one-zone-is-accepted-for-another) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -19,7 +19,7 @@ The same release fixes more flaws the project rates High. VulnCheck published CV
 
 The 0.26.2 notes list 42 advisories in all, most of them Medium or Low. 0.26.3, released 2026-09-10, fixes regressions from 0.26.2, including DNSSEC verification, and does not add another floor for that batch.
 
-**0.26.4, released 2026-11-24, is the current release and a new floor.** [GHSA-r22c-jv85-9pj3](https://github.com/hickory-dns/hickory-dns/security/advisories/GHSA-r22c-jv85-9pj3) is High, CVSS 3.1 7.5, and has no CVE. A verifying stub resolver or client accepts a negative answer for a signed zone when every record in the authority section validates as insecure, including records from an unrelated unsigned zone. A recursive resolver is outside it, because it already drops records from outside the zone. `hickory-net` through 0.26.3 is affected. The same release fixes two more DNSSEC forgeries the project rates Moderate and scores no number: [GHSA-w7cq-9r7j-xc7m](https://github.com/hickory-dns/hickory-dns/security/advisories/GHSA-w7cq-9r7j-xc7m) does not check that a DNSKEY and its DS record have the same name, and [GHSA-qgw4-m8xx-p695](https://github.com/hickory-dns/hickory-dns/security/advisories/GHSA-qgw4-m8xx-p695) keys the validation cache on a 64-bit hash, so one RRset's result can be applied to another. A crate that does not validate DNSSEC is outside the forgery flaws. It is not outside the denial-of-service flaws, which are in the parser and the recursor.
+**0.26.4, released 2026-11-24, is the current release and a new floor.** [GHSA-r22c-jv85-9pj3](https://github.com/hickory-dns/hickory-dns/security/advisories/GHSA-r22c-jv85-9pj3) is High, CVSS 3.1 7.5, and now has [CVE-2026-147657](https://www.cve.org/CVERecord?id=CVE-2026-147657), assigned by VulnCheck on 2026-12-08. A verifying stub resolver or client accepts a negative answer for a signed zone when every record in the authority section validates as insecure, including records from an unrelated unsigned zone. A recursive resolver is outside it, because it already drops records from outside the zone. `hickory-net` through 0.26.3 is affected. The same release fixes two more DNSSEC forgeries the project rates Moderate and scores no number: [GHSA-w7cq-9r7j-xc7m](https://github.com/hickory-dns/hickory-dns/security/advisories/GHSA-w7cq-9r7j-xc7m) does not check that a DNSKEY and its DS record have the same name, and [GHSA-qgw4-m8xx-p695](https://github.com/hickory-dns/hickory-dns/security/advisories/GHSA-qgw4-m8xx-p695) keys the validation cache on a 64-bit hash, so one RRset's result can be applied to another. A crate that does not validate DNSSEC is outside the forgery flaws. It is not outside the denial-of-service flaws, which are in the parser and the recursor.
 
 **CISA KEV:** Not listed (catalog 2026.11.25, checked 2026-11-25). The advisories do not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
@@ -41,6 +41,7 @@ The 0.26.2 notes list 42 advisories in all, most of them Medium or Low. 0.26.3, 
 | Hickory DNS 0.26.3 | 2026-09-10 14:17 UTC | Fixes regressions from 0.26.2, including DNSSEC verification. Not a new floor for that batch. [Release][rel3] |
 | CVE records | 2026-11-08 01:38 UTC | VulnCheck published CVE-2026-123605 and CVE-2026-123596, among others. The GitHub pages still say no CVE is known. [CVE-2026-123605][cve605] |
 | **Hickory DNS 0.26.4** | **2026-11-24 15:38 UTC** | New floor. GHSA-r22c-jv85-9pj3 is High, CVSS 3.1 7.5. Two more DNSSEC forgeries are Moderate. [Release][rel4] |
+| CVE-2026-147657 assigned | 2026-12-08 | VulnCheck assigned it to GHSA-r22c-jv85-9pj3. [CVE-2026-147657][cve147657] |
 | CISA KEV | Not listed (catalog 2026.11.25, checked 2026-11-25) | [KEV][kev] |
 
 ## Detection
@@ -79,7 +80,8 @@ A forged DNSSEC answer is a cached lie, not a file on disk. After the upgrade, r
 - [CVE-2026-123605][cve605] — VulnCheck, published 2026-11-08. CVSS 4.0 8.7 and CVSS 3.1 8.8.
 - [GHSA-3r6v-f3jh-vvqm][ghsa596] — the project rates it Medium. [CVE-2026-123596][cve596] — VulnCheck rates it CVSS 4.0 8.7 and CVSS 3.1 8.8.
 - [GHSA-qw83-5pm2-ggp5][ghsa83], [GHSA-588m-chg6-8jqj][ghsa588], [GHSA-p2jv-r3m3-7wf4][ghsa7wf4], [GHSA-5j98-2g5x-46v6][ghsa5j98], [GHSA-cx5j-p54p-q756][ghsacx5j], [GHSA-6h5c-jjg5-wj59][ghsa6h5c] — the other High advisories in the same release.
-- [Hickory DNS 0.26.2][rel] and [0.26.3][rel3] — release notes.
+- [GHSA-r22c-jv85-9pj3][ghsa147657] — the project rates it High, CVSS 3.1 7.5. [CVE-2026-147657][cve147657] — assigned by VulnCheck on 2026-12-08.
+- [Hickory DNS 0.26.2][rel], [0.26.3][rel3], and [0.26.4][rel4] — release notes.
 - [CISA KEV JSON][kev] — catalog 2026.11.06, checked 2026-11-08. None of these CVEs is listed.
 
 [ghsa605]: https://github.com/hickory-dns/hickory-dns/security/advisories/GHSA-2vgh-3wfw-qj7c
@@ -90,8 +92,11 @@ A forged DNSSEC answer is a cached lie, not a file on disk. After the upgrade, r
 [ghsa5j98]: https://github.com/hickory-dns/hickory-dns/security/advisories/GHSA-5j98-2g5x-46v6
 [ghsacx5j]: https://github.com/hickory-dns/hickory-dns/security/advisories/GHSA-cx5j-p54p-q756
 [ghsa6h5c]: https://github.com/hickory-dns/hickory-dns/security/advisories/GHSA-6h5c-jjg5-wj59
+[ghsa147657]: https://github.com/hickory-dns/hickory-dns/security/advisories/GHSA-r22c-jv85-9pj3
 [cve605]: https://www.cve.org/CVERecord?id=CVE-2026-123605
 [cve596]: https://www.cve.org/CVERecord?id=CVE-2026-123596
+[cve147657]: https://www.cve.org/CVERecord?id=CVE-2026-147657
 [rel]: https://github.com/hickory-dns/hickory-dns/releases/tag/v0.26.2
 [rel3]: https://github.com/hickory-dns/hickory-dns/releases/tag/v0.26.3
+[rel4]: https://github.com/hickory-dns/hickory-dns/releases/tag/v0.26.4
 [kev]: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
