@@ -26,7 +26,7 @@
 |---|---|---|
 | CVE-2026-96812 published | 2026-09-25 | Google CNA record; affected before commit `573a9e73cf844f`. [CVE-2026-96812][cve96812] |
 | CVE-2026-95702 published | 2026-10-09 | Google CNA record; affected before release `20260831.0`. [CVE-2026-95702][cve95702] |
-| Ubuntu tracker status checked | 2026-12-11 | Ubuntu lists `golang-gvisor-gvisor` as **Needs evaluation** on 24.04, 26.04 and 26.10 for CVE-2026-95702. Ubuntu's CVE-2026-96812 URL returned 404, so no Ubuntu package disposition can be claimed for that CVE. [Ubuntu 95702][ubuntu95702] |
+| Downstream package status checked | 2026-12-11 | Ubuntu lists `golang-gvisor-gvisor` as **Needs evaluation** on 24.04, 26.04 and 26.10, and **Not in release** on 22.04, for CVE-2026-95702. Its CVE-2026-96812 URL returned 404. Debian marks `golang-gvisor-gvisor` fixed in forky/sid at `0.0~20261026.0-3` (first fixed unstable version `0.0~20261026.0-1`) and vulnerable in bookworm (`0.0~20221219.0-2`) and trixie (`0.0~20240729.0-4`) for both CVEs. [Ubuntu 95702][ubuntu95702] · [Debian 95702][debian95702] · [Debian 96812][debian96812] |
 
 ## Qualification and scope
 
@@ -34,7 +34,9 @@ Qualify CVE-2026-95702 only where the actual gVisor runtime/Sentry is deployed a
 
 Qualify CVE-2026-96812 only on Linux gVisor deployments where the vulnerable gofer is used, CUSE is enabled on the host, and an untrusted principal can cause deployment of a container image with a `/dev/cuse` character-device node. Do not reduce the prerequisite to “a container user exists”: the CNA specifically requires image-deployment privileges and CUSE. Conversely, do not treat a container-image admission policy as proof of safety until it has been reviewed for device-node handling and the gVisor build is known fixed.
 
-For Ubuntu, the published tracker makes CVE-2026-95702 a **needs-evaluation** lead, not a released Ubuntu fix. The Ubuntu status page for CVE-2026-96812 was unavailable (HTTP 404) at this review, an external source blocker for Ubuntu-specific package status. The upstream commit remains the authoritative minimum evidence for that CVE; obtain Canonical's package mapping before declaring an Ubuntu build fixed.
+The upstream floors are not downstream package dispositions. For Ubuntu, CVE-2026-95702 is **Needs evaluation** on 24.04, 26.04 and 26.10, and **Not in release** on 22.04; none is a released Ubuntu fix. The Ubuntu status page for CVE-2026-96812 was unavailable (HTTP 404) at this review, so no Ubuntu package disposition can be claimed for it. Obtain Canonical's package mapping before declaring an Ubuntu build fixed.
+
+For Debian, the tracker marks `golang-gvisor-gvisor` fixed in forky/sid and vulnerable in bookworm and trixie for both CVEs. That is Debian's package disposition, separate from the upstream `20260831.0` release and `573a9e73cf844f` commit floors. No other distribution's gVisor package status was established from the reviewed sources; do not infer one from either Debian's mapping or an upstream version.
 
 ## Detection
 
@@ -47,17 +49,18 @@ An absent device node in one inspected image, missing logs, or an unavailable Ub
 
 ## Remediation
 
-1. Upgrade CVE-2026-95702 deployments to gVisor release **20260831.0 or later**, or to a vendor package explicitly documented as carrying the upstream fixes. The CNA references commits [90bc4fc][fix95702a], [25c7514][fix95702b], and [e4efb89][fix95702c]; use a supported release/package mapping rather than assuming an arbitrary cherry-pick covers every branch.
-2. For CVE-2026-96812, move to a gVisor build containing commit [573a9e73cf844f][fix96812] or a vendor release explicitly mapping to it. The Debian tracker identifies that commit in release `20260824.0`; that is Debian's mapping, not proof for another distributor.
-3. Until the upgrade is deployed, prevent untrusted image deployment and reject or quarantine images containing character-device nodes, particularly `/dev/cuse`; disable CUSE where operationally feasible. These measures address the CUSE path only and do not replace the VFS update for CVE-2026-95702.
-4. Roll out runtime changes through the supported node-drain/redeploy process. Existing sandboxes retain their running Sentry processes; restart or redeploy affected workloads after updating the host runtime. Keep a tested rollback image, but do not roll back to a vulnerable runtime.
+1. Upgrade CVE-2026-95702 deployments upstream to gVisor release **20260831.0 or later**, or to a supplier package explicitly documented as carrying that release's fixes. The CNA references commits [90bc4fc][fix95702a], [25c7514][fix95702b], and [e4efb89][fix95702c]; use a supported release/package mapping rather than assuming an arbitrary cherry-pick covers every branch.
+2. For CVE-2026-96812, move to a gVisor build containing commit [573a9e73cf844f][fix96812] or to a supplier package explicitly documented as carrying it. Debian maps that commit to release `20260824.0`; that mapping is not proof for another distributor.
+3. On Debian, the tracked fixed package is `golang-gvisor-gvisor` `0.0~20261026.0-1` or later in unstable; current forky/sid is `0.0~20261026.0-3`. Do not treat the tracked bookworm or trixie packages as fixed. On Ubuntu, wait for a Canonical package disposition or use an independently verified gVisor build; do not substitute Debian's version for Ubuntu.
+4. Until the upgrade is deployed, prevent untrusted image deployment and reject or quarantine images containing character-device nodes, particularly `/dev/cuse`; disable CUSE where operationally feasible. These measures address the CUSE path only and do not replace the VFS update for CVE-2026-95702.
+5. Roll out runtime changes through the supported node-drain/redeploy process. Existing sandboxes retain their running Sentry processes; restart or redeploy affected workloads after updating the host runtime. Keep a tested rollback image, but do not roll back to a vulnerable runtime.
 
 ## Verification
 
 - Confirm the installed and **running** `runsc`/gVisor build meets the applicable release or commit floor, and reconcile it with the vendor package advisory for the actual distribution.
 - Drain/redeploy workloads and verify new sandboxes use the updated runtime; normal container start, filesystem, and network tests should succeed without exploit probes.
 - Recheck image admission and CUSE policy with approved benign test images. Record the exception process for workloads that legitimately need devices.
-- For Ubuntu, leave status as unknown until Canonical replaces “Needs evaluation” with a package disposition for CVE-2026-95702 and publishes a CVE-2026-96812 status page or notice.
+- For Debian, verify the actual suite and `golang-gvisor-gvisor` version against the tracker: bookworm and trixie remain marked vulnerable, while forky/sid are marked fixed. For Ubuntu, leave CVE-2026-95702 unconfirmed until Canonical replaces “Needs evaluation” and CVE-2026-96812 unknown until it publishes a status page or notice. Treat other distributions as unknown unless their maintainer supplies a package mapping.
 
 ## Compromise response
 
@@ -65,15 +68,18 @@ Treat a suspected CVE-2026-96812 event as a potential host-root incident: isolat
 
 ## Sources
 
-- [Google CNA: CVE-2026-95702][cve95702] and [Ubuntu tracker][ubuntu95702] — scope, score, Ubuntu status and upstream references.
+- [Google CNA: CVE-2026-95702][cve95702] and [gVisor 20260831.0 release][gvisor95702release] — upstream scope, score and fixed release.
 - [Google CNA: CVE-2026-96812][cve96812] — Linux/CUSE prerequisites, impact and fixing commit.
+- [Ubuntu tracker for CVE-2026-95702][ubuntu95702] — Ubuntu package status; the CVE-2026-96812 page returned 404 at review.
 - [CISA KEV JSON feed][kev] — catalog 2026.12.10, checked 2026-12-11.
-- [Debian tracker for CVE-2026-96812][debian96812] — release `20260824.0` mapping for the upstream commit; not a substitute for Ubuntu/vendor package confirmation.
+- [Debian trackers for CVE-2026-95702][debian95702] and [CVE-2026-96812][debian96812] — package dispositions and upstream-fix mappings; not a substitute for Ubuntu or other vendor confirmation.
 
 [cve95702]: https://www.cve.org/CVERecord?id=CVE-2026-95702
 [cve96812]: https://www.cve.org/CVERecord?id=CVE-2026-96812
 [ubuntu95702]: https://ubuntu.com/security/CVE-2026-95702
 [kev]: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+[gvisor95702release]: https://github.com/google/gvisor/releases/tag/release-20260831.0
+[debian95702]: https://security-tracker.debian.org/tracker/CVE-2026-95702
 [debian96812]: https://security-tracker.debian.org/tracker/CVE-2026-96812
 [fix95702a]: https://github.com/google/gvisor/commit/90bc4fc36fe442257a06ba15df00371561c183ed
 [fix95702b]: https://github.com/google/gvisor/commit/25c75149bc0eeaa6a3a49b9bbe3473588b2af6df

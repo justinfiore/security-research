@@ -16,7 +16,7 @@ This report covers the major disclosures most relevant to developers and operato
 - [WatchGuard System Manager: an exposed management endpoint accepts no login](#watchguard-system-manager-an-exposed-management-endpoint-accepts-no-login)
 - [Microsoft SharePoint Server: missing authentication elevation of privilege](#microsoft-sharepoint-server-missing-authentication-elevation-of-privilege)
 - [Citrix NetScaler: December ADC, Gateway, and SVM vulnerabilities](#citrix-netscaler-december-adc-gateway-and-svm-vulnerabilities)
-- [HikCentral Professional: critical access control and command injection flaws](#hikcentral-professional-critical-access-control-and-command-injection-flaws)
+- [HikCentral Professional: access control, command injection, and local privilege escalation flaws](#hikcentral-professional-access-control-command-injection-and-local-privilege-escalation-flaws)
 - [Ivanti IT Service Management: December 2026 vulnerabilities](#ivanti-it-service-management-december-2026-vulnerabilities)
 - [gVisor: Sentry code execution and CUSE host-root escape](#gvisor-sentry-code-execution-and-cuse-host-root-escape)
 - [Linux kernel: qualifying Copy Fail, Dirty Frag, Fragnesia, DirtyClone, and pedit COW](#linux-kernel-qualifying-copy-fail-dirty-frag-fragnesia-dirtyclone-and-pedit-cow)
@@ -887,13 +887,15 @@ The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited V
 
 **Citrix rates its December bulletin Critical.** Customer-managed NetScaler ADC, Gateway, and SVM appliances require the corresponding fixed 14.1 or 13.1 build; Citrix-managed services are provider-patched. No listed CVE is in KEV. [Guide](details/citrix-netscaler-december.md).
 
-## HikCentral Professional: critical access control and command injection flaws
+<a id="hikcentral-professional-critical-access-control-and-command-injection-flaws"></a>
+
+## HikCentral Professional: access control, command injection, and local privilege escalation flaws
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/hikcentral-professional.md):** [Detection](details/hikcentral-professional.md#detection) · [Remediation](details/hikcentral-professional.md#remediation) · [Verification](details/hikcentral-professional.md#verification) · [Timeline](details/hikcentral-professional.md#timeline)
 
-**CVEs:** [CVE-2026-57591](https://www.cve.org/CVERecord?id=CVE-2026-57591), [CVE-2026-57592](https://www.cve.org/CVERecord?id=CVE-2026-57592), [CVE-2026-57593](https://www.cve.org/CVERecord?id=CVE-2026-57593).
+**CVEs:** [CVE-2026-57591](https://www.cve.org/CVERecord?id=CVE-2026-57591), [CVE-2026-57592](https://www.cve.org/CVERecord?id=CVE-2026-57592), [CVE-2026-57593](https://www.cve.org/CVERecord?id=CVE-2026-57593), and [CVE-2026-57594](https://www.cve.org/CVERecord?id=CVE-2026-57594).
 
-**Hikvision rates the three flaws Critical.** Obtain the applicable V2.0–V3.1.1 patch from Hikvision or regional support because the advisory names no fixed build. None is in KEV. [Guide](details/hikcentral-professional.md).
+**Hikvision rates three flaws Critical and CVE-2026-57594 Medium.** Obtain the applicable patch for each affected installed version (ranges span V2.0–V3.1.1) from Hikvision or regional support; the advisory names no fixed build. None is in KEV. [Guide](details/hikcentral-professional.md).
 
 ## Ivanti IT Service Management: December 2026 vulnerabilities
 
@@ -909,7 +911,7 @@ The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited V
 
 **CVEs:** [CVE-2026-95702](https://www.cve.org/CVERecord?id=CVE-2026-95702), [CVE-2026-96812](https://www.cve.org/CVERecord?id=CVE-2026-96812).
 
-Upgrade Linux gVisor to 20260831.0 or later and remove unnecessary `/dev/cuse` access from container deployments. Both flaws are High and not in KEV. [Guide](details/gvisor-december.md).
+Upgrade gVisor upstream to 20260831.0+ for CVE-2026-95702 and to a build containing commit `573a9e73cf844f` for CVE-2026-96812. Debian marks `golang-gvisor-gvisor` fixed in forky/sid but vulnerable in bookworm/trixie; Ubuntu still lists CVE-2026-95702 as Needs evaluation and has no published CVE-2026-96812 package disposition. Both flaws are High and not in KEV. [Guide](details/gvisor-december.md).
 
 ## Linux kernel: qualifying Copy Fail, Dirty Frag, Fragnesia, DirtyClone, and pedit COW
 
@@ -917,7 +919,7 @@ Upgrade Linux gVisor to 20260831.0 or later and remove unnecessary `/dev/cuse` a
 
 **CVEs:** [CVE-2026-31431](https://www.cve.org/CVERecord?id=CVE-2026-31431), [CVE-2026-43284](https://www.cve.org/CVERecord?id=CVE-2026-43284), [CVE-2026-43500](https://www.cve.org/CVERecord?id=CVE-2026-43500), [CVE-2026-46300](https://www.cve.org/CVERecord?id=CVE-2026-46300), [CVE-2026-43503](https://www.cve.org/CVERecord?id=CVE-2026-43503), [CVE-2026-46331](https://www.cve.org/CVERecord?id=CVE-2026-46331).
 
-Install the vendor-fixed kernel and reboot. The tracked local-root families are High; disable the affected modules only as a temporary mitigation. [Guide](details/linux-local-root-december.md).
+Install the vendor-fixed kernel that covers every applicable CVE and reboot into it. For CVE-2026-43503, kernel.org establishes fixed stable floors 5.10.257, 5.15.208, 6.1.174, 6.6.141, 6.12.91, 6.18.33, and 7.0.10, but distribution package/flavor tracking remains authoritative; preserve awaiting-distros where vendor errata omit CVE-specific confirmation. Disable affected modules only as a temporary mitigation. [Guide](details/linux-local-root-december.md#upstream-and-downstream-tracking-for-cve-2026-43503).
 
 ## Nestlé: unauthorized access to company data
 

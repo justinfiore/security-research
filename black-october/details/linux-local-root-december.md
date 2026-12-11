@@ -16,6 +16,7 @@ This qualification guide groups confirmed Linux local-privilege-escalation famil
 - [Detection](#detection)
 - [Remediation](#remediation)
   - [Ubuntu generic-kernel floors](#ubuntu-generic-kernel-floors)
+  - [Upstream and downstream tracking for CVE-2026-43503](#upstream-and-downstream-tracking-for-cve-2026-43503)
 - [Verification](#verification)
 - [Compromise response](#compromise-response)
 - [Sources](#sources)
@@ -72,6 +73,22 @@ The table captures the published `linux` status for supported Ubuntu releases fr
 | 22.04 LTS | Copy Fail `5.15.0-179.189`; Dirty Frag/Fragnesia `5.15.0-181.191`; pedit COW `5.15.0-187.197`. Use `5.15.0-187.197` or later where all apply. |
 | 20.04 LTS | Copy Fail `5.4.0-230.250` (Ubuntu Pro); Dirty Frag components vary, including `5.4.0-231.251` and `5.4.0-233.253` (Ubuntu Pro); pedit COW `5.4.0-234.254` (Ubuntu Pro). Confirm each exact tracker/flavor row. |
 
+### Upstream and downstream tracking for CVE-2026-43503
+
+This is a deliberately limited CVE-2026-43503 tracking snapshot, not a claim that a build clears the other Copy Fail, Dirty Frag, Fragnesia, DirtyClone, or pedit CVEs. The kernel.org CNA record establishes these upstream fixed stable floors: **5.10.257, 5.15.208, 6.1.174, 6.6.141, 6.12.91, 6.18.33, and 7.0.10**; 7.1 is unaffected. A distribution build with a lower upstream-looking version can still contain a backport, and an upstream version is not a substitute for the distribution package that names the CVE. [kernel.org CNA record][kernelcve]
+
+| Distribution / product | Evidence and status |
+|---|---|
+| Ubuntu AWS/GCP flavors | USN-8374-1 names CVE-2026-43503 and its fixed packages: Ubuntu 25.10 GCP `6.17.0-1018.19`; Ubuntu 24.04 AWS `6.17.0-1017.17~24.04.1`; and Ubuntu 24.04 GCP `6.17.0-1018.19~24.04.1`. Those are flavor-specific floors; use the existing generic-kernel table and individual CVE tracker rows for every other Ubuntu flavor. [USN-8374-1][usn] [Ubuntu CVE page][fragclone] |
+| Debian | The tracker records fixed source-package floors for bullseye `linux` `5.10.257-1`, bookworm `linux` `6.1.174-1`, trixie `linux` `6.12.90-1`, unstable `linux` `7.0.9-1`, and bullseye `linux-6.1` `6.1.174-1~deb11u1`. Its current rows are fixed for bookworm, trixie, forky, and sid. Check the installed source package and suite, not only `uname -r`. [Debian tracker][debian] |
+| Red Hat Enterprise Linux / OpenShift | RHSB-2026-003 identifies RHEL 8, 9, and 10 as affected and says fixes have been released for all affected products. Red Hat's CVE page says CVE-2026-43503 was fixed at the same time as CVE-2026-46300. The bulletin does not provide an exact per-product kernel NVR for CVE-2026-43503, so use the product erratum/CVE tooling to establish the booted package before marking a host fixed. [RHSB-2026-003][rhsb] [Red Hat CVE page][rhcve] |
+| SUSE | The CVE page has product- and flavor-specific released-package floors, but it also shows affected legacy rows and `SUSE Linux Micro Extras 6.2` packages in QA. For example, the SLE 15 SP7 BCI kernel-module-devel product lists `kernel-default-devel >= 6.4.0-150700.53.55.1`; that is not a universal SUSE floor. Match the exact product, flavor, and state in SUSE's table. [SUSE CVE page][suse] |
+| Amazon Linux | Amazon marks as **Fixed** the AL2 Core kernel; AL2 5.4, 5.10, and 5.15 Extras kernels; and AL2023 `kernel`, `kernel6.12`, and `kernel6.18`, each with a linked ALAS advisory. Install the advisory package for the running line, then reboot; the CVE summary itself does not supply one cross-line package-version floor. [Amazon ALAS CVE page][alas] |
+| Oracle Linux | Oracle's CVE page maps the OL10 compatible kernel to ELSA-2026-19569, whose package list includes `kernel-6.12.0-211.34.1.el10_2`; it separately maps UEK to ELSA-2026-50299 (OL7/8) and ELSA-2026-50372 (OL9/10). These are distinct kernel lines. Oracle says its generated CVE page has not been checked for omissions, so verify the applicable erratum and booted package. [Oracle CVE page][oracle] [OL10 erratum][oracle10] |
+| AlmaLinux / Rocky Linux — **awaiting-distros** | The cited EL8/9/10 kernel errata establish package releases—AlmaLinux: `4.18.0-553.125.1.el8_10`, `5.14.0-687.10.1.el9_8`, and `6.12.0-211.16.1.el10_2`; Rocky: `4.18.0-553.125.1.el8_10`, `5.14.0-687.10.1.el9_8.0.1`, and `6.12.0-211.16.1.el10_2.0.1`—but their visible security-fix/CVE lists name CVE-2026-46300 and omit CVE-2026-43503. Do not infer CVE-2026-43503 coverage from the shared package version: retain **awaiting-distros** until those distributors publish CVE-specific confirmation. [AlmaLinux 8][alma8] [AlmaLinux 9][alma9] [AlmaLinux 10][alma10] [Rocky 8][rocky8] [Rocky 9][rocky9] [Rocky 10][rocky10] |
+
+Incomplete tracker coverage is a status, not a clean bill of health: an unlisted flavor, missing NVR, vendor-derived erratum that omits this CVE, or a QA-only package remains **awaiting-distros**. In every confirmed case, install the matching vendor-fixed kernel and **reboot into that kernel** before considering the host remediated.
+
 ## Verification
 
 - After the maintenance reboot, confirm `uname -r` is the intended vendor-fixed build and compare the running package to each relevant CVE tracker entry for the exact flavor.
@@ -88,6 +105,10 @@ For suspected local-root or container-escape activity, isolate the host, preserv
 - [Ubuntu USN-8374-1][usn] — Ubuntu's confirmed family grouping and local/container impact statement.
 - Ubuntu CVE trackers: [Copy Fail][copyfail], [Dirty Frag CVE-2026-43284][dirtyfrag1], [Dirty Frag CVE-2026-43500][dirtyfrag2], [Fragnesia/DirtyClone CVE-2026-43503][fragclone], [Fragnesia CVE-2026-46300][fragnesia], and [pedit COW][pedit] — component descriptions and per-release package status.
 - [Ubuntu DirtyClone publication][dirtyclone] — CVE-2026-43503 alias and mitigation relationship.
+- [kernel.org CNA record for CVE-2026-43503][kernelcve] — upstream affected and unaffected release ranges.
+- [Debian tracker][debian], [RHSB-2026-003][rhsb] and [Red Hat CVE page][rhcve] — Debian fixed source-package floors and Red Hat product status.
+- [SUSE CVE page][suse], [Amazon ALAS CVE page][alas], and [Oracle CVE page][oracle] — product-specific downstream status; use their linked errata for the exact package and flavor.
+- AlmaLinux errata: [8][alma8], [9][alma9], [10][alma10]; Rocky errata: [8][rocky8], [9][rocky9], [10][rocky10] — cited package releases omit CVE-2026-43503 from their visible security-fix/CVE lists, so they remain awaiting-distros.
 - [CISA KEV JSON feed][kev] — catalog 2026.12.10, checked 2026-12-11.
 
 [usn]: https://ubuntu.com/security/notices/USN-8374-1
@@ -98,4 +119,18 @@ For suspected local-root or container-escape activity, isolate the host, preserv
 [fragnesia]: https://ubuntu.com/security/CVE-2026-46300
 [pedit]: https://ubuntu.com/security/CVE-2026-46331
 [dirtyclone]: https://ubuntu.com/blog/dirtyclone-linux-vulnerability-fixes-available
+[kernelcve]: https://www.cve.org/CVERecord?id=CVE-2026-43503
+[debian]: https://security-tracker.debian.org/tracker/CVE-2026-43503
+[rhsb]: https://access.redhat.com/security/vulnerabilities/RHSB-2026-003
+[rhcve]: https://access.redhat.com/security/cve/CVE-2026-43503
+[suse]: https://www.suse.com/security/cve/CVE-2026-43503.html
+[alas]: https://explore.alas.aws.amazon.com/CVE-2026-43503.html
+[oracle]: https://linux.oracle.com/cve/CVE-2026-43503.html
+[oracle10]: https://linux.oracle.com/errata/ELSA-2026-19569.html
+[alma8]: https://errata.almalinux.org/8/ALSA-2026-19666.html
+[alma9]: https://errata.almalinux.org/9/ALSA-2026-19568.html
+[alma10]: https://errata.almalinux.org/10/ALSA-2026-19569.html
+[rocky8]: https://errata.rockylinux.org/RLSA-2026:19666
+[rocky9]: https://errata.rockylinux.org/RLSA-2026:19568
+[rocky10]: https://errata.rockylinux.org/RLSA-2026:19569
 [kev]: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json

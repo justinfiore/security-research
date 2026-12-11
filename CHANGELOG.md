@@ -2,6 +2,12 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-11 08:26 EST (UTC−05:00) — gVisor, HikCentral Professional, and Linux kernel tracking
+
+- **HikCentral Professional:** Added CVE-2026-57594, a Medium local privilege-escalation flaw affecting V2.0–V3.1.1; the advisory names no fixed build. [Guide](black-october/details/hikcentral-professional.md#remediation)
+- **gVisor:** Clarified upstream fix floors and Ubuntu/Debian package dispositions. [Guide](black-october/details/gvisor-december.md#remediation)
+- **Linux kernel:** Expanded CVE-2026-43503 upstream and downstream tracking while preserving incomplete vendor coverage as awaiting-distros. [Guide](black-october/details/linux-local-root-december.md#upstream-and-downstream-tracking-for-cve-2026-43503)
+
 ## 2026-12-11 08:02 EST (UTC−05:00) — December exploited vulnerabilities and confirmed incidents
 
 - **FortiManager and FortiAnalyzer:** Upgrade affected appliances to [8.0.3+ or 7.6.9+](black-october/details/fortimanager-auth-bypass.md#remediation). Fortinet confirms exploitation of CVE-2026-147577; it is in CISA KEV and needs forensic triage.
