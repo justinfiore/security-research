@@ -2,6 +2,11 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-11 11:30 EST (UTC−05:00) — EasyVista and Linux kernel corrections
+
+- **EasyVista EV Reach:** Corrected the Agent fixed floor to [11.0.15](black-october/details/ev-reach.md#remediation) and recorded CVSS 4.0 8.7 in the CVE record.
+- **Linux kernel:** Debian fixed the December 3 CVEs in bookworm-security `6.1.194-1`, trixie-security `6.12.121-1`, and forky/sid `7.3.8-1`; reboot after updating. [Guide](black-october/details/linux-december-3.md#remediation)
+
 ## 2026-12-11 11:15 EST (UTC−05:00) — Advisory and incident corrections
 
 - **Aruba AOS:** Corrected HPE advisory rev.2 to 76 CVEs, including the replacement CVE-2026-95787 and four additions. [Guide](black-october/details/aruba-aos.md#remediation)

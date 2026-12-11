@@ -476,6 +476,8 @@ This report covers the major disclosures most relevant to developers and operato
 - **Hex:** Upgrade Hex to **2.8.0** and rebar3 to **3.28.1** for the new signing design. Gleam and older clients should keep using `repo.hex.pm`; Hex found no database reads, though an interactive shell was not recorded. [Guide](details/hexpm.md#remediation)
 - **Hickory DNS:** The GHSA now has [CVE-2026-147657](details/hickory-dns.md#remediation); **0.26.4** remains the fixed floor.
 - **OTRS:** The CVE record now carries OTRS's CVSS 4.0 **8.7** score; **2026.8.2** remains the remediation. [Guide](details/otrs.md#remediation)
+- **EasyVista EV Reach:** The corrected Agent fixed floor is **11.0.15**; the CVE record now also carries CVSS 4.0 **8.7**. [Guide](details/ev-reach.md#remediation)
+- **Linux kernel (December 3):** Debian fixed all three tracked CVEs in bookworm-security **6.1.194-1**, trixie-security **6.12.121-1**, and forky/sid **7.3.8-1**. Reboot after updating. [Guide](details/linux-december-3.md#remediation)
 
 - Update [PAN-OS and Panorama with active SAML profiles](#pan-os-saml-signature-validation) using the branch-specific fix. Palo Alto reports exploit attempts; some branch fixes have a December 16 ETA.
 - Upgrade [Node.js](#nodejs-december-security-releases) to 22.24.0, 24.24.0 or 26.15.0 on the respective supported line and restart. The release fixes four High flaws with distinct conditions.
@@ -1912,10 +1914,10 @@ Sources: [CVE-2026-143522](https://www.cve.org/CVERecord?id=CVE-2026-143522), [D
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | **Public records** | **2026-12-03; time unknown** | kernel.org CNA. |
-| Debian | Tracker read 2026-12-04 | bookworm, trixie, forky, and sid are all vulnerable, including sid at 7.3.7-1. |
-| **Last updated** | **2026-12-04 (America/New_York)** | New item. No distribution package. |
+| Debian | Tracker read 2026-12-11 | bookworm-security 6.1.194-1, trixie-security 6.12.121-1, and forky/sid 7.3.8-1 fix all three CVEs. |
+| **Last updated** | **2026-12-11 (America/New_York)** | Debian fixed packages and CNA upstream floors. |
 
-**Patch:** No distribution kernel names these yet. Debian's newest, sid 7.3.7-1, is still vulnerable. Red Hat marks RHEL 6 through 10 affected by the TCP flaw and only RHEL 10 affected by the confidential-guest flaw. SUSE lists CVE-2026-143152 as Analysis. See the [per-CVE table](details/linux-december-3.md#what-each-flaw-needs).
+**Patch:** Reboot into a kernel that names the CVE. Debian bookworm security is `linux` **6.1.194-1**, trixie security is **6.12.121-1**, and forky/sid is **7.3.8-1** for all three CVEs. Upstream fixes include 6.1.194, 6.6.164, and 6.12.121, plus 6.18.67 for the NFS/RDMA flaw. Red Hat marks RHEL 6 through 10 affected by the TCP flaw and only RHEL 10 affected by the confidential-guest flaw; SUSE lists CVE-2026-143152 as Analysis. See the [per-CVE table](details/linux-december-3.md#what-each-flaw-needs).
 
 Sources: [CVE-2026-143152](https://www.cve.org/CVERecord?id=CVE-2026-143152), [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2026-143152), [detailed guide](details/linux-december-3.md).
 
@@ -3573,14 +3575,16 @@ Sources: [Cribl Trust Center](https://trust.cribl.io/notifications), [cribl-2026
 
 **EasyVista rates [CVE-2026-93585](https://www.cve.org/CVERecord?id=CVE-2026-93585) CVSS 3.1 8.8 High and CVSS 4.0 8.7 High.** EasyVista-OTRS is the CNA. The CVE record carries only the CVSS 3.1 score. The vector is `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H`. The advisory's CVSS 4.0 vector is `CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/RE:M/U:Red`. A user who is already logged in, and who is not an administrator, runs a command on a remote Windows endpoint as `NT AUTHORITY\SYSTEM`. The agent is supposed to run it as that user. EasyVista says that, under specific conditions, it runs as the agent service instead. **Console before 11.0.14.1127**, **Agent before 11.0.16**, and **Server before 11.0.14.1274** are affected. Those builds are the fixes. Until then, EasyVista says to limit TCP port 22000 to management systems you trust. That is the workaround, not the fix. No source read for this entry reports exploitation.
 
+**December 11 correction:** The revised vendor advisory identifies **Agent 11.0.15**, not 11.0.16, as the fixed build. The CVE record now carries the vendor's CVSS 4.0 8.7 score alongside CVSS 3.1. Use the lower Agent floor; the Console and Server floors are unchanged. [Detailed guide](details/ev-reach.md#remediation)
+
 **CISA KEV:** Not listed (catalog 2026.11.23, checked 2026-11-23). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | **Public announcement** | **2026-11-23; time/TZ unknown** | EVA-2026-01. CVSS 3.1 8.8 and CVSS 4.0 8.7. |
-| **Last updated** | **2026-11-23 19:00 EST (UTC−05:00)** | New item. Update Console, Agent, and Server. |
+| **Last updated** | **2026-12-11 (America/New_York)** | Corrected Agent fixed floor and CVE scoring record. |
 
-**Patch:** Update the Console to **11.0.14.1127 or later**, the Agent to **11.0.16 or later**, and the Server to **11.0.14.1274 or later**. The update does not show whether a command already ran as `SYSTEM`.
+**Patch:** Update the Console to **11.0.14.1127 or later**, the Agent to **11.0.15 or later**, and the Server to **11.0.14.1274 or later**. The update does not show whether a command already ran as `SYSTEM`.
 
 Sources: [EVA-2026-01](https://otrs.com/release-notes/easyvista-advisory-2026-01/), [CVE-2026-93585](https://www.cve.org/CVERecord?id=CVE-2026-93585), [detailed guide](details/ev-reach.md).
 
@@ -11854,7 +11858,7 @@ flowchart TD
 | **rclone `serve sftp --auth-proxy` before 1.76.0** | Upgrade to 1.76.0 or later and restart. VulnCheck rates CVE-2026-134352 9.2: a public key sent as a password gets that user's files. The GitHub advisory's range includes 1.76.0; the changelog puts the fix in that release. [Guide](details/rclone.md#remediation). |
 | **Wing FTP Server before 8.2.8** | Upgrade to 8.2.8 or later. VulnCheck rates CVE-2026-135171 9.2: an administrator session can be replayed with no login. 8.2.6 fixes only the path traversal. [Guide](details/wing-ftp.md#remediation). |
 | **Self-hosted Cribl Stream or Cribl Edge 4.20.4 or earlier** | Upgrade to 4.21 or later. Upgrade a self-hosted Leader before its Edge nodes. Cribl rates CVE-2026-115899 9.3: pagination data a REST Collector reads can run code as the Worker. CVE-2026-115873 is 9.9 on CVSS 3.1 and 8.7 on CVSS 4.0. Cribl manages a Cloud Leader. [Guide](details/cribl-stream.md#remediation). |
-| **EV Reach Console, Agent, or Server below the November 23 floors** | Update the Console to 11.0.14.1127, the Agent to 11.0.16, and the Server to 11.0.14.1274. EasyVista rates CVE-2026-93585 8.8: a low-privileged user runs a command as SYSTEM. Until then, limit TCP 22000 to management systems you trust. [Guide](details/ev-reach.md#remediation). |
+| **EV Reach Console, Agent, or Server below the November 23 floors** | Update the Console to 11.0.14.1127, the Agent to 11.0.15, and the Server to 11.0.14.1274. EasyVista rates CVE-2026-93585 8.8: a low-privileged user runs a command as SYSTEM. Until then, limit TCP 22000 to management systems you trust. [Guide](details/ev-reach.md#remediation). |
 | **ifm O3D, O3DP, or O3X camera on a listed firmware** | No firmware fix. Keep the management interface off networks you do not trust. CERT@VDE rates CVE-2026-121613 9.8: a request with no login uploads firmware. [Guide](details/ifm-cameras.md#remediation). |
 | **WAGO CC100, PFC, Touch Panel 600, Edge Controller, or WP400 below 4.10.0** | Update to firmware 4.10.0 (FW32) or later. The update restarts the controller. CERT@VDE rates CVE-2026-80466 8.8: a low-privileged login runs a command as root. A custom firmware comes from WAGO support. [Guide](details/wago-wbm.md#remediation). |
 | **Synchronet BBS 3.20b through 3.21e with SSH on** | No released build. Turn SSH off if the board does not need it. INCIBE says the fix is v3.22 build B, scheduled for late 2026, or a v3.22a build released after 2026-11-19. Neither is listed. [Guide](details/synchronet.md#remediation). |
