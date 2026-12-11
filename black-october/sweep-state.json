@@ -53,7 +53,7 @@
       "hold": "none"
     },
     "airbyte.md": {
-      "last_checked": "2026-11-26T15:56:20Z",
+      "last_checked": "2026-12-11T14:22:55Z",
       "hold": "none"
     },
     "android-qpr2.md": {
@@ -113,7 +113,7 @@
       "hold": "none"
     },
     "apache-wicket.md": {
-      "last_checked": "2026-11-26T15:56:20Z",
+      "last_checked": "2026-12-11T14:22:55Z",
       "hold": "none"
     },
     "apple-november.md": {
@@ -157,7 +157,7 @@
       "hold": "none"
     },
     "azure-api-management.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:22:55Z",
       "hold": "none"
     },
     "b3log-solo.md": {
@@ -189,11 +189,11 @@
       "hold": "none"
     },
     "better-auth-expo.md": {
-      "last_checked": "2026-11-26T15:56:20Z",
+      "last_checked": "2026-12-11T14:22:55Z",
       "hold": "none"
     },
     "beyondtrust.md": {
-      "last_checked": "2026-11-26T15:56:20Z",
+      "last_checked": "2026-12-11T14:22:55Z",
       "hold": "none"
     },
     "binary-parser.md": {
@@ -345,7 +345,7 @@
       "hold": "none"
     },
     "cross-spawn.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:22:55Z",
       "hold": "none"
     },
     "cryptopayment-gateway.md": {
@@ -625,8 +625,8 @@
       "hold": "awaiting-distros"
     },
     "glinet.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "none"
+      "last_checked": "2026-12-11T14:22:55Z",
+      "hold": "awaiting-fix"
     },
     "go1cms.md": {
       "last_checked": "2026-12-11T09:55:50Z",
@@ -1005,7 +1005,7 @@
       "hold": "awaiting-fix"
     },
     "n-central.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:22:55Z",
       "hold": "none"
     },
     "n8n-credential-guard.md": {
@@ -1161,7 +1161,7 @@
       "hold": "none"
     },
     "penpot.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:22:55Z",
       "hold": "none"
     },
     "php-november-19.md": {
@@ -1617,7 +1617,7 @@
       "hold": "none"
     },
     "wordpress-dec2.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:22:55Z",
       "hold": "awaiting-fix"
     },
     "wordpress-nov18.md": {
@@ -1657,11 +1657,11 @@
       "hold": "none"
     },
     "wordpress-plugins-nov9.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:22:55Z",
       "hold": "awaiting-fix"
     },
     "wordpress-plugins-nov9b.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:22:55Z",
       "hold": "awaiting-fix"
     },
     "wordpress-upgrade-window.md": {
@@ -1669,7 +1669,7 @@
       "hold": "none"
     },
     "wordpress-user-registration-aide.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:22:55Z",
       "hold": "awaiting-fix"
     },
     "wordpress-w3tc.md": {
@@ -1689,7 +1689,7 @@
       "hold": "none"
     },
     "wpsplinter.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T14:22:55Z",
       "hold": "awaiting-fix"
     },
     "wso2-api-manager.md": {
@@ -1701,8 +1701,8 @@
       "hold": "none"
     },
     "xen.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "awaiting-distros"
+      "last_checked": "2026-12-11T14:22:55Z",
+      "hold": "none"
     },
     "yootheme-pro.md": {
       "last_checked": "2026-11-26T15:56:20Z",

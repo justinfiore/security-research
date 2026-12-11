@@ -1,10 +1,10 @@
 # Penpot: a logged-in user takes over any file, and an SVG export runs a command
 
-**Last updated:** 2026-12-09 (America/New_York)
+**Last updated:** 2026-12-11 (America/New_York)
 
 [Main Penpot summary](../black-october-2026.md#penpot-a-logged-in-user-takes-over-any-file-and-an-svg-export-runs-a-command) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
-Penpot is an open-source design tool. Self-hosted installs and Penpot Cloud both run it. Upgrade self-hosted installations to **2.19.1 or later** to address the flaws below, including the later SVG sanitizer fix. An older Critical flaw, command execution through an SVG export, is fixed in 2.17.2.
+Penpot is an open-source design tool. Self-hosted installs and Penpot Cloud both run it. Upgrade self-hosted installations to **2.20.0 or later** to address the flaws below, including the later SVG sanitizer fix and the five security fixes in that release. An older Critical flaw, command execution through an SVG export, is fixed in 2.17.2.
 
 **GitHub rates [GHSA-8qqw-wm58-45v7](https://github.com/penpot/penpot/security/advisories/GHSA-8qqw-wm58-45v7) Critical, 9.9.** The header score is `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H`. The body says the same vector is 9.6, and 10.0 when self-registration is on, which the project says is the default. The GitHub page says no CVE is known. Voke Cyber's earlier page assigned [CVE-2026-17613](https://www.cve.org/CVERecord?id=CVE-2026-17613) and, at the time it wrote, said there was no fix. From v1.20 through the develop commit the advisory names, a logged-in user calls `import-binfile` with another file's id. The check is on the caller's own project. The call overwrites that file and moves it into the caller's project. The advisory says the same pattern lets the caller subscribe to another file's live changes, and it rates that part about 7.7. The header says the patch is 2.18.0. The body says the fix pull request merged on August 5 and does not name the release that first shipped it.
 
@@ -22,6 +22,8 @@ Four more advisories in the same November 5 batch are High, and the GitHub pages
 [GHSA-qwhj-rchj-58mg][escaping] rates a distinct incomplete SVG sanitizer fix Moderate, CVSS 3.1 6.8; its header lists versions before 2.19.1 as affected and 2.19.1 as patched. A file editor can store an SVG that executes script in the Penpot origin when another user opens its asset URL. The advisory describes it as an incomplete fix for [CVE-2026-105694](https://www.cve.org/CVERecord?id=CVE-2026-105694), not the same finding as the other SVG bypasses above. The 2.19.1 release also lists that fix.
 
 [GHSA-jqq8-7f3q-wm79][brotli] rates potential Penpot exposure to Node.js [CVE-2026-111497](https://www.cve.org/CVERecord?id=CVE-2026-111497) Moderate and lists 2.19.0 as patched. Its assessment identifies potentially reachable Brotli decompression in the exporter and enabled MCP service; exploitation or memory corruption in Penpot was not demonstrated. It recommends verifying patched Node.js runtimes, including 24.22.1 or later on the 24.x line.
+
+Penpot released 2.20.0 on 2026-12-09. Its release notes list fixes for password recovery leaving existing sessions valid (GHSA-3j2p-qr45-q365); two page-scoped share-link disclosures of deleted-component shapes (GHSA-7x37-x2r5-9c55 and GHSA-xr4q-h3c3-j7rw); missing Host/Origin validation in the local MCP server that could permit DNS rebinding or cross-site WebSocket local-file write and code execution in the user's session (GHSA-q3q6-8jff-p9px); and a caller-controlled OIDC callback redirect (GHSA-r23w-xj5x-5g9p). [2.20.0 release notes][rel220] · [Changelog][changes]
 
 **CISA KEV:** [CVE-2026-111497](https://www.cve.org/CVERecord?id=CVE-2026-111497) is listed — added 2026-10-27, federal due date 2026-11-10. This is the upstream Brotli vulnerability; the Penpot advisory does not demonstrate exploitation against Penpot. CVE-2026-17613, CVE-2026-105691 and CVE-2026-105694 are not listed (catalog 2026.12.08, checked 2026-12-09). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
@@ -45,6 +47,7 @@ Four more advisories in the same November 5 batch are High, and the GitHub pages
 | Penpot 2.18.7 and 2.19.0 | 2026-11-09 09:45 UTC and 14:03 UTC, respectively | The exfiltration advisory names both as fixed. [2.18.7 release][rel2187] · [2.19.0 release][rel2190] |
 | Penpot 2.19.1 | 2026-11-11 10:03 UTC | Fixes the incomplete SVG sanitizer escaping. [Release][rel2191] |
 | Cross-tenant exfiltration advisory | 2026-11-16; time/TZ unknown | Published after the fixed releases. [Advisory][exfil] |
+| Penpot 2.20.0 | 2026-12-09; time/TZ unknown | Release notes list five security fixes: password-recovery sessions, two page-scoped share-link disclosures, local MCP Host/Origin validation, and OIDC callback redirect validation. [Release notes][rel220] · [Changelog][changes] |
 | CISA KEV: upstream Brotli | 2026-10-27; time/TZ unknown | CVE-2026-111497 added; federal due date 2026-11-10. [KEV][kev] |
 
 ## Detection
@@ -53,7 +56,7 @@ This reads the version you are running. It does not call `import-binfile` or exp
 
 The image tag is `penpotapp/frontend`, `penpotapp/backend`, and `penpotapp/exporter`. Penpot Cloud is the vendor's to patch. A self-hosted install prints its version on the login page and in the frontend image tag.
 
-- **2.19.1 or later** is the recommended floor for the issues covered here; verify deployed images and Node runtimes rather than the login page alone.
+- **2.20.0 or later** is the recommended floor for the issues covered here; verify deployed images and Node runtimes rather than the login page alone.
 - **2.18.7 through 2.19.0** has the cross-tenant import fix but remains affected by the later SVG escaping issue.
 - **2.18.6** fixes the thumbnail read but remains affected by cross-tenant exfiltration and the later SVG escaping issue.
 - **2.18.3 through 2.18.5** still has the thumbnail file read and cross-tenant exfiltration.
@@ -65,13 +68,13 @@ A single-user install is outside the cross-team takeover and cross-tenant exfilt
 
 ## Remediation
 
-1. Upgrade a self-hosted install to **2.19.1 or later**, deploying matching frontend, backend, exporter and other enabled services, and recreate the containers. The 2.18.7 fix addresses cross-tenant exfiltration but not the later SVG escaping issue. Review the [2.19.0 release notes][rel2190]: large installations may need the linked migration runbook before upgrading, and the admin console requires deployment and configuration.
+1. Upgrade a self-hosted install to **2.20.0 or later**, deploying matching frontend, backend, exporter and other enabled services, and recreate the containers. The 2.18.7 fix addresses cross-tenant exfiltration but not the later SVG escaping issue. Before upgrading a large installation, review the [2.20.0 release notes][rel220] and linked migration runbook; the [2.19.0 release notes][rel2190] also note that the admin console requires deployment and configuration.
 2. Turning off public registration does not close the flaws for users who already have accounts. The exporter advisory describes unauthenticated export with a public share link to a malicious file; disabling share links alone does not fix authenticated attacks. For the later SVG issue, the advisory says enforcing CSP mitigates script execution; it is not a substitute for upgrading. For potential Brotli exposure, reject Brotli request bodies before affected middleware where not needed and verify patched Node runtimes.
 3. An upgrade does not restore a taken file, undo a disclosure, or show whether an export ran a command. If the install was below 2.18.6 and any account could log in, rotate `PENPOT_SECRET_KEY` and end sessions. The thumbnail advisory says that key signs sessions.
 
 ## Verification
 
-- The running frontend, backend, exporter and other enabled service images are 2.19.1 or later, after the containers were recreated; check the Node.js runtime in affected services as well.
+- The running frontend, backend, exporter and other enabled service images are 2.20.0 or later, after the containers were recreated; check the Node.js runtime in affected services as well.
 - A user can still open a file they own. Do not call `import-binfile` with another file's id, and do not export a file whose fill color contains shell syntax, to test the check.
 
 ## Compromise response
@@ -99,6 +102,7 @@ If any account could log in before 2.18.6:
 - [GHSA-qwhj-rchj-58mg][escaping] — Moderate; incomplete SVG escaping fix, patched in 2.19.1.
 - [GHSA-jqq8-7f3q-wm79][brotli] — Moderate; potential Node.js Brotli exposure, Penpot patched version 2.19.0; Penpot-specific exploitation not demonstrated.
 - [Penpot releases][rel] — 2.18.6 tagged 2026-11-04 17:11 UTC. See also [2.18.7][rel2187], [2.19.0][rel2190] and [2.19.1][rel2191].
+- [Penpot 2.20.0 release notes][rel220] and [changelog][changes] — release-note evidence for the five additional security fixes. The direct GHSA pages for those findings were unavailable during this review, so this guide does not add their CVSS scores or affected-version ranges.
 - [CISA KEV JSON][kev] — catalog 2026.12.08, checked 2026-12-09. The upstream Brotli CVE is listed; the other named CVEs are not.
 
 [takeover]: https://github.com/penpot/penpot/security/advisories/GHSA-8qqw-wm58-45v7
@@ -115,4 +119,6 @@ If any account could log in before 2.18.6:
 [rel2187]: https://github.com/penpot/penpot/releases/tag/2.18.7
 [rel2190]: https://github.com/penpot/penpot/releases/tag/2.19.0
 [rel2191]: https://github.com/penpot/penpot/releases/tag/2.19.1
+[rel220]: https://github.com/penpot/penpot/releases/tag/2.20.0
+[changes]: https://github.com/penpot/penpot/blob/develop/CHANGES.md
 [kev]: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json

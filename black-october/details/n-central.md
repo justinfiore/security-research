@@ -1,6 +1,6 @@
 # N-central: critical vulnerabilities, hotfix 2026.4.1.26
 
-**Last updated:** 2026-12-08 (America/New_York)
+**Last updated:** 2026-12-10 (America/New_York)
 
 [Back to N-central summary](../black-october-2026.md#n-central-critical-vulnerabilities-hotfix-20264126) · [Changelog](../../CHANGELOG.md)
 
@@ -8,7 +8,17 @@ N-able released N-central **2026.4 HF2, build 2026.4.1.26**, on November 10. The
 
 On November 16 N-able posted **2026.4 HF3, build 2026.4.1.39**. The release notes say it supersedes 2026.4.0.27, 2026.4.0.32, and 2026.4.1.26, and that it permanently removes the Legacy API. They also say Agents and Probes that are not upgraded to HF3 can still be impersonated. Remote control other than Take Control stays disabled, and the Intune integration stays blocked. N-able's blog the same day says data-leakage issues that need an already-privileged account are still open, and that the next release will bring remote control and the Intune integration back.
 
-On December 7 N-able published [2026.4 HF5, build 2026.4.1.57](https://status.n-able.com/2026/12/07/n-central-2026-4-hf5-release-notes/). It fixes [CVE-2026-125958](https://www.cve.org/CVERecord?id=CVE-2026-125958), which N-able describes as root RCE via an unsigned NSP upgrade package, and other CVEs whose details were not yet published. HF5 supersedes HF4 and is required before any future N-central upgrade. N-able says customers who already upgraded Agents and Probes for HF4 do not need to upgrade them again for HF5.
+On December 7 N-able published [2026.4 HF5, build 2026.4.1.57](https://status.n-able.com/2026/12/07/n-central-2026-4-hf5-release-notes/). It fixes [CVE-2026-125958](https://www.cve.org/CVERecord?id=CVE-2026-125958), which N-able describes as root RCE via an unsigned NSP upgrade package, and the eight HF5 CVEs N-able published on December 9. HF5 supersedes HF4 and is required before any future N-central upgrade. N-able says customers who already upgraded Agents and Probes for HF4 do not need to upgrade them again for HF5.
+
+**N-able's CNA records rate six December 9 HF5 CVEs High and two Medium.** Every record says N-central is affected before 2026.4.1 HF5; the HF5 release notes identify build 2026.4.1.57 as the fix. Neither the release notes nor the CVE records report exploitation of these eight vulnerabilities.
+
+- [CVE-2026-148703](https://www.cve.org/CVERecord?id=CVE-2026-148703), CVSS 4.0 8.7 High. SQL injection in device-filter import.
+- [CVE-2026-148704](https://www.cve.org/CVERecord?id=CVE-2026-148704), CVSS 4.0 8.6 High. Root command injection through UI-Port.
+- [CVE-2026-148705](https://www.cve.org/CVERecord?id=CVE-2026-148705), CVSS 4.0 8.7 High. OGNL injection leading to remote code execution.
+- [CVE-2026-148706](https://www.cve.org/CVERecord?id=CVE-2026-148706), CVSS 4.0 8.7 High. Unsafe reflection leading to remote code execution.
+- [CVE-2026-148707](https://www.cve.org/CVERecord?id=CVE-2026-148707), CVSS 4.0 8.6 High. LESS code injection.
+- [CVE-2026-148708](https://www.cve.org/CVERecord?id=CVE-2026-148708), CVSS 4.0 8.6 High. Missing authorization for mail-relay and Automation Manager policy operations.
+- [CVE-2026-148709](https://www.cve.org/CVERecord?id=CVE-2026-148709) and [CVE-2026-148710](https://www.cve.org/CVERecord?id=CVE-2026-148710), each CVSS 4.0 6.3 Medium. Reflected and stored cross-site scripting, respectively.
 
 **N-able published seventeen more records on November 17, three of them CVSS 4.0 Critical.** Every one says "before 2026.4.1 HF3," except the Patch Management flaw, which says the engine is affected before 2.14.4.5829. Huntress says public proof-of-concept code for all seventeen appeared the evening of November 16, and that it has not seen them used in partner environments.
 
@@ -44,7 +54,7 @@ N-central deploys software, runs scripts, and opens remote-control sessions on t
 
 The November 12 chain has no CVE of its own. The published proof of concept starts with [CVE-2026-90436](https://www.cve.org/CVERecord?id=CVE-2026-90436), an unauthenticated class instantiation in Apache Axis 1.x, which Apache says is end of life and will not release a fix for. Apache rates it critical in text and publishes no numeric score. CISA's enrichment of that record scores it CVSS 3.1 9.8. The second step is an N-central privilege escalation that no vendor has scored. Previdian tracks the chain as VULN-2026-0009 and scores it 9.8 itself. That score is Previdian's, not N-able's and not Apache's.
 
-**CISA KEV:** Listed — [CVE-2026-90436](https://www.cve.org/CVERecord?id=CVE-2026-90436) added 2026-11-18, federal due date 2026-11-21. Ransomware use Unknown. Forensic triage is required. CVE-2026-125958 is not listed (catalog 2026.12.07, checked 2026-12-08); the seven November 10 CVEs and the seventeen November 17 CVEs were not listed in catalog 2026.11.18. N-able's November 13 update says it has identified indicators of compromise and is working with those customers. It does not say how many, or whether they were hosted or on premises. Huntback reports 21 production N-central servers mining Monero at 12:50 UTC on November 12, 19 of them on build 2026.4.1.26, identified from a public mining pool and checked by requesting each server's login page. Previdian reports exploitation attempts against its own honeypot, which is not a compromised customer. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
+**CISA KEV:** Listed — [CVE-2026-90436](https://www.cve.org/CVERecord?id=CVE-2026-90436) added 2026-11-18, federal due date 2026-11-21. Ransomware use Unknown. Forensic triage is required. CVE-2026-125958 is not listed (catalog 2026.12.07, checked 2026-12-08); the seven November 10 CVEs and the seventeen November 17 CVEs were not listed in catalog 2026.11.18. The eight December 9 HF5 CVEs are not listed (catalog 2026.12.10, checked 2026-12-10), and N-able did not report exploitation of them. Absence from KEV is not evidence that exploitation has not occurred. N-able's November 13 update says it has identified indicators of compromise and is working with those customers. It does not say how many, or whether they were hosted or on premises. Huntback reports 21 production N-central servers mining Monero at 12:50 UTC on November 12, 19 of them on build 2026.4.1.26, identified from a public mining pool and checked by requesting each server's login page. Previdian reports exploitation attempts against its own honeypot, which is not a compromised customer. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
 ## Table of contents
 
@@ -76,7 +86,8 @@ The November 12 chain has no CVE of its own. The published proof of concept star
 | Seventeen more CVE records | 2026-11-17 11:44 to 11:48 UTC | N-able published CVE-2026-129271 through CVE-2026-129287. Three are CVSS 4.0 Critical: 9.3, 9.3, and 9.2. |
 | **CISA KEV** | **2026-11-18; time/TZ unknown** | CVE-2026-90436 added. Federal due date 2026-11-21. The seven and the seventeen are not listed. |
 | **HF5** | **2026-12-07; time/TZ unknown** | Build 2026.4.1.57 fixes CVE-2026-125958 and supersedes HF4. [Release notes](https://status.n-able.com/2026/12/07/n-central-2026-4-hf5-release-notes/) |
-| **Last updated** | **2026-12-08 (America/New_York)** | N-able published HF5. |
+| Eight HF5 CVE records | 2026-12-09; time/TZ unknown | N-able published CVE-2026-148703 through CVE-2026-148710. The records say affected before 2026.4.1 HF5; the HF5 release notes identify build 2026.4.1.57 as the fix. |
+| **Last updated** | **2026-12-11 (America/New_York)** | N-able published eight additional HF5 CVE records. |
 
 ## Detection
 
@@ -91,7 +102,7 @@ The November 12 chain has no CVE of its own. The published proof of concept star
 
 ## Remediation
 
-1. **On premises, upgrade the server to 2026.4.1.57 (HF5).** Follow N-able's [supported upgrade paths](https://status.n-able.com/2026/12/07/n-central-2026-4-hf5-release-notes/). HF5 includes HF4 and fixes CVE-2026-125958. HF4 turned remote control and Intune back on and updated Java for CVE-2026-114938; HF3 removed the Legacy API. HF5's notes do not establish a CMMC-specific build, so confirm that path with N-able.
+1. **On premises, upgrade the server to 2026.4.1.57 (HF5).** Follow N-able's [supported upgrade paths](https://status.n-able.com/2026/12/07/n-central-2026-4-hf5-release-notes/). HF5 includes HF4 and fixes CVE-2026-125958 plus CVE-2026-148703 through CVE-2026-148710. HF4 turned remote control and Intune back on and updated Java for CVE-2026-114938; HF3 removed the Legacy API. HF5's notes do not establish a CMMC-specific build, so confirm that path with N-able.
 2. **Upgrade Agents before Probes if they have not already reached HF4.** N-able says Agents and Probes already upgraded for HF4 need no further upgrade for HF5. Hosted and on-premises customers whose components are older must upgrade them. Also move the Patch Management Engine to 2.14.4.5829 or later: [CVE-2026-129271](https://www.cve.org/CVERecord?id=CVE-2026-129271) names that component version, not the server build. HF3's notes say an Agent or Probe that is not upgraded can still be impersonated, and CVE-2026-129272 is that impersonation, scored 9.3. A Probe on the new build stops talking to an Agent or Patch Management Engine that is still older, and the offline patch cache stops with it. An older Probe keeps talking to a newer Agent, so the Agent can move first.
 3. **Hosted servers are upgraded by N-able.** HF3's notes say an NCOD customer does not upgrade the server. Agents and Probes still have to move.
 4. **HF4 turns remote control and Intune back on.** That is the change HF3 had left blocked. N-able's November 16 blog still says data-leakage issues that need an already-privileged account are open; HF4's notes do not say those are fixed.
@@ -114,7 +125,8 @@ N-able's earlier updates said it had not seen an environment compromised. Incide
 
 ## Sources
 
-- [HF5 release notes](https://status.n-able.com/2026/12/07/n-central-2026-4-hf5-release-notes/) — published 2026-12-07. Build 2026.4.1.57 fixes CVE-2026-125958, supersedes HF4 and is required before future upgrades.
+- [HF5 release notes](https://status.n-able.com/2026/12/07/n-central-2026-4-hf5-release-notes/) — published 2026-12-07. Build 2026.4.1.57 fixes CVE-2026-125958 and the eight CVEs N-able named on December 9, supersedes HF4, and is required before future upgrades.
+- [CVE-2026-148703](https://www.cve.org/CVERecord?id=CVE-2026-148703), [CVE-2026-148704](https://www.cve.org/CVERecord?id=CVE-2026-148704), [CVE-2026-148705](https://www.cve.org/CVERecord?id=CVE-2026-148705), [CVE-2026-148706](https://www.cve.org/CVERecord?id=CVE-2026-148706), [CVE-2026-148707](https://www.cve.org/CVERecord?id=CVE-2026-148707), [CVE-2026-148708](https://www.cve.org/CVERecord?id=CVE-2026-148708), [CVE-2026-148709](https://www.cve.org/CVERecord?id=CVE-2026-148709), and [CVE-2026-148710](https://www.cve.org/CVERecord?id=CVE-2026-148710) — N-able CNA records, published 2026-12-09. Each says N-central before 2026.4.1 HF5 is affected; scores and components are summarized above.
 - [N-able status, incident 202584][event] — reread 2026-11-12. Start 14:00:00 UTC, status Monitoring. At 01:04:27 UTC on 2026-11-11 every hosted server, all regions, was upgraded. Scanning observed. On-premises servers stay offline until their own upgrade succeeds. Follow-up hotfix still planned. Lists the seven CVEs.
 - [N-able status, incident 202609][event2] — read 2026-11-12. Start 2026-11-12 00:00:00 MST, status Investigating. Claims of more flaws in on-premises 2026.4.1 HF2. N-able's initial review: the server issue needs Legacy API on and exposed to the internet. Hosted is not affected. No CVE and no newer build on that page.
 - [N-able status, incident 202613][event3] — reread 2026-11-13. Start 2026-11-12 16:00:00 UTC, status Identified. N-able turned the Intune integration off on hosted servers and, where it could, on on-premises servers. The 16:00 UTC update said no signs of compromise. The 03:50:42 UTC update on 2026-11-13 says N-able identified indicators of compromise and is working with those customers. No newer build.
@@ -132,6 +144,7 @@ N-able's earlier updates said it had not seen an environment compromised. Incide
 - [CVE-2026-90436](https://www.cve.org/CVERecord?id=CVE-2026-90436) — Apache CNA, published 2026-11-06. Axis 1.x through 1.4, unsupported when assigned, no numeric score from Apache. The CISA-ADP score is 9.8.
 - [BleepingComputer, November 12](https://www.bleepingcomputer.com/news/security/new-n-able-4everable2shell-zero-day-exploited-hours-after-poc-released/) — reports both firms. The researcher names and the proof of concept are the researcher's, not N-able's.
 - [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) — catalog 2026.11.18, released 2026-11-18T19:17:41.0354Z. CVE-2026-90436 added 2026-11-18, due 2026-11-21. Forensic triage Yes. None of the seven and none of the seventeen is listed.
+- [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) — catalog 2026.12.10, checked 2026-12-10. CVE-2026-148703 through CVE-2026-148710 are not listed.
 
 [event]: https://uptime.n-able.com/event/202584
 [event2]: https://uptime.n-able.com/event/202609
