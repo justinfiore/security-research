@@ -1,6 +1,6 @@
 # AO3: possible exposure of hashed passwords
 
-**Last updated:** 2026-11-20 (America/New_York)
+**Last updated:** 2026-12-11 (America/New_York)
 
 [Back to AO3 summary](../black-october-2026.md#ao3-possible-exposure-of-hashed-passwords) · [Changelog](../../CHANGELOG.md)
 
@@ -41,10 +41,9 @@ Times below are UTC, taken from OTW's status page. The page does not say when un
 
 ## Remediation
 
-1. On every other site that used the AO3 password, change that password now and do not reuse the new one. OTW says hashing does not fully protect a weak or reused password from being cracked.
-2. Do not wait for AO3 to come back. The other sites are the ones an attacker could try with a cracked password while AO3 is down.
-3. When AO3 returns, set a new unique password there as well. OTW has not yet said it will force a reset.
-4. There is no software update. Fanlore, the OTW journal, and the main OTW website are not the archive and are not part of this status incident.
+1. Change the AO3 password now to a new, unique password, and ensure the email address on the account is up to date.
+2. On every other site that used the AO3 password, change that password now and do not reuse the new one. OTW says hashing does not fully protect a weak or reused password from being cracked.
+3. There is no software update. Fanlore, the OTW journal, and the main OTW website are not the archive and are not part of this status incident.
 
 ## Verification
 

@@ -2,6 +2,12 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-11 11:45 EST (UTC−05:00) — Current secure releases and recovery guidance
+
+- **Firefox and Thunderbird:** Current security targets are Firefox/Thunderbird 162, Firefox ESR 115.47 or 153.9, and Thunderbird ESR 153.9. [Guide](black-october/details/firefox.md#remediation)
+- **Databasement, Octopus, and HFS:** Current releases are Databasement 1.12.0, Octopus 2027.0 build 13618, and HFS 3.4.3; existing security floors remain 1.7.14, 2026.2.13526/2026.3.15909, and 3.2.1. [Details](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)
+- **AO3:** The archive is back in a degraded state. Change the AO3 password and every password reused from it. [Guide](black-october/details/ao3.md#remediation)
+
 ## 2026-12-11 11:30 EST (UTC−05:00) — EasyVista and Linux kernel corrections
 
 - **EasyVista EV Reach:** Corrected the Agent fixed floor to [11.0.15](black-october/details/ev-reach.md#remediation) and recorded CVSS 4.0 8.7 in the CVE record.
