@@ -1,8 +1,19 @@
 # NGINX: configuration-dependent memory corruption and TLS session forgery
 
-**Last updated:** 2026-12-02 (America/New_York)
+**Last updated:** 2026-12-11 (America/New_York)
 
 [Main NGINX summary](../black-october-2026.md#nginx-configuration-dependent-memory-corruption-and-tls-session-forgery) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
+
+**NGINX Open Source 1.30.9 and 1.31.11, released 2026-12-09, fix six further flaws.** nginx.org lists all six as fixed in 1.30.9+ and 1.31.11+. F5's CNA records rate every one Medium, below this collection's High threshold; this does not change the November High/Critical admissions. [nginx.org advisories][ngx-adv] [CVE records][cve-137663]
+
+| CVE | F5 CNA CVSS 3.1 / 4.0 | nginx.org vulnerable range |
+|---|---|---|
+| [CVE-2026-137663](https://www.cve.org/CVERecord?id=CVE-2026-137663) | 5.3 / 6.9 | 0.8.21–1.31.10 |
+| [CVE-2026-141128](https://www.cve.org/CVERecord?id=CVE-2026-141128) | 6.5 / 6.9 | 1.13.0–1.31.10 |
+| [CVE-2026-141132](https://www.cve.org/CVERecord?id=CVE-2026-141132) | 5.3 / 6.9 | 1.23.0–1.31.10 |
+| [CVE-2026-141133](https://www.cve.org/CVERecord?id=CVE-2026-141133) | 5.3 / 6.9 | 0.7.44–1.31.10 |
+| [CVE-2026-141135](https://www.cve.org/CVERecord?id=CVE-2026-141135) | 5.3 / 6.9 | 1.25.0–1.31.10 |
+| [CVE-2026-141138](https://www.cve.org/CVERecord?id=CVE-2026-141138) | 4.4 / 4.8 | 1.21.4–1.31.10 |
 
 **NGINX Open Source 1.30.8 and 1.31.10, released 2026-11-23, fix one more flaw, [CVE-2026-132779](https://www.cve.org/CVERecord?id=CVE-2026-132779).** nginx.org says 1.21.4 through 1.31.9 are vulnerable and 1.30.8 and 1.31.10 are not. F5 scores it CVSS 3.1 5.3 and CVSS 4.0 6.9, below this collection's High bar. It needs `ssl_early_data` on, and the workaround is `ssl_early_data off`. NGINX Plus is 37.3.1.1 and 37.0.9.1. A build on 1.30.7 or 1.31.9 still has it. Debian's tracker lists bookworm, trixie, and forky vulnerable. Sid is fixed in **1.30.6-6**. [nginx.org advisories][ngx-adv] [K000163947](https://my.f5.com/manage/s/article/K000163947)
 
@@ -32,7 +43,7 @@ All four are data-plane issues reachable by an unauthenticated remote client. F5
 
 The same release also fixed [CVE-2026-95101](https://www.cve.org/CVERecord?id=CVE-2026-95101) (HTTP/3 request-body injection with `proxy_request_buffering on`). F5 scores it CVSS 3.1 5.3 and CVSS 4.0 6.9, below this collection's High threshold, but upgrading to the same releases fixes it too. [CVE-2026-95101 record][cve-95101]
 
-**CISA KEV:** Not listed (catalog 2026.11.18, checked 2026-11-18). None of the November 18 CVEs is in the feed. Rapid7 published a proof of concept for CVE-2026-123007. The sources reviewed report no exploitation in the wild. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
+**CISA KEV:** Not listed (catalog 2026.12.10, checked 2026-12-11). None of the six December 9 or the November 18 CVEs is in the feed. Rapid7 published a proof of concept for CVE-2026-123007. The sources reviewed report no exploitation in the wild. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
 ## Table of contents
 
@@ -67,6 +78,8 @@ The same release also fixed [CVE-2026-95101](https://www.cve.org/CVERecord?id=CV
 | CISA KEV | Not listed | Catalog 2026.11.18 checked on 2026-11-18. [KEV][kev] |
 | Exploitation evidence | Proof of concept, no in-the-wild report | Rapid7 published a proof of concept for CVE-2026-123007. Xint and Wiz describe code execution in a lab. Neither reports use in the wild. Palo Alto Networks says it knows of no malicious exploitation of the PAN-OS impact. |
 | PAN-OS portfolio status | 2026-11-20; time/TZ unknown | Palo Alto's timeline says Initial Publication. The page says Published 2026-11-21 and Updated 2026-11-20. PAN-OS and Panorama are affected only with the HTTP/2 option on. [PAN-OS advisory][pan-nginx] |
+| nginx 1.30.9 and 1.31.11; six CVE records | 2026-12-09; time/TZ unknown | All six are Medium in F5's CNA CVSS scoring and fixed in both Open Source branches. [nginx.org advisories][ngx-adv] [CVE records][cve-137663] |
+| CISA KEV | Not listed | Catalog 2026.12.10 checked on 2026-12-11. [KEV][kev] |
 
 **Range discrepancies:** nginx.org lists CVE-2026-97205 as 0.8.11–1.31.6. F5's CVE record and K article list only branches still under technical support (1.30.0–1.30.5 and 1.31.0–1.31.6), because "End of Technical Support" versions are not evaluated. For CVE-2026-15176, F5's K article marks 0.1.29–0.9.9 as vulnerable with no fix. **Treat all older builds as vulnerable.**
 
@@ -82,9 +95,9 @@ nginx -V 2>&1       # version, build options and modules (e.g. --with-threads, -
 ps -eo pid,args | grep '[n]ginx: master'   # which binary and config are actually running
 ```
 
-- **Open source builds from nginx.org or your own builds:** the October flaws are fixed at 1.30.6 or 1.31.7. The November 18 flaws are fixed at **1.30.7 or 1.31.9**. A build on 1.30.6 or 1.31.7 still has all ten.
+- **Open source builds from nginx.org or your own builds:** the October flaws are fixed at 1.30.6 or 1.31.7, the November 18 flaws at 1.30.7 or 1.31.9, and the December 9 flaws at **1.30.9 or 1.31.11**. Builds on 1.30.8 or 1.31.10 still have all six December flaws.
 - **Distribution packages** use backports, so the upstream version number alone does **not** tell you whether a package is vulnerable. Check your distribution's tracker (see [Distribution packages](#distribution-packages)).
-- **NGINX Plus:** run `nginx -v`. For the November 18 set, 37.x before **37.3.0.1 and 37.0.8.1** is vulnerable, and R34 through R36 have no fix. CVE-2026-123633 is fixed in 37.2.0.1 and 37.0.7.1. [K000163926][k123007]
+- **NGINX Plus:** run `nginx -v`. The December CVE records list 37.x before **37.3.2.1 or 37.0.10.1** and R33 through R36 as affected. [CVE records][cve-137663]
 - Do not forget NGINX inside containers, Kubernetes ingress and gateway controllers, appliances, and F5 products (see the table under [Remediation](#f5-products-that-embed-nginx)). The community **ingress-nginx** project is not covered by F5's advisories, and its status was not established in this review.
 - **PAN-OS and Panorama:** Palo Alto says only devices with the HTTP/2 option enabled are affected, on PAN-OS 12.2 before 12.2.4-h3, 12.1.5 and later before 12.1.7-h15 or 12.1.10-h6, and 11.2.8 and later before 11.2.10-h19, 11.2.13-h6, or 11.2.16-h3. 12.1.2 through 12.1.4 and 11.2.0 through 11.2.7 need no action. PAN-OS 11.1 and 10.2 are not in the advisory, and Palo Alto says an on-premise product it does not list was reviewed and is unaffected. Check the option with `request http http2 show` on PAN-OS 11.2.8 or later. [PAN-OS advisory][pan-nginx]
 
@@ -121,8 +134,8 @@ For CVE-2026-97629, compare successful mTLS-protected requests with expected cli
 
 ## Remediation
 
-1. **Upgrade NGINX Open Source** to **1.30.8** (stable) or **1.31.10** (mainline). Then restart, or do a binary upgrade, so every worker runs the new binary. A `reload` alone keeps running the old binary. 1.30.7 and 1.31.9 fix the November 18 set and leave CVE-2026-132779, which F5 scores below High. 1.30.6 and 1.31.7 fix only the October flaws. Until 1.30.8 or 1.31.10 is installed, `ssl_early_data off` closes that one path and not the November 18 set. [nginx.org advisories][ngx-adv]
-2. **NGINX Plus:** upgrade to **37.3.0.1** or **37.0.8.1**. F5 lists **no fix for R34 through R36**, so move to a fixed 37.x release. The October floors, 37.0.5.1 and 37.1.0.1, leave the November flaws in place. [K000163926][k123007]
+1. **Upgrade NGINX Open Source** to **1.30.9** (stable) or **1.31.11** (mainline). Then restart, or do a binary upgrade, so every worker runs the new binary. A `reload` alone keeps running the old binary. 1.30.8 and 1.31.10 still have the six December flaws; 1.30.7 and 1.31.9 also leave CVE-2026-132779, which F5 scores below High; 1.30.6 and 1.31.7 fix only the October flaws. [nginx.org advisories][ngx-adv]
+2. **NGINX Plus:** upgrade to **37.3.2.1** or **37.0.10.1**. The December CVE records list R33 through R36 as affected, so move to a fixed 37.x release. [CVE records][cve-137663]
 
 ### F5 products that embed NGINX
 
@@ -188,7 +201,7 @@ The November 18 configuration mitigations do not replace the upgrade:
 
 ## Verification
 
-- `nginx -v` on every running instance (and `docker exec ... nginx -v` in containers) shows 1.30.7 or later, 1.31.9 or later, NGINX Plus 37.3.0.1 or 37.0.8.1, or a distribution package version the vendor lists as fixed for CVE-2026-123007. 1.30.6 and 1.31.7 are not enough.
+- `nginx -v` on every running instance (and `docker exec ... nginx -v` in containers) shows 1.30.9 or later, 1.31.11 or later, NGINX Plus 37.3.2.1 or 37.0.10.1, or a distribution package version the vendor lists as fixed for the applicable CVE. 1.30.8 and 1.31.10 are not enough.
 - The running master process started after the upgrade. Compare `ps -o lstart= -p <master-pid>` with the upgrade time, replacing `<master-pid>`.
 - If you applied mitigations instead, re-run the read-only `nginx -T | grep` check above and confirm the trigger patterns are gone.
 - Benign functional check: request a normal page, an SSI page and an `alias`-served file on an instance you own, and confirm they behave as expected. Run an mTLS-protected request with and without a valid client certificate. Do not send crafted overflow payloads.
@@ -206,6 +219,7 @@ The November 18 configuration mitigations do not replace the upgrade:
 - F5, November 18: [K000164058][k-index], [K000163926][k123007] (CVE-2026-123007), [K000163928][k123633] (CVE-2026-123633), [K000163925][k123634] (CVE-2026-123634), [K000163927][k121810] (CVE-2026-121810), [K000163931][k113425] (CVE-2026-113425), [K000163930][k118899] (CVE-2026-118899).
 - [Palo Alto Networks CVE-2026-123633][pan-nginx] — PAN-OS and Panorama versions, the HTTP/2 condition, and the hotfix ETAs.
 - F5, October 14: [K000162416][k15176] (CVE-2026-15176), [K000162607][k93479] (CVE-2026-93479), [K000162608][k97205] (CVE-2026-97205), [K000162606][k97629] (CVE-2026-97629).
+- CVE records, December 9: [CVE-2026-137663][cve-137663], [CVE-2026-141128][cve-141128], [CVE-2026-141132][cve-141132], [CVE-2026-141133][cve-141133], [CVE-2026-141135][cve-141135], [CVE-2026-141138][cve-141138].
 - CVE records: [CVE-2026-15176][cve-15176], [CVE-2026-93479][cve-93479], [CVE-2026-97205][cve-97205], [CVE-2026-97629][cve-97629], [CVE-2026-95101][cve-95101]. [NVD CVE-2026-15176][nvd-15176].
 - [Debian DSA-6575-1][dsa], [Debian security tracker][deb], [Ubuntu CVE-2026-93479][ubuntu].
 - [CISA KEV feed][kev] (no entries).
@@ -229,6 +243,12 @@ The November 18 configuration mitigations do not replace the upgrade:
 [cve-97205]: https://cveawg.mitre.org/api/cve/CVE-2026-97205
 [cve-97629]: https://cveawg.mitre.org/api/cve/CVE-2026-97629
 [cve-95101]: https://cveawg.mitre.org/api/cve/CVE-2026-95101
+[cve-137663]: https://cveawg.mitre.org/api/cve/CVE-2026-137663
+[cve-141128]: https://cveawg.mitre.org/api/cve/CVE-2026-141128
+[cve-141132]: https://cveawg.mitre.org/api/cve/CVE-2026-141132
+[cve-141133]: https://cveawg.mitre.org/api/cve/CVE-2026-141133
+[cve-141135]: https://cveawg.mitre.org/api/cve/CVE-2026-141135
+[cve-141138]: https://cveawg.mitre.org/api/cve/CVE-2026-141138
 [nvd-15176]: https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-15176
 [dsa]: https://lists.debian.org/debian-security-announce/2026/msg00490.html
 [deb]: https://security-tracker.debian.org/tracker/CVE-2026-123007

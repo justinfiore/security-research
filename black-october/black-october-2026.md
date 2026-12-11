@@ -4615,9 +4615,9 @@ Sources: [JTL installer note](https://www.jtl-software.com/de/security/sicherhei
 
 **CVEs:** [CVE-2026-124749](https://www.cve.org/CVERecord?id=CVE-2026-124749). The record is reserved, so the description and the score below come from the researcher, not from a CNA.
 
-**The researcher rates it CVSS 3.1 9.8.** The vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`. He says a reading that counts the schema precondition as attack complexity gives 8.1. pam-mysql inverts `PAM_DISALLOW_NULL_AUTHTOK`, so a stock `sshd` (where `PermitEmptyPasswords` is `no`) authenticates any account whose stored password is SQL NULL, and the typed password is never compared. On the 1.0 betas an empty string takes the same path. Debian trixie is fixed at `pam-mysql` **0.8.2-2.1+deb13u1** and bookworm at **0.8.2-2+deb12u1**. Testing, unstable, Ubuntu, and every 1.0 beta have no package. The newest upstream tag is still 1.0.0-beta3.
+**The researcher rates it CVSS 3.1 9.8.** The vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`. He says a reading that counts the schema precondition as attack complexity gives 8.1. pam-mysql inverts `PAM_DISALLOW_NULL_AUTHTOK`, so a stock `sshd` (where `PermitEmptyPasswords` is `no`) authenticates any account whose stored password is SQL NULL, and the typed password is never compared. On the 1.0 betas an empty string takes the same path. Debian trixie is fixed at `pam-mysql` **0.8.2-2.1+deb13u1** and bookworm at **0.8.2-2+deb12u1**. Ubuntu [USN-9652-1](https://ubuntu.com/security/notices/USN-9652-1) fixes 26.04, 24.04, 22.04, 20.04, 18.04, and 16.04; 26.10 remains Needs evaluation. Debian testing, unstable, and every 1.0 beta have no package. The newest upstream tag is still 1.0.0-beta3.
 
-**CISA KEV:** Not listed (catalog 2026.11.18, checked 2026-11-20). The disclosure does not report exploitation against someone else's server. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+**CISA KEV:** Not listed (catalog 2026.12.10, checked 2026-12-11). The disclosure does not report exploitation against someone else's server. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
@@ -4626,9 +4626,10 @@ Sources: [JTL installer note](https://www.jtl-software.com/de/security/sicherhei
 | Debian bookworm | 2026-11-19 22:25:05 UTC | DLA-4919-1, 0.8.2-2+deb12u1. |
 | Ubuntu CVE page | 2026-11-20; time/TZ unknown | Priority Medium. Needs evaluation. No package. |
 | Debian tracker agrees | 2026-11-21; time/TZ unknown | bookworm is resolved. The fix is in bookworm-security, not the main repository. |
-| **Last updated** | **2026-11-21 07:10 EST (UTC−05:00)** | The tracker no longer disagrees with the bookworm advisory. |
+| Ubuntu advisory | 2026-12-07; time/TZ unknown | USN-9652-1 supplies package floors for 26.04 through 16.04. |
+| **Last updated** | **2026-12-11 08:41 EST (UTC−05:00)** | Added USN-9652-1; 26.10 remains Needs evaluation. |
 
-**Patch:** On Debian 13, install `pam-mysql` **0.8.2-2.1+deb13u1** or later. On Debian 12, install **0.8.2-2+deb12u1** or later. Restart `sshd` and any other service that loaded the module. Do not set `PermitEmptyPasswords yes`: it trades this bypass for OpenSSH's own empty-password path. Delete rows whose password is NULL, and on a 1.0 beta delete empty ones too. Ubuntu's page marks every release Needs evaluation and names no version. Fedora, Nix, Mageia, Rosa, and ALT ship a 1.0 beta with no fixed release. The package update does not end a session that already exists.
+**Patch:** On Debian 13, install `pam-mysql` **0.8.2-2.1+deb13u1** or later. On Debian 12, install **0.8.2-2+deb12u1** or later. On Ubuntu, install the applicable [USN-9652-1](https://ubuntu.com/security/notices/USN-9652-1) `libpam-mysql` package; 24.04 needs `0.8.2-2+deb12u1build0.24.04.1`, while the other covered releases require Ubuntu Pro. Restart `sshd` and any other service that loaded the module. Do not set `PermitEmptyPasswords yes`: it trades this bypass for OpenSSH's own empty-password path. Delete rows whose password is NULL, and on a 1.0 beta delete empty ones too. Ubuntu 26.10, Debian testing and unstable, and distributions that ship a 1.0 beta still have no fixed package. The package update does not end a session that already exists.
 
 Sources: [oss-security](https://www.openwall.com/lists/oss-security/2026/11/19/7), [DSA-6643-1](https://www.debian.org/security/2026/dsa-6643), [detailed guide](details/pam-mysql.md).
 
@@ -5133,7 +5134,7 @@ Sources: [CVE-2026-84443](https://www.cve.org/CVERecord?id=CVE-2026-84443), [Lib
 
 **CVEs:** [CVE-2026-110339](https://www.cve.org/CVERecord?id=CVE-2026-110339). The same 5.4.2 release fixes [CVE-2026-115846](https://www.cve.org/CVERecord?id=CVE-2026-115846), which the project scores CVSS 3.1 3.7 Low.
 
-**The Libreswan Project rates [CVE-2026-110339](https://www.cve.org/CVERecord?id=CVE-2026-110339) CVSS 3.1 7.5 High.** The project is the CNA. The vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`. Its own advisory calls the same flaw Medium. NVD has not scored it. A CERT payload with an empty PKCS#7 certificate list crashes the `pluto` daemon, and repeating it keeps the VPN down. The advisory says code execution is not possible and that no login is required. Affected is **3.24 through 5.4.1**. **5.4.2**, posted November 16, is the fix. 3.0 through 3.23 are not vulnerable. There is no workaround.
+**The Libreswan Project rates [CVE-2026-110339](https://www.cve.org/CVERecord?id=CVE-2026-110339) CVSS 3.1 7.5 High.** The project is the CNA. The vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`. Its own advisory calls the same flaw Medium. NVD has not scored it. A CERT payload with an empty PKCS#7 certificate list crashes the `pluto` daemon, and repeating it keeps the VPN down. The advisory says code execution is not possible and that no login is required. Affected is **3.24 through 5.4.1**. **5.4.2**, posted November 16, is the fix. 3.0 through 3.23 are not vulnerable. There is no workaround. [RHSA-2026:104955](https://access.redhat.com/errata/RHSA-2026:104955), issued November 30, fixes RHEL 10 in `libreswan-5.4.2-1.el10_3`.
 
 **CISA KEV:** Not listed (catalog 2026.11.13, checked 2026-11-17). The project does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
@@ -5141,9 +5142,10 @@ Sources: [CVE-2026-84443](https://www.cve.org/CVERecord?id=CVE-2026-84443), [Lib
 |---|---|---|
 | Vendor notified | 2026-10-06; time/TZ unknown | The advisory writes 06-10-2026. |
 | **Public announcement** | **2026-11-16; time unknown** | Advisory and libreswan 5.4.2. The tarball is dated 17:39, timezone not stated. |
-| **Last updated** | **2026-11-21 11:10 EST (UTC−05:00)** | Debian and Ubuntu still have no package. |
+| RHEL 10 advisory | 2026-11-30; time/TZ unknown | RHSA-2026:104955 fixes both CVEs in `libreswan-5.4.2-1.el10_3`. |
+| **Last updated** | **2026-12-11 08:41 EST (UTC−05:00)** | RHEL 10 package confirmed; Ubuntu supported releases remain unresolved. |
 
-**Patch:** Upgrade to **libreswan 5.4.2 or later** and restart `pluto`. There is no workaround. A distribution build is fixed only when its changelog names CVE-2026-110339. The restart does not show whether the daemon was already being crashed.
+**Patch:** Upgrade to **libreswan 5.4.2 or later** and restart `pluto`. On RHEL 10, install **`libreswan-5.4.2-1.el10_3`** or later from RHSA-2026:104955. Ubuntu’s supported releases remain Needs evaluation, so the cross-distribution status remains awaiting-distros. The restart does not show whether the daemon was already being crashed.
 
 Sources: [CVE-2026-110339](https://www.cve.org/CVERecord?id=CVE-2026-110339), [Libreswan advisory](https://libreswan.org/security/CVE-2026-110339/CVE-2026-110339.txt), [detailed guide](details/libreswan.md).
 
@@ -7914,18 +7916,19 @@ Sources: [SSA-834709](https://cert-portal.siemens.com/productcert/html/ssa-83470
 
 **CVEs:** [CVE-2026-120830](https://www.cve.org/CVERecord?id=CVE-2026-120830)
 
-**Red Hat (CNA) rates the flaw CVSS 3.1 7.4 High. NVD has not scored it.** The vector is adjacent network, not the public internet. `icmp_forward_error()` trusted the IP header's length when copying the quoted packet and could read past the buffer. Those bytes return to the guest inside the ICMP error. Red Hat lists RHEL 8, 9, and 10, and OpenShift 4 and 5, with no workaround and no fixed package yet. Upstream **libslirp 4.9.7** (2026-10-30) is the fix. Debian forky and sid are fixed at **4.9.7-1** for this flaw and for CVE-2026-120831. Bookworm and trixie still have none. Ubuntu had not shipped it when checked. Red Hat's bug is still open.
+**Red Hat (CNA) rates the flaw CVSS 3.1 7.4 High. SUSE's advisory lists an NVD CVSS 3.1 score of 7.4.** The vector is adjacent network, not the public internet. `icmp_forward_error()` trusted the IP header's length when copying the quoted packet and could read past the buffer. Those bytes return to the guest inside the ICMP error. Red Hat lists RHEL 8, 9, and 10, and OpenShift 4 and 5, with no workaround and no fixed package yet. [SUSE-SU-2026:5680-1](https://www.suse.com/support/update/announcement/2026/suse-su-20265680-1/) fixes listed Leap 15.3 and SLE 15 SP4/Micro 5.4 products in `libslirp0-4.7.0+44-150300.23.1`. Debian bookworm and trixie remain vulnerable; forky and sid are fixed at 4.9.8-1. Distribution tracking remains awaiting-distros.
 
-**CISA KEV:** Not listed (catalog 2026.10.30, checked 2026-11-03). Red Hat does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred.
+**CISA KEV:** Not listed (catalog 2026.12.10, checked 2026-12-11). Red Hat does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred.
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
-| libslirp 4.9.7 | 2026-10-30 02:22 +0100 | Changelog names the ICMP heap read. |
-| **Debian forky and sid** | **2026-11-22; time unknown** | `libslirp` 4.9.7-1, now on both, for CVE-2026-120830 and CVE-2026-120831. Bookworm and trixie still have none. |
+| Upstream release metadata | 2026-10-30; time/TZ unknown | The CVE record and Debian tracker identify the fixing commit; GitLab presented a quick-verification challenge during this review. |
+| SUSE fixed package | 2026-12-09 10:35:54Z | SUSE-SU-2026:5680-1 released `libslirp0-4.7.0+44-150300.23.1`. |
+| Debian tracker | 2026-12-11; time/TZ unknown | bookworm/trixie vulnerable; forky/sid fixed at 4.9.8-1. |
 | CVE record | 2026-11-03; time/TZ unknown | Red Hat CNA, CVSS 3.1 7.4. No fixed Red Hat build named. |
-| **Last updated** | **2026-11-30 11:06 EST (UTC−05:00)** | Forky now has 4.9.7-1 too, for both flaws. |
+| **Last updated** | **2026-12-11 08:41 EST (UTC−05:00)** | Added SUSE’s fixed package and current Debian status. |
 
-**Patch:** Install **libslirp 4.9.7 or later**, or a distribution package whose changelog names CVE-2026-120830, and restart the QEMU or Podman processes that loaded the library. A version number alone is not proof on a distribution that backports.
+**Patch:** On listed SUSE products, install **`libslirp0-4.7.0+44-150300.23.1`** or later. On Debian forky or sid, install 4.9.8-1 or later. Otherwise install a distribution package whose changelog names CVE-2026-120830, then restart QEMU or Podman processes that loaded the library. Bookworm, trixie, and affected Red Hat products have no named fixed package yet.
 
 Sources: [CVE-2026-120830](https://www.cve.org/CVERecord?id=CVE-2026-120830), [Red Hat](https://access.redhat.com/security/cve/CVE-2026-120830), [changelog](https://gitlab.freedesktop.org/slirp/libslirp/-/blob/master/CHANGELOG.md), [detailed guide](details/libslirp.md).
 
@@ -8682,7 +8685,9 @@ Sources: [CVE-2026-84295](https://www.cve.org/CVERecord?id=CVE-2026-84295), [CVE
 
 **kernel.org and Red Hat's public page both rate CVE-2026-98432 CVSS 3.1 9.8 Critical.** Red Hat labels its score preliminary. The IPv4 TCP race can free socket options while they are in use during retransmitted SYN processing or request-socket migration. On 2026-10-27 Anthropic reported a lab proof of concept that runs commands as root against a server exposing a multipath TCP listener; it did not publish the exploit and does not report in-the-wild use.
 
-**CISA KEV:** Not listed (catalog 2026.11.04, checked 2026-11-05). Marcus Hutchins reported on 2026-11-03 that, as of November 2, residential proxies and VPNs were opening MPTCP connections to port 443 with no HTTP data, and that he strongly suspects that scanning is for this flaw. He also says no public remote-code-execution exploit is known, and that public proofs of concept are denial of service. That is scanning, not a confirmed compromise, and not a KEV listing. Arista says it is not aware of exploitation in customer networks. AWS's November 4 bulletin says it has no evidence the issue has been leveraged. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+**CISA KEV:** Not listed (catalog 2026.12.10, checked 2026-12-11). Marcus Hutchins reported on 2026-11-03 that, as of November 2, residential proxies and VPNs were opening MPTCP connections to port 443 with no HTTP data, and that he strongly suspects that scanning is for this flaw. He also says no public remote-code-execution exploit is known, and that public proofs of concept are denial of service. That is scanning, not a confirmed compromise, and not a KEV listing. Arista says it is not aware of exploitation in customer networks. AWS's November 4 bulletin says it has no evidence the issue has been leveraged. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+**Current remediation status (2026-12-11):** RHSB-2026-016 is Resolved and states that Red Hat released fixes for all affected RHEL 8, 9, 10, and OpenShift products. Ubuntu’s generic kernels are fixed, but `linux-xilinx` on 24.04 and `linux-xilinx-zynqmp` on 22.04 remain Vulnerable, work in progress; retain awaiting-distros. Install the applicable released vendor kernel and reboot.
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
@@ -8827,9 +8832,9 @@ Sources: [Cisco advisory](https://sec.cloudapps.cisco.com/security/center/conten
 
 **kernel.org CNA CVSS 3.1 9.8 Critical.** The IPv4 TCP SYN-ACK path can use freed IP options, creating a remote unauthenticated use-after-free. On 2026-10-27 Anthropic reported a lab proof of concept for remote root against a multipath TCP listener; it is not in-the-wild exploitation, and the bug is not limited to multipath TCP.
 
-**CISA KEV:** Not listed (catalog 2026.10.30, checked 2026-11-03). No in-the-wild exploitation is reported by the CNA. Absence from KEV is not evidence that exploitation has not occurred.
+**CISA KEV:** Not listed (catalog 2026.12.10, checked 2026-12-11). No in-the-wild exploitation is reported by the CNA. Absence from KEV is not evidence that exploitation has not occurred.
 
-**Patch:** this is the same flaw as [IPv4 TCP options use-after-free](#linux-kernel-ipv4-tcp-options-use-after-free). Install that item's vendor kernel and reboot. Ubuntu's generic kernel is fixed on 22.04 (`5.15.0-203.213`), 24.04 (`6.8.0-149.149`), 26.04 (`7.0.0-43.43`), and 26.10 (`7.3.0-10.10`). The November 2 `-proposed` note no longer applies to those. 20.04 and `linux-fips` are still work in progress. [Guide](details/linux-tcp-rcu.md#remediation).
+**Patch:** kernel.org establishes fixed stable floors 5.10.272, 5.15.223, 6.1.190, 6.6.159, 6.12.113, 6.18.56, and 7.2.10; 7.3 is unaffected. Install the applicable vendor-fixed kernel and reboot. RHSB-2026-016 is Resolved and states that fixes are released for all affected RHEL 8, 9 and 10 and OpenShift products, but does not provide NVRs. Keep awaiting-distros while tracked Ubuntu Xilinx flavors or Arista NDR lack released fixes. [Guide](details/linux-tcp-rcu.md#remediation).
 
 ## Ultralytics: parse_model code injection through an untrusted model file
 
@@ -10205,7 +10210,7 @@ Sources: [SA-CORE-2026-014](https://www.drupal.org/sa-core-2026-014), [SA-CONTRI
 
 **F5 rates five November 18 flaws CVSS 3.1 8.1 High and CVSS 4.0 9.2 Critical, and the TLS 1.3 worker loop CVSS 3.1 7.5 High and CVSS 4.0 8.7 High.** nginx.org rates [CVE-2026-123007](https://www.cve.org/CVERecord?id=CVE-2026-123007), [CVE-2026-113425](https://www.cve.org/CVERecord?id=CVE-2026-113425), and [CVE-2026-118899](https://www.cve.org/CVERecord?id=CVE-2026-118899) major, and the other three medium. The October memory bugs stay at F5's 9.2 and 8.1. [CVE-2026-97629](https://www.cve.org/CVERecord?id=CVE-2026-97629) stays at 8.3 and 6.5, and nginx.org rates it medium.
 
-**CISA KEV:** Not listed (catalog 2026.11.18, checked 2026-11-18). Rapid7 published a proof of concept for CVE-2026-123007. The sources reviewed report no exploitation in the wild. Absence from KEV is not evidence that exploitation has not occurred.
+**CISA KEV:** Not listed (catalog 2026.12.10, checked 2026-12-11). Rapid7 published a proof of concept for CVE-2026-123007. The sources reviewed report no exploitation in the wild. Absence from KEV is not evidence that exploitation has not occurred.
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
@@ -10218,7 +10223,8 @@ Sources: [SA-CORE-2026-014](https://www.drupal.org/sa-core-2026-014), [SA-CONTRI
 | PAN-OS portfolio status | 2026-11-20; time/TZ unknown | PAN-OS and Panorama with HTTP/2 on. Palo Alto CVSS-B 4.0 9.2. |
 | **PAN-OS hotfixes released** | **2026-11-24; time/TZ unknown** | 12.1.7-h15, 11.2.10-h19, and 11.2.13-h6. The ETA lines were removed. |
 | **Cisco fixed-release dates** | **2026-11-26 01:48 GMT** | Advisory version 1.5. The named Cisco builds are not out yet. |
-| **Last updated** | **2026-11-29 11:05 EST (UTC−05:00)** | SUSE 16.0 and 16.1 nginx packages shipped. |
+| nginx 1.30.9 and 1.31.11 | 2026-12-09; time/TZ unknown | Six additional Medium CVEs fixed; NGINX Plus 37.3.2.1 and 37.0.10.1. |
+| **Last updated** | **2026-12-11 08:41 EST (UTC−05:00)** | Raised upstream targets for the December release. |
 
 Each flaw needs a specific configuration:
 
@@ -10240,7 +10246,7 @@ Each flaw needs a specific configuration:
 
 Then check the running configuration with `nginx -T`, piped to `grep` because the dump can contain secrets. Distribution backports change the picture: Debian found CVE-2026-93479 in its 1.26.3 package. F5 products such as Ingress Controller, Gateway Fabric, Instance Manager and F5 WAF for NGINX are also affected.
 
-**Patch:** Upgrade to **1.30.8** or **1.31.10** and restart. 1.30.7 and 1.31.9 leave CVE-2026-132779, which F5 scores below High and which needs `ssl_early_data` on. 1.30.6 and 1.31.7 leave the November 18 flaws in place. NGINX Plus is **37.3.0.1 or 37.0.8.1**; R34 through R36 have no fix. CVE-2026-123633 is fixed one Plus build earlier, in 37.2.0.1 and 37.0.7.1. Debian forky is `nginx` **1.30.6-4**. SUSE Linux Enterprise Server 16.0 is `nginx` **1.27.2-160000.8.1** and 16.1 is **1.27.2-160100.3.1**. openSUSE Leap 16.0 and 16.1 are still Affected. Ubuntu's November 19 notice, USN-9159-1, names a package for 22.04, 24.04, 26.04, and 26.10. Turning HTTP/2 off blocks only CVE-2026-123007 and CVE-2026-123633. The mail proxy, the resolver, HTTP/3, and the TLS 1.3 loop stay open. The October flaws stay fixed at 1.30.6 and 1.31.7.
+**Patch:** Upgrade to **1.30.9** or **1.31.11** and restart. 1.30.8 and 1.31.10 leave CVE-2026-137663, CVE-2026-141128, CVE-2026-141132, CVE-2026-141133, CVE-2026-141135, and CVE-2026-141138; F5 rates all six Medium. 1.30.7 and 1.31.9 also leave CVE-2026-132779, which F5 scores below High and which needs `ssl_early_data` on. NGINX Plus is **37.3.2.1 or 37.0.10.1**; the December CVE records list R33 through R36 as affected. Debian forky is `nginx` **1.30.6-4**. SUSE Linux Enterprise Server 16.0 is `nginx` **1.27.2-160000.8.1** and 16.1 is **1.27.2-160100.3.1**. openSUSE Leap 16.0 and 16.1 are still Affected. Ubuntu's November 19 notice, USN-9159-1, names a package for 22.04, 24.04, 26.04, and 26.10. Turning HTTP/2 off blocks only CVE-2026-123007 and CVE-2026-123633. The mail proxy, the resolver, HTTP/3, and the TLS 1.3 loop stay open. The October flaws stay fixed at 1.30.6 and 1.31.7.
 
 **PAN-OS and Panorama** are affected only with the HTTP/2 option on. Palo Alto rates both flaws Critical, CVSS-B 4.0 9.2, urgency Moderate, and says it knows of no malicious exploitation. Install **12.2.4-h3**, **12.1.10-h6**, or **11.2.16-h3**. On 12.1.5 through 12.1.7 the same-branch hotfix is **12.1.7-h15**. On 11.2.8 through 11.2.13 it is **11.2.10-h19** or **11.2.13-h6**. Palo Alto's November 24 update says those three are released. 12.1.2 through 12.1.4 and 11.2.0 through 11.2.7 need no action. `request http http2 disable` removes the exposure and turns HTTP/1.1 back on, and it is not a substitute for the hotfix. SaaS products need no customer action. [Palo Alto advisory](https://security.paloaltonetworks.com/CVE-2026-123633)
 

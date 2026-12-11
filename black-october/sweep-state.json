@@ -837,15 +837,15 @@
       "hold": "none"
     },
     "libreoffice.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T13:41:41Z",
       "hold": "awaiting-distros"
     },
     "libreswan.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T13:41:41Z",
       "hold": "awaiting-distros"
     },
     "libslirp.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T13:41:41Z",
       "hold": "awaiting-distros"
     },
     "linux-december-3.md": {
@@ -857,7 +857,7 @@
       "hold": "awaiting-distros"
     },
     "linux-fragnesia.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T13:41:41Z",
       "hold": "awaiting-distros"
     },
     "linux-kvm-nested-init.md": {
@@ -877,7 +877,7 @@
       "hold": "awaiting-distros"
     },
     "linux-november-20.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T13:41:41Z",
       "hold": "awaiting-distros"
     },
     "linux-november-30.md": {
@@ -885,7 +885,7 @@
       "hold": "awaiting-distros"
     },
     "linux-november-batch.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T13:41:41Z",
       "hold": "awaiting-distros"
     },
     "linux-reuseport-december.md": {
@@ -893,11 +893,11 @@
       "hold": "awaiting-distros"
     },
     "linux-tcp-options.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T13:41:41Z",
       "hold": "awaiting-distros"
     },
     "linux-tcp-rcu.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T13:41:41Z",
       "hold": "awaiting-distros"
     },
     "linux-usb2shell.md": {
@@ -933,7 +933,7 @@
       "hold": "none"
     },
     "macos-unicode-paths.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T13:41:41Z",
       "hold": "awaiting-fix"
     },
     "magento-blockstrap.md": {
@@ -1045,8 +1045,8 @@
       "hold": "none"
     },
     "nginx.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "awaiting-distros"
+      "last_checked": "2026-12-11T13:41:41Z",
+      "hold": "awaiting-fix"
     },
     "nodejs-december.md": {
       "last_checked": "2026-12-10T23:42:55Z",
@@ -1137,8 +1137,8 @@
       "hold": "none"
     },
     "pam-mysql.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "awaiting-distros"
+      "last_checked": "2026-12-11T13:41:41Z",
+      "hold": "awaiting-fix"
     },
     "pan-os-saml-december.md": {
       "last_checked": "2026-12-10T23:42:55Z",
@@ -1173,7 +1173,7 @@
       "hold": "none"
     },
     "phpminiadmin.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-11T13:41:41Z",
       "hold": "awaiting-fix"
     },
     "phpmyfaq.md": {
@@ -1322,6 +1322,10 @@
     },
     "servicenow-ai-platform.md": {
       "last_checked": "2026-11-30T15:56:07Z",
+      "hold": "none"
+    },
+    "sharepoint-cve-2026-56164.md": {
+      "last_checked": "2026-12-11T13:41:41Z",
       "hold": "none"
     },
     "shirasagi.md": {
@@ -1496,6 +1500,10 @@
       "last_checked": "2026-12-02T15:56:16Z",
       "hold": "none"
     },
+    "us-water-plcs.md": {
+      "last_checked": "2026-12-11T13:41:41Z",
+      "hold": "none"
+    },
     "usmp.md": {
       "last_checked": "2026-12-01T23:55:44Z",
       "hold": "none"
@@ -1554,6 +1562,10 @@
     },
     "watchguard-dimension.md": {
       "last_checked": "2026-12-01T03:56:05Z",
+      "hold": "none"
+    },
+    "watchguard-system-manager.md": {
+      "last_checked": "2026-12-11T13:41:41Z",
       "hold": "none"
     },
     "weblate.md": {

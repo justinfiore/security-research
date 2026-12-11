@@ -2,6 +2,13 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-11 08:41 EST (UTC−05:00) — Distribution fixes and nginx December release
+
+- **Libreswan and libslirp:** Added the fixed [RHEL 10 Libreswan](black-october/details/libreswan.md#remediation) and [SUSE libslirp](black-october/details/libslirp.md#remediation) packages; remaining distributions stay explicitly unresolved.
+- **Linux TCP options:** RHSB-2026-016 now marks all affected Red Hat and OpenShift products fixed, while unresolved Ubuntu Xilinx flavors and Arista NDR retain awaiting-distros. [Options guide](black-october/details/linux-tcp-options.md#current-remediation-status) · [SYN-ACK guide](black-october/details/linux-tcp-rcu.md#current-remediation-status)
+- **NGINX:** Raised upstream recommendations to [1.30.9 or 1.31.11, and NGINX Plus 37.3.2.1 or 37.0.10.1](black-october/details/nginx.md#remediation) for six December 9 Medium CVEs.
+- **pam-mysql:** Added [USN-9652-1](black-october/details/pam-mysql.md#remediation) Ubuntu package floors; Ubuntu 26.10, Debian testing/unstable, and upstream remain awaiting fixes.
+
 ## 2026-12-11 08:26 EST (UTC−05:00) — gVisor, HikCentral Professional, and Linux kernel tracking
 
 - **HikCentral Professional:** Added CVE-2026-57594, a Medium local privilege-escalation flaw affecting V2.0–V3.1.1; the advisory names no fixed build. [Guide](black-october/details/hikcentral-professional.md#remediation)

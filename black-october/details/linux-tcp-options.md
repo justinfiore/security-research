@@ -1,12 +1,12 @@
 # Linux kernel: IPv4 TCP options use-after-free
 
-**Last updated:** 2026-11-29 (America/New_York)
+**Last updated:** 2026-12-11 (America/New_York)
 
 [Main Linux kernel summary](../black-october-2026.md#linux-kernel-ipv4-tcp-options-use-after-free) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
-**[CVE-2026-98432](https://www.cve.org/CVERecord?id=CVE-2026-98432) — kernel.org CVSS 3.1 9.8 Critical** is an IPv4 TCP race that can free socket options while they remain in use. kernel.org describes fixes in upstream and stable commits. Red Hat's public page, reread 2026-11-08, shows CVSS 3.1 9.8 with status VERIFIED. The earlier label, preliminary and subject to review, is no longer on the page. An earlier Red Hat draft scored 8.1 High with attack complexity High. On 2026-11-01 Red Hat released fixed kernels for RHEL 8, 9 and 10. Ubuntu still lists supported products without a released fix. On 2026-10-27 Anthropic reported that an unreleased Claude model produced a lab proof of concept which sends packets to a Linux server exposing a multipath TCP listener and runs commands as root, without credentials. Anthropic did not publish the exploit, and neither Anthropic nor the CNA reports in-the-wild use. Go's security team says the demonstrated exploit needs an MPTCP listener but the kernel bug is not MPTCP-specific, so disabling MPTCP is a fragile stopgap, not a fix.
+**[CVE-2026-98432](https://www.cve.org/CVERecord?id=CVE-2026-98432) — kernel.org CVSS 3.1 9.8 Critical** is an IPv4 TCP race that can free socket options while they remain in use. kernel.org describes fixes in upstream and stable commits. Red Hat's public page, reread 2026-11-08, shows CVSS 3.1 9.8 with status VERIFIED. The earlier label, preliminary and subject to review, is no longer on the page. An earlier Red Hat draft scored 8.1 High with attack complexity High. RHSB-2026-016, updated 2026-12-05 and marked Resolved, says Red Hat has released fixes for all affected RHEL 8, 9 and 10 and OpenShift products. Ubuntu has released fixes for its generic kernels, but its tracker still has unresolved specialty flavors. On 2026-10-27 Anthropic reported that an unreleased Claude model produced a lab proof of concept which sends packets to a Linux server exposing a multipath TCP listener and runs commands as root, without credentials. Anthropic did not publish the exploit, and neither Anthropic nor the CNA reports in-the-wild use. Go's security team says the demonstrated exploit needs an MPTCP listener but the kernel bug is not MPTCP-specific, so disabling MPTCP is a fragile stopgap, not a fix.
 
-**CISA KEV:** Not listed (catalog 2026.11.04, checked 2026-11-05). On 2026-11-03 Marcus Hutchins wrote that, as of 2026-11-02, residential proxies and RU-based VPNs were scanning port 443 with MPTCP and sending no HTTP data, and that he strongly suspects the scanning is for this flaw. He says there is no known public remote-code-execution exploit, and that the public proofs of concept are denial of service. He also says his own October 30 scan reached about 2,102,043 servers on port 443 over MPTCP, and about 762,774 that completed TLS, and that neither count separates patched kernels from unpatched ones. That is a researcher's scan report, not a confirmed compromise and not a KEV listing. Arista says it is not aware of exploitation in customer networks. AWS's November 4 bulletin says it has no evidence the issue has been leveraged. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
+**CISA KEV:** Not listed (catalog 2026.12.10, checked 2026-12-11). On 2026-11-03 Marcus Hutchins wrote that, as of 2026-11-02, residential proxies and RU-based VPNs were scanning port 443 with MPTCP and sending no HTTP data, and that he strongly suspects the scanning is for this flaw. He says there is no known public remote-code-execution exploit, and that the public proofs of concept are denial of service. He also says his own October 30 scan reached about 2,102,043 servers on port 443 over MPTCP, and about 762,774 that completed TLS, and that neither count separates patched kernels from unpatched ones. That is a researcher's scan report, not a confirmed compromise and not a KEV listing. Arista says it is not aware of exploitation in customer networks. AWS's November 4 bulletin says it has no evidence the issue has been leveraged. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
 ## Table of contents
 
@@ -14,6 +14,7 @@
 - [Detection](#detection)
 - [Remediation](#remediation)
 - [Verification](#verification)
+- [Current remediation status](#current-remediation-status)
 - [Compromise response](#compromise-response)
 - [Sources](#sources)
 
@@ -27,6 +28,7 @@
 | Red Hat fixed kernels | 2026-11-01; time/TZ unknown | [RHSA-2026:93414][rhsa8] (RHEL 8, Critical), [RHSA-2026:93412][rhsa9] (RHEL 9) and [RHSA-2026:93413][rhsa10] (RHEL 10). RHEL 8 real-time is [RHSA-2026:93415][rhsart]. |
 | NVIDIA on RHEL 10 kernel | 2026-11-02; time/TZ unknown | [RHSA-2026:93775][rhsa10nv] (Important) names CVE-2026-98432 in `kernel-6.12.0-265.31.el10nv` for Red Hat Enterprise Linux for ARM 64 10. That build is not the RHEL 10 `el10_2` kernel. |
 | Red Hat mitigation bulletin | 2026-10-30 16:03 (timezone not stated on the page) | RHSB-2026-016 publishes an nftables filter. Red Hat says it reduces exposure and cannot fully prevent the flaw. [RHSB-2026-016][rhsb] |
+| Red Hat remediation status | 2026-12-05 17:56 (timezone not stated on the page) | RHSB-2026-016 is marked Resolved and says Red Hat has released fixes for all affected RHEL 8, 9 and 10 and OpenShift products. The bulletin does not provide package NVRs. [RHSB-2026-016][rhsb] |
 | Debian fixed kernels | 2026-10-16 13:39:29 UTC (trixie); 2026-10-17 15:39:22 UTC (bookworm) | trixie `linux` 6.12.113-1 ([DSA-6568-1][dsa]) and bookworm `linux` 6.1.190-1 ([DLA-4841-1][dla]). Bookworm's optional `linux-6.12` 6.12.113-1~deb12u1 is [DLA-4850-1][dla612] (2026-10-22 15:09:29 UTC). |
 | Amazon Linux kernel packages | 2026-10-30; time/TZ unknown | [AWS bulletin 2026-160-AWS][aws] says Amazon Linux 2 and Amazon Linux 2023 kernel packages are available and that a reboot is required. Amazon scores the flaw CVSS 3.1 8.1 (attack complexity High), not kernel.org's 9.8. The ALAS pages name `kernel-4.14.355-287.758.amzn2` ([ALAS2-2026-4065][alas2]), Amazon Linux 2023 `kernel-6.1.189-236.400.amzn2023` ([ALAS2023-2026-3365][alas2023]), and `kernel6.12-6.12.113-138.209.amzn2023` ([ALAS2023-2026-3335][alas612]). Extra kernel flavors have their own advisories; install the one for the booted kernel. |
 | AlmaLinux production kernels | 2026-11-02; time/TZ unknown | AlmaLinux's post says the fix left the testing repository. Production floors match the November 1 RHEL builds: `kernel-4.18.0-553.182.1.el8_10`, `kernel-5.14.0-687.64.1.el9_8`, `kernel-6.12.0-211.72.1.el10_2`. [AlmaLinux][alma] |
@@ -36,7 +38,7 @@
 | Suspected internet scanning | Posted 2026-11-03 06:44 UTC | Hutchins says that as of November 2, residential proxies and RU-based VPNs opened MPTCP connections to port 443 and sent no HTTP data. He strongly suspects that is scanning for this flaw. He says no public RCE exploit is known. [Post][hutchins] |
 | Later Oracle UEK builds | 2026-11-02; time/TZ unknown | ELSA-2026-500572, 500573 and 500574 name this CVE. They are newer builds than the October 16 UEK errata. [ELSA-2026-500572][elsa572] |
 | AWS GameLift AMIs | Bulletin updated 2026-11-03 14:15 PM PST (UTC−08:00) | Container fleets created after 2026-11-02 21:06 UTC, and managed EC2 fleets created after 2026-11-03 01:55 UTC, use the updated AMIs. [AWS][aws] |
-| Ubuntu tracker | 2026-11-10; clock time not on the page | Generic `linux` is Fixed: 26.10 `7.3.0-10.10`, 26.04 `7.0.0-43.43`, 24.04 `6.8.0-149.149`, 22.04 `5.15.0-203.213`. USN-9018-1 and others are dated 10 November 2026. 20.04 generic is Fixed in `5.4.0-247.267` (USN-9170-1, 2026-11-19), and `linux-fips` on 22.04 and 24.04 is still work in progress. [Ubuntu][ubuntu] |
+| Ubuntu tracker | 2026-11-25; clock time not on the page | Generic `linux` is Fixed through supported releases. The tracker still lists `linux-xilinx` on 24.04 and `linux-xilinx-zynqmp` on 22.04 as Vulnerable, work in progress; those entries are not released package NVRs. [Ubuntu][ubuntu] |
 
 ## Detection
 
@@ -56,6 +58,11 @@
 - After a vendor update, confirm the booted package is the vendor-fixed build and that required TCP services function normally.
 - Do not generate timing-sensitive malformed TCP traffic against production systems to test this vulnerability.
 
+## Current remediation status
+
+- **Red Hat and OpenShift:** RHSB-2026-016 was updated on 2026-12-05, marked Resolved, and says fixes are released for all affected RHEL 8, 9 and 10 and OpenShift products. Follow the applicable product erratum and reboot into its fixed kernel; the bulletin does not supply NVRs.
+- **Ubuntu:** Generic and many specialty kernels are fixed, but the tracker still marks `linux-xilinx` on 24.04 and `linux-xilinx-zynqmp` on 22.04 Vulnerable, work in progress. Do not treat the tracker’s work-in-progress values as released packages. This supersedes the dated remediation-narrative statements that `linux-fips`, `linux-azure-nvidia`, and `linux-riscv` are unresolved. This guide remains **awaiting-distros** while the Xilinx flavors, or another listed distribution such as Arista NDR, lack a released fix.
+
 ## Compromise response
 
 The reviewed primary sources do not provide compromise indicators. Preserve kernel, crash and network telemetry if a suspected incident occurred, investigate adjacent service activity, and rebuild or rotate affected application credentials where host integrity cannot be established.
@@ -64,10 +71,10 @@ The reviewed primary sources do not provide compromise indicators. Preserve kern
 
 - [Marcus Hutchins, 2026-11-03][hutchins] — suspected MPTCP scanning of port 443 as of November 2, no public RCE exploit, and `ss -Mlnp` for listeners. His reachability counts do not separate patched kernels.
 - [kernel.org CNA CVE record][cve] — vulnerability mechanics, score and fixed commit ranges.
-- [Red Hat advisory][redhat] — public CVSS 3.1 9.8, status VERIFIED as of 2026-11-08, and a pointer to the mitigation bulletin. The earlier \"preliminary\" label is gone. OpenShift Container Platform 4.22 `ose-rhel-coreos-9` is Fixed in [RHSA-2026:95346](https://access.redhat.com/errata/RHSA-2026:95346) (2026-11-06). On 2026-11-09 Red Hat also fixed 4.19 in [RHSA-2026:95523](https://access.redhat.com/errata/RHSA-2026:95523) (4.19.55), 4.20 in [RHSA-2026:95377](https://access.redhat.com/errata/RHSA-2026:95377) (4.20.46), and 4.21 in [RHSA-2026:95408](https://access.redhat.com/errata/RHSA-2026:95408) (4.21.42). Each is rated Critical and names this CVE. RHEL 9.2 Update Services for SAP `kernel` is Fixed in [RHSA-2026:94477](https://access.redhat.com/errata/RHSA-2026:94477) (2026-11-03), and RHEL 9.6 Extended Update Support `kernel` is Fixed in [RHSA-2026:94438](https://access.redhat.com/errata/RHSA-2026:94438) (2026-11-03). Other OpenShift 4 minor releases, and OpenShift 5, stay Affected.
+- [Red Hat advisory][redhat] — public CVSS 3.1 9.8 and status VERIFIED as of 2026-11-08. [RHSB-2026-016][rhsb], updated 2026-12-05 and marked Resolved, says Red Hat has released fixes for all affected RHEL 8, 9 and 10 and OpenShift products. It does not list package NVRs.
 - [RHSA-2026:93414][rhsa8], [RHSA-2026:93415][rhsart], [RHSA-2026:93412][rhsa9] and [RHSA-2026:93413][rhsa10] — RHEL 8, 8 real-time, 9 and 10 kernels issued 2026-11-01. Each names CVE-2026-98432.
-- [Red Hat RHSB-2026-016][rhsb] — nftables mitigation, published 2026-10-30 16:03, explicitly not a substitute for a kernel update.
-- [Ubuntu advisory][ubuntu] — supported-release status.
+- [Red Hat RHSB-2026-016][rhsb] — updated 2026-12-05 17:56, marked Resolved, and states that fixes are released for all affected Red Hat products; its nftables mitigation is not a substitute for a kernel update.
+- [Ubuntu advisory][ubuntu] — last updated 2026-11-25; generic kernels are fixed, while `linux-xilinx` on 24.04 and `linux-xilinx-zynqmp` on 22.04 remain Vulnerable, work in progress.
 - [Debian DSA-6568-1][dsa], [DLA-4841-1][dla] and [DLA-4850-1][dla612] — fixed trixie and bookworm kernels; the tracker lists CVE-2026-98432 on all three.
 - [Oracle Linux CVE page][oracle] — UEK errata ELSA-2026-500397, 500398 and 500399 (2026-10-16), plus the 2026-11-02 UEK updates ELSA-2026-500572, 500573 and 500574. Red Hat-compatible kernels ELSA-2026-93414 (OL8), ELSA-2026-93412 (OL9), and ELSA-2026-93413 (OL10), all 2026-11-02.
 - [SUSE CVE page][suse] — per-product status, last modified 2026-11-08 17:51:44 UTC. SLES 15 SP7 `kernel-default` is Released at 6.4.0-150700.53.90.1. SLES 12 SP5 LTSS is Released at 4.12.14-122.339.1 ([SUSE-SU-2026:5121-1][suse12], 2026-11-05). Real Time 15 SP7 `kernel-source-rt` is still In progress. SUSE scores the flaw 8.1, not kernel.org's 9.8.
