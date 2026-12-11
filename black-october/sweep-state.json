@@ -997,7 +997,7 @@
       "hold": "none"
     },
     "moxa-switches.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T15:33:11Z",
       "hold": "awaiting-fix"
     },
     "msi-membership.md": {
@@ -1013,7 +1013,7 @@
       "hold": "none"
     },
     "n8n-sandbox.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T15:33:11Z",
       "hold": "none"
     },
     "nable-mail.md": {
@@ -1057,7 +1057,7 @@
       "hold": "none"
     },
     "nodepress.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T15:33:11Z",
       "hold": "awaiting-fix"
     },
     "northflank.md": {
@@ -1105,7 +1105,7 @@
       "hold": "none"
     },
     "openshift-templates.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T15:33:11Z",
       "hold": "awaiting-fix"
     },
     "openssh-musl.md": {
@@ -1205,7 +1205,7 @@
       "hold": "none"
     },
     "prime-cms.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T15:33:11Z",
       "hold": "awaiting-fix"
     },
     "privilege-manager.md": {
@@ -1225,7 +1225,7 @@
       "hold": "awaiting-distros"
     },
     "qt-qxml.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T15:33:11Z",
       "hold": "awaiting-distros"
     },
     "rabbitmq.md": {
@@ -1369,7 +1369,7 @@
       "hold": "none"
     },
     "smb4k.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T15:33:11Z",
       "hold": "awaiting-distros"
     },
     "sogo.md": {
@@ -1417,7 +1417,7 @@
       "hold": "none"
     },
     "synchronet.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T15:33:11Z",
       "hold": "awaiting-fix"
     },
     "synology-dsm-nov11.md": {
@@ -1457,7 +1457,7 @@
       "hold": "awaiting-distros"
     },
     "tensei.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T15:33:11Z",
       "hold": "awaiting-fix"
     },
     "tinyauth.md": {
@@ -1493,8 +1493,8 @@
       "hold": "awaiting-fix"
     },
     "umami.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
-      "hold": "awaiting-fix"
+      "last_checked": "2026-12-11T15:33:11Z",
+      "hold": "none"
     },
     "unrealircd.md": {
       "last_checked": "2026-12-02T15:56:16Z",
@@ -1513,7 +1513,7 @@
       "hold": "none"
     },
     "vcenter.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T15:33:11Z",
       "hold": "awaiting-fix"
     },
     "veeam-backup.md": {
@@ -1533,11 +1533,11 @@
       "hold": "awaiting-fix"
     },
     "virtuemart.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T15:33:11Z",
       "hold": "none"
     },
     "vmware-esx.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T15:33:11Z",
       "hold": "awaiting-fix"
     },
     "voapi.md": {
@@ -1633,7 +1633,7 @@
       "hold": "none"
     },
     "wordpress-nov27.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T15:33:11Z",
       "hold": "awaiting-fix"
     },
     "wordpress-plugins-frontend-admin.md": {
@@ -1677,7 +1677,7 @@
       "hold": "none"
     },
     "wordpress-wp-connect.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T15:33:11Z",
       "hold": "awaiting-fix"
     },
     "wordpress-wp-rocket.md": {

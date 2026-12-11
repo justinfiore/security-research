@@ -2,6 +2,13 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-11 10:45 EST (UTC−05:00) — Qt, Umami, vCenter, and WordPress fixes
+
+- **Qt:** RHEL 8 and Ubuntu Pro ESM now have [Qt 5 package fixes](black-october/details/qt-qxml.md#remediation) for CVE-2026-105925.
+- **Umami:** Corrected the stale summary: [3.5.1](black-october/details/umami.md#remediation) is the released fix for CVE-2026-138445.
+- **vCenter:** Broadcom's cumulative vCenter 9.1.2/9.0.2.0300 and Tools 13.1.10.0/12.5.6 also remediate VMSA-2026-0009. [Guide](black-october/details/vcenter.md#remediation)
+- **WPMasterToolKit:** [2.26.4](black-october/details/wordpress-nov27.md#remediation) adds the separate Content Duplication authorization fix; 2.26.2 remains the floor for CVE-2026-134963.
+
 ## 2026-12-11 10:30 EST (UTC−05:00) — Distribution package fixes
 
 - **Exim:** Debian now lists fixed packages for CVE-2026-141382: bookworm-security `4.96-15+deb12u12`, trixie-security `4.98.2-1+deb13u7`, and forky/sid `4.100.3-1`.
