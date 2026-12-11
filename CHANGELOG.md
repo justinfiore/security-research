@@ -2,6 +2,10 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-11 09:31 EST (UTC−05:00) — TeamCity KEV addition
+
+- **TeamCity:** CISA added CVE-2026-136858 to KEV; upgrade to [2026.3, 2026.2.3, or 2026.1.7](black-october/details/teamcity.md#remediation), or use the supported patch plugin, and conduct forensic triage.
+
 ## 2026-12-11 09:30 EST (UTC−05:00) — N-central HF5 disclosures and Penpot 2.20.0
 
 - **N-central:** N-able named eight additional HF5-fixed CVEs, including High SQL injection and server-code-execution paths. On-premises deployments should install [build 2026.4.1.57](black-october/details/n-central.md#remediation); hosted customers should confirm the vendor upgrade and update Agents/Probes as required.

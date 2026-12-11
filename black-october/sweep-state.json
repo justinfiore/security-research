@@ -5,7 +5,7 @@
       "hold": "none"
     },
     "3dexperience.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T14:31:52Z",
       "hold": "awaiting-fix"
     },
     "7zip.md": {
@@ -293,7 +293,7 @@
       "hold": "none"
     },
     "cisco-ucs-central.md": {
-      "last_checked": "2026-11-26T15:56:20Z",
+      "last_checked": "2026-12-11T14:31:52Z",
       "hold": "none"
     },
     "citrix-netscaler-december.md": {
@@ -533,7 +533,7 @@
       "hold": "none"
     },
     "foglight.md": {
-      "last_checked": "2026-11-26T15:56:20Z",
+      "last_checked": "2026-12-11T14:31:52Z",
       "hold": "none"
     },
     "forgejo.md": {
@@ -741,7 +741,7 @@
       "hold": "none"
     },
     "ivanti-connect-secure.md": {
-      "last_checked": "2026-11-26T15:56:20Z",
+      "last_checked": "2026-12-11T14:31:52Z",
       "hold": "none"
     },
     "ivanti-epm.md": {
@@ -817,7 +817,7 @@
       "hold": "none"
     },
     "langflow-ibm.md": {
-      "last_checked": "2026-11-26T15:56:20Z",
+      "last_checked": "2026-12-11T14:31:52Z",
       "hold": "none"
     },
     "langflow.md": {
@@ -965,7 +965,7 @@
       "hold": "awaiting-fix"
     },
     "mistral-vibe.md": {
-      "last_checked": "2026-11-26T15:56:20Z",
+      "last_checked": "2026-12-11T14:31:52Z",
       "hold": "none"
     },
     "mitel-micollab-svi-december.md": {
@@ -1121,7 +1121,7 @@
       "hold": "none"
     },
     "oracle-cpu-october.md": {
-      "last_checked": "2026-11-26T15:56:20Z",
+      "last_checked": "2026-12-11T14:31:52Z",
       "hold": "none"
     },
     "oracle-cspu-november.md": {
@@ -1209,7 +1209,7 @@
       "hold": "awaiting-fix"
     },
     "privilege-manager.md": {
-      "last_checked": "2026-11-26T15:56:20Z",
+      "last_checked": "2026-12-11T14:31:52Z",
       "hold": "none"
     },
     "progress-wsftp.md": {
@@ -1329,7 +1329,7 @@
       "hold": "none"
     },
     "shirasagi.md": {
-      "last_checked": "2026-11-26T15:56:20Z",
+      "last_checked": "2026-12-11T14:31:52Z",
       "hold": "none"
     },
     "siemens-iot2050.md": {
@@ -1385,7 +1385,7 @@
       "hold": "awaiting-fix"
     },
     "sophos-utm.md": {
-      "last_checked": "2026-11-26T15:56:20Z",
+      "last_checked": "2026-12-11T14:31:52Z",
       "hold": "none"
     },
     "splunk-november.md": {
@@ -1437,7 +1437,7 @@
       "hold": "none"
     },
     "teamcity.md": {
-      "last_checked": "2026-12-01T15:56:23Z",
+      "last_checked": "2026-12-11T14:31:52Z",
       "hold": "none"
     },
     "teamviewer-december.md": {
@@ -1557,7 +1557,7 @@
       "hold": "none"
     },
     "watchguard-authpoint-gateway.md": {
-      "last_checked": "2026-11-26T15:56:20Z",
+      "last_checked": "2026-12-11T14:31:52Z",
       "hold": "none"
     },
     "watchguard-dimension.md": {
@@ -1693,7 +1693,7 @@
       "hold": "awaiting-fix"
     },
     "wso2-api-manager.md": {
-      "last_checked": "2026-11-26T15:56:20Z",
+      "last_checked": "2026-12-11T14:31:52Z",
       "hold": "none"
     },
     "xen-orchestra.md": {
@@ -1705,7 +1705,7 @@
       "hold": "none"
     },
     "yootheme-pro.md": {
-      "last_checked": "2026-11-26T15:56:20Z",
+      "last_checked": "2026-12-11T14:31:52Z",
       "hold": "none"
     },
     "ysoft-safeq.md": {
@@ -1749,7 +1749,7 @@
       "hold": "none"
     },
     "zyxel-gs1900.md": {
-      "last_checked": "2026-11-26T15:56:20Z",
+      "last_checked": "2026-12-11T14:31:52Z",
       "hold": "none"
     }
   }
