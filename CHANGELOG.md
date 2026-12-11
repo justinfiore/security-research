@@ -2,6 +2,13 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-11 10:30 EST (UTC−05:00) — Distribution package fixes
+
+- **Exim:** Debian now lists fixed packages for CVE-2026-141382: bookworm-security `4.96-15+deb12u12`, trixie-security `4.98.2-1+deb13u7`, and forky/sid `4.100.3-1`.
+- **GPGME:** Amazon Linux 2 and 2023 fixes released; SUSE has partial releases while supported SLES remains in progress.
+- **Linux kernel:** Ubuntu, Debian, and SUSE released nested-AMD KVM fixes; Ubuntu 26.04/26.10 released NFS2ROOT packages; SUSE released NoisyTCP kernel/live-patch coverage; and Red Hat released packages for two November 30 CVEs. See the [detailed guides](black-october/black-october-2026.md#linux-kernel-a-nested-amd-guest-reads-the-host).
+- **BridgeLink:** Version 26.12.0 enables grace-session restriction by default for new installs and container upgrades; on 26.9+ set and verify `password.restrictgracesessions=true`. [Guide](black-october/details/mirth-connect.md#remediation)
+
 ## 2026-12-11 09:31 EST (UTC−05:00) — TeamCity KEV addition
 
 - **TeamCity:** CISA added CVE-2026-136858 to KEV; upgrade to [2026.3, 2026.2.3, or 2026.1.7](black-october/details/teamcity.md#remediation), or use the supported patch plugin, and conduct forensic triage.

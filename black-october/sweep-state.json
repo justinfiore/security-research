@@ -137,7 +137,7 @@
       "hold": "none"
     },
     "assimp.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T14:48:11Z",
       "hold": "awaiting-fix"
     },
     "asus-control-center.md": {
@@ -173,7 +173,7 @@
       "hold": "none"
     },
     "batflat.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T14:48:11Z",
       "hold": "awaiting-fix"
     },
     "bazarr.md": {
@@ -325,7 +325,7 @@
       "hold": "none"
     },
     "consumer-routers-nov29.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T14:48:11Z",
       "hold": "awaiting-fix"
     },
     "control-web-panel.md": {
@@ -381,7 +381,7 @@
       "hold": "none"
     },
     "dcmtk.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T14:48:11Z",
       "hold": "awaiting-distros"
     },
     "ddi-central.md": {
@@ -497,8 +497,8 @@
       "hold": "awaiting-fix"
     },
     "exim.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
-      "hold": "awaiting-distros"
+      "last_checked": "2026-12-11T14:48:11Z",
+      "hold": "none"
     },
     "f5-ai-guardrails.md": {
       "last_checked": "2026-12-10T23:42:55Z",
@@ -589,8 +589,8 @@
       "hold": "awaiting-distros"
     },
     "gimp.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
-      "hold": "awaiting-distros"
+      "last_checked": "2026-12-11T14:48:11Z",
+      "hold": "awaiting-fix"
     },
     "git-recursive-clone.md": {
       "last_checked": "2026-12-02T15:56:16Z",
@@ -641,7 +641,7 @@
       "hold": "none"
     },
     "gpgme.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T14:48:11Z",
       "hold": "awaiting-distros"
     },
     "gpustack.md": {
@@ -773,8 +773,8 @@
       "hold": "none"
     },
     "joomla.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
-      "hold": "awaiting-fix"
+      "last_checked": "2026-12-11T14:48:11Z",
+      "hold": "none"
     },
     "jspwiki.md": {
       "last_checked": "2026-12-02T15:56:16Z",
@@ -861,7 +861,7 @@
       "hold": "awaiting-distros"
     },
     "linux-kvm-nested-init.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T14:48:11Z",
       "hold": "awaiting-distros"
     },
     "linux-local-root-december.md": {
@@ -869,11 +869,11 @@
       "hold": "awaiting-distros"
     },
     "linux-nfs2root.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T14:48:11Z",
       "hold": "awaiting-distros"
     },
     "linux-noisytcp.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T14:48:11Z",
       "hold": "awaiting-distros"
     },
     "linux-november-20.md": {
@@ -881,7 +881,7 @@
       "hold": "awaiting-distros"
     },
     "linux-november-30.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T14:48:11Z",
       "hold": "awaiting-distros"
     },
     "linux-november-batch.md": {
@@ -901,7 +901,7 @@
       "hold": "awaiting-distros"
     },
     "linux-usb2shell.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T14:48:11Z",
       "hold": "awaiting-distros"
     },
     "litellm-enterprise-file-read.md": {
@@ -953,7 +953,7 @@
       "hold": "none"
     },
     "mettler-toledo.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T14:48:11Z",
       "hold": "awaiting-fix"
     },
     "micollab.md": {
@@ -961,7 +961,7 @@
       "hold": "none"
     },
     "mirth-connect.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-11T14:48:11Z",
       "hold": "awaiting-fix"
     },
     "mistral-vibe.md": {

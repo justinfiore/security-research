@@ -1,6 +1,6 @@
 # Linux kernel: a nested AMD guest reads the host
 
-**Last updated:** 2026-12-03 (America/New_York)
+**Last updated:** 2026-12-11 (America/New_York)
 
 [Main KVM summary](../black-october-2026.md#linux-kernel-a-nested-amd-guest-reads-the-host) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -39,7 +39,7 @@ DigitalOcean, which reproduced the read on its own hosts, treated it as critical
 | Stable and longterm | 2026-11-17; time/TZ unknown | 7.3.5, 6.18.64, and 6.12.118. [Terra][terra] |
 | **Public announcement** | **2026-11-18 08:42:06 UTC** | CVE record published. Terra's write-up is the same day. [CVE][cve] |
 | DigitalOcean | 2026-11-19; time/TZ unknown | Says its Droplet fleet is live-patched. Customers of that fleet have nothing to install. [DigitalOcean][do] |
-| **Last updated** | **2026-11-29 (America/New_York)** | SUSE Linux Micro 6.0 and 6.1 now have a package. SLES 15 SP7 is still in progress. |
+| **Last updated** | **2026-12-11 (America/New_York)** | Ubuntu generic and the listed Debian security/rolling builds have fixes. SUSE now lists released packages, but also has affected and in-progress product entries. |
 
 ## Detection
 
@@ -64,9 +64,9 @@ Reboot into a kernel that contains commit [`c7c288d178cb`](https://git.kernel.or
 | RHEL 9 | Affected. The CVE feed now lists `kernel-rt` as Not affected again. No erratum. | [Red Hat][rh] |
 | RHEL 8 | Not affected, including `kernel-rt`. | [Red Hat][rh] |
 | RHEL 7 | Not affected. | [Red Hat][rh] |
-| Ubuntu 22.04, 24.04, 26.04, 26.10 | Vulnerable. No package. 20.04's base kernel is Not affected; its HWE 5.15 kernel is Vulnerable. Priority High. | [Ubuntu][ubuntu] |
-| Debian bookworm, trixie, forky | Trixie security is fixed at 6.12.118-1 (DSA-6652-1). Bookworm security's 6.1.192-3 is still vulnerable. Bookworm's `linux-6.12` is fixed at `6.12.118-1~deb12u1` (DLA-4961-1). Bookworm itself is 6.1.176-1 and vulnerable. Sid is now 7.3.6-1 and fixed. Forky stays resolved at 7.3.5-1. | [Debian][debian] |
-| SUSE | SLES 15 SP7 `kernel-default` is In progress. SUSE Linux Micro 6.0 and 6.1 are Released at `kernel-default` 6.4.0-159998.56.1, in SUSE-IU-2026:9232-1, published November 26. SLES 15 SP4, SP5, and SP6 LTSS are Affected. SLES 12 SP5 is Not affected. Overall state Pending. | [SUSE][suse] |
+| Ubuntu 22.04, 24.04, 26.04, 26.10 | The `linux` (generic) package is fixed in 5.15.0-208.218, 6.8.0-155.155, 7.0.0-48.48, and 7.3.0-15.15, respectively. These versions do not make a claim about HWE, cloud, real-time, or other Ubuntu kernel packages; check the matching package row. | [Ubuntu][ubuntu] |
+| Debian bookworm, trixie, forky, sid | `linux` is fixed in bookworm-security 6.1.194-1, trixie-security 6.12.121-1, forky 7.3.6-1, and sid 7.3.8-1. The base bookworm 6.1.176-1 and base trixie 6.12.117-1 rows remain vulnerable. Bookworm-security's separate `linux-6.12` package is fixed at 6.12.118-1~deb12u1. | [Debian][debian] |
+| SUSE | The CVE page now lists released packages, including SLES 15 SP7 `kernel-default` >= 6.4.0-150700.53.97.1 and SUSE Linux Micro 6.0/6.1 `kernel-default` >= 6.4.0-159998.56.1. It still lists affected and in-progress entries, including SLES 16.0 and 16.1; the overall state remains Pending. Check the exact product and package rather than treating this as a SUSE-wide fix. | [SUSE][suse] |
 | Amazon Linux | The ALAS page, modified 2026-11-27, lists Amazon Linux 2 kernel-5.15 Extra, Amazon Linux 2023, kernel6.12, and kernel6.18 as Pending Fix. Amazon Linux 2 Core and the 5.10 and 5.4 extras are Not Affected. No advisory and no package version. | [ALAS][alas] |
 | Oracle Linux | UEK only. ELSA-2026-500643 (2026-11-19) is `kernel-uek-5.15.0-326.224.5.2.el8uek` and `kernel-uek-5.15.0-326.224.5.2.el9uek`. ELSA-2026-500644 (2026-11-19) is `kernel-uek-6.12.0-208.112.5.3.el9uek` and `kernel-uek-6.12.0-208.112.5.3.el10uek`. The RHEL-compatible kernel has no erratum. | [Oracle][oracle] |
 
@@ -88,11 +88,10 @@ Terra and DigitalOcean publish no indicator: no address, no file, and no log lin
 - [Terra write-up][terra] — Oren Yomtov, November 18, 2026. Read of about 127 GB on a DigitalOcean droplet. Write of 32 bytes on Terra's own server. Reported 2026-10-21. Introduced by the fix for CVE-2022-3344.
 - [DigitalOcean][do] — Tyler Healy, November 19, 2026. Confirms the read and the write. Fix tagged in v7.4-rc2 on November 9 and shipped in 7.3.5, 6.18.64, and 6.12.118 on November 17. Droplet fleet live-patched.
 - [Red Hat][rh] — CVSS 3.1 7.8 Important, preliminary, vector `CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H`. RHEL 9 and 10 affected, RHEL 7 and 8 not affected. The CSAF now lists RHEL 9 `kernel-rt` as affected. No erratum. The feed still marks the score a draft.
-- [Ubuntu][ubuntu] — priority High, CVSS 4.0 8.2, last updated November 20, 2026. No fixed package.
-- [Debian][debian] — read 2026-11-28. Trixie security fixed at 6.12.118-1. Forky resolved at 7.3.5-1. Sid fixed at 7.3.6-1. Bookworm security is 6.1.192-3 and still vulnerable. The 6.1.192-3 changelog, dated November 26, names CVE-2026-99362 only.
+- [Ubuntu][ubuntu] — priority High, CVSS 4.0 8.2, last updated December 10, 2026. The `linux` (generic) package is fixed in 26.10 7.3.0-15.15, 26.04 7.0.0-48.48, 24.04 6.8.0-155.155, and 22.04 5.15.0-208.218. Other package rows have their own statuses.
+- [Debian][debian] — read 2026-12-11. `linux` is fixed in bookworm-security 6.1.194-1, trixie-security 6.12.121-1, forky 7.3.6-1, and sid 7.3.8-1. Base bookworm and trixie remain vulnerable; bookworm-security's separate `linux-6.12` package is fixed at 6.12.118-1~deb12u1.
 - [ALAS][alas] — modified 2026-11-27. Amazon Linux 2 kernel-5.15 Extra, Amazon Linux 2023, kernel6.12, and kernel6.18 are Pending Fix. No released package.
-- [SUSE](https://www.suse.com/security/cve/CVE-2026-99312.html) — page last modified 2026-11-27. Overall state Pending. SLES 15 SP7 kernel-default is in QA at 6.4.0-150700.53.95.1 or later, not released. SLES 16.0 and 16.1 are Affected.
-- [SUSE][suse] — important, CVSS 3.1 7.8. SLES 15 SP7, 16.0, and 16.1 are Affected; the page had called them Already fixed. No package version. Page last modified November 21, 2026.
+- [SUSE][suse] — page last modified 2026-12-11. Overall state Pending. It now lists released packages, including SLES 15 SP7 `kernel-default` >= 6.4.0-150700.53.97.1 and SUSE Linux Micro 6.0/6.1 `kernel-default` >= 6.4.0-159998.56.1; SLES 16.0 and 16.1 still have in-progress entries. Important, CVSS 3.1 7.8.
 - [Oracle][oracle] — ELSA-2026-500643 and ELSA-2026-500644, both 2026-11-19, cover the UEK kernels only. The RHEL-compatible kernel has no erratum.
 - [CISA KEV JSON][kev] — catalog 2026.11.25, released 2026-11-25T19:48:12.4344Z, checked 2026-11-26. Not listed.
 

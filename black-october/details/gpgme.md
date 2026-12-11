@@ -1,6 +1,6 @@
 # GPGME: a long OpenPGP user ID frees memory twice
 
-**Last updated:** 2026-12-03 (America/New_York)
+**Last updated:** 2026-12-04 (America/New_York)
 
 [Main GPGME summary](../black-october-2026.md#gpgme-a-long-openpgp-user-id-frees-memory-twice) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -31,7 +31,7 @@ Affected is every GPGME before 2.3.0, as a shared library, a Windows DLL, or lin
 | GPGME 2.3.1 tagged | 2026-11-19; time/TZ unknown | The changelog date. Not the public announcement. [Advisory][adv] |
 | **Public announcement** | **2026-11-20 19:01:51 CET (UTC+01:00)** | Werner Koch, gnupg-announce. Gpg4win 5.1.2 the same day. [Advisory][adv] |
 | Debian | 2026-11-20 | DSA-6646-1 at 21:36:59 UTC fixes trixie. DLA-4924-1 fixes bookworm. Forky has no package. [Tracker][tracker] |
-| Red Hat, Ubuntu, SUSE, Amazon | 2026-11-20 through 2026-11-23 | Each lists the CVE. None has shipped a package. Red Hat, SUSE, and Amazon score it CVSS 3.1 8.1. |
+| Red Hat, Ubuntu, SUSE, Amazon | 2026-11-20 through 2026-12-04 | Each lists the CVE. Red Hat, Amazon Linux 2, and Amazon Linux 2023 have shipped fixes; SUSE lists partial released packages while its supported SLES lines remain In progress. Red Hat, SUSE, and Amazon score it CVSS 3.1 8.1. |
 
 ## Detection
 
@@ -45,7 +45,7 @@ A program that links GPGME statically, or ships its own copy, does not move when
 2. Rebuild anything linked against GPGME statically, against 2.3.1.
 3. The legacy line is **1.24.4**. GnuPG says it cannot guarantee that line will see every later security patch.
 4. If the library cannot be updated, the announcement carries a patch GnuPG says likely applies to old versions. There is no configuration workaround.
-5. Red Hat scores it CVSS 3.1 8.1. [RHSA-2026:104762](https://access.redhat.com/errata/RHSA-2026:104762), released 2026-12-01, fixes RHEL 10 at `gpgme-1.23.2-6.el10_3.1`. RHEL 9, 8, and 7 stay Affected with no erratum. RHSA-2026:102781 (2026-11-24) fixes `gpgme-main` in Red Hat Hardened Images at 2.3.1-1.hum1, and that is not a RHEL package. Ubuntu's USN-9415-1, dated 2026-12-02, fixes `libgpgme45` 2.1.2-1ubuntu0.1 on 26.10 and 2.0.1-2ubuntu0.1 on 26.04, `libgpgme11t64` 1.18.0-4.1ubuntu4.1 on 24.04, and `libgpgme11` 1.16.0-1.2ubuntu4.3 on 22.04. SUSE's page, last modified November 24, lists SLES 15 SP7, 16.0, and 16.1 `gpgme` as In progress, overall state Pending, and lists no SUSE security announcement. Amazon Linux 2 and 2023 are Pending Fix. AlmaLinux 10 and Rocky Linux 10 ship the RHEL 10 package; Oracle has no public erratum. Debian testing is fixed again; see the tracker note below.
+5. Red Hat scores it CVSS 3.1 8.1. [RHSA-2026:104762](https://access.redhat.com/errata/RHSA-2026:104762), released 2026-12-01, fixes RHEL 10 at `gpgme-1.23.2-6.el10_3.1`. RHEL 9, 8, and 7 stay Affected with no erratum. RHSA-2026:102781 (2026-11-24) fixes `gpgme-main` in Red Hat Hardened Images at 2.3.1-1.hum1, and that is not a RHEL package. Ubuntu's USN-9415-1, dated 2026-12-02, fixes `libgpgme45` 2.1.2-1ubuntu0.1 on 26.10 and 2.0.1-2ubuntu0.1 on 26.04, `libgpgme11t64` 1.18.0-4.1ubuntu4.1 on 24.04, and `libgpgme11` 1.16.0-1.2ubuntu4.3 on 22.04. SUSE's page lists released packages for SUSE Liberty Linux 10 and openSUSE Tumbleweed, but its overall state remains Pending and the supported SLES lines it lists remain In progress; it lists no SUSE security announcement. [ALAS2-2026-4155](https://alas.aws.amazon.com/AL2/ALAS2-2026-4155.html) and [ALAS2023-2026-3527](https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3527.html), both released 2026-12-04, fix Amazon Linux 2 and Amazon Linux 2023. AlmaLinux 10 and Rocky Linux 10 ship the RHEL 10 package; Oracle has no public erratum. Debian testing is fixed again; see the tracker note below.
 
 ## Verification
 
@@ -65,8 +65,8 @@ GnuPG does not report exploitation. An application that imported or listed keys 
 - [Debian security tracker][tracker] — checked 2026-11-27. Bookworm security `1.18.0-3+deb12u1` (DLA-4924-1) fixed. Trixie security fixed. Forky and sid are `2.3.1-1`, fixed. On 2026-11-26 the tracker had listed forky at `2.2.0-2`, vulnerable.
 - [Red Hat CVE-2026-129975](https://access.redhat.com/security/cve/CVE-2026-129975) — public 2026-11-20. Important, CVSS 3.1 8.1. RHEL 10 is fixed by RHSA-2026:104762 (2026-12-01), `gpgme-1.23.2-6.el10_3.1`. RHEL 9, 8, and 7 are still Affected.
 - [Ubuntu CVE-2026-129975](https://ubuntu.com/security/CVE-2026-129975) — updated 23 November 2026. Needs evaluation on 20.04 through 26.10. No package.
-- [SUSE CVE-2026-129975](https://www.suse.com/security/cve/CVE-2026-129975.html) — page last modified 2026-11-24. Overall state Pending. SLES 15 SP7, 16.0, and 16.1 `gpgme` are In progress. No SUSE security announcement.
-- [Amazon Linux CVE-2026-129975](https://explore.alas.aws.amazon.com/CVE-2026-129975.html) — public 2026-11-23. Amazon Linux 2 and 2023 Pending Fix.
+- [SUSE CVE-2026-129975](https://www.suse.com/security/cve/CVE-2026-129975.html) — page last modified 2026-12-06. Overall state Pending. Released packages are listed for SUSE Liberty Linux 10 and openSUSE Tumbleweed; the supported SLES lines it lists remain In progress. No SUSE security announcement.
+- [Amazon Linux CVE-2026-129975](https://explore.alas.aws.amazon.com/CVE-2026-129975.html) — public 2026-11-23. [ALAS2-2026-4155](https://alas.aws.amazon.com/AL2/ALAS2-2026-4155.html) and [ALAS2023-2026-3527](https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3527.html), released 2026-12-04, fix Amazon Linux 2 and Amazon Linux 2023.
 - [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) — catalog 2026.11.24, released 2026-11-24T17:47:46.199Z, checked 2026-11-24. Not listed.
 
 [adv]: https://lists.gnupg.org/pipermail/gnupg-announce/2026q4/000517.html
