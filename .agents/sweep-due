@@ -37,7 +37,7 @@ HOLDS = ("none", "awaiting-fix", "awaiting-distros")
 # (quiet days below this bound, refresh interval in days)
 TIERS = ((7, 1), (12, 2), (19, 3), (26, 5), (41, 7))
 RETIRE_AFTER = 41
-CAP = 30  # guides swept per run
+CAP = 15  # guides swept per run
 GROUP_SIZE = 15  # guides per sweep subagent
 PLAN_DIR = ROOT / ".amp" / "in" / "orb-backup" / "sweep"
 SLACK = timedelta(hours=2)  # daily runs start a few minutes apart, and DST shifts them by an hour in UTC
