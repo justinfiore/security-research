@@ -129,7 +129,7 @@
       "hold": "none"
     },
     "aspera-faspex.md": {
-      "last_checked": "2026-11-30T15:56:07Z",
+      "last_checked": "2026-12-12T05:28:36Z",
       "hold": "none"
     },
     "assent-apple.md": {
@@ -333,7 +333,7 @@
       "hold": "none"
     },
     "cpguard.md": {
-      "last_checked": "2026-11-30T15:56:07Z",
+      "last_checked": "2026-12-12T05:28:36Z",
       "hold": "none"
     },
     "craft-cms.md": {
@@ -349,8 +349,8 @@
       "hold": "none"
     },
     "cryptopayment-gateway.md": {
-      "last_checked": "2026-11-30T15:56:07Z",
-      "hold": "none"
+      "last_checked": "2026-12-12T05:28:36Z",
+      "hold": "awaiting-fix"
     },
     "curl.md": {
       "last_checked": "2026-12-11T09:55:50Z",
@@ -377,7 +377,7 @@
       "hold": "none"
     },
     "datalore.md": {
-      "last_checked": "2026-11-30T15:56:07Z",
+      "last_checked": "2026-12-12T05:28:36Z",
       "hold": "none"
     },
     "dcmtk.md": {
@@ -389,7 +389,7 @@
       "hold": "none"
     },
     "debian-apt.md": {
-      "last_checked": "2026-11-30T15:56:07Z",
+      "last_checked": "2026-12-12T05:28:36Z",
       "hold": "none"
     },
     "debugbear.md": {
@@ -577,7 +577,7 @@
       "hold": "none"
     },
     "freeswitch.md": {
-      "last_checked": "2026-11-30T15:56:07Z",
+      "last_checked": "2026-12-12T05:28:36Z",
       "hold": "none"
     },
     "geoserver.md": {
@@ -733,7 +733,7 @@
       "hold": "awaiting-distros"
     },
     "imgproxy.md": {
-      "last_checked": "2026-11-30T15:56:07Z",
+      "last_checked": "2026-12-12T05:28:36Z",
       "hold": "none"
     },
     "incus.md": {
@@ -765,7 +765,7 @@
       "hold": "none"
     },
     "jetbrains-hub.md": {
-      "last_checked": "2026-11-30T15:56:07Z",
+      "last_checked": "2026-12-12T05:28:36Z",
       "hold": "none"
     },
     "jetbrains-ides.md": {
@@ -813,7 +813,7 @@
       "hold": "none"
     },
     "kyverno.md": {
-      "last_checked": "2026-11-30T15:56:07Z",
+      "last_checked": "2026-12-12T05:28:36Z",
       "hold": "none"
     },
     "langflow-ibm.md": {
@@ -821,7 +821,7 @@
       "hold": "none"
     },
     "langflow.md": {
-      "last_checked": "2026-11-30T15:56:07Z",
+      "last_checked": "2026-12-12T05:28:36Z",
       "hold": "none"
     },
     "laravel.md": {
@@ -829,7 +829,7 @@
       "hold": "none"
     },
     "lenovo-xcc.md": {
-      "last_checked": "2026-11-30T15:56:07Z",
+      "last_checked": "2026-12-12T05:28:36Z",
       "hold": "none"
     },
     "librechat.md": {
@@ -925,7 +925,7 @@
       "hold": "none"
     },
     "lxd-mtls.md": {
-      "last_checked": "2026-11-30T15:56:07Z",
+      "last_checked": "2026-12-12T05:28:36Z",
       "hold": "none"
     },
     "m365-copilot.md": {
@@ -1085,7 +1085,7 @@
       "hold": "none"
     },
     "openam.md": {
-      "last_checked": "2026-11-30T15:56:07Z",
+      "last_checked": "2026-12-12T05:28:36Z",
       "hold": "none"
     },
     "openemr.md": {
@@ -1189,7 +1189,7 @@
       "hold": "none"
     },
     "plex2shell.md": {
-      "last_checked": "2026-11-30T15:56:07Z",
+      "last_checked": "2026-12-12T05:28:36Z",
       "hold": "none"
     },
     "postgresql-november.md": {
@@ -1413,7 +1413,7 @@
       "hold": "none"
     },
     "symfony.md": {
-      "last_checked": "2026-11-30T15:56:07Z",
+      "last_checked": "2026-12-12T05:28:36Z",
       "hold": "none"
     },
     "synchronet.md": {

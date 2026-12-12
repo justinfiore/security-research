@@ -2,6 +2,11 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-12 01:15 EST (UTC−05:00) — Java4Shell and imgproxy updates
+
+- **Datalore, JetBrains Hub, and Symfony:** Added Java4Shell fixed builds and Symfony’s newer cumulative security floors. [Details](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)
+- **imgproxy:** Added BMP/ICO and wildcard-source SSRF fixes through 4.0.24. [Guide](black-october/details/imgproxy.md#remediation)
+
 ## 2026-12-12 01:00 EST (UTC−05:00) — SSVC evidence and Console fixes
 
 - **HyperSpy, Mitel OpenScape, and Moneo:** Added current CISA SSVC PoC assessments without treating them as confirmed active exploitation. [Details](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)
