@@ -4,7 +4,7 @@
 
 [Main FortiClient summary](../black-october-2026.md#forticlient-a-web-page-runs-code-through-the-local-api) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
-FortiClient is Fortinet's VPN and endpoint agent. FG-IR-26-194 is an origin-validation error, CWE-346, in a local API endpoint. A remote attacker who is not logged in can run code if the person using the computer does something, such as visiting a page. Fortinet's table includes FortiClient Windows, FortiClient Mac, and FortiClient Windows PAM, so the Windows and Mac agents are affected whether or not FortiPAM is in use. Fortinet says no virtual patch exists.
+FortiClient is Fortinet's VPN and endpoint agent. FG-IR-26-194 is an origin-validation error, CWE-346, in a local API endpoint. A remote attacker who is not logged in can run code if the person using the computer does something, such as visiting a page. For FortiClient to be affected, the FortiPAM service must be installed. Fortinet says no virtual patch exists.
 
 **Fortinet rates [CVE-2026-121529](https://www.cve.org/CVERecord?id=CVE-2026-121529) CVSS 3.1 9.1 Critical.** The vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H/E:P/RL:O/RC:C`. Fortinet is the CNA. The temporal score is lower because the exploit maturity is `E:P`, proof of concept, and the advisory's **Known Exploited** field is No. The CVE record's product list names FortiClient Windows PAM only at 7.4.7 and 7.2.14. The advisory's table is the wider range, 7.4.0 through 7.4.7 and 7.2.0 through 7.2.14, and that is the range to patch.
 
@@ -30,7 +30,7 @@ This is not the [November 10 FortiManager and FortiAnalyzer set](fortinet-octobe
 
 ## Detection
 
-1. Read the FortiClient version on the endpoint, or from FortiClient EMS. The affected builds are:
+1. Identify endpoints where the FortiPAM service is installed. Only those FortiClient endpoints are affected. Read the FortiClient version on those endpoints, or from FortiClient EMS. The affected builds are:
 
    | Product | Affected | First fixed |
    |---|---|---|
@@ -46,7 +46,7 @@ This is not the [November 10 FortiManager and FortiAnalyzer set](fortinet-octobe
 ## Remediation
 
 1. Upgrade FortiClient Windows and FortiClient Windows PAM to **7.4.8 or later** on the 7.4 line, or **7.2.15 or later** on the 7.2 line. Upgrade FortiClient Mac 7.4 to **7.4.8 or later**.
-2. Fortinet lists no virtual patch and no workaround. Until the endpoint is on a fixed build, the person using it can still be led to a page that reaches the local API.
+2. Fortinet lists no virtual patch. Its workaround is to uninstall the FortiPAM service. Until the endpoint is on a fixed build or the FortiPAM service is uninstalled, the person using it can still be led to a page that reaches the local API.
 3. Push the upgrade from EMS where the endpoints are managed, and confirm the version EMS reports afterward rather than the version the installer was told to deploy.
 
 ## Verification
@@ -61,7 +61,7 @@ The advisory does not say what a successful call leaves on the endpoint, so the 
 
 ## Sources
 
-- [FG-IR-26-194][fgir] — published 2026-11-10. Severity Critical, CVSS 3.1 9.1. Origin validation in a local API. Affected and fixed builds are in the table above. Known Exploited: No. No virtual patch.
+- [FG-IR-26-194][fgir] — published 2026-11-10. Severity Critical, CVSS 3.1 9.1. Origin validation in a local API. The FortiPAM service must be installed for FortiClient to be affected; uninstalling that service is Fortinet's workaround. Affected and fixed builds are in the table above. Known Exploited: No. No virtual patch.
 - [CVE-2026-121529][cve] — Fortinet CNA, published 2026-11-10. The same score. The product list names FortiClient Windows PAM only at 7.4.7 and 7.2.14, which is narrower than the advisory.
 - [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) — catalog 2026.11.10, checked 2026-11-11. Not listed.
 

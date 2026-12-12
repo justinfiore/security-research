@@ -2,6 +2,11 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-12 02:00 EST (UTC−05:00) — FortiClient scope and GPUStack fixes
+
+- **FortiClient:** Corrected the FortiPAM-installed exposure condition and vendor uninstall workaround. [Guide](black-october/details/forticlient-nov11.md#remediation)
+- **GPUStack:** Added nine vendor advisories and retained 2.3.1 as the cumulative safe floor. [Guide](black-october/details/gpustack.md#remediation)
+
 ## 2026-12-12 01:45 EST (UTC−05:00) — Craft CMS and supply-chain fixes
 
 - **Craft CMS, Fastify, Kaniko, and Fleet:** Added new High/Critical advisories and their fixed release floors. [Details](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)

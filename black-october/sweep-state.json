@@ -165,8 +165,8 @@
       "hold": "awaiting-fix"
     },
     "babelfish.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "none"
+      "last_checked": "2026-12-12T07:15:28Z",
+      "hold": "awaiting-fix"
     },
     "barracuda.md": {
       "last_checked": "2026-12-12T06:21:01Z",
@@ -269,7 +269,7 @@
       "hold": "none"
     },
     "cisco-broadworks.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T07:15:28Z",
       "hold": "none"
     },
     "cisco-expressway.md": {
@@ -357,7 +357,7 @@
       "hold": "none"
     },
     "cursor-claude-code.md": {
-      "last_checked": "2026-12-01T23:55:44Z",
+      "last_checked": "2026-12-12T07:15:28Z",
       "hold": "none"
     },
     "cyrus-sasl.md": {
@@ -485,7 +485,7 @@
       "hold": "none"
     },
     "estatik.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T07:15:28Z",
       "hold": "none"
     },
     "ev-reach.md": {
@@ -541,7 +541,7 @@
       "hold": "none"
     },
     "forticlient-nov11.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T07:15:28Z",
       "hold": "none"
     },
     "fortimail.md": {
@@ -617,7 +617,7 @@
       "hold": "none"
     },
     "give-peer-to-peer.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T07:15:28Z",
       "hold": "none"
     },
     "glibc-december.md": {
@@ -645,7 +645,7 @@
       "hold": "awaiting-distros"
     },
     "gpustack.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T07:15:28Z",
       "hold": "none"
     },
     "grafana-mimir.md": {
@@ -1053,8 +1053,8 @@
       "hold": "none"
     },
     "nodejs-november.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "none"
+      "last_checked": "2026-12-12T07:15:28Z",
+      "hold": "awaiting-fix"
     },
     "nodepress.md": {
       "last_checked": "2026-12-11T15:33:11Z",
@@ -1113,8 +1113,8 @@
       "hold": "none"
     },
     "opnsense-acme-client.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "none"
+      "last_checked": "2026-12-12T07:15:28Z",
+      "hold": "awaiting-distros"
     },
     "optimizely.md": {
       "last_checked": "2026-12-12T01:47:56Z",
@@ -1193,7 +1193,7 @@
       "hold": "none"
     },
     "postgresql-november.md": {
-      "last_checked": "2026-12-01T23:55:44Z",
+      "last_checked": "2026-12-12T07:15:28Z",
       "hold": "none"
     },
     "prefab-ui.md": {
@@ -1241,7 +1241,7 @@
       "hold": "none"
     },
     "railway.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T07:15:28Z",
       "hold": "none"
     },
     "rancher-fleet.md": {
@@ -1297,7 +1297,7 @@
       "hold": "none"
     },
     "sap-cloud-sdk-python.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T07:15:28Z",
       "hold": "none"
     },
     "sap-github.md": {
@@ -1497,8 +1497,8 @@
       "hold": "none"
     },
     "unrealircd.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "none"
+      "last_checked": "2026-12-12T07:15:28Z",
+      "hold": "awaiting-fix"
     },
     "us-water-plcs.md": {
       "last_checked": "2026-12-11T13:41:41Z",
@@ -1645,7 +1645,7 @@
       "hold": "none"
     },
     "wordpress-plugins-nov6.md": {
-      "last_checked": "2026-12-01T15:56:23Z",
+      "last_checked": "2026-12-12T07:15:28Z",
       "hold": "none"
     },
     "wordpress-plugins-nov7.md": {
@@ -1737,7 +1737,7 @@
       "hold": "none"
     },
     "zoom-workplace.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T07:15:28Z",
       "hold": "none"
     },
     "zyxel-aps.md": {
