@@ -2,6 +2,11 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-12 00:15 EST (UTC−05:00) — WordPress and incident follow-up
+
+- **WordPress:** 7.2 is now the current upgrade offer; November's advisory-specific floors are unchanged. [Guide](black-october/details/wordpress-nov18.md#remediation)
+- **Todoist:** Recorded the November 26 precautionary password-reset email, which Todoist says did not apply to compromised accounts. [Guide](black-october/details/todoist.md)
+
 ## 2026-12-11 21:00 EST (UTC−05:00) — Current releases and incident resolution
 
 - **GitLab and LIVE555:** Updated current targets to GitLab 19.4.12/19.5.10/19.6.3 and LIVE555 2026.12.08. [Details](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)

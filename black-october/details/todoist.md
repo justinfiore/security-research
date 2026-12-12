@@ -1,6 +1,6 @@
 # Todoist: customer records were copied from production
 
-**Last updated:** 2026-11-26 (America/New_York)
+**Last updated:** 2026-11-30 (America/New_York)
 
 [Main summary](../black-october-2026.md#todoist-customer-records-were-copied-from-production) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -49,7 +49,8 @@ All times below are UTC, from Todoist's notice.
 | Notice expanded | 2026-11-25 17:51 UTC | The `/sync` reads, the search terms, and the Outlook request limits. |
 | Slack tokens revoked | 2026-11-25 17:23 UTC | Affected Slack integration tokens. |
 | **Twist notice** | **2026-11-26; page says last updated that day** | Same intrusion. Connected-app tokens, twelve hashes, one workspace, one member's direct messages. [Twist][twist] |
-| **Last updated** | **2026-11-26 (America/New_York)** | Twist is the same incident. Nothing to install. |
+| Precautionary password-reset email | 2026-11-26 18:02 UTC | Sent to customers whose passwords were reset as a precaution; Todoist says their accounts were not compromised. [Todoist][notice] |
+| **Last updated** | **2026-11-30 (America/New_York)** | Todoist's notice includes the precautionary password-reset email. Nothing to install. |
 
 ## Detection
 
@@ -79,7 +80,7 @@ Todoist says it found no sign-in to the accounts whose hashes were copied. That 
 
 ## Sources
 
-- [Todoist, Security incident in November 2026][notice] — published 2026-11-24 17:11 UTC, updated 2026-11-25 17:51 UTC. Stolen development credential, production access on November 23, and the four groups above. The page now points Twist customers at the Twist notice. No CVE and no score.
+- [Todoist, Security incident in November 2026][notice] — published 2026-11-24 17:11 UTC, updated 2026-11-30. Stolen development credential, production access on November 23, and the four groups above. The page now points Twist customers at the Twist notice. No CVE and no score.
 - [Twist, Security Incident in November 2026][twist] — same intrusion. About 3,600 connected-app tokens, about 3,080 profile lookups, about 10 workspace reads, 12 password hashes, one workspace, and one member's direct messages. Last activity 2026-11-23 12:38 UTC. OAuth revocation for Todoist, Calendly, and Google Calendar began 2026-11-26 09:26 UTC.
 - [CISA KEV JSON][kev] — catalog 2026.11.25, released 2026-11-25T19:48:12.4344Z, checked 2026-11-26. No CVE to match.
 

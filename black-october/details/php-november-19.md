@@ -23,7 +23,7 @@ The same builds fix more flaws the advisories rate Medium, including [CVE-2026-1
 
 Depthfirst's write-up, published 2026-11-19, says the November 19 builds are still vulnerable to CVE-2026-126714, including `master`. PHP's advisory for that CVE, published the same day, says the opposite: the fix truncates the session file before the write, and the patched versions are the five builds above. Use the vendor's patched versions. The two pages disagree, and this guide does not treat the researcher's range as the fixed range.
 
-**CISA KEV:** Not listed (catalog 2026.11.20, checked 2026-11-22) for any CVE in this table. [CVE-2026-109618](https://www.cve.org/CVERecord?id=CVE-2026-109618) and [CVE-2026-109619](https://www.cve.org/CVERecord?id=CVE-2026-109619) stay listed under [PHP2Shell](php2shell.md). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
+**CISA KEV:** Not listed (catalog 2026.11.23, checked 2026-11-24) for any CVE in this table. [CVE-2026-109618](https://www.cve.org/CVERecord?id=CVE-2026-109618) and [CVE-2026-109619](https://www.cve.org/CVERecord?id=CVE-2026-109619) stay listed under [PHP2Shell](php2shell.md). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
 ## Table of contents
 
@@ -43,7 +43,7 @@ Depthfirst's write-up, published 2026-11-19, says the November 19 builds are sti
 | Depthfirst write-up | 2026-11-19; time/TZ unknown | Says the session-file fix does not close CVE-2026-126714. PHP's advisory says it does. [depthfirst][depth] |
 | **Google Cloud bulletin** | **2026-11-20; time unknown** | GCP-2026-090. Managed PHP images were not published yet. [GCP-2026-090][gcp] |
 | **Managed images published** | **2026-11-23; time unknown** | GCP-2026-090's update says the patched runtimes are available: 8.2.36, 8.3.37, 8.4.28, and 8.5.13. |
-| **Last updated** | **2026-11-22 (America/New_York)** | Google Cloud customers set `session.upload_progress.enabled = 0` now. |
+| **Last updated** | **2026-11-24 (America/New_York)** | Google Cloud patched runtimes are available; the current KEV catalog does not list these CVEs. |
 
 ## Detection
 
@@ -84,8 +84,8 @@ PHP does not report exploitation of this release. A worker that exited while wri
 - [GHSA-fm2m-fjf5-v3cp](https://github.com/php/php-src/security/advisories/GHSA-fm2m-fjf5-v3cp) — CVE-2026-126714, Critical, CVSS 4.0 9.2. "The fix truncates the session file to zero before writing the replacement data."
 - [GHSA-qc49-hpvq-g2w6](https://github.com/php/php-src/security/advisories/GHSA-qc49-hpvq-g2w6), [GHSA-2fjv-p558-g82m](https://github.com/php/php-src/security/advisories/GHSA-2fjv-p558-g82m), [GHSA-8mjj-2r7p-4hg2](https://github.com/php/php-src/security/advisories/GHSA-8mjj-2r7p-4hg2), [GHSA-g3vh-838c-65v7](https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7), [GHSA-gr4f-wgx5-jpfv](https://github.com/php/php-src/security/advisories/GHSA-gr4f-wgx5-jpfv), [GHSA-jm4m-qfqx-967m](https://github.com/php/php-src/security/advisories/GHSA-jm4m-qfqx-967m), [GHSA-f6gg-rchx-xw8j](https://github.com/php/php-src/security/advisories/GHSA-f6gg-rchx-xw8j), [GHSA-mmf9-xm3v-hg2x](https://github.com/php/php-src/security/advisories/GHSA-mmf9-xm3v-hg2x) — the other six Critical and three High advisories, published 2026-11-19.
 - [depthfirst, phpAfterShell][depth] — published 2026-11-19. Says the current 8.2 through 8.6 trees, including the November 19 ordering, are still vulnerable.
-- [Google Cloud, GCP-2026-090][gcp] — published 2026-11-20. Managed images for App Engine, Cloud Run, and Cloud Run functions are not published yet. Names `session.upload_progress.enabled = 0` as the immediate mitigation for CVE-2026-126714.
-- [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) — catalog 2026.11.20, checked 2026-11-22. None of these CVEs is listed.
+- [Google Cloud, GCP-2026-090][gcp] — published 2026-11-20 and updated 2026-11-23. The patched runtimes are available for App Engine, Cloud Run, and Cloud Run functions: 8.2.36, 8.3.37, 8.4.28, and 8.5.13. Names `session.upload_progress.enabled = 0` as the immediate mitigation for CVE-2026-126714.
+- [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) — catalog 2026.11.23, checked 2026-11-24. None of these CVEs is listed.
 
 [gcp]: https://docs.cloud.google.com/support/bulletins#gcp-2026-090
 

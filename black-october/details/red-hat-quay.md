@@ -32,7 +32,7 @@ Dave O'Connor of Red Hat found both. Red Hat's pages do not report exploitation.
 
 ## Detection
 
-1. **Which Quay.** Quay.io is Red Hat's hosted registry. Red Hat says it is already fixed for CVE-2026-110697. A registry you run yourself is the one these builds apply to. The record also lists Quay 5, and Red Hat names no fixed build for Quay 5.
+1. **Which Quay.** Quay.io is Red Hat's hosted registry. Red Hat says it is already fixed for CVE-2026-110697. A registry you run yourself is the one these builds apply to. Red Hat Quay 5 moves to **5.0.0**: [RHEA-2026:102634](https://access.redhat.com/errata/RHEA-2026:102634) lists both CVEs.
 2. **Version.** For CVE-2026-110697, Red Hat names 3.9.28, 3.10.28, 3.12.24, 3.14.10, 3.15.9, 3.16.7, 3.17.7, and 3.18.3. A build below the one for its line is inside that flaw. The CVE-2026-123710 JSON, read 2026-11-13, now lists the same eight Quay 3 lines under `affected_release`, each dated 2026-11-11: RHSA-2026:99021 (3.9), 99025 (3.10), 99027 (3.12), 99024 (3.14), 99023 (3.15), 99022 (3.16), 99026 (3.17), and 99019 (3.18). The packages in that JSON are image IDs, not version strings. The CVE text still names no fixed version.
 3. **Who can reach `/keys`.** If the service-key endpoint answers a request from outside the registry's own components, the deployment is the one Red Hat says is affected by CVE-2026-123710.
 

@@ -1,10 +1,10 @@
 # WordPress: an editor link creates an administrator
 
-**Last updated:** 2026-11-24 (America/New_York)
+**Last updated:** 2026-12-12 (America/New_York)
 
 [Main plugin summary](../black-october-2026.md#wordpress-an-editor-link-creates-an-administrator) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
-WordPress 7.1.5, released 2026-11-18, is a security release. The project published 19 GitHub advisories that day. Five are rated High. The rest of that set is Moderate or Low, and the release post also lists two hardening changes. None of the 19 has a CVE. Wordfence later scored several of the same issues and called one Critical; where that number disagrees with the project's own High rating, both stay visible below.
+WordPress 7.1.5, released 2026-11-18, is a security release. The project published 19 GitHub advisories that day. Five are rated High. The rest of that set is Moderate or Low, and the release post also lists two hardening changes. None of the 19 has a CVE. Wordfence later scored several of the same issues and called one Critical; where that number disagrees with the project's own High rating, both stay visible below. WordPress 7.2 is now the current upgrade offer; 7.1.5 remains the advisory-specific fixed floor for the 7.1 branch.
 
 **The WordPress project rates [GHSA-pmp8-6cv8-q323](https://github.com/WordPress/wordpress-develop/security/advisories/GHSA-pmp8-6cv8-q323) High and publishes no numeric score.** A Template Part block's theme and slug attributes could make an Administrator's editor send a request to another URL on the same site. An unauthenticated person can send that Administrator a crafted editor link. A user with the Author role or above can set the attributes in a post. When the Administrator opens it, the request can create an Administrator account for the attacker, who can then run code by uploading a plugin. It affects **5.9 through 7.1.4**, on the ranges in the advisory, and is fixed in **7.1.5** and the backports through **5.9.21**. Wordfence scores the same issue CVSS 3.1 8.8 and describes the path it reproduced as cross-site request forgery that needs the Administrator to open the link. Its write-up says remote code execution was not demonstrated.
 
@@ -31,14 +31,16 @@ The release also fixes SQL injection in `WP_Meta_Query` and in Customizer front-
 |---|---|---|
 | **Public announcement and fixes** | **2026-11-18; time/TZ unknown** | [WordPress 7.1.5][news]. Nineteen advisories, five rated High. The post prints the date and no time. |
 | HelpHub branch list | 2026-11-18; time/TZ unknown | [Version 7.1.5][help]. Fixed releases from 7.1.5 back to 4.7.40. 4.6 and earlier get nothing. |
-| **Last updated** | **2026-11-24 (America/New_York)** | New item. Update to the fixed release for the branch. |
+| **WordPress 7.2 release and current offer** | **2026-12-08; time/TZ unknown** | [WordPress 7.2 “Vince”][release]. The [official version API][version-api] lists 7.2 as the `upgrade` offer. |
+| **Last updated** | **2026-12-12 (America/New_York)** | 7.2 is the current upgrade offer; 7.1.5 and the older branch rows remain the advisory-specific fixed floors. |
 
 ## Detection
 
-Read `$wp_version` in `wp-includes/version.php`, or **Dashboard → Updates**. A site below the fixed release for its branch is inside at least one of the High advisories:
+Read `$wp_version` in `wp-includes/version.php`, or **Dashboard → Updates**. WordPress 7.2 is the current upgrade offer. The 7.1 through 4.7 rows state the fixed floors for this advisory release; a site below the fixed release for its branch is inside at least one of the High advisories:
 
-| Branch | Fixed release |
+| Branch or status | Current offer or advisory-specific fixed release |
 |---|---|
+| 7.2 (current branch) | 7.2 |
 | 7.1 | 7.1.5 |
 | 7.0 | 7.0.9 |
 | 6.9 | 6.9.12 |
@@ -69,14 +71,14 @@ Not every High advisory reaches every branch. The Template Part flaw starts at 5
 
 ## Remediation
 
-1. Update to **7.1.5**, or to the fixed release for the installed branch in the table above. WordPress says only the newest branch is actively supported. The backports are a courtesy.
+1. Update to **7.2**, the current upgrade offer. If a site must remain on an older branch, update to at least **7.1.5** on 7.1 or the advisory-specific fixed release for its installed branch in the table above. WordPress says only the newest branch is actively supported. The backports are a courtesy.
 2. 4.6 and earlier get nothing. Move that site to a supported branch.
 3. The update does not remove an Administrator account the Template Part flaw already created, and it does not undo a Super Admin takeover that already happened. Review accounts created on or after 2026-11-18 that you cannot account for.
 4. On 6.9.12 and earlier, this release also removes 1024-bit certificates from the bundled roots. A plugin that still trusts one of those roots can fail a TLS check after the update. That is a compatibility change, not a second vulnerability.
 
 ## Verification
 
-- The installed version is the fixed release for its branch, or newer.
+- The installed version is 7.2 on the current branch, or the advisory-specific fixed release for its older branch, or newer.
 - Do not send a crafted editor link or a comment to test it.
 
 ## Compromise response
@@ -87,6 +89,8 @@ A site below the fixed release may already have a new Administrator, or, on mult
 
 - [WordPress 7.1.5 release][news] — Jeremy Felt, 2026-11-18. Twenty security bullets, two of them hardening. Backports through the 4.7 branch, in progress as they become ready.
 - [Version 7.1.5][help] — the per-branch fixed releases, from 7.1.5 through 4.7.40. 4.6 and earlier are unsupported. First published 2026-11-18.
+- [WordPress 7.2 “Vince”][release] — official release announcement, 2026-12-08.
+- [WordPress.org core version API][version-api] — checked 2026-12-12. Its first `upgrade` offer is 7.2; it also lists 7.1.5 and the older branch releases.
 - [GHSA-pmp8-6cv8-q323](https://github.com/WordPress/wordpress-develop/security/advisories/GHSA-pmp8-6cv8-q323) — High, published 2026-11-18. Template Part attributes. No CVE. Fixed from 5.9.21 through 7.1.5.
 - [GHSA-mwj7-xhp9-7773](https://github.com/WordPress/wordpress-develop/security/advisories/GHSA-mwj7-xhp9-7773) — High, published 2026-11-18. Multisite Super Admin takeover. Needs a classic theme with widgets. Fixed from 4.7.40.
 - [GHSA-cr2m-2j4r-3v3x](https://github.com/WordPress/wordpress-develop/security/advisories/GHSA-cr2m-2j4r-3v3x) — High, published 2026-11-18. Stored script in a comment. Fixed from 4.7.40.
@@ -97,4 +101,6 @@ A site below the fixed release may already have a new Administrator, or, on mult
 
 [news]: https://wordpress.org/news/2026/11/wordpress-7-1-5-release/
 [help]: https://wordpress.org/documentation/wordpress-version/version-7-1-5/
+[release]: https://wordpress.org/news/2026/12/vince/
+[version-api]: https://api.wordpress.org/core/version-check/1.7/
 [kev]: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
