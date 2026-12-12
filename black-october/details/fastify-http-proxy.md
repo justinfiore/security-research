@@ -1,6 +1,6 @@
 # Fastify HTTP proxy: a route parameter rewrites the upstream path
 
-**Last updated:** 2026-11-02 (America/New_York)
+**Last updated:** 2026-12-12 (America/New_York)
 
 [Main Fastify summary](../black-october-2026.md#fastify-http-proxy-a-route-parameter-rewrites-the-upstream-path) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -8,7 +8,15 @@
 
 Applications that do not use a parameterized `prefix` together with `rewritePrefix` are outside the path the advisory describes.
 
-**CISA KEV:** Not listed (catalog 2026.10.30, checked 2026-11-03). The advisory does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
+Three additional **High (CVSS 3.1 7.5)** WebSocket denial-of-service advisories affect applications with `websocket: true` and are fixed in **11.6.10**:
+
+- **CVE-2026-129500** / [GHSA-q659-79j2-32h5][ws-unhandled] affects **9.0.0 through 11.6.9**. An error such as a client reset during Fastify routing can be unhandled before `ws` takes the upgrade socket, terminating Node.js. Cleartext HTTP/1 listeners are affected; TLS listeners are not.
+- **CVE-2026-130647** / [GHSA-6fhg-8r33-fcww][ws-pipelined] affects **9.0.0 through 11.6.9**. A WebSocket upgrade pipelined behind an HTTP response can leave an unhandled socket error that crashes the process. Before 11.6.4, the pipelined upgrade itself can throw; from 11.6.4, the reset path affects cleartext HTTP/1 only.
+- **CVE-2026-129502** / [GHSA-29w6-p7r8-xmf9][ws-fragment] affects **9.4.0 through 11.6.9**. A URL fragment, or another invalid URL reference accepted by the router, can leave an upgraded socket without an error handler; a subsequent frame crashes the process.
+
+Each is unauthenticated and repeatable. The first two have a TLS-termination workaround only in the cases described by their advisories; the third has no workaround. Upgrade rather than relying on a deployment workaround.
+
+**CISA KEV:** CVE-2026-120213 and the three WebSocket CVEs above are not listed (catalog 2026.12.11, checked 2026-12-12). The advisories do not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
 ## Table of contents
 
@@ -26,6 +34,7 @@ Applications that do not use a parameterized `prefix` together with `rewritePref
 | Private report | Unknown | The advisory says the report was submitted with AI assistance. It does not name a finder. [Advisory][ghsa] |
 | Public advisory | 2026-11-02 08:55 UTC | GHSA-h3vp-4jfr-v364, Critical 9.1. Patched in 11.6.6. [Advisory][ghsa] |
 | CVE record published | 2026-11-02 11:17 UTC | OpenJS CNA, via NVD. [NVD][nvd] |
+| WebSocket DoS advisories published | 2026-11-19 | GHSA-q659-79j2-32h5, GHSA-6fhg-8r33-fcww, and GHSA-29w6-p7r8-xmf9; all High 7.5 and fixed in 11.6.10. [Advisories][ws-unhandled] |
 
 ## Detection
 
@@ -35,16 +44,16 @@ Read the installed version without starting the app:
 npm ls @fastify/http-proxy --all
 ```
 
-**9.0.0 through 11.6.5** are affected. Below 9.0.0 is outside the advisory's range. Then search your own route registration for `prefix` containing a parameter and a `rewritePrefix`. A proxy that uses a fixed prefix is not on this path.
+**9.0.0 through 11.6.5** are affected by the path-rewrite issue. **9.0.0 through 11.6.9** are affected by the unhandled-error and pipelined-upgrade WebSocket issues; the URL-fragment issue begins at **9.4.0**. Below 9.0.0 is outside all four ranges. Then search your route registration for `prefix` containing a parameter and a `rewritePrefix`, and for `websocket: true`. A proxy with neither configuration is outside the described paths.
 
 ## Remediation
 
-1. Upgrade `@fastify/http-proxy` to **11.6.6 or later** and restart the process.
-2. The advisory lists no workaround. Do not keep a parameterized prefix in front of an upstream you need to isolate.
+1. Upgrade `@fastify/http-proxy` to **11.6.10 or later** and restart the process.
+2. Do not keep a parameterized prefix in front of an upstream you need to isolate. The path-rewrite and URL-fragment advisories have no workaround; use the documented TLS workarounds for the two remaining WebSocket issues only as a temporary mitigation.
 
 ## Verification
 
-- `npm ls @fastify/http-proxy` reports 11.6.6 or later in the tree you deploy.
+- `npm ls @fastify/http-proxy` reports 11.6.10 or later in the tree you deploy.
 - A normal request through the proxy still reaches the upstream path you configured. Do not send an encoded slash to test this.
 
 ## Compromise response
@@ -59,9 +68,15 @@ If a parameterized proxy was reachable on an affected version, the upstream saw 
 - [GHSA-h3vp-4jfr-v364][ghsa] — OpenJS, CVSS 3.1 9.1, published 2026-11-02 08:55 UTC. Affected 9.0.0 through 11.6.5. Fixed in 11.6.6.
 - [CVE-2026-120213][cve] — OpenJS CNA.
 - [NVD][nvd] — published 2026-11-02.
-- [CISA KEV JSON feed][kev] — catalog 2026.10.30, not listed.
+- [GHSA-q659-79j2-32h5][ws-unhandled] / CVE-2026-129500 — High 7.5 WebSocket upgrade-socket error; affected 9.0.0 through 11.6.9, fixed in 11.6.10.
+- [GHSA-6fhg-8r33-fcww][ws-pipelined] / CVE-2026-130647 — High 7.5 pipelined WebSocket upgrade; affected 9.0.0 through 11.6.9, fixed in 11.6.10.
+- [GHSA-29w6-p7r8-xmf9][ws-fragment] / CVE-2026-129502 — High 7.5 URL-fragment WebSocket upgrade; affected 9.4.0 through 11.6.9, fixed in 11.6.10.
+- [CISA KEV JSON feed][kev] — catalog 2026.12.11, not listed.
 
 [ghsa]: https://github.com/fastify/fastify-http-proxy/security/advisories/GHSA-h3vp-4jfr-v364
 [cve]: https://www.cve.org/CVERecord?id=CVE-2026-120213
 [nvd]: https://nvd.nist.gov/vuln/detail/CVE-2026-120213
+[ws-unhandled]: https://github.com/fastify/fastify-http-proxy/security/advisories/GHSA-q659-79j2-32h5
+[ws-pipelined]: https://github.com/fastify/fastify-http-proxy/security/advisories/GHSA-6fhg-8r33-fcww
+[ws-fragment]: https://github.com/fastify/fastify-http-proxy/security/advisories/GHSA-29w6-p7r8-xmf9
 [kev]: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json

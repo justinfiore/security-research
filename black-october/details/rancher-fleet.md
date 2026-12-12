@@ -1,14 +1,14 @@
-# Rancher: Fleet gives an ordinary user cluster-admin
+# Rancher: Fleet exposes tenant Secrets and ConfigMaps
 
-**Last updated:** 2026-11-02 (America/New_York)
+**Last updated:** 2026-12-12 (America/New_York)
 
 [Main Rancher summary](../black-october-2026.md#rancher-fleet-gives-an-ordinary-user-cluster-admin) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
-Fleet's agent controller runs on the Rancher management cluster with cluster-admin rights. It did not restrict which kubeconfig secret a Fleet `Cluster` could reference. A user with only the default `user` global role, and with no bindings on the `local` cluster, could point a Fleet cluster in a namespace they control at the management cluster's own admin kubeconfig. The controller then ran that user's Fleet content there. SUSE scores **[CVE-2026-94290](https://www.cve.org/CVERecord?id=CVE-2026-94290) CVSS 3.1 9.1 Critical**. The GitHub advisory's CVSS 4.0 score is **9.4 Critical**. NVD has not scored it. Fleet is on by default, and ordinary users creating Fleet workspaces is documented behavior. [Fleet advisory][fleet] [CVE][cve]
+Fleet copied Secrets and ConfigMaps named by a Bundle's `downstreamResources` from the management cluster to every targeted downstream cluster without checking whether the tenant who created the Bundle could use them. A tenant who can create a Bundle, GitRepo, or HelmOp, but cannot read Secrets in its Fleet namespace, can have a named object copied into a downstream namespace where its workload can read it. Operators commonly store that tenant's Git, Helm, or OCI registry credentials in the source namespace, so exposure can extend to the systems those credentials protect. [GHSA-v78r-6474-h7fm][ghsa]
 
-The same Rancher releases fix a second flaw. The meta proxy forwarded the caller's own Rancher session or API token to a cloud provider when the UI looked up regions, sizes, or images. SUSE's CNA scores **[CVE-2026-88811](https://www.cve.org/CVERecord?id=CVE-2026-88811) CVSS 3.1 9.1 Critical**. The GitHub advisory labels it **High** and scores CVSS 4.0 **8.8**. Both scores are SUSE's. A default install is affected as soon as someone opens one of those provisioning forms. [Rancher advisory][rancher]
+GitHub rates **[CVE-2026-104616][cve] CVSS 4.0 8.3 High**. SUSE, the CNA, rates it **CVSS 3.1 7.7 High** (`AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N`). This is a multi-tenant boundary failure: an operator-only Fleet installation, where everyone who can create Fleet resources is trusted with the Fleet agent's privileges, has no such boundary to cross. Fleet 0.16 is affected in a default multi-tenant installation. Fleet 0.14 and 0.15 are affected only when `EXPERIMENTAL_COPY_RESOURCES_DOWNSTREAM` is enabled. [GHSA-v78r-6474-h7fm][ghsa]
 
-**CISA KEV:** Not listed (catalog 2026.10.30, checked 2026-11-03). Neither advisory reports in-the-wild use. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
+**CISA KEV:** Not listed (catalog 2026.12.11, checked 2026-12-12). The advisory does not report in-the-wild exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
 ## Table of contents
 
@@ -23,48 +23,44 @@ The same Rancher releases fix a second flaw. The meta proxy forwarded the caller
 
 | Event | Date and time (timezone) | Notes and source |
 |---|---|---|
-| Private reports | Unknown | Fleet: Kenzie Cuttler, Tulip Interfaces. Meta proxy: pmatseykanets. [Fleet][fleet] [Rancher][rancher] |
-| Fleet fixes tagged | 2026-10-23 11:15–11:19 UTC | v0.16.3, v0.15.8, v0.14.12, v0.13.17. [Fleet releases][freleases] |
-| Rancher fixes tagged | 2026-10-29 13:53–15:51 UTC | v2.15.3, v2.14.7, v2.13.11, v2.12.15, v2.11.19. [Rancher v2.15.3][r215] |
-| Advisories published | 2026-10-29 17:26 UTC | Both GitHub advisories. CVE records reached NVD on 2026-11-02. [Fleet][fleet] [Rancher][rancher] |
+| Advisory published | 2026-11-25 22:06 UTC | GitHub advisory GHSA-v78r-6474-h7fm. [Advisory][ghsa] |
+| CVE published | 2026-12-01 08:31 UTC | SUSE CNA published CVE-2026-104616. [CVE record][cve] |
 
 ## Detection
 
-1. Read the Rancher version (`rancher --version`, or the image tag of the `rancher` pod). Affected Fleet lines are 0.16.0–0.16.2, 0.15.0–0.15.7, 0.14.0–0.14.11, and 0.13.0–0.13.16. Older than 0.13 is "possible" in the CNA text and is not a confirmed range.
-2. Affected Rancher lines for the meta proxy are 2.15.0–2.15.2, 2.14.0–2.14.6, 2.13.0–2.13.10, 2.12.0–2.12.14, and 2.11.0–2.11.18.
-3. Fleet workspace self-service is the default. A custom global role that already removed `create` on `fleetworkspaces` reduces exposure. It is not the fix.
+1. Identify the running Fleet version, including the chart and controller image. The confirmed affected ranges are **0.16.0–0.16.3**, **0.15.0–0.15.8** only with `EXPERIMENTAL_COPY_RESOURCES_DOWNSTREAM` enabled, and **0.14.0–0.14.12** under the same condition. Pre-releases through **0.17.0-rc.1** are affected; the final 0.17.0 release is patched.
+2. For Rancher-managed Fleet, the patched Rancher releases are **2.16.0, 2.15.4, 2.14.8, and 2.13.12**. Rancher 2.12 and earlier ship Fleet 0.13 or earlier and are unaffected by this issue. Standalone Fleet is affected on the same Fleet ranges.
+3. Determine whether tenant namespaces use a Fleet `Policy` with `requireServiceAccount: true`, whether tenants can create Bundles, GitRepos, or HelmOps, and whether their downstream workloads can read their target namespaces. Restricting tenants to GitRepos or HelmOps does not remove exposure: Fleet creates Bundles for those resources.
+4. On affected multi-tenant installations, inventory prior copies without printing Secret contents: `kubectl get secrets,configmaps -A -l fleet.cattle.io/bundledeployment`. The label identifies the BundleDeployment that made the copy. Compare every result with the source object's intended audience.
 
 ## Remediation
 
-1. Upgrade Rancher and its bundled Fleet together: **2.15.3, 2.14.7, 2.13.11, 2.12.15, or 2.11.19**, which ship Fleet **0.16.3, 0.15.8, 0.14.12, or 0.13.17**. The Fleet fix is what stops the privilege escalation. The Rancher change labels kubeconfig secrets so existing workspace clusters keep working.
-2. After the upgrade, a Fleet `Cluster` that references a kubeconfig secret in another namespace is not imported until that secret has the label `fleet.cattle.io/kubeconfig-referenceable-from` set to the Cluster's namespace. Agents already deployed stay in place. The Helm value `allowUnlabeledKubeConfigSecretNamespaces: true` accepts unlabeled secrets in Fleet's own namespaces. It weakens the fix. Use it only until those secrets are labeled.
-3. There is no Fleet setting that fully prevents this on an affected version. Removing workspace self-service and restricting who can write `fleet.cattle.io` clusters reduces exposure until the upgrade.
+1. Upgrade to Fleet **0.17.0, 0.16.4, 0.15.9, or 0.14.13**, or upgrade Rancher to the matching patched release: **2.16.0, 2.15.4, 2.14.8, or 2.13.12**. In standalone Fleet, upgrade `fleet-crd`, add the policy allow-list, then upgrade `fleet`. Rancher upgrades both charts together.
+2. Immediately add a narrow `allowedDownstreamResources` allow-list to each tenant namespace `Policy`. Each entry specifies `Secret` or `ConfigMap` and a name or anchored `namePattern`. List an object only when its content may be visible to everyone who can deploy from that namespace. With `requireServiceAccount: true`, no entries means nothing can be copied.
+3. Expect affected Bundles to be refused as not ready after the upgrade until every referenced object is allow-listed. Existing deployments and copies are not removed, but they stop receiving updates. This is intentional; do not broadly allow-list credentials merely to restore a deployment.
+4. If an immediate upgrade is impossible, leave `EXPERIMENTAL_COPY_RESOURCES_DOWNSTREAM` unset or false on Fleet 0.14 and 0.15 (Rancher 2.13 and 2.14); that fully prevents copying on those lines. On every affected line, remove Secrets and ConfigMaps from tenant Fleet namespaces unless the tenant may read them, or enforce an admission policy that rejects Bundles using `spec.downstreamResources` or `spec.targets[].downstreamResources` in those namespaces. The latter also covers Bundles Fleet creates for GitRepos and HelmOps.
 
 ## Verification
 
-- The running Rancher image is one of the patched releases, and the Fleet chart version matches.
-- A cluster that should still be imported shows `Imported` after its secret is labeled. Do not create a Fleet cluster pointed at the management kubeconfig to test this.
+- Confirm the running Fleet chart and controller, or Rancher, is at a patched version.
+- Confirm the `fleet-crd` upgrade recognizes `allowedDownstreamResources`, and every tenant `Policy` with `requireServiceAccount: true` has a reviewed allow-list.
+- Confirm expected Bundles become ready only after their legitimate downstream resources are listed. Do not use a sensitive Secret or ConfigMap as a test object.
+- Re-run the labeled-object inventory on each downstream cluster and confirm that every remaining copy is authorized.
 
 ## Compromise response
 
-The meta proxy exposure is silent. It happens when someone opens a provisioning form, with no attacker action against Rancher required for the credential to leave.
+Upgrading does not remove copies made before the upgrade. Treat a copied Secret or ConfigMap as disclosed to the tenant that could deploy the Bundle.
 
-- Rotate or delete long-lived Rancher API tokens that were used against the meta proxy, and invalidate existing user sessions so people sign in again.
-- On the `local` cluster, look for Fleet agent namespaces and deployments you did not create, and for `ClusterRoleBinding` objects granting `cluster-admin` that you did not create.
-- Downstream cluster credentials live on the management cluster. If the Fleet path was used, treat those as exposed too.
+- Preserve the labeled-object inventory, BundleDeployment status, audit logs, and relevant management and downstream-cluster events before cleanup.
+- Delete unauthorized downstream copies after confirming their owner and workload impact. Rotate every exposed credential, especially Git, Helm, and OCI registry credentials, and investigate systems those credentials could access.
+- Review tenant Bundles, GitRepo `fleet.yaml` files, and HelmOps for `downstreamResources`; remove unauthorized references and determine the affected downstream clusters and namespaces.
 
 ## Sources
 
-- [GHSA-qfmw-gw96-ffcr][fleet] — Fleet, published 2026-10-29. CVSS 4.0 9.4. Patched Fleet and Rancher versions.
-- [CVE-2026-94290][cve] — SUSE CNA, CVSS 3.1 9.1. NVD published 2026-11-02.
-- [GHSA-x82x-2qj6-5rm2][rancher] — meta proxy, published 2026-10-29. CVSS 4.0 8.8 High. SUSE CNA CVSS 3.1 is 9.1.
-- [CVE-2026-88811][cve2] — SUSE CNA.
-- [CISA KEV JSON feed][kev] — catalog 2026.10.30, neither CVE listed.
+- [GHSA-v78r-6474-h7fm][ghsa] — Rancher Fleet advisory, published 2026-11-25; High, CVSS 4.0 8.3; affected ranges, fixes, mitigation, and recovery guidance.
+- [CVE-2026-104616][cve] — SUSE CNA, published 2026-12-01; CVSS 3.1 7.7 High.
+- [CISA KEV JSON feed][kev] — catalog 2026.12.11, checked 2026-12-12; CVE-2026-104616 not listed.
 
-[fleet]: https://github.com/rancher/fleet/security/advisories/GHSA-qfmw-gw96-ffcr
-[rancher]: https://github.com/rancher/rancher/security/advisories/GHSA-x82x-2qj6-5rm2
-[cve]: https://www.cve.org/CVERecord?id=CVE-2026-94290
-[cve2]: https://www.cve.org/CVERecord?id=CVE-2026-88811
-[freleases]: https://github.com/rancher/fleet/releases
-[r215]: https://github.com/rancher/rancher/releases/tag/v2.15.3
+[ghsa]: https://github.com/rancher/fleet/security/advisories/GHSA-v78r-6474-h7fm
+[cve]: https://www.cve.org/CVERecord?id=CVE-2026-104616
 [kev]: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json

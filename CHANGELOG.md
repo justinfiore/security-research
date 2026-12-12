@@ -2,6 +2,11 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-12 01:45 EST (UTC−05:00) — Craft CMS and supply-chain fixes
+
+- **Craft CMS, Fastify, Kaniko, and Fleet:** Added new High/Critical advisories and their fixed release floors. [Details](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)
+- **Wing FTP, s2Member, and Ultra Addons:** Updated current releases with vendor security improvements. [Details](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)
+
 ## 2026-12-12 01:30 EST (UTC−05:00) — Current releases and incident finalization
 
 - **Frontend Admin and SmarterMail:** Updated current secure targets to Frontend Admin 3.30.6 and SmarterMail Build 9840 without changing their CVE floors. [Details](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)
