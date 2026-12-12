@@ -2,6 +2,14 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-12 05:12 EST (UTC−05:00) — KEV coverage and current fixes
+
+- **Gitea and Vite:** Added Critical, KEV-listed remote-code-execution coverage for [Gitea diffpatch](black-october/details/gitea-60004.md#remediation) and [network-exposed Vite development servers](black-october/details/vite-dev-server.md#remediation). Upgrade to Gitea 1.27.1+ and the applicable fixed Vite branch, then complete forensic triage for exposed deployments.
+- **Linux kernel:** Added [Use-After-Rebirth](black-october/details/linux-use-after-rebirth.md#remediation) tracking for two High local-root flaws; install a package that fixes both CVEs and reboot, while distribution coverage remains incomplete.
+- **EDK II, Ghostscript, and Header Accordions:** Added HPE/RHEL EDK II fixes, Ghostscript 10.08.1 as the current upstream release, and aioquic 1.9.3 status while retaining unresolved h3 and mitmproxy release gaps. [Details](black-october/black-october-2026.md#tianocore-edk-ii-pxe-pre-boot-remote-code-execution)
+- **US water utilities:** Distinguished AA26-097A’s Iranian-affiliated CompactLogix/Micro850 activity from the July MicroLogix incidents; use the campaign-specific detection and mitigations. [Guide](black-october/details/us-water-plcs.md)
+- **FBIJobs.gov and Paragon spyware:** Added evidence-limited response guidance for the reported recruitment-portal breach and Citizen Lab’s Thai iPhone compromise finding. [FBIJobs](black-october/details/fbi-jobs.md) · [Paragon](black-october/details/paragon-thailand.md)
+
 ## 2026-12-12 02:30 EST (UTC−05:00) — .NET KEV ransomware update
 
 - **.NET Framework:** CISA KEV now marks ransomware use for CVE-2026-142748 as known. [Guide](black-october/details/dotnet-december.md#remediation)

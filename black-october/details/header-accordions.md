@@ -1,6 +1,6 @@
 # Header Accordions: identify HTTP/3 decoders and contain resource exhaustion
 
-**Last updated:** 2026-12-11 (America/New_York)
+**Last updated:** 2026-12-12 (America/New_York)
 
 [Main guide](../black-october-2026.md#9-header-accordions-http3-compression-becomes-resource-exhaustion) · [Changelog](../../CHANGELOG.md)
 
@@ -29,13 +29,13 @@
 | quic-go / [CVE-2025-64702](https://www.cve.org/CVERecord?id=CVE-2025-64702) | 2025-11-09 | Advisory 2025-12-11 | **0.57.0**, released 2025-11-21. [Research][research] [Advisory][go] |
 | Wireshark / [CVE-2025-13945](https://www.cve.org/CVERecord?id=CVE-2025-13945) | 2025-11-14 | Advisory 2025-12-03 | **4.6.2 / 4.4.12** listed by December 3 advisory; research explicitly dates 4.6.2 release December 3. [Research][research] [Advisory][wireshark] |
 | Cloudflare quiche / [CVE-2026-12523](https://www.cve.org/CVERecord?id=CVE-2026-12523) | 2025-11-15 | Advisory 2026-07-14 | **0.29.3**, released 2026-07-14. [Research][research] [Advisory][quiche] |
-| hyperium h3 | 2025-12-04 | In combined research 2026-10-20; earliest separate public date not established | `h3` **0.0.9**, released 2026-12-10, adds other header-handling changes but its release notes do not claim a Header Accordions fix. Issue #379 and fix PRs #377/#378 remain open; therefore no fixed h3 release is verified. [Research][research] [h3 0.0.9][h3rel] [h3 issue][h3issue] |
+| hyperium h3 | 2025-12-04 | In combined research 2026-10-20; earliest separate public date not established | `h3` **0.0.9**, released 2026-12-10, adds other header-handling changes but its release notes do not claim a Header Accordions fix. PR #378 proposes a 64 KiB default decoded-field-section limit and fallible `HeaderMap` insertion, but is still open; issue #379 is also open. Therefore no fixed h3 release is verified. [Research][research] [h3 0.0.9][h3rel] [h3 PR #378][h3pr] [h3 issue][h3issue] |
 | Bun (no CVE) | 2026-05-24 | Combined research 2026-10-20; Bun advisory **GHSA-cf8x-9m69-3gg3** 2026-10-24 00:13 UTC | **1.4.4** remains the advisory's first fixed version; current **1.4.5** (2026-11-19) is a security release with HTTP/3 fixes and updates lsquic from 4.9.4 to 4.11.2. Advisory rates the original issue **High** (no CVSS score or CVE published); affected `>= 1.3.14, < 1.4.4`. [Bun advisory][bun] [1.4.4 release][bunrel] [Bun 1.4.5][bun145] |
-| aioquic / mitmproxy | 2026-07-13 | In combined research 2026-10-20; earliest separate public date not established | aioquic 1.8.0, tagged 2026-11-12, limits decoded HTTP/3 field sections to 64 KiB and refuses larger ones. mitmproxy's changelog still lists no HTTP/3 header-limit fix. [Research][research] [aioquic changelog](https://github.com/aiortc/aioquic/blob/main/CHANGELOG.rst) |
+| aioquic / mitmproxy | 2026-07-13 | In combined research 2026-10-20; earliest separate public date not established | aioquic 1.8.0, tagged 2026-11-12, limits decoded HTTP/3 field sections to 64 KiB and refuses larger ones; current aioquic **1.9.3** was released 2026-12-06. mitmproxy's unreleased changelog lists aioquic updates, including 1.9.3, but the latest released mitmproxy is 12.3.1 and neither source establishes a released mitmproxy Header Accordions fix. [Research][research] [aioquic 1.9.3][aioquic] [mitmproxy changelog][mitmlog] [mitmproxy releases][mitmrel] |
 | lsquic | 2026-07-13 | Separate public advisory date unknown | **4.9.0**, released 2026-07-15; no CVE in research. [Research][research] |
 | Combined “Header Accordions” research | Discovery date unknown | **2026-10-20** | Article’s visible byline/timeline date; fetched metadata saying October 26 is not a new initial-disclosure date. [Research][research] |
 
-Report dates are the researcher’s vendor/project reporting dates; the article does not establish that every report was private. Exact initial discovery/private-report dates beyond those events remain unknown. The fresh read retains a matrix explicitly labeled **“as of October 20”**: it does not prove no project shipped a fix afterward. Bun has since shipped one (1.4.4); the reviewed project sources showed no later fixed release for h3 or aioquic/mitmproxy as of 2026-10-26.
+Report dates are the researcher’s vendor/project reporting dates; the article does not establish that every report was private. Exact initial discovery/private-report dates beyond those events remain unknown. The fresh read retains a matrix explicitly labeled **“as of October 20”**: it does not prove no project shipped a fix afterward. Bun has since shipped one (1.4.4), and aioquic subsequently shipped 1.8.0 and 1.9.3; the reviewed sources still do not establish a released Header Accordions fix for h3 or mitmproxy.
 
 ## Detection
 
@@ -61,8 +61,8 @@ sh stack-inventory.sh go /path/to/deployed-server
 | Cloudflare quiche | Earliest affected 0.1.0; 0.29.3 is first fixed; both frame preallocation and incorrect decoded-size accounting. [Advisory][quiche] | 0.29.3+; not Google’s similarly named QUICHE. |
 | lsquic | Research demonstrates missing cumulative/header-set limits in pre-fix implementation. [Research][research] | Product containing 4.9.0+ or verified backport; check custom callbacks too. |
 | Bun | Vendor: **`>= 1.3.14, < 1.4.4`**; `Bun.serve` with `http3: true` (off by default) **and** the opt-in HTTP/3 `fetch` client. `bun build --compile` executables embed the runtime. [Bun advisory][bun] | 1.4.4+; rebuild compiled executables with it. |
-| aioquic | Through 1.7.0. [Research][research] | 1.8.0, tagged 2026-11-12. |
-| mitmproxy / h3 | Research lists mitmproxy 12.2.3 and h3 0.0.8 test fingerprints, not exhaustive affected ranges. [Research][research] | No verified fixed release. h3 0.0.9 is available, but its release notes do not claim to fix this issue and issue #379 remains open. |
+| aioquic | Through 1.7.0. [Research][research] | 1.8.0+ limits decoded HTTP/3 field sections; current release is 1.9.3. This does not establish a released mitmproxy fix. [aioquic 1.9.3][aioquic] [mitmproxy releases][mitmrel] |
+| mitmproxy / h3 | Research lists mitmproxy 12.2.3 and h3 0.0.8 test fingerprints, not exhaustive affected ranges. [Research][research] | No verified fixed release. h3 0.0.9 is available, but its release notes do not claim to fix this issue; PR #378 and issue #379 remain open. [h3 PR #378][h3pr] [h3 issue][h3issue] |
 | Wireshark | **4.6.0–4.6.1 / 4.4.0–4.4.11**; HTTP/3 dissection when decrypting with a keylog or capture-embedded secrets. [Advisory][wireshark] | 4.6.2 / 4.4.12 or later supported release, including TShark. |
 
 The research found Google QUICHE, IIS and ngtcp2/nghttp3 unaffected in its tests; do not turn that into a universal guarantee for custom applications. In particular, nghttp3’s field-section setting is signaling-only and application enforcement still matters. [Research][research]
@@ -111,14 +111,17 @@ The research found Google QUICHE, IIS and ngtcp2/nghttp3 unaffected in its tests
 - [FoxIO research][research] — per-project timeline, mitigation matrix and tested implementation limits.
 - [quic-go advisory][go], [Cloudflare quiche advisory][quiche], [Wireshark advisory][wireshark] — exact ranges, public advisory dates and important client/capture scope.
 - [Bun advisory GHSA-cf8x-9m69-3gg3][bun], [Bun 1.4.4 release][bunrel], and [Bun 1.4.5][bun145] — Bun affected range, advisory fix, later HTTP/3 security release, client scope and compiled-executable caution.
-- [hyperium h3 0.0.9][h3rel], [issue #379][h3issue] and [mitmproxy changelog][mitmlog] — post-October 20 release and fix status for the remaining stacks.
+- [hyperium h3 0.0.9][h3rel], [PR #378][h3pr], [issue #379][h3issue], [aioquic 1.9.3][aioquic], [mitmproxy changelog][mitmlog], and [mitmproxy releases][mitmrel] — post-October 20 releases and current fix status for the remaining stacks.
 
 [bun]: https://github.com/oven-sh/bun/security/advisories/GHSA-cf8x-9m69-3gg3
 [bunrel]: https://github.com/oven-sh/bun/releases/tag/bun-v1.4.4
 [bun145]: https://bun.com/blog/bun-v1.4.5
 [h3rel]: https://github.com/hyperium/h3/releases/tag/h3-v0.0.9
+[h3pr]: https://github.com/hyperium/h3/pull/378
 [h3issue]: https://github.com/hyperium/h3/issues/379
+[aioquic]: https://pypi.org/project/aioquic/1.9.3/
 [mitmlog]: https://github.com/mitmproxy/mitmproxy/blob/main/CHANGELOG.md
+[mitmrel]: https://github.com/mitmproxy/mitmproxy/releases
 [research]: https://foxio.io/blog/header-accordions-qpack-amplification-attacks-against-http-3-servers
 [go]: https://github.com/quic-go/quic-go/security/advisories/GHSA-g754-hx8w-x2g6
 [quiche]: https://github.com/cloudflare/quiche/security/advisories/GHSA-4fgf-9xrr-88gf

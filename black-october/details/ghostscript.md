@@ -1,6 +1,6 @@
 # Ghostscript: Upload2Shell - a document runs commands
 
-**Last updated:** 2026-12-11 (America/New_York)
+**Last updated:** 2026-12-12 (America/New_York)
 
 [Main Ghostscript summary](../black-october-2026.md#ghostscript-upload2shell---a-document-runs-commands) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -10,7 +10,7 @@ On 2026-11-09 VulnCheck published [CVE-2026-125396](https://www.cve.org/CVERecor
 
 The flaw is in the `.putgstringcopy` procedure in `gs_fonts.ps`. It calls the privileged `.forceput` operator without checking operand types. A PostScript or PDF document triggers a type error, recovers `.forceput` through a custom error handler, and uses a use-after-free across save and restore to run code. pwn.ai says the use-after-free is in the Type 1 font loader and that the document uses it to turn off the state that enforces `-dSAFER`. The command then runs as the account of the process that rendered the file, not as the person who sent it.
 
-Ghostscript before **10.08.0** is the range the record names. Artifex released 10.08.0 on 2026-09-08. The fix is commit `1484854e0c8ddfda1baa4ad4cd965b8a9790aa81`, Artifex bug 709684. A distribution package can carry that commit under an older version number.
+Ghostscript before **10.08.0** is the range the record names. The known fixed floor is 10.08.0, released on 2026-09-08. Artifex lists Ghostscript **10.08.1**, released 2026-12-09, as the current upstream release. The fix is commit `1484854e0c8ddfda1baa4ad4cd965b8a9790aa81`, Artifex bug 709684. A distribution package can carry that commit under an older version number.
 
 The CNA score describes the interpreter. Whether a remote person can reach it depends on what calls Ghostscript. pwn.ai's index, updated 2026-11-18, records these confirmed paths. The case studies and the command-execution proofs are marked not published. One self-contained proof shows native memory control and does not spawn a shell.
 
@@ -44,6 +44,7 @@ pwn.ai does not report exploitation outside its own tests. The flaw is not in CI
 | Discovery | 2026-07-27; time/TZ unknown | pwn.ai, Type 1 font loader. [Index][pwn] |
 | Reported upstream | By 2026-09-02; time/TZ unknown | Artifex bug 709684. [Index][pwn] |
 | Ghostscript 10.08.0 | 2026-09-08; time/TZ unknown | The upstream fix. [Release][rel] |
+| Ghostscript 10.08.1 | 2026-12-09; time/TZ unknown | Current upstream release. [Releases][releases] |
 | Debian 13 security update | 2026-09-25 21:17:14 UTC | DSA-6516-1 ships 10.05.1~dfsg-1+deb13u2. The advisory text names CVE-2026-39919. The tracker credits this package, and the current trixie build 10.05.1~dfsg-1+deb13u3, as the fix for CVE-2026-125396. [DSA][dsa] [Tracker][deb] |
 | WordPress Core fix | 2026-08-12; time/TZ unknown | 7.0.4, tracked as CVE-2026-65640. Closes WordPress's own upload path. It does not update Ghostscript. [Advisory][wp] |
 | **CVE published** | **2026-11-09; time/TZ unknown** | VulnCheck. CVSS 4.0 8.5 and CVSS 3.1 7.8. [CVE][cve] |
@@ -95,6 +96,7 @@ pwn.ai does not report exploitation outside its own tests. The upgrade does not 
 - [pwn.ai, Upload2Shell][pwn] — evidence index, updated 2026-11-18. The paths, the accounts, and the statement that the case studies are not published.
 - [pwn.ai, How We Hacked the Pipes][research] — Paulos Yibelo, 2026-11-17. The font-loader use-after-free and the Roundcube, WordPress, and CUPS narratives.
 - [Ghostscript 10.08.0][rel] — Artifex, 2026-09-08. Commit `1484854e`.
+- [Ghostscript releases][releases] — Artifex, read 2026-12-12. Lists Ghostscript 10.08.1, released 2026-12-09, as the latest release.
 - [Debian tracker][deb] — read 2026-11-22. trixie fixed at 10.05.1~dfsg-1+deb13u3 (DSA-6516-1). bookworm-security fixed at 10.0.0~dfsg-11+deb12u9 (DLA-4914-1). forky and sid fixed at 10.08.0~dfsg-2.
 - [DSA-6516-1][dsa] — Salvatore Bonaccorso, 2026-09-25 21:17:14 UTC. The advisory text names CVE-2026-39919. The tracker is what credits the package for CVE-2026-125396.
 - [Ubuntu CVE-2026-125396](https://ubuntu.com/security/CVE-2026-125396) — published 2026-11-10, last updated 2026-11-18. Priority Medium. Every listed release is Needs evaluation.
@@ -112,6 +114,7 @@ pwn.ai does not report exploitation outside its own tests. The upgrade does not 
 [pwn]: https://pwn.ai/upload2shell
 [research]: https://pwn.ai/upload2shell/research.html
 [rel]: https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/tag/gs10080
+[releases]: https://www.ghostscript.com/releases/
 [deb]: https://security-tracker.debian.org/tracker/CVE-2026-125396
 [dsa]: https://lists.debian.org/debian-security-announce/2026/msg00429.html
 [wp]: https://github.com/WordPress/wordpress-develop/security/advisories/GHSA-8vr3-7mxf-gx8w

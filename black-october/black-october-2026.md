@@ -1,6 +1,6 @@
 # Black October: What Broke, What’s Exposed, and What to Patch
 
-**As of December 11, 2026**
+**As of December 12, 2026**
 
 [Security updates](../CHANGELOG.md) · [Maintenance process](MAINTENANCE.md)
 
@@ -11,6 +11,11 @@ The concern is justified: several flaws sit below application code, in runtimes,
 This report covers the major disclosures most relevant to developers and operators of personal infrastructure, plus related incidents that require credential rotation rather than a patch. It is not an exhaustive catalog of October CVEs. Some vulnerabilities were fixed earlier but received public technical disclosures or exploitation reports this month.
 
 ## Table of contents
+- [Gitea: diffpatch Git-hook remote code execution](#gitea-diffpatch-git-hook-remote-code-execution)
+- [Vite: network-exposed development server code execution](#vite-network-exposed-development-server-code-execution)
+- [Linux kernel: Use-After-Rebirth - socket-reuse local-root flaws](#linux-kernel-use-after-rebirth---socket-reuse-local-root-flaws)
+- [FBIJobs.gov: congressional report of recruitment-portal breach](#fbijobsgov-congressional-report-of-recruitment-portal-breach)
+- [Paragon spyware: Thai opposition leader’s iPhone compromise](#paragon-spyware-thai-opposition-leaders-iphone-compromise)
 - [FortiManager and FortiAnalyzer: administrative-interface authentication bypass](#fortimanager-and-fortianalyzer-administrative-interface-authentication-bypass)
 - [Microsoft IIS: path-equivalence access-restriction bypass](#microsoft-iis-path-equivalence-access-restriction-bypass)
 - [WatchGuard System Manager: an exposed management endpoint accepts no login](#watchguard-system-manager-an-exposed-management-endpoint-accepts-no-login)
@@ -882,6 +887,98 @@ The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited V
 
 ---
 
+## Gitea: diffpatch Git-hook remote code execution
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/gitea-60004.md):** [Detection](details/gitea-60004.md#detection) · [Remediation](details/gitea-60004.md#remediation) · [Verification](details/gitea-60004.md#verification) · [Timeline](details/gitea-60004.md#timeline)
+
+**CVEs:** [CVE-2026-60004](https://www.cve.org/CVERecord?id=CVE-2026-60004).
+
+**Gitea rates CVE-2026-60004 CVSS 3.1 9.8 Critical.** An attacker with ordinary repository write access can use `diffpatch` patch content to install and execute a Git hook as the Gitea operating-system service account. Default open registration can let an unauthenticated visitor obtain that write access by creating an account and repository. Versions **1.17 through before 1.27.1** are affected; **1.27.1** is fixed.
+
+**CISA KEV:** Listed — added 2026-08-25, federal due date 2026-08-28. CISA records ransomware use as Unknown and requires forensic triage. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Fix available | 2026-07-27; time/TZ unknown | Gitea 1.27.1. |
+| **Public announcement** | **2026-07-28 17:34:46 UTC** | GHSA-rcr6-4jqh-j84m. |
+| CISA KEV addition | 2026-08-25; time/TZ unknown | Due 2026-08-28; addition is not exploitation’s start date. |
+| CVE record published | 2026-08-26 19:45:00 UTC | MITRE CVE record. |
+| **Last updated** | **2026-12-12 05:08 EST (UTC−05:00)** | New guide; KEV live feed checked. |
+
+**Patch:** Upgrade every deployment to **Gitea 1.27.1 or later** and restart or redeploy it. Until then, restrict registration, repository creation, write access, and untrusted network exposure; these are not substitutes for the update. Preserve logs and investigate service-account activity before cleanup if the instance was exposed. [Guide](details/gitea-60004.md).
+
+## Vite: network-exposed development server code execution
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/vite-dev-server.md):** [Detection](details/vite-dev-server.md#detection) · [Remediation](details/vite-dev-server.md#remediation) · [Verification](details/vite-dev-server.md#verification) · [Timeline](details/vite-dev-server.md#timeline)
+
+**CVEs:** [CVE-2026-140097](https://www.cve.org/CVERecord?id=CVE-2026-140097).
+
+**GitHub rates this CVSS 4.0 9.1 Critical.** A network-exposed Vite development server can embed attacker-controlled module identifiers in generated JavaScript, enabling local-file disclosure and code execution in the server process. Only servers exposed with `--host` or a network-facing `server.host` setting meet the documented condition.
+
+**CISA KEV:** Listed — added 2026-12-11, federal due date 2026-12-14. CISA marks forensic triage required and ransomware use Unknown. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public advisory | 2026-11-10; time/TZ unknown | GitHub published GHSA-p4f5-76q4-ffq7. |
+| CISA KEV addition | 2026-12-11; time/TZ unknown | CISA added the CVE based on evidence of active exploitation. |
+| **Last updated** | **2026-12-12 05:04 EST (UTC−05:00)** | Added the KEV-listed Vite development-server flaw. |
+
+**Patch:** Upgrade Vite to **6.4.6, 7.3.8, 8.1.7, 8.2.5, or 8.3.7** on the applicable branch, or `vite-plus` to **1.5.1**. Until then, bind development servers to loopback or restrict them to trusted networks. Rebuild and restart affected development environments, then investigate previously exposed instances for file access, unexpected processes, and credential exposure. [Guide](details/vite-dev-server.md).
+
+## Linux kernel: Use-After-Rebirth - socket-reuse local-root flaws
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/linux-use-after-rebirth.md):** [Detection](details/linux-use-after-rebirth.md#detection) · [Remediation](details/linux-use-after-rebirth.md#remediation) · [Verification](details/linux-use-after-rebirth.md#verification) · [Timeline](details/linux-use-after-rebirth.md#timeline)
+
+**CVEs:** [CVE-2026-143204](https://www.cve.org/CVERecord?id=CVE-2026-143204), [CVE-2026-143466](https://www.cve.org/CVERecord?id=CVE-2026-143466).
+
+**The Linux kernel CNA rates both CVSS 3.1 7.8 High.** A local low-privileged process can use unsafe TCP role transitions or `IPV6_ADDRFORM` socket reuse to corrupt kernel memory. The public Ubuntu local-root proofs of concept are researcher-reported and were not independently reproduced for this guide.
+
+**CISA KEV:** Not listed (catalog 2026.12.11, checked 2026-12-12). Neither CVE is listed. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Upstream fixes | 2026-09-08; time/TZ unknown | Both fixes landed in mainline and 7.4-rc1. |
+| Public disclosure and researcher PoCs | 2026-12-09; time/TZ unknown | Local-root claims have not been independently reproduced for this guide. |
+| **Last updated** | **2026-12-12 05:12 EST (UTC−05:00)** | Added upstream and distribution tracking. |
+
+**Patch:** Install a vendor kernel package that explicitly fixes both CVEs, then reboot into it. Upstream floors include 6.1.194, 6.6.164, 6.12.121, 6.18.67, and 7.3.8; distribution availability remains incomplete. Restrict untrusted local workloads until a fixed kernel is booted. [Guide](details/linux-use-after-rebirth.md).
+
+## FBIJobs.gov: congressional report of recruitment-portal breach
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/fbi-jobs.md):** [Detection](details/fbi-jobs.md#detection) · [Remediation](details/fbi-jobs.md#remediation) · [Verification](details/fbi-jobs.md#verification) · [Timeline](details/fbi-jobs.md#timeline)
+
+**CVEs:** No CVE is identified in the congressional sources.
+
+House Judiciary Committee Democratic materials say the FBI reported that a September FBIJobs.gov breach affected at least 100,000 people, including personnel and security-clearance investigation material. They do not establish the access path, final scope, affected data fields, or individual impact.
+
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Reported breach | 2026-09; exact day and time/TZ unknown | The congressional sources do not establish when access began or ended. |
+| Public release | 2026-12-10; time/TZ unknown | The House Judiciary Committee Democratic minority published its summary and letter. |
+| **Last updated** | **2026-12-12 05:08 EST (UTC−05:00)** | Added congressional-source incident guidance. |
+
+**Response:** Validate any notice through independently obtained FBI or employing-agency contacts; do not send sensitive documents, passwords, or authentication codes in response to an unsolicited incident message. Absence of a notice leaves individual impact unknown. [Guide](details/fbi-jobs.md).
+
+## Paragon spyware: Thai opposition leader’s iPhone compromise
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/paragon-thailand.md):** [Detection](details/paragon-thailand.md#detection) · [Remediation](details/paragon-thailand.md#remediation) · [Verification](details/paragon-thailand.md#verification) · [Timeline](details/paragon-thailand.md#timeline)
+
+**CVEs:** No CVE is assigned.
+
+**No severity score is published.** Citizen Lab reports repeated 2026 compromises of one Thai opposition leader’s iPhone and attributes them to Paragon spyware with high confidence. The research does not identify a responsible Paragon customer, an affected iOS version, or a universal patch.
+
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. Citizen Lab confirmed compromise of this one device and attributes it to Paragon spyware with high confidence. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Initial infections observed | On or around 2026-02-04 and 2026-02-09; time/TZ unknown | Citizen Lab says the operator may have retained access from February until forensic collection began. |
+| **Public announcement** | **2026-12-10; time/TZ unknown** | Citizen Lab publication. |
+| **Last updated** | **2026-12-12 05:08 EST (UTC−05:00)** | New incident entry. |
+
+**Patch:** No public CVE, affected iOS version, or installable patch is identified. Do not treat an update or reboot as proof that an already compromised device is clear; preserve evidence and use qualified mobile-forensics support for a suspected device. [Guide](details/paragon-thailand.md).
+
 <a name="fortimanager-and-fortianalyzer-administrative-interface-authentication-bypass-cve-2026-147577"></a>
 ## FortiManager and FortiAnalyzer: administrative-interface authentication bypass
 
@@ -1010,7 +1107,7 @@ Hargreaves Lansdown confirms an unauthorized party obtained some client data, bu
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/us-water-plcs.md):** [Detection](details/us-water-plcs.md#detection) · [Remediation](details/us-water-plcs.md#remediation) · [Verification](details/us-water-plcs.md#verification) · [Timeline](details/us-water-plcs.md#timeline)
 
-FBI and EPA report disruptions after attacks on internet-facing Rockwell PLCs. Remove direct exposure, rotate controller credentials, and validate clean controller images. [Guide](details/us-water-plcs.md).
+FBI and EPA report July disruptions after attacks on internet-facing Rockwell MicroLogix 1100/1400 PLCs. Separately, AA26-097A assesses Iranian-affiliated actors targeted internet-exposed CompactLogix and Micro850 PLCs since at least March; the available notices do not link the activities. Remove direct exposure, rotate controller credentials, and validate clean controller images. [Guide](details/us-water-plcs.md).
 
 ## PAN-OS: SAML signature validation
 
@@ -4081,17 +4178,18 @@ Vulnerability Info Site: [pwn.ai](https://pwn.ai/upload2shell)
 
 **CVEs:** [CVE-2026-125396](https://www.cve.org/CVERecord?id=CVE-2026-125396)
 
-**VulnCheck rates [CVE-2026-125396](https://www.cve.org/CVERecord?id=CVE-2026-125396) CVSS 4.0 8.5 High.** VulnCheck is the CNA. It also scores CVSS 3.1 7.8. Both vectors are local: `CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N`. A PostScript or PDF document recovers the privileged `.forceput` operator through a type error in the Type 1 font loader and turns off the `-dSAFER` sandbox. The command runs as the process that rendered the file. Everything before **10.08.0**, released 2026-09-08, is the range the record names. pwn.ai's write-up of 2026-11-17 shows remote callers of that local interpreter: an IPP job to a shared CUPS queue with no login, a Roundcube attachment thumbnailed when the message was viewed, and a WordPress upload. WordPress fixed its own path separately as [CVE-2026-65640](https://www.cve.org/CVERecord?id=CVE-2026-65640), in 7.0.4. That does not update Ghostscript.
+**VulnCheck rates [CVE-2026-125396](https://www.cve.org/CVERecord?id=CVE-2026-125396) CVSS 4.0 8.5 High.** VulnCheck is the CNA. It also scores CVSS 3.1 7.8. Both vectors are local: `CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N`. A PostScript or PDF document recovers the privileged `.forceput` operator through a type error in the Type 1 font loader and turns off the `-dSAFER` sandbox. The command runs as the process that rendered the file. Everything before **10.08.0**, released 2026-09-08, is the range the record names; Artifex released **10.08.1** on 2026-12-09 as the current upstream release. pwn.ai's write-up of 2026-11-17 shows remote callers of that local interpreter: an IPP job to a shared CUPS queue with no login, a Roundcube attachment thumbnailed when the message was viewed, and a WordPress upload. WordPress fixed its own path separately as [CVE-2026-65640](https://www.cve.org/CVERecord?id=CVE-2026-65640), in 7.0.4. That does not update Ghostscript.
 
 **CISA KEV:** Not listed (catalog 2026.11.20, checked 2026-11-22). pwn.ai does not report exploitation outside its own tests. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | Ghostscript 10.08.0 | 2026-09-08; time/TZ unknown | The upstream fix, commit `1484854e`. |
+| Ghostscript 10.08.1 | 2026-12-09; time/TZ unknown | Current upstream release. |
 | Debian 13 | 2026-09-25 21:17:14 UTC | DSA-6516-1. The tracker marks 10.05.1~dfsg-1+deb13u3 fixed. |
 | **Public announcement** | **2026-11-09; time/TZ unknown** | VulnCheck published the CVE. CVSS 4.0 8.5. |
 | Public write-up | 2026-11-17; time/TZ unknown | pwn.ai. The case studies are not published. |
-| **Last updated** | **2026-11-28 07:01 EST (UTC−05:00)** | Rocky Linux and AlmaLinux shipped the Red Hat builds on November 26. |
+| **Last updated** | **2026-12-12 05:04 EST (UTC−05:00)** | Artifex released 10.08.1; the fixed floor remains 10.08.0. |
 
 **Patch:** Upgrade to **Ghostscript 10.08.0 or later** and restart the workers that render files. On RHEL 10, Rocky Linux 10, and AlmaLinux 10, install `ghostscript` **10.02.1-17.el10_3.1** (RHSA-2026:103517, November 25; Rocky and AlmaLinux, November 26). On RHEL 9, Rocky Linux 9, and AlmaLinux 9, install **9.54.0-20.el9_9.1**. On RHEL 8, Rocky Linux 8, and AlmaLinux 8, install **9.27-21.el8_10**. Oracle republishes those errata. On Debian 13, install **10.05.1~dfsg-1+deb13u3**. On Debian 12, install **10.0.0~dfsg-11+deb12u9** from bookworm-security. AlmaLinux's earlier production builds also close it. On Amazon Linux 2027 Preview, install **10.08.0-1.amzn2027.0.2**. Ubuntu still names no package. SUSE marks SLES 15 SP7, 16.0, and 16.1 In progress. Amazon Linux 2 and 2023 are Pending Fix. Update WordPress to **7.0.4 or later** as well: that closes one upload path and leaves the library in place.
 
@@ -9101,11 +9199,12 @@ Sources: [October 27 stable release](https://chromereleases.googleblog.com/2026/
 |---|---|---|
 | Public announcement | 2026-10-22; time/TZ unknown | TianoCore published GHSA-99cj-7hg9-mp4m. |
 | Stable tag | 2026-11-23 01:37 UTC | edk2-stable202611 contains the fix commit `fa789071`. The notes do not name the CVE. The advisory still says "Not patched currently". |
-| **Last updated** | **2026-12-01 19:00 EST (UTC−05:00)** | The stable tag contains the fix. Vendor firmware is separate. |
+| HPE and Red Hat fixes | 2026-12-01 and 2026-12-07; time/TZ unknown | Red Hat published RHEL 10.0 and 9.6 EUS `edk2-ovmf` fixes; HPE published Superdome Flex firmware. |
+| **Last updated** | **2026-12-12 05:04 EST (UTC−05:00)** | Added HPE firmware and Red Hat EUS packages. |
 
-**Patch:** For a build of the reference code, use **edk2-stable202611** or later. For a server, install the firmware update from the system vendor; the stable tag does not update a vendor image. Until that firmware is installed, disable unneeded PXE and isolate provisioning networks. Do not flash an arbitrary upstream snapshot.
+**Patch:** For a build of the reference code, use **edk2-stable202611** or later. HPE Superdome Flex BIOS **v4.18.01+** and Superdome Flex 280 BIOS **v2.18.01+** fix the flaw. For affected RHEL virtual machines, install RHSA-2026:104708 on RHEL 10.0 EUS (`edk2-ovmf-20241117-2.el10_0.3`) or RHSA-2026:104710 on RHEL 9.6 EUS (`edk2-ovmf-20241117-2.el9_6.3`). For other servers, install the vendor firmware update; the stable tag does not update a vendor image. Until that firmware is installed, disable unneeded PXE and isolate provisioning networks. Do not flash an arbitrary upstream snapshot.
 
-Sources: [TianoCore GHSA-99cj-7hg9-mp4m](https://github.com/tianocore/edk2/security/advisories/GHSA-99cj-7hg9-mp4m), [source-fix PR](https://github.com/tianocore/edk2/pull/13302), [CISA KEV feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json).
+Sources: [TianoCore GHSA-99cj-7hg9-mp4m](https://github.com/tianocore/edk2/security/advisories/GHSA-99cj-7hg9-mp4m), [source-fix PR](https://github.com/tianocore/edk2/pull/13302), [HPE BIOS bulletin](https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbhf05200en_us&docLocale=en_US), [RHSA-2026:104708](https://access.redhat.com/errata/RHSA-2026:104708), [RHSA-2026:104710](https://access.redhat.com/errata/RHSA-2026:104710), [CISA KEV feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json).
 
 ## Veeam Backup & Replication and Agent for Linux: authorization bypass and local privilege escalation
 
@@ -11535,8 +11634,8 @@ Source: [researcher’s WPSplinter advisory and device guidance](https://qkaiser
 | Combined public research | 2026-10-20; time/TZ unknown | Later than several component fixes. |
 | Bun fix | 2026-10-22 10:11 UTC | Bun 1.4.4 (GitHub release). |
 | Bun advisory | 2026-10-24 00:13 UTC | GHSA-cf8x-9m69-3gg3, vendor-rated High, no CVE; HTTP/3 server and opt-in HTTP/3 fetch client. |
-| h3, aioquic/mitmproxy fixes | Not established (as of 2026-10-26) | No fixed releases found; h3 fix PRs still open. |
-| **Last updated** | **2026-10-26 09:27 EDT (UTC−04:00)** | Bun HTTP/3 fix and remaining unfixed stacks. |
+| h3, aioquic/mitmproxy updates | 2026-12-06; time/TZ unknown | aioquic 1.9.3 is released; aioquic 1.8.0+ limits decoded HTTP/3 field sections, but no released mitmproxy Header Accordions fix is established. h3 0.0.9 does not claim this fix; PR #378 and issue #379 remain open. |
+| **Last updated** | **2026-12-12 05:04 EST (UTC−05:00)** | aioquic 1.9.3 and current h3/mitmproxy status. |
 
 Small QPACK-compressed header blocks expand into disproportionate memory usage. Affected implementations enforce decoded-header limits too late, incompletely, or not at all.
 
