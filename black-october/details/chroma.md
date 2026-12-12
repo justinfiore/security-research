@@ -8,7 +8,7 @@ Chroma, which hosts a database for AI applications, posted a status incident on 
 
 The page lists the fields it calls billing metadata. At team level: team UUID, team name, team slug, and billing state (an enumeration such as active or trial with credit). At database level: data-plane database ID, tenant UUID, last size in bytes, last billing emit time, last PostgreSQL commit LSN, last transaction record ID, and last position. It says the size, time, and log-position figures are what Orb uses to calculate bills.
 
-The same page says the service was scheduled to return at 9am ET on Friday, November 27. This guide did not read a later update that says it is back. The components the page lists as a major outage are the API, the dashboard, Package Search MCP, and the hosted embedding service.
+The same page says the incident was resolved at 2026-11-27 18:16 UTC and that Chroma was continuing to monitor the restored service. The components the page lists as a major outage are the API, the dashboard, Package Search MCP, and the hosted embedding service.
 
 **CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. Chroma says the access was a read of billing metadata and that it does not believe payment data or customer data was accessed. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
@@ -27,7 +27,7 @@ The same page says the service was scheduled to return at 9am ET on Friday, Nove
 |---|---|---|
 | Unauthorized read identified | 2026-11-26, "tonight"; time unknown | Chroma's status page, posted 2026-11-27. [Status][status] |
 | **Public notice** | **2026-11-27 05:15 UTC** | Status incident marked Identified. Service down. Customers told there is nothing to do. |
-| Planned return | 2026-11-27 09:00 ET (UTC−05:00) | The page's schedule. This guide did not confirm the service came back. |
+| **Service restoration resolved** | **2026-11-27 18:16 UTC** | Status incident marked Resolved; Chroma said it was continuing to monitor. |
 
 ## Detection
 
@@ -48,6 +48,6 @@ Chroma says the access was read-only and that payment data and customer data wer
 
 ## Sources
 
-- [Chroma status incident][status] — Identified 2026-11-27 05:15 UTC. Unauthorized read of billing metadata. No payment data or customer data believed accessed. No customer action.
+- [Chroma status incident][status] — Identified 2026-11-27 05:15 UTC; resolved 2026-11-27 18:16 UTC. Unauthorized read of billing metadata. No payment data or customer data believed accessed. No customer action.
 
 [status]: https://status.trychroma.com/cmwyj38t504rw0wpda1zcg9a4

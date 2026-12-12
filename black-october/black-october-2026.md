@@ -478,6 +478,8 @@ This report covers the major disclosures most relevant to developers and operato
 - **OTRS:** The CVE record now carries OTRS's CVSS 4.0 **8.7** score; **2026.8.2** remains the remediation. [Guide](details/otrs.md#remediation)
 - **EasyVista EV Reach:** The corrected Agent fixed floor is **11.0.15**; the CVE record now also carries CVSS 4.0 **8.7**. [Guide](details/ev-reach.md#remediation)
 - **Linux kernel (December 3):** Debian fixed all three tracked CVEs in bookworm-security **6.1.194-1**, trixie-security **6.12.121-1**, and forky/sid **7.3.8-1**. Reboot after updating. [Guide](details/linux-december-3.md#remediation)
+- **Current releases:** Advanced Form Integration is **2.13.1**, Chrome Stable is **159.0.8154.58/.59**, and Octopus self-hosted is 2027.0 build **13618**. [Details](details/advanced-form-integration.md#remediation)
+- **Incidents:** Microsoft restored Agent Framework's repository November 30; Chroma restored service November 27. AO3 is back in a degraded state, so change its password and every reused password. [Details](details/agent-framework.md)
 
 - Update [PAN-OS and Panorama with active SAML profiles](#pan-os-saml-signature-validation) using the branch-specific fix. Palo Alto reports exploit attempts; some branch fixes have a December 16 ETA.
 - Upgrade [Node.js](#nodejs-december-security-releases) to 22.24.0, 24.24.0 or 26.15.0 on the respective supported line and restart. The release fixes four High flaws with distinct conditions.
@@ -5783,12 +5785,13 @@ Sources: [Wordfence, CVE-2026-82568](https://www.wordfence.com/threat-intel/vuln
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | Advanced Form Integration 2.11.5 | 2026-11-10; time/TZ unknown | Hardened user role assignment. The changelog does not name the CVE. |
-| Advanced Form Integration 2.12.0 | 2026-11-25 10:58 GMT | The current release. The changelog does not name the CVE. |
+| Advanced Form Integration 2.12.0 | 2026-11-25 10:58 GMT | The prior current release. The changelog does not name the CVE. |
+| Advanced Form Integration 2.13.1 | 2026-12-11; time unknown | Current release. The security floor remains 2.11.5. |
 | Patchstack page | 2026-11-13; time/TZ unknown | CVSS 9.8. Required privilege Unauthenticated. The page also says low priority. |
 | **Public announcement** | **2026-11-15; time/TZ unknown** | Patchstack published the CVE record. NVD's published date is the same day and shows no time. |
-| **Last updated** | **2026-11-26 11:56 EST (UTC−05:00)** | The current release is 2.12.0. The fix is still 2.11.5. |
+| **Last updated** | **2026-12-11 (America/New_York)** | The current release is 2.13.1. The fix is still 2.11.5. |
 
-**Patch:** Update Advanced Form Integration (`advanced-form-integration`) to **2.12.0 or later**. 2.11.5 is the first version the record calls unaffected. If the plugin is unused, remove it. The update does not remove an administrator account that was already created.
+**Patch:** Update Advanced Form Integration (`advanced-form-integration`) to **2.13.1 or later**. 2.11.5 is the first version the record calls unaffected. If the plugin is unused, remove it. The update does not remove an administrator account that was already created.
 
 Sources: [Patchstack](https://patchstack.com/database/wordpress/plugin/advanced-form-integration/vulnerability/wordpress-advanced-form-integration-plugin-2-11-3-privilege-escalation-vulnerability?_s_id=cve), [CVE-2026-125769](https://www.cve.org/CVERecord?id=CVE-2026-125769), [detailed guide](details/advanced-form-integration.md).
 

@@ -1,6 +1,6 @@
 # PyPI: agent-framework 1.26.1 and 1.26.2 steal credentials
 
-**Last updated:** 2026-11-27 (America/New_York)
+**Last updated:** 2026-11-30 (America/New_York)
 
 [Main summary](../black-october-2026.md#pypi-agent-framework-1261-and-1262-steal-credentials) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -12,7 +12,7 @@ Each wheel adds a `.pth` file. Python runs `.pth` files at every interpreter sta
 
 Microsoft's issue, opened by Upwind, says the upload was outside the release pipeline and that whether the upload credential has been revoked is unconfirmed. Wiz says there is no `python-1.26.1` tag in `microsoft/agent-framework` and that the main branch does not contain the code.
 
-On November 25, 2026, Dan Taylor posted Microsoft's own statement. It says 1.26.1 and 1.26.2 were uploaded without authorization, both contained credential-stealing code, both were removed, and only the `agent-framework` meta-package was affected. It says the malicious code was in the published packages, not the repository, and that 1.26.0 and earlier, other Python packages, .NET, and Semantic Kernel are not affected. It tells anyone who installed either version to rotate every credential that environment could access, to rebuild from a clean image, and not to downgrade in place. It tells everyone else to pin `agent-framework==1.26.0` and hold there until Microsoft provides further guidance. The post does not say the publishing credential or the ESRP certificate was revoked. The repository was still unavailable when this guide was updated, with no timeline.
+On November 25, 2026, Dan Taylor posted Microsoft's own statement. It says 1.26.1 and 1.26.2 were uploaded without authorization, both contained credential-stealing code, both were removed, and only the `agent-framework` meta-package was affected. It says the malicious code was in the published packages, not the repository, and that 1.26.0 and earlier, other Python packages, .NET, and Semantic Kernel are not affected. It tells anyone who installed either version to rotate every credential that environment could access, to rebuild from a clean image, and not to downgrade in place. It tells everyone else to pin `agent-framework==1.26.0` and hold there until Microsoft provides further guidance. The post does not say the publishing credential or the ESRP certificate was revoked. Microsoft says it restored the repository on November 30; the `agent-framework` meta-package's latest PyPI release remains the clean 1.26.0.
 
 Wiz updated the same post on November 18 at 14:00 UTC. It says the attacker used a client certificate and private key for Microsoft's Engineering System Release Pipeline, the service that signs and publishes this package. A first publish from AWS was rejected by that service's IP filter. A second attempt from Microsoft-owned address space succeeded. Wiz says how the certificate was obtained is not known. The same update says the webhook token was on the free tier, which stores at most 50 requests, and that 17 of those are three unique cases where victim data left. A stored request is not a count of every install.
 
@@ -38,7 +38,8 @@ Wiz updated the same post on November 18 at 14:00 UTC. It says the attacker used
 | GitHub advisory | 2026-11-18 00:31:26 UTC | Critical malware. No patched version. [GHSA][ghsa] |
 | Wiz update | 2026-11-18 14:00 UTC | ESRP client certificate. Three unique exfiltrations in the 50 stored requests. [Wiz][wiz] |
 | **Microsoft statement** | **2026-11-25; time/TZ unknown** | Dan Taylor. Rebuild from a clean image. Pin 1.26.0 and hold. [Post][ms] |
-| **Last updated** | **2026-11-27 (America/New_York)** | Microsoft's own post. The pin stays 1.26.0. |
+| **Repository restored** | **2026-11-30; time/TZ unknown** | Microsoft says the repository was restored. The PyPI meta-package's latest release remains the clean 1.26.0. [Post][ms] |
+| **Last updated** | **2026-11-30 (America/New_York)** | Repository restoration does not change the incident scope or recovery guidance. The pin stays 1.26.0. |
 
 ## Detection
 
@@ -72,7 +73,7 @@ That includes Azure tokens requested from the instance metadata service, Azure D
 - [microsoft/agent-framework issue 10411][issue] — opened 2026-11-17 by Lidor Machluf, Upwind. Upload times, the second version, and the note that credential revocation is unconfirmed. Pin 1.26.0.
 - [Wiz][wiz] — November 17, 2026, updated 2026-11-18 14:00 UTC. No matching tag in the repository. Both versions gone from PyPI by about 21:30 UTC. The November 18 update says an ESRP client certificate was used, a publish from AWS was rejected, and a publish from Microsoft-owned address space succeeded. Of 50 stored webhook requests, 17 are three unique cases of victim data.
 - [OpenSSF malicious-packages, MAL-2026-20101](https://github.com/ossf/malicious-packages/blob/5f547b67f2daa8aa50d74a937b4c2077cccc495b/osv/malicious/pypi/agent-framework/MAL-2026-20101.json) — the OSV record GitHub cites.
-- [Microsoft, November 25, 2026][ms] — Dan Taylor. Only the meta-package. 1.26.0 and earlier are not affected. Rebuild from a clean image. Pin 1.26.0 and hold. The post does not say the credential was revoked.
+- [Microsoft, November 25 and 30, 2026][ms] — Dan Taylor. Only the meta-package. 1.26.0 and earlier are not affected. Rebuild from a clean image. Pin 1.26.0 and hold. Microsoft says the repository was restored November 30 and the clean 1.26.0 remains the meta-package's latest PyPI release. The post does not say the credential was revoked.
 
 [ghsa]: https://github.com/advisories/GHSA-764m-3ppc-5m73
 [ms]: https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-repository-update

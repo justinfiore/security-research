@@ -2,6 +2,11 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-11 20:50 EST (UTC−05:00) — Browser releases and incident recovery
+
+- **Chrome:** Current Stable is 159.0.8154.58/.59 and Extended Stable is 156.0.8078.149; keep treating KEV-listed CVE-2026-125350 as exploited. [Guide](black-october/details/chrome-156.md#remediation)
+- **Advanced Form Integration, Agent Framework, and Chroma:** Updated the current plugin release to 2.13.1 and recorded the Microsoft repository and Chroma service restorations. [Details](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)
+
 ## 2026-12-11 11:45 EST (UTC−05:00) — Current secure releases and recovery guidance
 
 - **Firefox and Thunderbird:** Current security targets are Firefox/Thunderbird 162, Firefox ESR 115.47 or 153.9, and Thunderbird ESR 153.9. [Guide](black-october/details/firefox.md#remediation)
