@@ -2,6 +2,10 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-12 02:30 EST (UTC−05:00) — .NET KEV ransomware update
+
+- **.NET Framework:** CISA KEV now marks ransomware use for CVE-2026-142748 as known. [Guide](black-october/details/dotnet-december.md#remediation)
+
 ## 2026-12-12 02:15 EST (UTC−05:00) — Released and pending infrastructure fixes
 
 - **Exchange, Apache HTTP Server, and PAN-OS:** Added released Exchange/Apache fixes and the current PAN-OS KEV and branch-release state. [Details](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)
