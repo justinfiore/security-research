@@ -4,7 +4,7 @@
 
 [Main Electrum summary](../black-october-2026.md#electrum-bitcoin-wallet-malicious-server-swaps-broadcast-transactions-so-a-fee-bump-pays-the-attacker) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
-**[GHSA-6jp4-8v48-cc5v][ghsa]: rated High by the Electrum maintainers. [CVE-2026-117601][cve] assigns CVSS 4.0 9.3; it identifies Electrum < 4.8.3 and 4.8.3 as fixed. Exploited in the wild, with at least one confirmed loss of funds.** Electrum is a light client: by documented design, it trusts its main server for unconfirmed (mempool) transactions. A malicious server can exploit this as follows: [Advisory][ghsa]
+**[CVE-2026-117601][cve] assigns CVSS 3.1 7.5 (High) and identifies Electrum < 4.8.3; the fix remains 4.8.3.** Separately, the Electrum maintainers rate [GHSA-6jp4-8v48-cc5v][ghsa] High and report exploitation in the wild, including at least one confirmed loss of funds. Electrum is a light client: by documented design, it trusts its main server for unconfirmed (mempool) transactions. A malicious server can exploit this as follows: [Advisory][ghsa]
 
 1. When the user broadcasts a payment (tx1), the server swallows it and never relays it to the Bitcoin network.
 2. It inserts a **conflicting tx2 with invalid signatures** into the wallet's history. Tx2 spends the same inputs to an attacker address, ground so that its last four characters match the legitimate recipient's.
@@ -37,7 +37,7 @@
 | 4.8.3 tagged | 2026-10-23 17:19:56 UTC | Signed tag. The release notes call it a "security update". [Tag][tag] [Release notes][notes] |
 | 4.8.3 binaries released | 2026-10-24; time/TZ unknown | Per the advisory timeline. [Advisory][ghsa] [Downloads][dl] |
 | Advisory published (public announcement) | 2026-10-24 12:52:42 UTC | GitHub advisory, published by SomberNight. Last updated 2026-10-25 14:45:58 UTC. [Advisory][ghsa] |
-| CVE published | 2026-10-27; time/TZ unknown | VulnCheck assigned CVE-2026-117601, CVSS 4.0 9.3, for Electrum <4.8.3. [CVE record][cve] |
+| CVE published | 2026-10-27; time/TZ unknown | VulnCheck assigned CVE-2026-117601, now scored CVSS 3.1 7.5 (High), for Electrum <4.8.3; the fix remains 4.8.3. [CVE record][cve] |
 | CISA KEV | Not listed (catalog 2026.10.28, checked 2026-10-28) | Absence from KEV is not evidence that exploitation has not occurred. |
 
 ## Detection
@@ -85,7 +85,7 @@ A clean history does not prove a different server was honest. The fix still does
 ## Sources
 
 - [GHSA-6jp4-8v48-cc5v][ghsa]: description, affected and fixed versions, exploitation remarks, timeline and credits.
-- [CVE-2026-117601][cve]: CVSS 4.0 score and affected/fixed version assignment.
+- [CVE-2026-117601][cve]: CVSS 3.1 7.5 (High) score and affected version assignment; the fix remains 4.8.3.
 - [Fix merge commit 90fe308][fix]; [4.8.3 tag][tag]; [4.8.3 release notes][notes]; [download directory][dl].
 
 [ghsa]: https://github.com/spesmilo/electrum/security/advisories/GHSA-6jp4-8v48-cc5v

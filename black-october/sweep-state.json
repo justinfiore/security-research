@@ -221,7 +221,7 @@
       "hold": "none"
     },
     "btcpay-server.md": {
-      "last_checked": "2026-11-28T15:56:27Z",
+      "last_checked": "2026-12-12T05:01:27Z",
       "hold": "none"
     },
     "bunnings.md": {
@@ -245,7 +245,7 @@
       "hold": "none"
     },
     "checkmk.md": {
-      "last_checked": "2026-11-28T15:56:27Z",
+      "last_checked": "2026-12-12T05:01:27Z",
       "hold": "none"
     },
     "checkpoint-gaia.md": {
@@ -329,7 +329,7 @@
       "hold": "awaiting-fix"
     },
     "control-web-panel.md": {
-      "last_checked": "2026-11-28T15:56:27Z",
+      "last_checked": "2026-12-12T05:01:27Z",
       "hold": "none"
     },
     "cpguard.md": {
@@ -397,7 +397,7 @@
       "hold": "none"
     },
     "delinea-secret-server.md": {
-      "last_checked": "2026-11-28T15:56:27Z",
+      "last_checked": "2026-12-12T05:01:27Z",
       "hold": "none"
     },
     "dell-enterprise-sonic.md": {
@@ -457,7 +457,7 @@
       "hold": "awaiting-fix"
     },
     "electrum.md": {
-      "last_checked": "2026-11-28T15:56:27Z",
+      "last_checked": "2026-12-12T05:01:27Z",
       "hold": "none"
     },
     "elixir-bandit.md": {
@@ -701,7 +701,7 @@
       "hold": "none"
     },
     "ibm-api-connect.md": {
-      "last_checked": "2026-11-28T15:56:27Z",
+      "last_checked": "2026-12-12T05:01:27Z",
       "hold": "none"
     },
     "ibm-guardium.md": {
@@ -761,7 +761,7 @@
       "hold": "none"
     },
     "jenkins-october.md": {
-      "last_checked": "2026-11-28T15:56:27Z",
+      "last_checked": "2026-12-12T05:01:27Z",
       "hold": "none"
     },
     "jetbrains-hub.md": {
@@ -785,7 +785,7 @@
       "hold": "none"
     },
     "jumis.md": {
-      "last_checked": "2026-11-28T15:56:27Z",
+      "last_checked": "2026-12-12T05:01:27Z",
       "hold": "none"
     },
     "juniper-session-smart.md": {
@@ -809,7 +809,7 @@
       "hold": "awaiting-distros"
     },
     "kubeflow-pipelines.md": {
-      "last_checked": "2026-11-28T15:56:27Z",
+      "last_checked": "2026-12-12T05:01:27Z",
       "hold": "none"
     },
     "kyverno.md": {
@@ -989,7 +989,7 @@
       "hold": "none"
     },
     "mongodb.md": {
-      "last_checked": "2026-11-28T15:56:27Z",
+      "last_checked": "2026-12-12T05:01:27Z",
       "hold": "none"
     },
     "movable-type.md": {
@@ -1041,7 +1041,7 @@
       "hold": "none"
     },
     "nextjs.md": {
-      "last_checked": "2026-11-28T15:56:27Z",
+      "last_checked": "2026-12-12T05:01:27Z",
       "hold": "none"
     },
     "nginx.md": {
@@ -1181,7 +1181,7 @@
       "hold": "none"
     },
     "pillow.md": {
-      "last_checked": "2026-11-28T15:56:27Z",
+      "last_checked": "2026-12-12T05:01:27Z",
       "hold": "none"
     },
     "pingidm-december.md": {
@@ -1309,7 +1309,7 @@
       "hold": "none"
     },
     "sap-november.md": {
-      "last_checked": "2026-11-28T15:56:27Z",
+      "last_checked": "2026-12-12T05:01:27Z",
       "hold": "none"
     },
     "screenconnect-rmm.md": {
@@ -1673,7 +1673,7 @@
       "hold": "awaiting-fix"
     },
     "wordpress-w3tc.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T05:01:27Z",
       "hold": "none"
     },
     "wordpress-wp-connect.md": {
@@ -1729,7 +1729,7 @@
       "hold": "none"
     },
     "zodia-custody.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T05:01:27Z",
       "hold": "none"
     },
     "zonealarm.md": {

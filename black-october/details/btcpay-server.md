@@ -1,12 +1,12 @@
 # BTCPay Server: hot-wallet thefts on 2.4.1 and earlier
 
-**Last updated:** 2026-11-06 (America/New_York)
+**Last updated:** 2026-11-17 (America/New_York)
 
 [Back to BTCPay Server summary](../black-october-2026.md#btcpay-server-hot-wallet-thefts-on-241-and-earlier) · [Changelog](../../CHANGELOG.md)
 
 BTCPay Server reported Bitcoin and Litecoin stolen from hot wallets on servers running **2.4.1 (released 23 July 2026) or earlier**. The project says the attackers used a different method to exploit the vulnerability fixed in **2.4.2 (7 August 2026)**. The project calls that vulnerability critical and says it was exploited. It does not publish a CVSS score.
 
-The August advisory described a different result: an unauthenticated attacker could read LND `.macaroon` credential files and move funds on that Lightning node. After review, BTCPay said its own on-chain wallets were not affected by the attacks it had then reviewed. VulnCheck assigned [CVE-2026-119757][cve] to that August flaw on November 5 and rates it **CVSS 4.0 9.3 and CVSS 3.1 9.8 Critical**. The record says versions before 2.4.2, including the 2.4.2 release candidates, are affected, which matches BTCPay's range. BTCPay's August page, last updated November 2 at 2:22:16 PM, still does not name a CVE. The November advisory says the new method stole from hot wallets, which hold spending keys on the server. Wallets whose spending keys stay off the server, including hardware wallets, were not affected by these thefts. Nothing in the November advisory or the CVE record says the hot-wallet thefts are CVE-2026-119757. Those thefts still have no CVE.
+The August advisory described a different result: an unauthenticated attacker could read LND `.macaroon` credential files and move funds on that Lightning node. After review, BTCPay said its own on-chain wallets were not affected by the attacks it had then reviewed. VulnCheck assigned [CVE-2026-119757][cve] to that August flaw on November 5 and rates it **CVSS 4.0 9.3 and CVSS 3.1 9.8 Critical**. The record says versions before 2.4.2, including the 2.4.2 release candidates, are affected, which matches BTCPay's range. **Separately, CISA-ADP's November 17 SSVC enrichment in that CVE record sets `Exploitation: none`. That is CISA-ADP's assessment, not BTCPay's August finding: BTCPay confirmed the 2.4.2 flaw was actively exploited.** BTCPay's August page, last updated November 2 at 2:22:16 PM, still does not name a CVE. The November advisory says the new method stole from hot wallets, which hold spending keys on the server. Wallets whose spending keys stay off the server, including hardware wallets, were not affected by these thefts. Nothing in the November advisory or the CVE record says the hot-wallet thefts are CVE-2026-119757. Those thefts still have no CVE.
 
 **CISA KEV:** Not listed (catalog 2026.11.04, checked 2026-11-06). BTCPay confirms thefts on 2.4.1 and earlier. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
@@ -29,6 +29,7 @@ Times below are UTC, from BTCPay's November 2 advisory, unless noted.
 | 2026-08-07 | 2.4.2 released, fixing the vulnerability. GitHub tag published 15:31 UTC. The release notes say the vulnerability was being actively exploited and do not assign a CVE. [2.4.2][v242] |
 | 2026-08-07 | August advisory: unauthenticated read of LND `.macaroon` files; on-chain BTCPay wallets not affected by the attacks then reviewed. Only LND deployments had that credential risk. The page does not name a CVE. [August advisory][aug] |
 | 2026-11-05 | VulnCheck publishes CVE-2026-119757 for the August LND flaw. CVSS 4.0 9.3 and CVSS 3.1 9.8. It names no new fix. [CVE][cve] |
+| 2026-11-17 | CISA-ADP adds an SSVC enrichment to the CVE record: `Exploitation: none`, `Automatable: yes`, and `Technical Impact: total`. This is CISA-ADP's assessment; BTCPay had already confirmed August exploitation of the 2.4.2 flaw. [CVE][cve] |
 | 2026-10-29 13:48 UTC | 2.4.7 released. It fixes 85 findings from Anthropic's OSS Scanner (1 Critical, 13 High, 52 Medium, 19 Low, using the report's ratings). The November advisory does not say those findings are the hot-wallet attack. [2.4.7][v247] |
 | 2026-11-01 13:46 | A wallet drain described in the incident reports. BTCPay has not established when exploitation of this method began. [November advisory][nov] |
 | 2026-11-01 20:56 | First email reporting a theft. [November advisory][nov] |
@@ -69,7 +70,7 @@ Times below are UTC, from BTCPay's November 2 advisory, unless noted.
 
 - [November advisory: versions 2.4.1 and earlier][nov] — attacked range, the different method against the 2.4.2 fix, rebuild steps, and the UTC timeline.
 - [August advisory: update to 2.4.2][aug] — LND `.macaroon` exposure, exploited, on-chain wallets not affected in that review. The page still names no CVE. Last updated 2026-11-02 2:22:16 PM (timezone not stated on the page).
-- [CVE-2026-119757][cve] — VulnCheck, published 2026-11-05. CVSS 4.0 9.3 and CVSS 3.1 9.8. The August flaw. Not listed in KEV.
+- [CVE-2026-119757][cve] — VulnCheck, published 2026-11-05. CVSS 4.0 9.3 and CVSS 3.1 9.8. The August flaw. CISA-ADP added an SSVC enrichment on 2026-11-17 with `Exploitation: none`; that CISA-ADP assessment is separate from BTCPay's confirmed August exploitation. Not listed in KEV.
 - [BTCPay Server 2.4.2 release][v242] — 2026-08-07, vulnerability actively exploited.
 - [BTCPay Server 2.4.7 release][v247] — 2026-10-29, 85 scanner findings. Not described as the November attack fix.
 - [1 November shutdown warning][xwarn] — shut down while the investigation continued.

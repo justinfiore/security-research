@@ -2,6 +2,12 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-12 00:30 EST (UTC−05:00) — Pending Next.js fixes and advisory corrections
+
+- **Next.js:** Recorded Vercel's December 15 notice of eight pending High advisories and patches; exact ranges await publication. [Guide](black-october/details/nextjs.md#remediation)
+- **BTCPay and Electrum:** Distinguished BTCPay's confirmed incident from CISA-ADP's CVE enrichment, and recorded Electrum's CVSS 3.1 7.5 metric without changing its 4.8.3 remediation. [Details](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)
+- **SAP:** Added the December login-gated updates to Notes 3834842 and 3809953. [Guide](black-october/details/sap-november.md#remediation)
+
 ## 2026-12-12 00:15 EST (UTC−05:00) — WordPress and incident follow-up
 
 - **WordPress:** 7.2 is now the current upgrade offer; November's advisory-specific floors are unchanged. [Guide](black-october/details/wordpress-nov18.md#remediation)

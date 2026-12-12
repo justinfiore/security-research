@@ -1,10 +1,12 @@
 # SAP: November patch day - unauthenticated code execution in Web Dispatcher, ICM, and Gateway
 
-**Last updated:** 2026-11-11 (America/New_York)
+**Last updated:** 2026-12-12 (America/New_York)
 
 [Main SAP November summary](../black-october-2026.md#sap-november-patch-day---unauthenticated-code-execution-in-web-dispatcher-icm-and-gateway) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
 **SAP (CNA) rates four of these CVSS 3.1 10.0 Critical and five more Critical at 9.9, 9.9, 9.9, 9.6, and 9.1. NVD has added no score of its own.** All nine records were published 2026-11-10, between 00:17 and 00:43 UTC, as part of the November 10 SAP Security Patch Day. Each CVE record links an SAP Note at `me.sap.com`, which requires an SAP login. Those notes were not read for this guide, so no fixed patch level is stated here. SAP published the public patch-day page on November 10. It lists 35 new security notes and 4 GitHub security advisories, plus 3 updates to notes released earlier. It names affected versions and scores, and it does not name a fixed patch level. The notes index now links that page. A read on November 10 did not find the link. [November bulletin][nov] [CNA records][cve-list]
+
+**December update:** SAP's December 8 patch-day bulletin identifies November Notes [3834842][n3834842] (CVE-2026-109795) and [3809953][n3809953] (CVE-2026-120008) as updates. The public bulletin does not describe the note-level changes, and both notes remain SAP-login-gated; review the current notes and apply any updated instructions for the affected release. [December bulletin][dec]
 
 The four unauthenticated 10.0 flaws:
 
@@ -47,6 +49,7 @@ The other five Critical flaws:
 | Private discovery/report | Unknown | No researcher or report date is named in the CVE records. |
 | SAP Security Patch Day | 2026-11-10; time/TZ unknown | Second Tuesday of November. [Patch day index][patchday] |
 | Public bulletin | 2026-11-10; time/TZ unknown | SAP's page lists 35 new notes and 4 GitHub advisories, plus 3 updates. It names no fixed patch level. [November bulletin][nov] |
+| December updates | 2026-12-08; time/TZ unknown | December Patch Day identifies Notes 3834842 (CVE-2026-109795) and 3809953 (CVE-2026-120008) as updates to November notes. The note contents require SAP login. [December bulletin][dec] |
 | CVE records published | 2026-11-10 00:17–00:43 UTC | Nine Critical records, SAP CNA. [CNA records][cve-list] |
 | Exploitation evidence | None found | No vendor or government report of exploitation was found. |
 | CISA KEV | Not listed (catalog 2026.11.10) | Checked 2026-11-11 against the live feed. [KEV JSON][kev] |
@@ -70,9 +73,10 @@ SAP and the reviewed sources have published no indicators of compromise and no r
 
 1. **Apply the November 10 SAP Security Notes** through your normal SAP maintenance process, starting with the four 10.0 notes on anything reachable from the internet: [3849308][n3849308], [3778556][n3778556], [3778530][n3778530], and [3798345][n3798345]. Then the 9.9 and 9.6 notes: [3792735][n3792735], [3809153][n3809153], [3834842][n3834842], and [3804858][n3804858]. Then [3799117][n3799117]. Each note is behind an SAP login and names the correction for your release. This guide does not repeat a patch level it has not read.
 2. **Apply the rest of the November note set.** The day also includes High flaws, including an 8.9 memory corruption from an unauthenticated RFC request ([CVE-2026-76966](https://www.cve.org/CVERecord?id=CVE-2026-76966), note [3769130][n3769130]) and an 8.2 out-of-bounds write in the Internet Graphics Service ([CVE-2026-120008](https://www.cve.org/CVERecord?id=CVE-2026-120008), note [3809953][n3809953]).
-3. **Until the kernel notes are applied, limit who can reach the ports.** Restrict network access to SAP Gateway, Web Dispatcher, and ICM to the networks that need them. Review the SAML2 configuration on ABAP systems. Neither step replaces the note.
-4. **Kernel and Web Dispatcher fixes need a restart** of the component that was updated. Plan it. Installing the package does not fix a process that is still running.
-5. **Rollback caution:** Reverting the kernel or the note re-opens the flaw.
+3. **Review the December updates before closing either November note.** December Patch Day identifies [3834842][n3834842] and [3809953][n3809953] as updates. Use an SAP login to review the current instructions and apply any update for the affected release; the public bulletin does not say what changed. [December bulletin][dec]
+4. **Until the kernel notes are applied, limit who can reach the ports.** Restrict network access to SAP Gateway, Web Dispatcher, and ICM to the networks that need them. Review the SAML2 configuration on ABAP systems. Neither step replaces the note.
+5. **Kernel and Web Dispatcher fixes need a restart** of the component that was updated. Plan it. Installing the package does not fix a process that is still running.
+6. **Rollback caution:** Reverting the kernel or the note re-opens the flaw.
 
 ## Verification
 
@@ -92,6 +96,7 @@ SAP and the reviewed sources have published no indicators of compromise and no r
 - [CVE-2026-120017][c120017], [CVE-2026-89126][c89126], [CVE-2026-76964][c76964], [CVE-2026-89103][c89103], [CVE-2026-76965][c76965], [CVE-2026-109803][c109803], [CVE-2026-109795][c109795], [CVE-2026-89119][c89119], [CVE-2026-109798][c109798] — SAP CNA records, published 2026-11-10. Scores, vectors, affected components, and note links.
 - [SAP Security Patch Day index][patchday] — reread 2026-11-11. November 10 is a link to the November bulletin. A read on November 10 found the date with no link.
 - [SAP Security Patch Day, November 2026][nov] — reread 2026-11-11. 35 new notes and 4 GitHub advisories, plus 3 updates. Affected versions and scores. No fixed patch level. Note 3804858 also lists CVE-2026-120014 at 7.6. The nine `me.sap.com` notes still return an unauthenticated redirect to SAP login.
+- [SAP Security Patch Day, December 2026][dec] — reread 2026-12-12. Identifies Notes 3834842 and 3809953 as updates to notes released on November Patch Day. It does not describe the note-level changes; the linked notes require SAP login.
 - [SecurityOnline, November 10 2026][news] — secondary count of the day's notes (9 Critical, 15 High, 13 Medium, 1 Low). Not a source for versions or scores.
 - [CISA KEV JSON feed][kev] — none of the nine is listed in catalog 2026.11.10, checked 2026-11-11.
 
@@ -117,6 +122,7 @@ SAP and the reviewed sources have published no indicators of compromise and no r
 [n3769130]: https://me.sap.com/notes/3769130
 [n3809953]: https://me.sap.com/notes/3809953
 [nov]: https://support.sap.com/en/my-support/knowledge-base/security-notes-news/november-2026.html
+[dec]: https://support.sap.com/en/my-support/knowledge-base/security-notes-news/december-2026.html
 [patchday]: https://support.sap.com/en/my-support/knowledge-base/security-notes-news.html
 [news]: https://securityonline.info/sap-security-patch-day-november-2026/
 [kev]: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json

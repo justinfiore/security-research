@@ -1,10 +1,12 @@
 # Next.js: unauthenticated RCE in use cache and Image Optimization
 
-**Last updated:** 2026-11-11 (America/New_York)
+**Last updated:** 2026-12-15 (America/New_York)
 
 [Main Next.js summary](../black-october-2026.md#nextjs-unauthenticated-rce-then-november-cache-disclosure) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
 **Two Critical unauthenticated remote code execution (RCE) advisories, fixed in Next.js 16.4.1 and, for the second, also in 15.5.28, published 2026-10-14. Vercel rates each Critical, CVSS 4.0 9.5. The Image Optimization issue maps to the librsvg flaw [CVE-2026-96889](https://www.cve.org/CVERecord?id=CVE-2026-96889), which Red Hat (the CVE's CNA) scores CVSS 3.1 7.8 High, with a local attack vector. NVD has added no score of its own. A later release, 16.4.5 and 15.5.29 on 2026-11-03, fixes seven more issues. GitHub rates every one Medium, CVSS 4.0 6.0–6.9. The blog calls the first of them High. None of these CVEs is listed in CISA KEV (catalog 2026.10.30, checked 2026-11-03).** [GHSA-673q][ghsa-cache] [GHSA-2464][ghsa-img] [November blog][blog-nov] [KEV][kev]
+
+**December 15 advance notice:** Next.js says that eight High issues will receive advisories and patches on the 16.5.x line on December 16. The advisories, including affected ranges and exact patched versions, are not yet published. Do not infer an affected range or treat a particular 16.5.x version as the fix before publication.
 
 | Issue | Component | Vercel rating | Affected `next` | Fixed `next` | Workaround |
 |---|---|---|---|---|---|
@@ -62,6 +64,7 @@ The November issues disclose or substitute cached content, or let an SVG past a 
 | Next.js 16.4.4 | 2026-11-02 16:41 UTC | Bug-fix backport. The release note says it is not the November security release. [16.4.4][rel1644] |
 | `next` 16.4.5 and 15.5.29 on npm | 2026-11-03 18:01:54 UTC and 18:36:52 UTC | Versions named in the November blog. [npm registry][npm-next] |
 | **November advisories published** | **2026-11-03 18:39:36–18:39:54 UTC** | Seven GHSA records. GitHub severity Medium on all seven. The blog, published the same day, calls GHSA-mfr8 High. [November blog][blog-nov] |
+| **December advance notice** | **2026-12-15** | Eight High issues are due to receive advisories and 16.5.x patches on December 16. Affected ranges and exact patched versions are not yet published. |
 | React RSC advisories GHSA-xqc2-xf4c-x3h3 and GHSA-h3gv-c5rc-p453 | 2026-10-14 17:08 UTC | Upstream fixes in 19.0.9, 19.1.10, 19.2.9 and 19.3.1. [React GHSA-xqc2][react-rce] |
 | **Public announcement:** Next.js advisories published | **2026-10-14 17:46:48 UTC** (GHSA-2464), 17:47:07 UTC (GHSA-673q), 17:47:43 UTC (GHSA-p3m5) | Repository advisories, with the blog post the same day. [GHSA-2464][ghsa-img] [GHSA-673q][ghsa-cache] [Next.js blog][blog] |
 | GitHub Advisory Database (reviewed) entries | 2026-10-22 15:50–16:42 UTC | Needed for `npm audit` and SCA tools. CSA reported on 2026-10-15 that the advisories were missing from npm's feed. [GitHub DB][ghdb-img] [CSA note][csa] |
@@ -123,15 +126,16 @@ Finding nothing does not prove the server was not exploited. Memory-corruption e
 
 ## Remediation
 
-1. **Upgrade `next`** to **16.4.5** (16.x) or **15.5.29** (15.x), then reinstall so that `sharp` resolves to 0.35.5 or later. 16.4.1 and 15.5.28 fix the October RCE and DoS issues only. 16.4.1 requires `^0.35.5`, and 15.5.28 allows `^0.34.3 || ^0.35.5`. On 15.x, **check that the resolved `sharp` is 0.35.5 or later** and do not assume it. [npm registry][npm-next] [November blog][blog-nov]
-2. Lines **older than 15.5** have no listed fix for the October issues. The response-framing advisory's 15.x row now stops at 15.5.28 and names 15.5.29. It does not name a fix for a line older than 15.5, so do not treat one as fixed. [Next.js blog][blog] [GHSA-pc58][ghsa-pc58]
-3. **Rebuild and redeploy** every image, serverless bundle and standalone output (`.next/standalone` carries its own `node_modules`). Restart long-running Node processes.
-4. **If you cannot upgrade immediately:**
+1. **Upgrade `next`** to **16.4.5** (16.x) or **15.5.29** (15.x), then reinstall so that `sharp` resolves to 0.35.5 or later. This guidance addresses the published October and November issues. 16.4.1 and 15.5.28 fix the October RCE and DoS issues only. 16.4.1 requires `^0.35.5`, and 15.5.28 allows `^0.34.3 || ^0.35.5`. On 15.x, **check that the resolved `sharp` is 0.35.5 or later** and do not assume it. [npm registry][npm-next] [November blog][blog-nov]
+2. **For the December 16 release,** prepare to upgrade to the patched 16.5.x version once the advisories name it. Do not claim a newly affected range, exact patched version, or 15.x availability before publication.
+3. Lines **older than 15.5** have no listed fix for the October issues. The response-framing advisory's 15.x row now stops at 15.5.28 and names 15.5.29. It does not name a fix for a line older than 15.5, so do not treat one as fixed. [Next.js blog][blog] [GHSA-pc58][ghsa-pc58]
+4. **Rebuild and redeploy** every image, serverless bundle and standalone output (`.next/standalone` carries its own `node_modules`). Restart long-running Node processes.
+5. **If you cannot upgrade immediately:**
    - For the SVG issue, pin `sharp` to 0.35.5 or later, or block SVG decoding in code you control with `sharp.block({ operation: ["VipsForeignLoadSvg"] })`, which sharp documents. [sharp GHSA][sharp-ghsa] Also set `dangerouslyAllowSVG` to `false` unless you need it.
    - There is **no workaround** for the `use cache` RCE or the Server Actions DoS. [GHSA-673q][ghsa-cache] [GHSA-p3m5][ghsa-dos]
    - For the November shell-cache issue only, set `partialPrefetching: true`. That does not fix the other November issues. [GHSA-vvgp][ghsa-vvgp]
-5. If you use React Server Components outside Next.js, upgrade `react-server-dom-*` to 19.0.9, 19.1.10, 19.2.9 or 19.3.1. [React GHSA-xqc2][react-rce]
-6. Running `node` as a Position Independent Executable makes the librsvg flaw harder to exploit. sharp warns that the "official" Node.js binaries are not built that way. This hardening does not fix the flaw. [sharp GHSA][sharp-ghsa]
+6. If you use React Server Components outside Next.js, upgrade `react-server-dom-*` to 19.0.9, 19.1.10, 19.2.9 or 19.3.1. [React GHSA-xqc2][react-rce]
+7. Running `node` as a Position Independent Executable makes the librsvg flaw harder to exploit. sharp warns that the "official" Node.js binaries are not built that way. This hardening does not fix the flaw. [sharp GHSA][sharp-ghsa]
 
 **Rollback caution:** Rolling back below 16.4.5 or 15.5.29 brings the November issues back. Rolling back below 16.4.1 or 15.5.28 also brings the October RCE and DoS issues back. Keep the old artifacts out of deployment pipelines.
 
