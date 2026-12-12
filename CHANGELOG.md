@@ -6,6 +6,7 @@
 
 - **GitLab and LIVE555:** Updated current targets to GitLab 19.4.12/19.5.10/19.6.3 and LIVE555 2026.12.08. [Details](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)
 - **N-able Mail Assure and Optimizely:** Recorded N-able event resolution and Optimizely’s confirmation that current snippets are clean without credential or snippet rotation. [Details](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)
+- **Mitel MiCollab and MiVB:** Added Mitel's distinct actively exploited MISA-2026-0015, whose updates remain in development; do not treat the separate MISA-0012 patch as its remediation. [Guide](black-october/details/micollab.md#remediation)
 
 ## 2026-12-11 20:50 EST (UTC−05:00) — Browser releases and incident recovery
 

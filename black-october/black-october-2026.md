@@ -482,6 +482,7 @@ This report covers the major disclosures most relevant to developers and operato
 - **Incidents:** Microsoft restored Agent Framework's repository November 30; Chroma restored service November 27. AO3 is back in a degraded state, so change its password and every reused password. [Details](details/agent-framework.md)
 - **GitLab and LIVE555:** Current targets are GitLab **19.4.12 / 19.5.10 / 19.6.3** and LIVE555 **2026.12.08**; their prior security floors remain valid. [GitLab](details/gitlab-ruby.md#remediation) · [LIVE555](details/live555.md#remediation)
 - **N-able Mail Assure and Optimizely:** N-able event 202672 resolved November 25 with no public RCA yet. Optimizely confirms current snippets are clean and needs no credential or snippet rotation. [N-able](details/nable-mail.md#verification) · [Optimizely](details/optimizely.md#remediation)
+- **Mitel MiCollab and MiVB:** A distinct actively exploited MISA-2026-0015 affects MiCollab through **10.3.0.18** and MiVB through **R2.1.0.9**. Updates remain in development; Mitel's service-impacting hardening guidance requires KB000129466 access. [Guide](details/micollab.md#remediation)
 
 - Update [PAN-OS and Panorama with active SAML profiles](#pan-os-saml-signature-validation) using the branch-specific fix. Palo Alto reports exploit attempts; some branch fixes have a December 16 ETA.
 - Upgrade [Node.js](#nodejs-december-security-releases) to 22.24.0, 24.24.0 or 26.15.0 on the respective supported line and restart. The release fixes four High flaws with distinct conditions.
