@@ -2,6 +2,11 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-12 01:00 EST (UTC−05:00) — SSVC evidence and Console fixes
+
+- **HyperSpy, Mitel OpenScape, and Moneo:** Added current CISA SSVC PoC assessments without treating them as confirmed active exploitation. [Details](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)
+- **WP Rocket and NetScaler Console:** Expanded WP Rocket detection for current attack variants and added the NetScaler Console 14.1-74.36 Critical-CVE floor. [Details](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)
+
 ## 2026-12-12 00:45 EST (UTC−05:00) — Splunk, FOG, and CVE coverage
 
 - **Splunk:** Added App for Stream 8.1.7 and AI Assistant 2.0.0 fixes; the SOAR NGINX fix remains in progress. [Guide](black-october/details/splunk-november.md#remediation)

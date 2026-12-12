@@ -1,6 +1,6 @@
 # HyperSpy: opening a data file runs Python
 
-**Last updated:** 2026-11-29 (America/New_York)
+**Last updated:** 2026-12-12 (America/New_York)
 
 [Main HyperSpy summary](../black-october-2026.md#hyperspy-opening-a-data-file-runs-python) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -8,7 +8,7 @@
 
 **2.6.0 is on PyPI.** The project published it at 15:18 UTC on November 27, and PyPI lists 2.6.0 as the current release. The code-execution advisories, including the HTML display flaw, say 2.6.0 is the patched release. RosettaSciIO **0.16.0**, published November 26, is the reader fix, and the expression advisory says upgrading HyperSpy alone does not close that path. HyperSpy 1.x is end of life and gets no backport.
 
-**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. None of the advisories reports exploitation. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
+**CISA SSVC / KEV:** CISA's coordinator assessment for **CVE-2026-138117** is **Exploitation: PoC; Automatable: no; Technical Impact: total** (recorded December 1). This is an assessment of a public proof of concept, not evidence of in-the-wild exploitation. CISA has not published an SSVC assessment in the CVE record for **CVE-2026-138118**. Neither CVE is in CISA's current KEV catalog. The HTML display advisory still has no CVE. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
 ## Table of contents
 
@@ -31,8 +31,9 @@
 | HTML display advisory | 2026-11-27 11:50:29 UTC | CVSS 3.1 8.6, GitHub CVSS 4.0 8.4. No CVE. Same advisory. |
 | Four HyperSpy advisories | 2026-11-27 16:31 UTC | Three High, one Medium. [Expression][expr], [cloudpickle][pickle], [NPZ][npz], [attribute pollution][dos] |
 | HyperSpy 2.6.0 | 2026-11-27 15:18:53 UTC | GitHub release. PyPI lists 2.6.0 as current. [Release][rel] |
-| CVE records | None | VulnCheck published CVE-2026-138117 and CVE-2026-138118 on 2026-11-28. The project's advisories still say no CVE. |
-| **Last updated** | **2026-11-29 (America/New_York)** | HTML display advisory added. |
+| CVE records | 2026-11-28 | VulnCheck published CVE-2026-138117 and CVE-2026-138118. The project's advisories still say no CVE. |
+| CISA SSVC | 2026-12-01 21:52 UTC | CISA assessed CVE-2026-138117 as Exploitation: PoC, Automatable: no, Technical Impact: total. CVE-2026-138118 has no CISA SSVC assessment in its CVE record. Neither CVE is in the current KEV catalog. |
+| **Last updated** | **2026-12-12 (America/New_York)** | CISA SSVC and KEV status added. |
 
 ## Detection
 
@@ -69,7 +70,8 @@
 - [HyperSpy 2.6.0][rel] — published 2026-11-27 15:18:53 UTC. [PyPI][pypi] lists 2.6.0 as current.
 - [RosettaSciIO 0.16.0 on PyPI][rspypi] — uploaded 2026-11-26 12:44:42 UTC.
 - [GHSA-mrrq-95vq-f2hv][xss] — HyperSpy, published 2026-11-27 11:50:29 UTC. CVSS 3.1 8.6 (the advisory's own score) and CVSS 4.0 8.4 (GitHub's). Stored HTML in a component name or signal title. 1.7.0 through 2.5.0. Fixed in 2.6.0. No CVE.
-- [CVE-2026-138117](https://www.cve.org/CVERecord?id=CVE-2026-138117) and [CVE-2026-138118](https://www.cve.org/CVERecord?id=CVE-2026-138118) — VulnCheck, published 2026-11-28. The project's own advisories still say no CVE is assigned.
+- [CVE-2026-138117](https://www.cve.org/CVERecord?id=CVE-2026-138117) and [CVE-2026-138118](https://www.cve.org/CVERecord?id=CVE-2026-138118) — VulnCheck, published 2026-11-28. The CISA-ADP entry for CVE-2026-138117, recorded 2026-12-01 21:52 UTC, assesses Exploitation: PoC, Automatable: no, and Technical Impact: total; CVE-2026-138118 has no CISA-ADP SSVC entry. The project's own advisories still say no CVE is assigned.
+- [CISA KEV catalog][kev] — catalog version 2026.12.09, checked 2026-12-12; neither CVE is listed.
 
 [expr]: https://github.com/hyperspy/hyperspy/security/advisories/GHSA-632c-gw75-99r3
 [xss]: https://github.com/hyperspy/hyperspy/security/advisories/GHSA-mrrq-95vq-f2hv
@@ -80,3 +82,4 @@
 [rel]: https://github.com/hyperspy/hyperspy/releases/tag/v2.6.0
 [pypi]: https://pypi.org/project/hyperspy/
 [rspypi]: https://pypi.org/project/rosettasciio/0.16.0/
+[kev]: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
