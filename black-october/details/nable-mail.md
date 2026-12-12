@@ -1,6 +1,6 @@
 # N-able: someone reached a server behind Mail Assure and SpamExperts
 
-**Last updated:** 2026-11-27 (America/New_York)
+**Last updated:** 2026-12-12 (America/New_York)
 
 [Main summary](../black-october-2026.md#n-able-someone-reached-a-server-behind-mail-assure-and-spamexperts) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -49,7 +49,8 @@ Mail Assure and SpamExperts Hosted Cloud filter email for N-able's customers. On
 
 ## Verification
 
-- The newest timeline entry is the 23:44:43 UTC restoration, and the incident is still Active. That is N-able's statement, not a check a customer can run.
+- Event 202672 is Resolved: it ended 2026-11-25 22:00 UTC, and N-able says all services are operational. That is N-able's statement, not a check a customer can run.
+- No public root-cause analysis was found as of December 12. N-able's November 22 update said one was due within two weeks; its absence does not change the Hosted Cloud scope or CISA KEV listing.
 - Do not probe the hosted service to see whether the server is reachable.
 
 ## Compromise response
@@ -58,7 +59,7 @@ N-able's statement from 03:05 UTC on November 18 is that it had no evidence then
 
 ## Sources
 
-- [N-able status, incident 202672][status] — read 2026-11-27. Unauthorized access to one server, disclosed 2026-11-18 03:05:09 UTC. Resolved 2026-11-25 22:00:00 UTC. The page says all services are operational.
+- [N-able status, incident 202672][status] — read 2026-12-12. Unauthorized access to one server, disclosed 2026-11-18 03:05:09 UTC. Resolved 2026-11-25 22:00:00 UTC. The page says all services are operational.
 - [CVE-2026-134624](https://www.cve.org/CVERecord?id=CVE-2026-134624) — N-able, published 2026-11-22. CVSS 4.0 9.3. MailAssure before 20261121.1943. An authenticated API user points the LDAP connection check at any internal host.
 - [Mail Assure incident update](https://www.n-able.com/blog/mail-assure-incident-update) — November 22, 2026, 2:30 pm EST. Vulnerability remediated. No exploitation found beyond the one hosted server. Root-cause analysis due within two weeks. N-able does not say the flaw was the way in.
 - [CISA KEV JSON][kev] — catalog 2026.11.23, released 2026-11-23T19:43:55.7979Z, checked 2026-11-23. CVE-2026-134624 added 2026-11-23, due 2026-11-26. Ransomware use Unknown. Forensic triage Yes.

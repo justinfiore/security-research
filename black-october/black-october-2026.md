@@ -480,6 +480,8 @@ This report covers the major disclosures most relevant to developers and operato
 - **Linux kernel (December 3):** Debian fixed all three tracked CVEs in bookworm-security **6.1.194-1**, trixie-security **6.12.121-1**, and forky/sid **7.3.8-1**. Reboot after updating. [Guide](details/linux-december-3.md#remediation)
 - **Current releases:** Advanced Form Integration is **2.13.1**, Chrome Stable is **159.0.8154.58/.59**, and Octopus self-hosted is 2027.0 build **13618**. [Details](details/advanced-form-integration.md#remediation)
 - **Incidents:** Microsoft restored Agent Framework's repository November 30; Chroma restored service November 27. AO3 is back in a degraded state, so change its password and every reused password. [Details](details/agent-framework.md)
+- **GitLab and LIVE555:** Current targets are GitLab **19.4.12 / 19.5.10 / 19.6.3** and LIVE555 **2026.12.08**; their prior security floors remain valid. [GitLab](details/gitlab-ruby.md#remediation) · [LIVE555](details/live555.md#remediation)
+- **N-able Mail Assure and Optimizely:** N-able event 202672 resolved November 25 with no public RCA yet. Optimizely confirms current snippets are clean and needs no credential or snippet rotation. [N-able](details/nable-mail.md#verification) · [Optimizely](details/optimizely.md#remediation)
 
 - Update [PAN-OS and Panorama with active SAML profiles](#pan-os-saml-signature-validation) using the branch-specific fix. Palo Alto reports exploit attempts; some branch fixes have a December 16 ETA.
 - Upgrade [Node.js](#nodejs-december-security-releases) to 22.24.0, 24.24.0 or 26.15.0 on the respective supported line and restart. The release fixes four High flaws with distinct conditions.

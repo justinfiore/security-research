@@ -305,7 +305,7 @@
       "hold": "none"
     },
     "cloudcmd.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T01:47:56Z",
       "hold": "none"
     },
     "cloudpaste.md": {
@@ -405,8 +405,8 @@
       "hold": "none"
     },
     "dell-powerstore.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "none"
+      "last_checked": "2026-12-12T01:47:56Z",
+      "hold": "awaiting-fix"
     },
     "dell-scg.md": {
       "last_checked": "2026-12-11T15:42:17Z",
@@ -593,7 +593,7 @@
       "hold": "awaiting-fix"
     },
     "git-recursive-clone.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T01:47:56Z",
       "hold": "none"
     },
     "gitea-28-3.md": {
@@ -613,7 +613,7 @@
       "hold": "none"
     },
     "gitlab-ruby.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T01:47:56Z",
       "hold": "none"
     },
     "give-peer-to-peer.md": {
@@ -685,7 +685,7 @@
       "hold": "none"
     },
     "hitachi-rv3000.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T01:47:56Z",
       "hold": "none"
     },
     "hitachi-virtage.md": {
@@ -777,7 +777,7 @@
       "hold": "none"
     },
     "jspwiki.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T01:47:56Z",
       "hold": "none"
     },
     "jtl-shop.md": {
@@ -833,7 +833,7 @@
       "hold": "none"
     },
     "librechat.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T01:47:56Z",
       "hold": "none"
     },
     "libreoffice.md": {
@@ -917,11 +917,11 @@
       "hold": "none"
     },
     "live555.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T01:47:56Z",
       "hold": "none"
     },
     "llama-cpp.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T01:47:56Z",
       "hold": "none"
     },
     "lxd-mtls.md": {
@@ -957,8 +957,8 @@
       "hold": "awaiting-fix"
     },
     "micollab.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "none"
+      "last_checked": "2026-12-12T01:47:56Z",
+      "hold": "awaiting-fix"
     },
     "mirth-connect.md": {
       "last_checked": "2026-12-11T14:48:11Z",
@@ -981,7 +981,7 @@
       "hold": "none"
     },
     "monai-label.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T01:47:56Z",
       "hold": "none"
     },
     "moneo-erp.md": {
@@ -1017,7 +1017,7 @@
       "hold": "none"
     },
     "nable-mail.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T01:47:56Z",
       "hold": "none"
     },
     "nestle.md": {
@@ -1109,7 +1109,7 @@
       "hold": "awaiting-fix"
     },
     "openssh-musl.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T01:47:56Z",
       "hold": "none"
     },
     "opnsense-acme-client.md": {
@@ -1117,7 +1117,7 @@
       "hold": "none"
     },
     "optimizely.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T01:47:56Z",
       "hold": "none"
     },
     "oracle-cpu-october.md": {
@@ -1149,7 +1149,7 @@
       "hold": "none"
     },
     "panorama-suite.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T01:47:56Z",
       "hold": "none"
     },
     "pcloud-pass.md": {

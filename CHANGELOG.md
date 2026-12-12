@@ -2,6 +2,11 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-11 21:00 EST (UTC−05:00) — Current releases and incident resolution
+
+- **GitLab and LIVE555:** Updated current targets to GitLab 19.4.12/19.5.10/19.6.3 and LIVE555 2026.12.08. [Details](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)
+- **N-able Mail Assure and Optimizely:** Recorded N-able event resolution and Optimizely’s confirmation that current snippets are clean without credential or snippet rotation. [Details](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)
+
 ## 2026-12-11 20:50 EST (UTC−05:00) — Browser releases and incident recovery
 
 - **Chrome:** Current Stable is 159.0.8154.58/.59 and Extended Stable is 156.0.8078.149; keep treating KEV-listed CVE-2026-125350 as exploited. [Guide](black-october/details/chrome-156.md#remediation)
