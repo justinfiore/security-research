@@ -6,7 +6,7 @@
 
 Apache Tomcat is the Java application server. When several Tomcat servers run as a cluster, they share session state, and the cluster can be secured with TLS using a pre-shared key (TLS-PSK). On TLS 1.3 that key exchange does not check who the other node is.
 
-Apache rates [CVE-2026-133325](https://www.cve.org/CVERecord?id=CVE-2026-133325) **Critical**. Apache is the CNA. The record gives the word "critical" and no numeric CVSS score. A node that has no credential can join a cluster that is secured with TLS 1.3 and TLS-PSK. Apache says the flaw is a key exchange without entity authentication, CWE-322. The affected builds are **11.0.28 to 11.0.29**, **10.1.62**, and **9.0.124**. Apache now publishes the fixes: **11.0.30**, **10.1.63**, and **9.0.125**.
+Apache rates [CVE-2026-133325](https://www.cve.org/CVERecord?id=CVE-2026-133325) **Critical**. Apache is the CNA. The record gives the word "critical" and no numeric CVSS score. A node that has no credential can join a cluster that is secured with TLS 1.3 and TLS-PSK. Apache says the flaw is a key exchange without entity authentication, CWE-322. The affected builds are **11.0.28 to 11.0.29**, **10.1.62**, and **9.0.124**. The planned fixed builds are **11.0.30**, **10.1.63**, and **9.0.125**, but they are not yet released.
 
 A cluster that does not use TLS-PSK, and a cluster that uses TLS-PSK on TLS 1.2, is outside the condition Apache names. A Tomcat that is not in a cluster is outside it too. Tomcat 10.0 is end of life and is not in the affected list.
 
@@ -26,9 +26,8 @@ A cluster that does not use TLS-PSK, and a cluster that uses TLS-PSK on TLS 1.2,
 | Event | Date and time (timezone) | Notes and source |
 |---|---|---|
 | Reported to the Tomcat security team | 2026-11-16; time/TZ unknown | Reported by Mike Read (GitHub: Michael-JRead). [Apache][sec11] |
-| **Public announcement** | **2026-11-19; time/TZ unknown** | Apache's security pages list the flaw as Critical and the fixed builds as not yet released. [Apache][sec11] |
-| Fixed releases published | 2026-12-10; time/TZ unknown | Apache download directories list 11.0.30, 10.1.63, and 9.0.125. |
-| **Last updated** | **2026-12-10 (America/New_York)** | The fixed releases are available. Upgrade and restart the cluster. |
+| **Public announcement** | **2026-11-19; time/TZ unknown** | Apache's security pages list the flaw as Critical and the planned fixed builds as not yet released. [Apache][sec11] |
+| **Last updated** | **2026-12-10 (America/New_York)** | Fixes are not yet released; use the TLS 1.2 mitigation and prepare to upgrade when releases are available. |
 
 ## Detection
 
@@ -38,15 +37,15 @@ The flaw only applies where the cluster is secured with TLS-PSK and that channel
 
 ## Remediation
 
-| Line | What Apache says | Source |
+| Line | Status and action | Source |
 |---|---|---|
-| 11.0.28 to 11.0.29 | Upgrade to **11.0.30** and restart. | [security-11][sec11], [downloads][downloads11] |
-| 10.1.62 | Upgrade to **10.1.63** and restart. | [security-10][sec10], [downloads][downloads10] |
-| 9.0.124 | Upgrade to **9.0.125** and restart. | [security-9][sec9], [downloads][downloads9] |
+| 11.0.28 to 11.0.29 | **11.0.30** is planned but not yet released. Mitigate with TLS 1.2 and upgrade when it is available. | [security-11][sec11] |
+| 10.1.62 | **10.1.63** is planned but not yet released. Mitigate with TLS 1.2 and upgrade when it is available. | [security-10][sec10] |
+| 9.0.124 | **9.0.125** is planned but not yet released. Mitigate with TLS 1.2 and upgrade when it is available. | [security-9][sec9] |
 | Any other build | Apache's record marks it unaffected. | [CVE record][cve] |
 
-1. Upgrade an affected cluster to **11.0.30**, **10.1.63**, or **9.0.125**, as applicable, and restart it. Apache now publishes all three release artifacts.
-2. If an immediate upgrade is impossible, switch the cluster's TLS-PSK channel to **TLS 1.2** and restart the cluster. Apache's security guidance recommends that protocol change. The CVE record text says "9.0.123 (when released)" and "TLS 1.2 and PLDS-PSK"; the security pages, which are newer than that text, say 9.0.125 and TLS 1.2. Follow the security pages.
+1. Switch every affected cluster's TLS-PSK channel to **TLS 1.2** and restart the cluster while waiting for a fixed release. Apache's security guidance recommends that protocol change. The CVE record text says "9.0.123 (when released)" and "TLS 1.2 and PLDS-PSK"; the security pages, which are newer than that text, say 9.0.125 and TLS 1.2. Follow the security pages.
+2. When available, upgrade to **11.0.30**, **10.1.63**, or **9.0.125**, as applicable, and restart the cluster.
 3. Switching the protocol does not remove a node that already joined, and it does not undo a session that node already read or wrote.
 
 ## Verification
@@ -59,7 +58,7 @@ The flaw only applies where the cluster is secured with TLS-PSK and that channel
 
 Apache does not report exploitation. A cluster that was on an affected build, secured with TLS-PSK on TLS 1.3, and reachable by a host you do not account for should be treated as one whose session state may have been read or changed.
 
-Look for a cluster member you did not deploy. The protocol change does not evict one. Sessions that were live while the channel was exposed should be expired, and a credential that lived in one should be rotated. The upgrade, when it ships, does not do that.
+Look for a cluster member you did not deploy. The protocol change does not evict one. Sessions that were live while the channel was exposed should be expired, and a credential that lived in one should be rotated. The eventual upgrade does not do that.
 
 ## Sources
 
@@ -73,6 +72,3 @@ Look for a cluster member you did not deploy. The protocol change does not evict
 [sec10]: https://tomcat.apache.org/security-10.html
 [sec9]: https://tomcat.apache.org/security-9.html
 [cve]: https://www.cve.org/CVERecord?id=CVE-2026-133325
-[downloads11]: https://downloads.apache.org/tomcat/tomcat-11/v11.0.30/bin/
-[downloads10]: https://downloads.apache.org/tomcat/tomcat-10/v10.1.63/bin/
-[downloads9]: https://downloads.apache.org/tomcat/tomcat-9/v9.0.125/bin/

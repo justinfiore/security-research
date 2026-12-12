@@ -1,12 +1,12 @@
 # Apache HTTP Server: an HTTP/2 request can run code
 
-**Last updated:** 2026-12-10 (America/New_York)
+**Last updated:** 2026-12-12 (America/New_York)
 
 [Main Apache HTTP Server summary](../black-october-2026.md#apache-http-server-an-http2-request-can-run-code) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
-**CVE-2026-137827 is a separate critical `mod_http2` flaw**, fixed upstream in **Apache HTTP Server 2.4.72**. Apache says 2.4.17 through 2.4.71 and all GitHub releases of standalone `mod_http2` are affected when HTTP/2 is enabled and the configuration performs client reverse DNS lookups, such as `Require host` or `HostnameLookups On`. Concurrent requests can corrupt the heap and crash a child process, possibly leading to remote code execution. Apache gives no numeric score; Red Hat gives a preliminary CVSS 3.1 **9.8** (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`). Red Hat says the reporter demonstrated code execution only in a lab with ASLR disabled and prior knowledge of memory and pool contents, not with standard mitigations enabled. Its reliably demonstrated impact is a child-process crash and termination of its connections. [Apache][adv137827] [Red Hat][rh137827]
+**CVE-2026-137827 is a separate critical `mod_http2` flaw**, fixed upstream in **Apache HTTP Server 2.4.72**. Apache says 2.4.17 through 2.4.71 and all GitHub releases of standalone `mod_http2` are affected when HTTP/2 is enabled and the configuration performs client reverse DNS lookups, such as `Require host` or `HostnameLookups On`. Concurrent requests can corrupt the heap and crash a child process, possibly leading to remote code execution. The published Apache CNA record rates it Critical; CISA's CVE ADP enrichment and Red Hat assign CVSS 3.1 **9.8** (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`). Red Hat says the reporter demonstrated code execution only in a lab with ASLR disabled and prior knowledge of memory and pool contents, not with standard mitigations enabled. Its reliably demonstrated impact is a child-process crash and termination of its connections. [Apache][adv137827] [CVE][cve137827] [Red Hat][rh137827]
 
-The [CVE.org record][cve137827] was still **RESERVED** on December 10, despite Apache's published advisory; a published CNA record and score were not independently verified. The exploitation reports and product-specific findings below concern CVE-2026-119618, not automatically CVE-2026-137827.
+The [CVE.org record][cve137827] was **published on December 10** by Apache. Its CNA data names CWE-820 (missing synchronization), gives the same affected range and recommends 2.4.72; CISA's CVE enrichment supplies the 9.8 score. The exploitation reports and product-specific findings below concern CVE-2026-119618, not automatically CVE-2026-137827.
 
 **Apache rates [CVE-2026-119618](https://www.cve.org/CVERecord?id=CVE-2026-119618) critical and publishes no numeric score.** A race in `mod_http2`'s `assign_headers()` corrupts heap memory and can run code. Red Hat rates the same flaw **CVSS 3.1 9.8 Critical** (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`) and says a remote attacker with no account can run commands as the server process. NVD had not scored it on November 12. The Apache advisory says it affects **2.4.55 through 2.4.70**, and standalone `mod_h2` releases **2.0.8 through 2.0.42**. Red Hat says only a server with HTTP/2 turned on (`h2` or `h2c` in the `Protocols` directive) is affected. A server that serves only HTTP/1.1 is not.
 
@@ -51,7 +51,9 @@ The GitHub `mod_h2` repository was archived on June 9 and its release list ends 
 | VMware Aria Operations and HCX | 2026-11-19; time/TZ unknown | VMSA-2026-0010. Patch pending on Operations 9.x and 8.18.x, Cloud Foundation 5.x, and HCX 9.1.x. [VMSA][vmsa] |
 | CVE-2026-137827 reported | 2026-11-24; time unknown | Reported to Apache by Bartlomiej Dmitruk. [Apache][adv137827] |
 | CVE-2026-137827 upstream fix | 2026-12-09; time unknown | Apache released 2.4.72 with [commit 2bdd1d8](https://github.com/apache/httpd/commit/2bdd1d8a4be2c35a35a0d4267e545e21c10e4571). [Apache][adv137827] |
-| **Last updated** | **2026-12-10 (America/New_York)** | CVE-2026-137827 added; CVE.org record reserved. |
+| CVE-2026-137827 published | 2026-12-10 12:48:16 UTC | Apache published the CNA record; CISA's CVE enrichment assigns CVSS 3.1 9.8. [CVE][cve137827] |
+| Debian security fixes | 2026-12-10 | DLA-4978-1 fixes bookworm at `apache2` 2.4.72-1~deb12u1; DSA-6699-1 fixes trixie at `apache2` 2.4.72-1~deb13u1. [DLA-4978-1][dla137827] [DSA-6699-1][dsa137827] |
+| **Last updated** | **2026-12-12 (America/New_York)** | CVE record published and Debian security packages added; tracked coverage remains incomplete. |
 
 ## Detection
 
@@ -75,7 +77,7 @@ httpd -t -D DUMP_RUN_CFG 2>/dev/null | grep -i Protocols || apachectl -t -D DUMP
 
 A distribution package may have a backported fix without changing the upstream version number. On Red Hat Enterprise Linux the package is `mod_http2`, not `httpd`. The historical table below applies **only to CVE-2026-119618**, not CVE-2026-137827; neither its package versions nor its RHEL exclusions establish status for the newer flaw.
 
-For CVE-2026-137827, Debian's tracker lists `apache2` **2.4.72-1~deb12u1** in bookworm security, **2.4.72-1~deb13u1** in trixie security, and **2.4.72-1** in sid as fixed. It lists forky and the older bookworm and trixie release-pocket packages as vulnerable. Ubuntu lists releases 14.04–26.10 as needing evaluation; Red Hat says fixes are being prepared. Verify the exact package release and supplier advisory for this CVE, including for containers and appliances; other vendor fixes and backports remain unverified. [Debian][deb137827] [Ubuntu][ubu137827] [Red Hat][rh137827]
+For CVE-2026-137827, **DLA-4978-1** fixes Debian bookworm security at `apache2` **2.4.72-1~deb12u1** and **DSA-6699-1** fixes trixie security at **2.4.72-1~deb13u1**. Sid is fixed at **2.4.72-1**, but the regular bookworm and trixie pockets and forky remain vulnerable. Ubuntu lists 22.04 through 26.10 as fixed, while 20.04 remains Needs evaluation. Red Hat has released fixes for listed RHEL 8, 9, and 10 streams, but its JBoss Core Services packages remain Affected without errata. **Cross-distribution tracking remains awaiting-distros** while tracked lines still lack a released fix. Verify the exact package release and supplier advisory for this CVE, including for containers and appliances; do not infer that a fix from another distribution covers an unresolved line. [Debian][deb137827] [DLA-4978-1][dla137827] [DSA-6699-1][dsa137827] [Ubuntu][ubu137827] [Red Hat][rh137827]
 
 | Product | Fixed package | Source |
 |---|---|---|
@@ -107,7 +109,7 @@ Red Hat's [RHSA-2026:100550](https://access.redhat.com/errata/RHSA-2026:100550),
 
 ## Remediation
 
-**For CVE-2026-137827:** Upgrade an upstream build to **2.4.72 or later**, or install a distribution or appliance supplier package explicitly confirmed to fix this CVE, then restart the service. For standalone GitHub `mod_http2`, use the patched 2.4.72 tree or a supplier-confirmed fix; Apache names no fixed standalone release. Until patched, disabling HTTP/2 on every affected virtual host removes the stated exposure condition, an inference from Apache's conditions rather than an Apache-named workaround. It does not fix the other vulnerabilities in 2.4.72. If changing hostname-based authorization, first provide equivalent access controls.
+**For CVE-2026-137827:** Upgrade an upstream build to **2.4.72 or later**, or install a distribution or appliance supplier package explicitly confirmed to fix this CVE, then restart the service. On Debian, use `apache2` **2.4.72-1~deb12u1 or later** from bookworm-security or **2.4.72-1~deb13u1 or later** from trixie-security; forky has no fixed package yet. For standalone GitHub `mod_http2`, use the patched 2.4.72 tree or a supplier-confirmed fix; Apache names no fixed standalone release. Until patched, disabling HTTP/2 on every affected virtual host removes the stated exposure condition, an inference from Apache's conditions rather than an Apache-named workaround. It does not fix the other vulnerabilities in 2.4.72. If changing hostname-based authorization, first provide equivalent access controls.
 
 The following historical steps and package versions address **CVE-2026-119618**, not the newer CVE. Use the current action above for both issues; do not interpret the 2.4.71 threshold or older vendor packages as a fix for CVE-2026-137827.
 
@@ -121,7 +123,7 @@ The following historical steps and package versions address **CVE-2026-119618**,
 
 ## Verification
 
-- For CVE-2026-137827, confirm the installed upstream build is **2.4.72 or later**, or compare the exact package and release against the supplier's advisory for this CVE. Confirm the service was restarted and the running service uses the updated build or module. A package's upstream-looking version alone cannot rule out or prove a backport.
+- For CVE-2026-137827, confirm the installed upstream build is **2.4.72 or later**, or compare the exact package and release against the supplier's advisory for this CVE. Debian bookworm-security must show `apache2` **2.4.72-1~deb12u1 or later** and trixie-security **2.4.72-1~deb13u1 or later**. Confirm the service was restarted and the running service uses the updated build or module. A package's upstream-looking version alone cannot rule out or prove a backport.
 - For CVE-2026-119618 alone, upstream **2.4.71** or the corresponding historical package table row is the earlier fixed threshold; it is not sufficient evidence for CVE-2026-137827.
 - If relying temporarily on disabling HTTP/2, inspect effective configuration on every virtual host and confirm HTTP/2 is no longer negotiated. Check inherited and per-directory rules when assessing reverse DNS exposure.
 - A site the server already serves still answers over HTTP/1.1. Do not send a request built to trigger the race.
@@ -137,11 +139,11 @@ Neither Apache nor Red Hat publishes an indicator. If a server inside the affect
 ## Sources
 
 - [Apache CVE-2026-137827 advisory][adv137827] — critical, affected conditions and versions, 2.4.72 fix and report date. [Fix commit](https://github.com/apache/httpd/commit/2bdd1d8a4be2c35a35a0d4267e545e21c10e4571).
-- [CVE.org CVE-2026-137827][cve137827] and [CVE ID API](https://cveawg.mitre.org/api/cve-id/CVE-2026-137827) — reserved, checked 2026-12-10.
-- [Red Hat CVE-2026-137827][rh137827] — preliminary score, exposure examples, lab-only RCE demonstration and fixes in preparation.
+- [CVE.org CVE-2026-137827][cve137827] and [CVE record API](https://cveawg.mitre.org/api/cve/CVE-2026-137827) — Apache CNA record published 2026-12-10; CISA CVE ADP enrichment supplies CVSS 3.1 9.8. Checked 2026-12-12.
+- [Red Hat CVE-2026-137827][rh137827] — score, exposure examples, lab-only RCE demonstration, released RHEL errata, and still-affected JBoss Core Services packages. Checked 2026-12-12.
 - [Apache `Require host` documentation][authhost] — lookup occurs regardless of `HostnameLookups`.
-- [Debian CVE-2026-137827 tracker][deb137827] — fixed security and sid packages and vulnerable release pockets and forky, checked 2026-12-10.
-- [Ubuntu CVE-2026-137827][ubu137827] — releases need evaluation, checked 2026-12-10.
+- [Debian CVE-2026-137827 tracker][deb137827], [DLA-4978-1][dla137827], and [DSA-6699-1][dsa137827] — bookworm-security 2.4.72-1~deb12u1 and trixie-security 2.4.72-1~deb13u1 fixed on 2026-12-10; sid 2.4.72-1 fixed; regular bookworm/trixie pockets and forky vulnerable. Checked 2026-12-12.
+- [Ubuntu CVE-2026-137827][ubu137827] — 22.04 through 26.10 fixed; 20.04 and older releases need evaluation. Checked 2026-12-12.
 - [Apache HTTP Server 2.4 vulnerabilities][adv] — read 2026-11-12. 2.4.71 released 2026-11-11: CVE-2026-119618 critical, CVE-2026-106023 important, CVE-2026-109163 low. Affected ranges and report dates.
 - [CHANGES_2.4][changes] — the 2.4.71 section. Same three flaws. CVE-2026-106023 through 2.4.70, and CVE-2026-109163 on 2.4.69 and 2.4.70, which is wider than each CVE record.
 - [CVE-2026-119618][cve] — Apache CNA, published 2026-11-11 14:54:08 UTC. Severity text "critical". No numeric score. Affects 2.4.55 through 2.4.70.
@@ -164,6 +166,8 @@ Neither Apache nor Red Hat publishes an indicator. If a server inside the affect
 [rh137827]: https://access.redhat.com/security/cve/cve-2026-137827
 [authhost]: https://httpd.apache.org/docs/2.4/mod/mod_authz_host.html#reqhost
 [deb137827]: https://security-tracker.debian.org/tracker/CVE-2026-137827
+[dla137827]: https://www.debian.org/lts/security/2026/dla-4978
+[dsa137827]: https://www.debian.org/security/2026/dsa-6699
 [ubu137827]: https://ubuntu.com/security/CVE-2026-137827
 [adv]: https://httpd.apache.org/security/vulnerabilities_24.html
 [changes]: https://downloads.apache.org/httpd/CHANGES_2.4

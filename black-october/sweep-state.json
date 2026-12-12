@@ -25,7 +25,7 @@
       "hold": "none"
     },
     "acronis-backup-december.md": {
-      "last_checked": "2026-12-10T23:42:55Z",
+      "last_checked": "2026-12-12T07:19:32Z",
       "hold": "awaiting-fix"
     },
     "adobe-campaign-classic.md": {
@@ -73,7 +73,7 @@
       "hold": "none"
     },
     "apache-http-server.md": {
-      "last_checked": "2026-12-10T23:42:55Z",
+      "last_checked": "2026-12-12T07:19:32Z",
       "hold": "awaiting-distros"
     },
     "apache-mina.md": {
@@ -85,7 +85,7 @@
       "hold": "none"
     },
     "apache-roller.md": {
-      "last_checked": "2026-12-10T23:42:55Z",
+      "last_checked": "2026-12-12T07:19:32Z",
       "hold": "none"
     },
     "apache-shiro.md": {
@@ -97,7 +97,7 @@
       "hold": "none"
     },
     "apache-submarine.md": {
-      "last_checked": "2026-12-10T23:42:55Z",
+      "last_checked": "2026-12-12T07:19:32Z",
       "hold": "awaiting-fix"
     },
     "apache-thrift.md": {
@@ -105,8 +105,8 @@
       "hold": "none"
     },
     "apache-tomcat-cluster.md": {
-      "last_checked": "2026-12-10T23:42:55Z",
-      "hold": "none"
+      "last_checked": "2026-12-12T07:19:32Z",
+      "hold": "awaiting-fix"
     },
     "apache-unomi.md": {
       "last_checked": "2026-12-11T16:13:19Z",
@@ -121,7 +121,7 @@
       "hold": "none"
     },
     "argo-workflows.md": {
-      "last_checked": "2026-12-10T23:42:55Z",
+      "last_checked": "2026-12-12T07:19:32Z",
       "hold": "awaiting-fix"
     },
     "aruba-aos.md": {
@@ -161,7 +161,7 @@
       "hold": "none"
     },
     "b3log-solo.md": {
-      "last_checked": "2026-12-10T23:42:55Z",
+      "last_checked": "2026-12-12T07:19:32Z",
       "hold": "awaiting-fix"
     },
     "babelfish.md": {
@@ -285,7 +285,7 @@
       "hold": "none"
     },
     "cisco-seg-december.md": {
-      "last_checked": "2026-12-10T23:42:55Z",
+      "last_checked": "2026-12-12T07:19:32Z",
       "hold": "none"
     },
     "cisco-seg.md": {
@@ -313,7 +313,7 @@
       "hold": "awaiting-fix"
     },
     "codesys-december.md": {
-      "last_checked": "2026-12-10T23:42:55Z",
+      "last_checked": "2026-12-12T07:19:32Z",
       "hold": "awaiting-fix"
     },
     "comodo.md": {
@@ -493,8 +493,8 @@
       "hold": "none"
     },
     "exchange-december.md": {
-      "last_checked": "2026-12-10T23:42:55Z",
-      "hold": "awaiting-fix"
+      "last_checked": "2026-12-12T07:19:32Z",
+      "hold": "none"
     },
     "exim.md": {
       "last_checked": "2026-12-11T14:48:11Z",
@@ -621,7 +621,7 @@
       "hold": "none"
     },
     "glibc-december.md": {
-      "last_checked": "2026-12-10T23:42:55Z",
+      "last_checked": "2026-12-12T07:19:32Z",
       "hold": "awaiting-distros"
     },
     "glinet.md": {
@@ -853,7 +853,7 @@
       "hold": "awaiting-distros"
     },
     "linux-december-7.md": {
-      "last_checked": "2026-12-10T07:01:04Z",
+      "last_checked": "2026-12-12T07:19:32Z",
       "hold": "awaiting-distros"
     },
     "linux-fragnesia.md": {
@@ -889,7 +889,7 @@
       "hold": "awaiting-distros"
     },
     "linux-reuseport-december.md": {
-      "last_checked": "2026-12-10T23:42:55Z",
+      "last_checked": "2026-12-12T07:19:32Z",
       "hold": "awaiting-distros"
     },
     "linux-tcp-options.md": {
@@ -969,7 +969,7 @@
       "hold": "none"
     },
     "mitel-micollab-svi-december.md": {
-      "last_checked": "2026-12-10T23:42:55Z",
+      "last_checked": "2026-12-12T07:19:32Z",
       "hold": "awaiting-fix"
     },
     "mitel-openscape.md": {
@@ -1141,7 +1141,7 @@
       "hold": "awaiting-fix"
     },
     "pan-os-saml-december.md": {
-      "last_checked": "2026-12-10T23:42:55Z",
+      "last_checked": "2026-12-12T07:19:32Z",
       "hold": "awaiting-fix"
     },
     "pan-os.md": {
