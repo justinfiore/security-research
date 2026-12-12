@@ -12,7 +12,9 @@ On 2026-11-19 IBM published a security bulletin for Guardium Data Protection **1
 
 [CVE-2026-82339](https://www.cve.org/CVERecord?id=CVE-2026-82339) is 9.1: the SharePoint S-TAP RelayService has no authentication, so a remote attacker can inject audit events and read the active monitoring policy. The vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N`.
 
-The bulletin lists more, including a PROXY-header overflow at 8.1 and a local root escalation on the Collector at 7.8. The fix for 12.2 is the **12.2.4** GPU, `SqlGuard_12.0p7240_GPU_Oct_2026_V12.2.4_FC`. IBM publishes no workaround. IBM does not report exploitation.
+[CVE-2026-84273](https://www.cve.org/CVERecord?id=CVE-2026-84273) is path traversal, and [CVE-2026-85018](https://www.cve.org/CVERecord?id=CVE-2026-85018) does not validate TLS correctly in Terraform. IBM rates both **CVSS 3.1 8.1 High**.
+
+The other bulletin entries are [CVE-2026-82342](https://www.cve.org/CVERecord?id=CVE-2026-82342), the PROXY-header overflow at 8.1, and [CVE-2026-84087](https://www.cve.org/CVERecord?id=CVE-2026-84087), the Collector local root escalation at 7.8. The **12.2.4** GPU, `SqlGuard_12.0p7240_GPU_Oct_2026_V12.2.4_FC`, fixes all of the bulletin's CVEs for 12.2. IBM publishes no workaround. IBM does not report exploitation.
 
 **CISA KEV:** Not listed (catalog 2026.11.18, checked 2026-11-19) for any CVE in the bulletin. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
@@ -57,6 +59,10 @@ IBM does not report exploitation. A 12.2 appliance that was reachable before the
 - [CVE-2026-84236](https://www.cve.org/CVERecord?id=CVE-2026-84236) — IBM, CVSS 3.1 9.8. Unauthenticated code execution in the SharePoint Tap.
 - [CVE-2026-87977](https://www.cve.org/CVERecord?id=CVE-2026-87977) — IBM, CVSS 3.1 9.8. Unauthenticated SQL injection in the edge controller.
 - [CVE-2026-82339](https://www.cve.org/CVERecord?id=CVE-2026-82339) — IBM, CVSS 3.1 9.1. Missing authentication on the SharePoint S-TAP relay.
+- [CVE-2026-84273](https://www.cve.org/CVERecord?id=CVE-2026-84273) — IBM, CVSS 3.1 8.1 High. Path traversal.
+- [CVE-2026-85018](https://www.cve.org/CVERecord?id=CVE-2026-85018) — IBM, CVSS 3.1 8.1 High. Terraform TLS-validation flaw.
+- [CVE-2026-82342](https://www.cve.org/CVERecord?id=CVE-2026-82342) — IBM, CVSS 3.1 8.1. PROXY-header overflow.
+- [CVE-2026-84087](https://www.cve.org/CVERecord?id=CVE-2026-84087) — IBM, CVSS 3.1 7.8. Local root escalation on the Collector.
 - [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) — catalog 2026.11.18, checked 2026-11-19. None of the bulletin's CVEs is listed.
 
 [bull]: https://www.ibm.com/support/pages/node/7297484

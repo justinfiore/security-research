@@ -12,7 +12,7 @@ Affected ranges are **1.1.0 before 3.8.15**, and **3.9.0 before 3.9.9**. The fix
 
 **Those two builds are not enough.** On 2026-11-25 Eclipse published [GHSA-f779-cv8j-4p59](https://github.com/eclipse-ditto/ditto/security/advisories/GHSA-f779-cv8j-4p59) for [CVE-2026-135150](https://www.cve.org/CVERecord?id=CVE-2026-135150), a bypass of the November 19 fix. The project rates it **Critical, CVSS 4.0 9.1**, vector `CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N`. The nginx configurations and the Ingress shipped with Ditto forwarded a client-supplied `x-ditto-pre-authenticated` header, so the same impersonation works without the query parameter. The record says **1.1.0 through 3.9.9**. The fixes are **3.8.16** and **3.9.10**, both published 2026-11-25: nginx clears the header, the gateway rejects dot-segment paths, and Helm chart 4.10.0 refuses to render an Ingress with pre-authentication unless `ingress.preAuthenticationHeaderSanitized: true`. The advisory page still says the fix is in preparation. The release notes, published the same minute, are the newer statement. The same releases also fix a JavaScript mapper sandbox escape, CVE-2026-135203. The project does not report exploitation of either.
 
-**CISA KEV:** Not listed (catalog 2026.11.25, checked 2026-11-27) for CVE-2026-120753 or CVE-2026-135150. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
+**CISA KEV:** Not listed (catalog 2026.11.25, checked 2026-11-27) for CVE-2026-120753, CVE-2026-135150, or CVE-2026-135203. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
 ## Table of contents
 
@@ -57,7 +57,7 @@ The project does not report exploitation. A gateway that was exposed with pre-au
 - [GHSA-f779-cv8j-4p59](https://github.com/eclipse-ditto/ditto/security/advisories/GHSA-f779-cv8j-4p59) — published 2026-11-25. Critical, CVSS 4.0 9.1. The page still says the fix is in preparation.
 - [Ditto 3.9.10 release notes][rel] — published 2026-11-25. CVE-2026-135150 fixed in 3.9.10, and 3.8.16 for the 3.8 line.
 - [CVE-2026-135150](https://www.cve.org/CVERecord?id=CVE-2026-135150) — Eclipse, published 2026-11-25. Affected 1.1.0 through 3.9.9.
-- [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) — catalog 2026.11.25, checked 2026-11-27. Neither CVE is listed.
+- [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) — catalog 2026.11.25, checked 2026-11-27. None of the three CVEs is listed.
 
 [rel]: https://github.com/eclipse-ditto/ditto/releases/tag/3.9.10
 

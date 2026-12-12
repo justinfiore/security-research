@@ -2,6 +2,11 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-12 00:45 EST (UTC−05:00) — Splunk, FOG, and CVE coverage
+
+- **Splunk:** Added App for Stream 8.1.7 and AI Assistant 2.0.0 fixes; the SOAR NGINX fix remains in progress. [Guide](black-october/details/splunk-november.md#remediation)
+- **LatePoint, Guardium, Eclipse Ditto, FOG, and GeoServer:** Corrected CVE coverage, affected versions, and vendor score differences while retaining existing fixed floors. [Details](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)
+
 ## 2026-12-12 00:30 EST (UTC−05:00) — Pending Next.js fixes and advisory corrections
 
 - **Next.js:** Recorded Vercel's December 15 notice of eight pending High advisories and patches; exact ranges await publication. [Guide](black-october/details/nextjs.md#remediation)

@@ -89,7 +89,7 @@
       "hold": "none"
     },
     "apache-shiro.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-12T05:08:45Z",
       "hold": "none"
     },
     "apache-solr.md": {
@@ -209,7 +209,7 @@
       "hold": "awaiting-fix"
     },
     "bookit.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-12T05:08:45Z",
       "hold": "none"
     },
     "bricksforge.md": {
@@ -437,7 +437,7 @@
       "hold": "none"
     },
     "eclipse-ditto.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-12T05:08:45Z",
       "hold": "none"
     },
     "edge-pwn2own.md": {
@@ -529,7 +529,7 @@
       "hold": "none"
     },
     "fog-project.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-12T05:08:45Z",
       "hold": "none"
     },
     "foglight.md": {
@@ -537,7 +537,7 @@
       "hold": "none"
     },
     "forgejo.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-12T05:08:45Z",
       "hold": "none"
     },
     "forticlient-nov11.md": {
@@ -581,7 +581,7 @@
       "hold": "none"
     },
     "geoserver.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-12T05:08:45Z",
       "hold": "none"
     },
     "ghostscript.md": {
@@ -705,7 +705,7 @@
       "hold": "none"
     },
     "ibm-guardium.md": {
-      "last_checked": "2026-12-01T03:56:05Z",
+      "last_checked": "2026-12-12T05:08:45Z",
       "hold": "none"
     },
     "iceburg-crm.md": {
@@ -1097,7 +1097,7 @@
       "hold": "none"
     },
     "openplc.md": {
-      "last_checked": "2026-12-01T03:56:05Z",
+      "last_checked": "2026-12-12T05:08:45Z",
       "hold": "none"
     },
     "openrouter.md": {
@@ -1389,8 +1389,8 @@
       "hold": "none"
     },
     "splunk-november.md": {
-      "last_checked": "2026-12-01T03:56:05Z",
-      "hold": "none"
+      "last_checked": "2026-12-12T05:08:45Z",
+      "hold": "awaiting-fix"
     },
     "spring-november.md": {
       "last_checked": "2026-12-11T14:02:03Z",
@@ -1481,7 +1481,7 @@
       "hold": "none"
     },
     "ugcs.md": {
-      "last_checked": "2026-11-28T15:56:27Z",
+      "last_checked": "2026-12-12T05:08:45Z",
       "hold": "none"
     },
     "ultra-addons-cf7.md": {
@@ -1561,7 +1561,7 @@
       "hold": "none"
     },
     "watchguard-dimension.md": {
-      "last_checked": "2026-12-01T03:56:05Z",
+      "last_checked": "2026-12-12T05:08:45Z",
       "hold": "none"
     },
     "watchguard-system-manager.md": {
@@ -1589,7 +1589,7 @@
       "hold": "none"
     },
     "windows-paint.md": {
-      "last_checked": "2026-11-28T15:56:27Z",
+      "last_checked": "2026-12-12T05:08:45Z",
       "hold": "none"
     },
     "windows-rpc.md": {
@@ -1601,7 +1601,7 @@
       "hold": "none"
     },
     "windows-shell.md": {
-      "last_checked": "2026-11-28T15:56:27Z",
+      "last_checked": "2026-12-12T05:08:45Z",
       "hold": "none"
     },
     "wing-ftp.md": {
@@ -1641,7 +1641,7 @@
       "hold": "none"
     },
     "wordpress-plugins-latepoint.md": {
-      "last_checked": "2026-11-28T15:56:27Z",
+      "last_checked": "2026-12-12T05:08:45Z",
       "hold": "none"
     },
     "wordpress-plugins-nov6.md": {
@@ -1665,7 +1665,7 @@
       "hold": "awaiting-fix"
     },
     "wordpress-upgrade-window.md": {
-      "last_checked": "2026-11-28T15:56:27Z",
+      "last_checked": "2026-12-12T05:08:45Z",
       "hold": "none"
     },
     "wordpress-user-registration-aide.md": {
