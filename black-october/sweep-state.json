@@ -117,7 +117,7 @@
       "hold": "none"
     },
     "apple-november.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T06:15:35Z",
       "hold": "none"
     },
     "argo-workflows.md": {
@@ -181,7 +181,7 @@
       "hold": "none"
     },
     "bee-js.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T06:15:35Z",
       "hold": "none"
     },
     "beta9.md": {
@@ -473,7 +473,7 @@
       "hold": "none"
     },
     "entra-connect-health.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-12T06:15:35Z",
       "hold": "none"
     },
     "epics-base.md": {
@@ -745,7 +745,7 @@
       "hold": "none"
     },
     "ivanti-epm.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T06:15:35Z",
       "hold": "none"
     },
     "ivanti-itsm-december.md": {
@@ -1037,7 +1037,7 @@
       "hold": "none"
     },
     "nexter-blocks.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T06:15:35Z",
       "hold": "none"
     },
     "nextjs.md": {
@@ -1157,7 +1157,7 @@
       "hold": "none"
     },
     "pem.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T06:15:35Z",
       "hold": "none"
     },
     "penpot.md": {
@@ -1169,7 +1169,7 @@
       "hold": "none"
     },
     "php2shell.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T06:15:35Z",
       "hold": "none"
     },
     "phpminiadmin.md": {
@@ -1253,7 +1253,7 @@
       "hold": "none"
     },
     "rclone.md": {
-      "last_checked": "2026-12-03T09:56:06Z",
+      "last_checked": "2026-12-12T06:15:35Z",
       "hold": "none"
     },
     "react-native-pure-jwt.md": {
@@ -1365,7 +1365,7 @@
       "hold": "awaiting-distros"
     },
     "smartermail.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T06:15:35Z",
       "hold": "none"
     },
     "smb4k.md": {
@@ -1405,7 +1405,7 @@
       "hold": "awaiting-fix"
     },
     "surrealdb.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T06:15:35Z",
       "hold": "none"
     },
     "symfony-november-25.md": {
@@ -1469,7 +1469,7 @@
       "hold": "none"
     },
     "tum.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T06:15:35Z",
       "hold": "none"
     },
     "twenty.md": {
@@ -1585,7 +1585,7 @@
       "hold": "none"
     },
     "windchill.md": {
-      "last_checked": "2026-11-30T15:56:07Z",
+      "last_checked": "2026-12-12T06:15:35Z",
       "hold": "none"
     },
     "windows-paint.md": {
@@ -1637,7 +1637,7 @@
       "hold": "awaiting-fix"
     },
     "wordpress-plugins-frontend-admin.md": {
-      "last_checked": "2026-11-30T15:56:07Z",
+      "last_checked": "2026-12-12T06:15:35Z",
       "hold": "none"
     },
     "wordpress-plugins-latepoint.md": {
@@ -1649,11 +1649,11 @@
       "hold": "none"
     },
     "wordpress-plugins-nov7.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
-      "hold": "none"
+      "last_checked": "2026-12-12T06:15:35Z",
+      "hold": "awaiting-fix"
     },
     "wordpress-plugins-nov8.md": {
-      "last_checked": "2026-12-02T15:56:16Z",
+      "last_checked": "2026-12-12T06:15:35Z",
       "hold": "none"
     },
     "wordpress-plugins-nov9.md": {

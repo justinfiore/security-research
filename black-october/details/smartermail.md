@@ -1,6 +1,6 @@
 # SmarterMail: an application password is guessable
 
-**Last updated:** 2026-11-19 (America/New_York)
+**Last updated:** 2026-12-10 (America/New_York)
 
 [Main SmarterMail summary](../black-october-2026.md#smartermail-an-application-password-is-guessable) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -12,7 +12,7 @@ The Zero Day Initiative rates three flaws in SmarterTools SmarterMail at 7.0 or 
 | [CVE-2026-126967](https://www.cve.org/CVERecord?id=CVE-2026-126967) | ZDI CVSS 3.0 **8.8 High**. | A signed-in user. | The file API takes a path and runs code as SYSTEM. |
 | [CVE-2026-126966](https://www.cve.org/CVERecord?id=CVE-2026-126966) | ZDI CVSS 3.0 **8.8 High**. | A signed-in user. | `svcDomainAdmin.asmx` does not check authorization, and the user reaches functions that account should not have. |
 
-ZDI does not publish an affected range. The CVE record for the 9.1 flaw names build **100.0.9693.29286** as affected and names no other build. Current builds are past 9735: Build 9817 is dated November 17, 2026, and its only security note is a separate mail-relay check. Do not downgrade to 9735.
+ZDI does not publish an affected range. The CVE record for the 9.1 flaw names build **100.0.9693.29286** as affected and names no other build. Current builds are past 9735: Build 9840 is dated December 10, 2026. Do not downgrade to 9735.
 
 Canada's Cyber Centre published AV26-1177 on November 18, 2026, and says SmarterMail before Build 9817 is affected. It does not name a CVE. ZDI's fixed build for these three is 9735.
 
@@ -43,13 +43,13 @@ The build number is in the SmarterMail web administration page. A build below 97
 
 ## Remediation
 
-1. Upgrade to a current build. **9817**, dated November 17, 2026, is the current installer. 9735 is the build ZDI names as the fix, and it is not the build to install now.
+1. Upgrade to a current build. **9840**, dated December 10, 2026, is the current installer. 9735 is the build ZDI names as the fix, and it is not the build to install now.
 2. Build 9735 regenerated application passwords. Anyone using an application password created before that build has to enter a new one for a desktop or mobile client on an account that uses two-factor authentication. Keep two-factor authentication on.
 3. ZDI publishes no workaround.
 
 ## Verification
 
-- The administration page shows 9735 or a later build, and a current installer is 9817.
+- The administration page shows 9735 or a later build, and a current installer is 9840.
 - A desktop client that used an old application password fails until it gets a new one. That failure is the password change, not an outage.
 
 ## Compromise response
@@ -62,7 +62,7 @@ ZDI does not report exploitation. An application password that signs in and that
 - [ZDI-26-994](https://www.zerodayinitiative.com/advisories/ZDI-26-994) — CVE-2026-126967, CVSS 3.0 8.8. File API, code execution as SYSTEM. Fixed in Build 9735.
 - [ZDI-26-995](https://www.zerodayinitiative.com/advisories/ZDI-26-995) — CVE-2026-126966, CVSS 3.0 8.8. Fixed in Build 9735.
 - [CVE-2026-126969](https://www.cve.org/CVERecord?id=CVE-2026-126969) — published 2026-11-17. Affected build 100.0.9693.29286.
-- [SmarterMail release notes][notes] — Build 9735, August 27, 2026, regenerated application passwords. Build 9817, November 17, 2026.
+- [SmarterMail release notes][notes] — Build 9735, August 27, 2026, regenerated application passwords. Build 9840, December 10, 2026.
 - [Canadian Centre AV26-1177][ccc] — November 18, 2026. SmarterMail prior to Build 9817. No CVE named.
 - [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) — catalog 2026.11.18, checked 2026-11-19. None of the three is listed.
 

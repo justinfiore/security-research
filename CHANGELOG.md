@@ -2,6 +2,11 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-12 01:30 EST (UTC−05:00) — Current releases and incident finalization
+
+- **Frontend Admin and SmarterMail:** Updated current secure targets to Frontend Admin 3.30.6 and SmarterMail Build 9840 without changing their CVE floors. [Details](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)
+- **Bee-js, TUM, and rclone:** Added the first-party Bee-js advisory, TUM’s final incident assessment, and rclone’s assigned CVE. [Details](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)
+
 ## 2026-12-12 01:15 EST (UTC−05:00) — Java4Shell and imgproxy updates
 
 - **Datalore, JetBrains Hub, and Symfony:** Added Java4Shell fixed builds and Symfony’s newer cumulative security floors. [Details](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)
