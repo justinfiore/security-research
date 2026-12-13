@@ -2,11 +2,13 @@
 
 [Back to main guide](../black-october-2026.md#microsoft-httpsys-iis2bleed---information-disclosure)
 
-**Last updated:** 2026-12-10 (America/New_York)
+**Last updated:** 2026-12-13 (America/New_York)
 
 [CVE-2026-145705](https://www.cve.org/CVERecord?id=CVE-2026-145705) is an out-of-bounds read in Windows HTTP.sys. [Microsoft](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705) rates the information disclosure **Important**, CVSS 3.1 **7.5**, vector `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N`. It describes an unauthenticated network attacker viewing heap memory from a privileged process. Its original 2026-12-08 assessment said exploitation less likely and not known exploited; that is not a current assurance.
 
 [Researchers](https://equixly.com/blog/2026/12/08/iis2bleed-cve-2026-145705-how-an-http-sys-crash-became-rce-on-iis/) independently rate their **conditional IIS attack chain** Critical, CVSS 3.1 **9.8**, vector `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`. They demonstrated unauthenticated code execution as the application-pool identity on DNN 10.4.1 after leaking a machineKey, and report crashes under specific conditions. This is not Microsoft's rating of the underlying disclosure, nor is RCE established for every affected deployment.
+
+**Observed probing:** [Previdian](https://previdian.com/CVE-2026-145705) reports 74 attempts from eight source IPs in seven countries across six honeypots, first observed 2026-12-10 and last observed 2026-12-11 (page updated 2026-12-13). Its telemetry expressly does not show that a target was vulnerable or that an attempt succeeded. The activity updates Microsoft's original no-known-exploitation assessment, but does not establish a successful disclosure, key theft or code execution.
 
 **CISA KEV:** [CVE-2026-145705](https://www.cve.org/CVERecord?id=CVE-2026-145705) Not listed (catalog 2026.12.09, checked 2026-12-10). Microsoft reported no known exploitation at original publication; the researchers demonstrated a lab chain. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means)
 
@@ -28,6 +30,7 @@
 | Private report | 2026-11-21 | [Researchers](https://equixly.com/blog/2026/12/08/iis2bleed-cve-2026-145705-how-an-http-sys-crash-became-rce-on-iis/) say Microsoft closed their report as a duplicate; the earlier report date is unknown. |
 | Lab milestones | 2026-11-22 and 2026-11-25 | Researchers report a machineKey leak and then code execution, respectively. |
 | Updates and public disclosure | 2026-12-08 | [Microsoft](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705) released Windows fixes; [researchers](https://iis2bleed.com/) published their analysis. Their page says the demonstrated exploit will be released later. |
+| Honeypot activity | 2026-12-10 to 2026-12-11 | [Previdian](https://previdian.com/CVE-2026-145705) recorded 74 attempts from eight IPs across six sensors; it does not report a successful attempt. |
 
 ## Exposure and impact
 
@@ -78,5 +81,6 @@ Preserve IIS, proxy and endpoint logs and crash evidence; investigate suspicious
 
 - [Microsoft MSRC advisory](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705), revision 1.0, 2026-12-08: rating, original exploitation assessment and update mapping.
 - [HWG Sababa / Equixly IIS2Bleed research](https://iis2bleed.com/) and [Equixly technical disclosure](https://equixly.com/blog/2026/12/08/iis2bleed-cve-2026-145705-how-an-http-sys-crash-became-rce-on-iis/), 2026-12-08: mechanism, tested configurations, conditional chain, mitigation and detection.
+- [Previdian CVE intelligence record](https://previdian.com/CVE-2026-145705), updated 2026-12-13: 74 honeypot attempts observed 2026-12-10 through 2026-12-11; its telemetry does not establish vulnerability or success.
 - [CISA KEV JSON feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json), catalog 2026.12.09, checked 2026-12-10.
 - [Microsoft advisory for the separate .NET flaw](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748) and [Microsoft fsutil documentation](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/fsutil-8dot3name).

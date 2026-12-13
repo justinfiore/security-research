@@ -939,9 +939,9 @@ The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited V
 |---|---|---|
 | Upstream fixes | 2026-09-08; time/TZ unknown | Both fixes landed in mainline and 7.4-rc1. |
 | Public disclosure and researcher PoCs | 2026-12-09; time/TZ unknown | Local-root claims have not been independently reproduced for this guide. |
-| **Last updated** | **2026-12-12 05:12 EST (UTC−05:00)** | Added upstream and distribution tracking. |
+| **Last updated** | **2026-12-13 05:09 EST (UTC−05:00)** | Corrected Amazon Linux distribution tracking. |
 
-**Patch:** Install a vendor kernel package that explicitly fixes both CVEs, then reboot into it. Upstream floors include 6.1.194, 6.6.164, 6.12.121, 6.18.67, and 7.3.8; distribution availability remains incomplete. Restrict untrusted local workloads until a fixed kernel is booted. [Guide](details/linux-use-after-rebirth.md).
+**Patch:** Install a vendor kernel package that explicitly fixes both CVEs, then reboot into it. Amazon Linux 2 Core `kernel` remains Pending Fix for both CVEs, and Amazon Linux 2023 `kernel6.12` remains Pending Fix for CVE-2026-143204; verify the booted flavor. Upstream floors include 6.1.194, 6.6.164, 6.12.121, 6.18.67, and 7.3.8; distribution availability remains incomplete. Restrict untrusted local workloads until a fixed kernel is booted. [Guide](details/linux-use-after-rebirth.md).
 
 ## FBIJobs.gov: congressional report of recruitment-portal breach
 
@@ -1011,7 +1011,7 @@ House Judiciary Committee Democratic materials say the FBI reported that a Septe
 
 **CVEs:** [CVE-2026-56164](https://www.cve.org/CVERecord?id=CVE-2026-56164).
 
-**NVD rates this CVSS 3.1 9.8 Critical; Microsoft rates it 5.3 Medium.** Patch SharePoint Server 2016, 2019, or Subscription Edition to the listed fixed build and enable full AMSI request-body scanning. **CISA KEV:** Listed — active exploitation reported. [Guide](details/sharepoint-cve-2026-56164.md).
+**NVD rates this CVSS 3.1 9.8 Critical; Microsoft rates it 5.3 Medium.** GTIG/Mandiant report that PLUME CASTLE exploited the CVE as a zero-day in May 2026, before Microsoft's July patch, to re-establish memory-only access on previously compromised and recently patched servers. Patch SharePoint Server 2016, 2019, or Subscription Edition to the listed fixed build, enable full AMSI request-body scanning, investigate campaign artifacts, and rotate ASP.NET MachineKeys twice after eviction when PEATWIRE is suspected. **CISA KEV:** Listed — active exploitation reported. [Guide](details/sharepoint-cve-2026-56164.md).
 
 ## Citrix NetScaler: December ADC, Gateway, and SVM vulnerabilities
 
@@ -1019,7 +1019,7 @@ House Judiciary Committee Democratic materials say the FBI reported that a Septe
 
 **CVEs:** [CVE-2026-141110](https://www.cve.org/CVERecord?id=CVE-2026-141110) through [CVE-2026-141121](https://www.cve.org/CVERecord?id=CVE-2026-141121).
 
-**Citrix rates its December bulletin Critical.** Customer-managed NetScaler ADC, Gateway, and SVM appliances require the corresponding fixed 14.1 or 13.1 build; Citrix-managed services are provider-patched. No listed CVE is in KEV. [Guide](details/citrix-netscaler-december.md).
+**Citrix rates its December bulletin Critical.** Customer-managed NetScaler ADC, Gateway, and SVM appliances require the corresponding fixed 14.1 or 13.1 build; Citrix-managed services are provider-patched. Separately, GTIG/Mandiant report FLASHHILL persistence on compromised NetScaler appliances through reboots, configuration resets, and firmware upgrades; the initial vulnerability is unspecified, so rebuild suspected appliances rather than relying on an upgrade or reset. No listed CVE is in KEV. [Guide](details/citrix-netscaler-december.md).
 
 <a id="hikcentral-professional-critical-access-control-and-command-injection-flaws"></a>
 
@@ -1071,19 +1071,19 @@ Bunnings reports access to about 70,000 contact records and says passwords and p
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/czechia-edoklady.md):** [Detection](details/czechia-edoklady.md#detection) · [Remediation](details/czechia-edoklady.md#remediation) · [Verification](details/czechia-edoklady.md#verification) · [Timeline](details/czechia-edoklady.md#timeline)
 
-Czech DIA reported an attack and precautionary service withdrawal; it did not establish a data breach. Use official status updates and alternatives. [Guide](details/czechia-edoklady.md).
+Czech authorities reported an attack and precautionary system withdrawal affecting Citizen Portal, PVS, eDoklady, and potentially Czech POINT; some services remained available and no full-restoration date was announced. It did not establish a data breach. Use official status updates and alternatives. [Guide](details/czechia-edoklady.md).
 
 ## GitHub: May internal-repository security incident
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/github-may-incident.md):** [Detection](details/github-may-incident.md#detection) · [Remediation](details/github-may-incident.md#remediation) · [Verification](details/github-may-incident.md#verification) · [Timeline](details/github-may-incident.md#timeline)
 
-GitHub says a malicious Nx Console release stole an internal OAuth token and about 4,300 internal repositories were copied. Rotate credentials on affected installations and follow GitHub notifications. [Guide](details/github-may-incident.md).
+GitHub says a malicious Nx Console release stole an internal OAuth token and about 4,300 internal repositories were copied. Its completed review found limited customer-provided operational and administrative information in GitHub-owned internal repositories, in some cases including names and business contact details; affected enterprise customers were notified. Rotate credentials on affected installations and follow GitHub notifications. [Guide](details/github-may-incident.md).
 
 ## HashiCorp HCP Terraform: unauthorized access and service suspension
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/hcp-terraform.md):** [Detection](details/hcp-terraform.md#detection) · [Remediation](details/hcp-terraform.md#remediation) · [Verification](details/hcp-terraform.md#verification) · [Timeline](details/hcp-terraform.md#timeline)
 
-HashiCorp suspended HCP Terraform following unauthorized access. Self-managed products and published releases were outside the reported impact; await targeted credential-rotation instructions. [Guide](details/hcp-terraform.md).
+HashiCorp confirmed a small subset of HCP Terraform customers was impacted and notified directly; the service remains suspended while security hardening continues before restoration. Self-managed products and published releases were outside the reported impact. [Guide](details/hcp-terraform.md).
 
 ## Abacus Research: AI-assisted cyberattack disrupted EDI services
 
@@ -1169,7 +1169,7 @@ FBI and EPA report July disruptions after attacks on internet-facing Rockwell Mi
 
 **CVEs:** [CVE-2026-145705](https://www.cve.org/CVERecord?id=CVE-2026-145705).
 
-**Microsoft rates the disclosure Important, CVSS 3.1 7.5.** HTTP.sys can disclose memory over HTTP/2 or HTTP/3. Researchers demonstrated a conditional IIS chain that leaks an explicit machineKey and executes code as the application pool; that chain does not apply to every deployment.
+**Microsoft rates the disclosure Important, CVSS 3.1 7.5.** HTTP.sys can disclose memory over HTTP/2 or HTTP/3. Researchers demonstrated a conditional IIS chain that leaks an explicit machineKey and executes code as the application pool; that chain does not apply to every deployment. Previdian observed 74 honeypot attempts from eight source IPs on December 10–11, but says its telemetry does not establish a vulnerable target or successful attempt.
 
 **CISA KEV:** Not listed (catalog 2026.12.09, checked 2026-12-10). Microsoft reported no known exploitation at original publication; researchers demonstrated a lab chain. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
@@ -1177,7 +1177,7 @@ FBI and EPA report July disruptions after attacks on internet-facing Rockwell Mi
 |---|---|---|
 | Private report | 2026-11-21; time/TZ unknown | Researchers reported the issue to Microsoft. |
 | Disclosure and updates | 2026-12-08; time/TZ unknown | Microsoft published Windows updates and researchers disclosed their analysis. |
-| **Last updated** | **2026-12-10 05:36 EST (UTC−05:00)** | Added the separate HTTP.sys flaw. |
+| **Last updated** | **2026-12-13 05:09 EST (UTC−05:00)** | Added reported honeypot probing without treating it as confirmed compromise. |
 
 **Patch:** Install the applicable Windows security update and reboot if required. Until then, researchers recommend disabling both HTTP/2 and HTTP/3 in HTTP.sys, subject to service impact. After closing the leak, rotate potentially exposed keys and secrets. A short-name restriction alone does not stop the other disclosures or crashes. [Details](details/iis2bleed.md#remediation).
 
@@ -4965,6 +4965,8 @@ Sources: [CVE-2026-90817](https://www.cve.org/CVERecord?id=CVE-2026-90817), [Sec
 
 **MITRE rates [CVE-2026-40217](https://www.cve.org/CVERecord?id=CVE-2026-40217) CVSS 3.1 8.8 High.** MITRE is the CNA. The vector is `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H`. `POST /guardrails/test_custom_code` runs Python the caller sends, and rewriting the bytecode gets past the filter. X41's proof returns `uid=0` on the default image. The vendor advisory says the endpoint needs a proxy-admin credential. X41's proof uses the master key. NVD has not scored it. GitHub's database scores the same advisory CVSS 4.0 7.5, and the vendor's own page scores it 5.9. This is not the [1.107.0 malicious release](#litellm-malicious-release-and-credential-theft) and not the [Enterprise file read](#litellm-enterprise-proxy-unauthenticated-file-read-leaks-the-master-key).
 
+**Braintrust Python SDK 0.2.0–0.27.x:** Upgrade to **0.28.0 or later** and restart applications that instrument LiteLLM. GitHub/CNA rates [CVE-2026-85276](https://www.cve.org/CVERecord?id=CVE-2026-85276) CVSS 3.1 7.7 High: direct credential kwargs and headers could have been stored in Braintrust traces. Review affected traces and rotate exposed provider credentials; the upgrade does not delete historical metadata. [Guide](details/litellm-guardrail.md#separate-braintrust-litellm-instrumentation-credential-exposure).
+
 **CISA KEV:** Listed — added 2026-11-18, federal due date 2026-12-02. Ransomware use Unknown. Forensic triage is not required. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
@@ -4974,7 +4976,7 @@ Sources: [CVE-2026-90817](https://www.cve.org/CVERecord?id=CVE-2026-90817), [Sec
 | Sandbox replaced | 2026-04-15 23:50:10 UTC | Pull request 25818. RestrictedPython. |
 | v1.83.10-stable | 2026-04-27 17:01:01 UTC | First stable tag after that change. The vendor text says 1.83.11, and that tag does not exist. |
 | **CISA KEV** | **2026-11-18; time/TZ unknown** | Added. Federal due date 2026-12-02. Catalog 2026.11.18. |
-| **Last updated** | **2026-11-18 16:10 EST (UTC−05:00)** | New item. Upgrade the proxy. |
+| **Last updated** | **2026-12-13 05:09 EST (UTC−05:00)** | Added separate Braintrust LiteLLM-instrumentation coverage. |
 
 **Patch:** Upgrade to **v1.83.14-stable or later** and restart. That release is after the sandbox change and is the one Obsidian says also closes the two related flaws, CVE-2026-47101 and CVE-2026-47102, which are not this CVE and are not in KEV. v1.83.10-stable already contains the sandbox replacement. Until the restart, deny `POST /guardrails/test_custom_code` at the reverse proxy. The upgrade does not remove a process that is already running.
 

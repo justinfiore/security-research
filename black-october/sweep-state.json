@@ -13,7 +13,7 @@
       "hold": "none"
     },
     "abacus.md": {
-      "last_checked": "2026-12-11T13:26:25Z",
+      "last_checked": "2026-12-13T09:56:15Z",
       "hold": "awaiting-fix"
     },
     "abb-edgenius.md": {
@@ -365,7 +365,7 @@
       "hold": "awaiting-fix"
     },
     "czechia-edoklady.md": {
-      "last_checked": "2026-12-11T13:26:25Z",
+      "last_checked": "2026-12-13T09:56:15Z",
       "hold": "awaiting-fix"
     },
     "danfoss-ak-sm800a.md": {
@@ -520,6 +520,10 @@
       "last_checked": "2026-12-11T15:56:05Z",
       "hold": "none"
     },
+    "fbi-jobs.md": {
+      "last_checked": "2026-12-13T09:56:15Z",
+      "hold": "none"
+    },
     "fincen.md": {
       "last_checked": "2026-12-11T16:13:19Z",
       "hold": "none"
@@ -573,8 +577,8 @@
       "hold": "awaiting-fix"
     },
     "freeipa.md": {
-      "last_checked": "2026-12-11T09:55:50Z",
-      "hold": "none"
+      "last_checked": "2026-12-13T09:56:15Z",
+      "hold": "awaiting-distros"
     },
     "freeswitch.md": {
       "last_checked": "2026-12-12T05:28:36Z",
@@ -598,6 +602,10 @@
     },
     "gitea-28-3.md": {
       "last_checked": "2026-12-11T16:22:25Z",
+      "hold": "none"
+    },
+    "gitea-60004.md": {
+      "last_checked": "2026-12-13T09:56:15Z",
       "hold": "none"
     },
     "gitea.md": {
@@ -657,7 +665,7 @@
       "hold": "none"
     },
     "gvisor-december.md": {
-      "last_checked": "2026-12-11T13:26:25Z",
+      "last_checked": "2026-12-13T09:56:15Z",
       "hold": "awaiting-distros"
     },
     "hargreaves-lansdown.md": {
@@ -665,7 +673,7 @@
       "hold": "none"
     },
     "hcp-terraform.md": {
-      "last_checked": "2026-12-11T13:26:25Z",
+      "last_checked": "2026-12-13T09:56:15Z",
       "hold": "awaiting-fix"
     },
     "header-accordions.md": {
@@ -713,7 +721,7 @@
       "hold": "awaiting-fix"
     },
     "idunno-anticsrf.md": {
-      "last_checked": "2026-12-11T09:55:50Z",
+      "last_checked": "2026-12-13T09:56:15Z",
       "hold": "awaiting-fix"
     },
     "ifm-cameras.md": {
@@ -729,7 +737,7 @@
       "hold": "none"
     },
     "imagemagick.md": {
-      "last_checked": "2026-12-11T09:55:50Z",
+      "last_checked": "2026-12-13T09:56:15Z",
       "hold": "awaiting-distros"
     },
     "imgproxy.md": {
@@ -753,7 +761,7 @@
       "hold": "none"
     },
     "java4shell.md": {
-      "last_checked": "2026-12-11T09:55:50Z",
+      "last_checked": "2026-12-13T09:56:15Z",
       "hold": "awaiting-distros"
     },
     "jenkins-november.md": {
@@ -805,7 +813,7 @@
       "hold": "none"
     },
     "ksmbd.md": {
-      "last_checked": "2026-12-11T09:55:50Z",
+      "last_checked": "2026-12-13T09:56:15Z",
       "hold": "awaiting-distros"
     },
     "kubeflow-pipelines.md": {
@@ -865,7 +873,7 @@
       "hold": "awaiting-distros"
     },
     "linux-local-root-december.md": {
-      "last_checked": "2026-12-11T13:26:25Z",
+      "last_checked": "2026-12-13T09:56:15Z",
       "hold": "awaiting-distros"
     },
     "linux-nfs2root.md": {
@@ -902,6 +910,10 @@
     },
     "linux-usb2shell.md": {
       "last_checked": "2026-12-11T14:48:11Z",
+      "hold": "awaiting-distros"
+    },
+    "linux-use-after-rebirth.md": {
+      "last_checked": "2026-12-13T09:56:15Z",
       "hold": "awaiting-distros"
     },
     "litellm-enterprise-file-read.md": {
@@ -1150,6 +1162,10 @@
     },
     "panorama-suite.md": {
       "last_checked": "2026-12-12T01:47:56Z",
+      "hold": "none"
+    },
+    "paragon-thailand.md": {
+      "last_checked": "2026-12-13T09:56:15Z",
       "hold": "none"
     },
     "pcloud-pass.md": {
@@ -1534,6 +1550,10 @@
     },
     "virtuemart.md": {
       "last_checked": "2026-12-11T15:33:11Z",
+      "hold": "none"
+    },
+    "vite-dev-server.md": {
+      "last_checked": "2026-12-13T09:56:15Z",
       "hold": "none"
     },
     "vmware-esx.md": {

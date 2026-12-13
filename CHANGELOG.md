@@ -2,6 +2,13 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-13 05:09 EST (UTC−05:00) — Campaign evidence and incident updates
+
+- **SharePoint and NetScaler:** Added GTIG/Mandiant’s May zero-day evidence for [CVE-2026-56164](black-october/details/sharepoint-cve-2026-56164.md) and [FLASHHILL bootkit recovery guidance](black-october/details/citrix-netscaler-december.md). Investigate suspected compromises and rebuild affected NetScaler appliances rather than trusting an upgrade or reset.
+- **IIS2Bleed and Braintrust:** Added [reported IIS2Bleed honeypot probing](black-october/details/iis2bleed.md) without claiming successful exploitation, and High-severity [Braintrust LiteLLM-instrumentation credential exposure](black-october/details/litellm-guardrail.md#separate-braintrust-litellm-instrumentation-credential-exposure). Upgrade affected Braintrust SDK deployments, review traces, and rotate recorded credentials.
+- **HCP Terraform, GitHub, and Czechia:** Added confirmed [HCP Terraform customer impact](black-october/details/hcp-terraform.md), GitHub’s customer-information finding, and Czech service-restoration limits. Follow provider notifications and use official status channels. [GitHub](black-october/details/github-may-incident.md) · [Czechia](black-october/details/czechia-edoklady.md)
+- **Linux kernel:** Refreshed [Amazon Linux Use-After-Rebirth status](black-october/details/linux-use-after-rebirth.md#distribution-tracking): Amazon Linux 2 Core remains pending for both CVEs, while Amazon Linux 2023 `kernel6.12` remains pending CVE-2026-143204. Verify the booted flavor, install a fixed package when available, and reboot.
+
 ## 2026-12-12 05:12 EST (UTC−05:00) — KEV coverage and current fixes
 
 - **Gitea and Vite:** Added Critical, KEV-listed remote-code-execution coverage for [Gitea diffpatch](black-october/details/gitea-60004.md#remediation) and [network-exposed Vite development servers](black-october/details/vite-dev-server.md#remediation). Upgrade to Gitea 1.27.1+ and the applicable fixed Vite branch, then complete forensic triage for exposed deployments.

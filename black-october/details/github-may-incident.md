@@ -1,10 +1,10 @@
 # GitHub: May internal-repository security incident
 
-**Last updated:** 2026-12-11 (America/New_York)
+**Last updated:** 2026-12-13 (America/New_York)
 
 [Main guide TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
-GitHub says a malicious Nx Console Visual Studio Code extension release stole an employee's GitHub CLI OAuth token on 2026-05-18. The attacker used it and subsequently obtained credentials to copy about 4,300 GitHub-private internal repositories and run secret-extraction workflows in 11 internal repositories. GitHub says it found no evidence of access to customer enterprises, organizations, repositories, or the data in them. Its completed review found a limited amount of customer-provided operational and administrative information in GitHub-owned internal repositories; GitHub notified affected enterprise customers on 2026-12-10.
+GitHub says a malicious Nx Console Visual Studio Code extension release stole an employee's GitHub CLI OAuth token on 2026-05-18. The attacker used it and subsequently obtained credentials to copy about 4,300 GitHub-private internal repositories and run secret-extraction workflows in 11 internal repositories. GitHub says it found no evidence of access to customer enterprises, organizations, repositories, or the data in them. Its completed review found a limited amount of customer-provided operational and administrative information in GitHub-owned internal repositories, in some cases including personal information such as names and business contact details; GitHub notified affected enterprise customers on 2026-12-10.
 
 ## Table of contents
 
@@ -26,7 +26,7 @@ GitHub says a malicious Nx Console Visual Studio Code extension release stole an
 | Containment | 2026-05-23; time unknown | GitHub says the incident was contained; it also began rotating the GitHub Enterprise Server update-package signing key. |
 | GHES administrator guidance | 2026-05-26; time unknown | GitHub published the instruction to rotate GPG public keys. [GitHub May update][may] |
 | **Completed-review update and customer notification** | **2026-12-10; time unknown** | GitHub revised the repository count from about 3,800 to about 4,300 and says affected enterprise customers were notified. [GitHub update][update] |
-| **Last updated** | **2026-12-11 (America/New_York)** | GitHub expects no additional impact from its completed review unless it finds new information. |
+| **Last updated** | **2026-12-13 (America/New_York)** | Added GitHub's names-and-business-contact-details qualification from its completed review. |
 
 ## Detection
 
