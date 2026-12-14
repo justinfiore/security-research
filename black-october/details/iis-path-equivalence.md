@@ -79,6 +79,7 @@ Assess and rotate exposed credentials, application secrets, and compromised mach
 - [CISA KEV JSON feed][kev], catalog 2026.12.10, checked 2026-12-11 — KEV listing, due date, required action, ransomware status and forensic-triage requirement.
 
 [msrc]: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519
+[rss]: https://api.msrc.microsoft.com/update-guide/rss
 [guidance]: https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519
 [threat]: https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/
 [kev]: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json

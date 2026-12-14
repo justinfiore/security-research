@@ -1,6 +1,6 @@
 # Microsoft .NET Framework: runtime compilation remote code execution
 
-**Last updated:** 2026-12-10 (America/New_York)
+**Last updated:** 2026-12-14 (America/New_York)
 
 [Main summary](../black-october-2026.md#microsoft-net-framework-runtime-compilation-remote-code-execution) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -8,7 +8,7 @@
 
 **Who should care:** Prioritize internet-facing Windows systems running affected ASP.NET workloads, including third-party products, then reachable internal systems. Searchlight Cyber calls the issue NemesIIS and reports that an IIS installation with ASP.NET and a default website can be vulnerable without a custom application. [Researcher][research]
 
-**Exploitation:** Microsoft's assessment explicitly describes the time of original publication on 2026-12-08: not publicly disclosed, not exploited, exploitation more likely. This is not a current finding of no exploitation. Huntress reports observing exploitation starting 2026-12-09; CISA subsequently listed the CVE. [MSRC][msrc] [Huntress][huntress] [KEV][kev]
+**Exploitation:** Microsoft's assessment explicitly describes the time of original publication on 2026-12-08: not publicly disclosed, not exploited, exploitation more likely. This is not a current finding of no exploitation. Huntress reports observing exploitation starting 2026-12-09; CISA subsequently listed the CVE. On 2026-12-14, Etherscan said that its review, conducted in light of both NemesIIS (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705), identified instances of exploitation on some servers. It reported applying relevant patches and rotating security keys and credentials; its investigation into scope and potential impact remains ongoing. [MSRC][msrc] [Huntress][huntress] [KEV][kev] [Etherscan incident][etherscan]
 
 **CISA KEV:** [CVE-2026-142748](https://www.cve.org/CVERecord?id=CVE-2026-142748): Listed — added 2026-12-09, federal due date 2026-12-12. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
@@ -30,6 +30,7 @@
 | Advisory revision | 2026-12-09; time/TZ unknown | Microsoft removed incorrectly added update-table rows, describing this as informational. [MSRC][msrc] |
 | Exploitation observed | 2026-12-09; time/TZ unknown | Huntress reports observed exploitation from this date, not necessarily the first exploitation anywhere. [Huntress][huntress] |
 | CISA KEV addition | 2026-12-09; time/TZ unknown | Due 2026-12-12 for federal civilian agencies; date added is not the exploitation start date. [KEV][kev] |
+| Etherscan incident disclosure | 2026-12-14 06:17 UTC | Etherscan reported exploitation on some servers in a review prompted by NemesIIS and IIS2Bleed, with patches applied and security keys and credentials rotated; scope and potential impact remain under investigation. [Etherscan incident][etherscan] |
 
 ## Detection
 
@@ -78,9 +79,11 @@ If evidence suggests compromise, follow incident procedures: isolate affected ho
 - [CISA KEV JSON feed][kev] — listing, due date, required action and forensic-triage status; catalog 2026.12.09 checked 2026-12-10.
 - [Searchlight Cyber research][research] — private report and tested configurations.
 - [Huntress exploitation and detection guidance][huntress] — observed exploitation and investigation guidance.
+- [Etherscan incident disclosure][etherscan] — Dec. 14 report of exploitation on some servers, remediation and ongoing scope/impact investigation.
 
 [msrc]: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748
 [cve]: https://www.cve.org/CVERecord?id=CVE-2026-142748
 [kev]: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
 [research]: https://www.slcyber.io/research/nemesiis
 [huntress]: https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet
+[etherscan]: https://status.etherscan.io/incidents/q6ybsk24b2rw

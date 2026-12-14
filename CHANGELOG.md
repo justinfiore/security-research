@@ -8,6 +8,13 @@
 - **Bunnings and Microsoft IIS:** Bunnings disclosed a further e-commerce-platform incident that may expose order information, while Microsoft added Visual Studio/IIS Express remediation to its IIS guidance. Use only verified Bunnings contacts; install the required [Windows, .NET, and Visual Studio updates](black-october/details/iis-path-equivalence.md#remediation), then restart affected systems.
 - **LibreOffice and Libreswan:** openSUSE Tumbleweed now fixes LibreOffice in `libreoffice-26.8.3.1-1.1`; Oracle Linux 9 now fixes Libreswan in `libreswan-4.15-12.0.1.el9_9`. Install the applicable vendor package and restart; Ubuntu status remains unresolved for Libreswan.
 
+## 2026-12-14 05:12 EST (UTC−05:00) — Industrial fixes and incident updates
+
+- **Industrial systems:** Added High/Critical CISA coverage for [Sunhillo Sureline](black-october/details/sunhillo-sureline.md), [Sungrow Logger1000A](black-october/details/sungrow-logger1000a.md), [Dynon SkyView](black-october/details/dynon-skyview.md), [CyberPower PPBE](black-october/details/cyberpower-ppbe.md), and [Cirrus Link MQTT modules](black-october/details/cirrus-link-mqtt.md). Apply the named fixes where available; Dynon has no vendor patch.
+- **Incidents:** Added primary-source response guidance for [Queensland Justice](black-october/details/queensland-justice.md), [PLL LOT](black-october/details/lot-polish-airlines.md), and the expanded [Bunnings](black-october/details/bunnings.md) e-commerce incident.
+- **Current remediation:** Added Hikvision’s V3.1.1 security patch, Microsoft IIS scope corrections, Rocky and SUSE distribution fixes, and Amazon Linux kernel packages. [HikCentral](black-october/details/hikcentral-professional.md) · [IIS](black-october/details/iis-path-equivalence.md) · [Libreswan](black-october/details/libreswan.md) · [libslirp](black-october/details/libslirp.md) · [Linux](black-october/details/linux-november-20.md)
+- **LibreOffice:** Two November 30 advisories, CVE-2026-104815 and CVE-2026-126796, need [26.8.3 or later](black-october/details/libreoffice.md#remediation); 26.2 is end of life and gets no fix.
+
 ## 2026-12-13 05:09 EST (UTC−05:00) — Campaign evidence and incident updates
 
 - **SharePoint and NetScaler:** Added GTIG/Mandiant’s May zero-day evidence for [CVE-2026-56164](black-october/details/sharepoint-cve-2026-56164.md) and [FLASHHILL bootkit recovery guidance](black-october/details/citrix-netscaler-december.md). Investigate suspected compromises and rebuild affected NetScaler appliances rather than trusting an upgrade or reset.

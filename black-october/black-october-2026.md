@@ -11,6 +11,13 @@ The concern is justified: several flaws sit below application code, in runtimes,
 This report covers the major disclosures most relevant to developers and operators of personal infrastructure, plus related incidents that require credential rotation rather than a patch. It is not an exhaustive catalog of October CVEs. Some vulnerabilities were fixed earlier but received public technical disclosures or exploitation reports this month.
 
 ## Table of contents
+- [Sunhillo Sureline: six flaws expose root access and commands](#sunhillo-sureline-six-flaws-expose-root-access-and-commands)
+- [Sungrow Logger1000A: credentials, privileged access, and firmware code execution](#sungrow-logger1000a-credentials-privileged-access-and-firmware-code-execution)
+- [Dynon SkyView HDX EFIS: unauthenticated services can run root commands and affect flight controls](#dynon-skyview-hdx-efis-unauthenticated-services-can-run-root-commands-and-affect-flight-controls)
+- [CyberPower PowerPanel Business Edition: an authenticated profile import runs code on Windows](#cyberpower-powerpanel-business-edition-an-authenticated-profile-import-runs-code-on-windows)
+- [Cirrus Link MQTT modules: embedded database credentials permit gateway code execution](#cirrus-link-mqtt-modules-embedded-database-credentials-permit-gateway-code-execution)
+- [Queensland Department of Justice: phishing scam accessed government documents](#queensland-department-of-justice-phishing-scam-accessed-government-documents)
+- [PLL LOT: external complaint-system supplier incident](#pll-lot-external-complaint-system-supplier-incident)
 - [Gitea: diffpatch Git-hook remote code execution](#gitea-diffpatch-git-hook-remote-code-execution)
 - [Vite: network-exposed development server code execution](#vite-network-exposed-development-server-code-execution)
 - [Linux kernel: Use-After-Rebirth - socket-reuse local-root flaws](#linux-kernel-use-after-rebirth---socket-reuse-local-root-flaws)
@@ -889,6 +896,121 @@ Each item links to a detailed operational guide. **Last updated** changes only w
 The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) lists CVEs with reliable evidence of active exploitation. Each item states its KEV status. **Listed** means CISA has evidence of in-the-wild exploitation; the “added” date is when CISA listed it, not when attacks began, and the due date binds U.S. federal civilian agencies only, though it is a useful urgency signal for everyone. **Not listed** does not mean safe or unexploited: CISA may not have evidence yet, other sources may report exploitation, and issues without a CVE cannot be listed. Statuses reflect the catalog version noted on each item.
 
 ---
+
+## Sunhillo Sureline: six flaws expose root access and commands
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/sunhillo-sureline.md):** [Detection](details/sunhillo-sureline.md#detection) · [Remediation](details/sunhillo-sureline.md#remediation) · [Verification](details/sunhillo-sureline.md#verification) · [Timeline](details/sunhillo-sureline.md#timeline)
+
+**CVEs:** [CVE-2026-105819](https://www.cve.org/CVERecord?id=CVE-2026-105819), [CVE-2026-112350](https://www.cve.org/CVERecord?id=CVE-2026-112350), [CVE-2026-112351](https://www.cve.org/CVERecord?id=CVE-2026-112351), [CVE-2026-112352](https://www.cve.org/CVERecord?id=CVE-2026-112352), [CVE-2026-119676](https://www.cve.org/CVERecord?id=CVE-2026-119676), and [CVE-2026-91031](https://www.cve.org/CVERecord?id=CVE-2026-91031).
+
+**CISA reports two Critical flaws.** Sureline before **9.1.5** can permit unauthenticated root command execution or forged web sessions that chain to root command execution. Sunhillo says **9.1.5** patches all six CVEs.
+
+**CISA KEV:** Not listed (catalog 2026.12.11, checked 2026-12-14). CISA reports no known public exploitation specifically targeting these vulnerabilities. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public advisory and vendor fix | 2026-12-10; time/TZ unknown | [CISA ICSA-26-344-05](https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-05). |
+| **Last updated** | **2026-12-14 05:12 EST (UTC−05:00)** | Added the advisory. |
+
+**Patch:** Upgrade every affected device to **9.1.5**. Until then, isolate control-system devices and keep them off the internet. [Guide](details/sunhillo-sureline.md#remediation).
+
+## Sungrow Logger1000A: credentials, privileged access, and firmware code execution
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/sungrow-logger1000a.md):** [Detection](details/sungrow-logger1000a.md#detection) · [Remediation](details/sungrow-logger1000a.md#remediation) · [Verification](details/sungrow-logger1000a.md#verification) · [Timeline](details/sungrow-logger1000a.md#timeline)
+
+**CVEs:** [CVE-2026-125935](https://www.cve.org/CVERecord?id=CVE-2026-125935), [CVE-2026-125936](https://www.cve.org/CVERecord?id=CVE-2026-125936), [CVE-2026-125937](https://www.cve.org/CVERecord?id=CVE-2026-125937), and [CVE-2026-125938](https://www.cve.org/CVERecord?id=CVE-2026-125938).
+
+**CISA rates two flaws CVSS 3.1 9.9 Critical.** Every Logger1000A before **LOGGER-SV300.001.00.P065B002** is affected by credential, privileged-access, and firmware-signature flaws.
+
+**CISA KEV:** Not listed (catalog 2026.12.11, checked 2026-12-14). CISA reports no known public exploitation specifically targeting these vulnerabilities. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public announcement and fix | 2026-12-10; time/TZ unknown | CISA ICSA-26-344-04. |
+| **Last updated** | **2026-12-14 05:12 EST (UTC−05:00)** | New guide. |
+
+**Patch:** After control-system impact analysis, update to **LOGGER-SV300.001.00.P065B002 or later** and restrict management access. [Guide](details/sungrow-logger1000a.md#remediation).
+
+## Dynon SkyView HDX EFIS: unauthenticated services can run root commands and affect flight controls
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/dynon-skyview.md):** [Detection](details/dynon-skyview.md#detection) · [Remediation](details/dynon-skyview.md#remediation) · [Verification](details/dynon-skyview.md#verification) · [Timeline](details/dynon-skyview.md#timeline)
+
+**CVEs:** [CVE-2026-126927](https://www.cve.org/CVERecord?id=CVE-2026-126927), [CVE-2026-126928](https://www.cve.org/CVERecord?id=CVE-2026-126928), [CVE-2026-126929](https://www.cve.org/CVERecord?id=CVE-2026-126929), and [CVE-2026-126930](https://www.cve.org/CVERecord?id=CVE-2026-126930).
+
+**CISA lists CVSS 3.1 9.3 Critical for CVE-2026-126930.** SkyView HDX firmware 16.7.2.12073 and earlier has unauthenticated network services that can run root commands; a code-execution path can issue autopilot-servo commands.
+
+**CISA KEV:** Not listed (catalog 2026.12.11, checked 2026-12-14). CISA reports no known public exploitation specifically targeting these vulnerabilities. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public announcement | 2026-12-10; time/TZ unknown | CISA ICSA-26-344-03. |
+| **Last updated** | **2026-12-14 05:12 EST (UTC−05:00)** | New guide. |
+
+**Patch:** No vendor patch is available. Keep affected control devices off the internet and isolate them from business networks. [Guide](details/dynon-skyview.md#remediation).
+
+## CyberPower PowerPanel Business Edition: an authenticated profile import runs code on Windows
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/cyberpower-ppbe.md):** [Detection](details/cyberpower-ppbe.md#detection) · [Remediation](details/cyberpower-ppbe.md#remediation) · [Verification](details/cyberpower-ppbe.md#verification) · [Timeline](details/cyberpower-ppbe.md#timeline)
+
+**CVEs:** [CVE-2026-120992](https://www.cve.org/CVERecord?id=CVE-2026-120992) and [CVE-2026-123004](https://www.cve.org/CVERecord?id=CVE-2026-123004).
+
+**CISA rates CVE-2026-123004 CVSS 3.1 9.1 Critical.** PowerPanel Business **4.12.4** lets an authenticated administrator import a profile that executes code with elevated privileges on Windows; a second flaw permits an authenticated upload of arbitrary files.
+
+**CISA KEV:** Not listed (catalog 2026.12.11, checked 2026-12-14). CISA reports no known public exploitation specifically targeting these vulnerabilities. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public advisory and fix | 2026-12-10; time/TZ unknown | CISA ICSA-26-344-02. |
+| **Last updated** | **2026-12-14 05:12 EST (UTC−05:00)** | New guide. |
+
+**Patch:** Upgrade PPBE 4.12.4 to **v4.13** and keep it off untrusted networks until updated. [Guide](details/cyberpower-ppbe.md#remediation).
+
+## Cirrus Link MQTT modules: embedded database credentials permit gateway code execution
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/cirrus-link-mqtt.md):** [Detection](details/cirrus-link-mqtt.md#detection) · [Remediation](details/cirrus-link-mqtt.md#remediation) · [Verification](details/cirrus-link-mqtt.md#verification) · [Timeline](details/cirrus-link-mqtt.md#timeline)
+
+**CVEs:** [CVE-2026-129747](https://www.cve.org/CVERecord?id=CVE-2026-129747) and [CVE-2026-134908](https://www.cve.org/CVERecord?id=CVE-2026-134908).
+
+**CISA rates both CVSS 3.1 9.8 Critical.** A reachable embedded database in affected MQTT Engine, MQTT Transmission, and cloud-injector modules accepts an empty or shared administrator password and can run Java inside the Ignition Gateway process.
+
+**CISA KEV:** Not listed (catalog 2026.12.11, checked 2026-12-14). CISA reports no known public exploitation specifically targeting these vulnerabilities. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public advisory and fixes | 2026-12-10; time/TZ unknown | CISA ICSA-26-344-01. |
+| **Last updated** | **2026-12-14 05:12 EST (UTC−05:00)** | New guide. |
+
+**Patch:** Upgrade supported 4.x modules to **4.0.37** or 5.x to **5.0.5**; move affected EOL 3.4 modules to a supported version. [Guide](details/cirrus-link-mqtt.md#remediation).
+
+## Queensland Department of Justice: phishing scam accessed government documents
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/queensland-justice.md):** [Scope](details/queensland-justice.md#scope-and-uncertainty) · [Response steps](details/queensland-justice.md#response-steps) · [Verification](details/queensland-justice.md#verification) · [Timeline](details/queensland-justice.md#timeline)
+
+**CVEs:** No CVE is assigned.
+
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. The Queensland Government says a December 9 phishing scam led to unauthorised access to approximately 11,300 Department of Justice documents; duplicate-document checks and impact assessment continue. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public update | 2026-12-14; time/TZ unknown | Queensland Government cyber response. |
+| **Last updated** | **2026-12-14 05:12 EST (UTC−05:00)** | New incident guide. |
+
+**Response:** Follow verified direct notices and preserve relevant access evidence. The public update does not link this incident to the separately reported Microsoft vulnerabilities. [Guide](details/queensland-justice.md).
+
+## PLL LOT: external complaint-system supplier incident
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/lot-polish-airlines.md):** [Detection](details/lot-polish-airlines.md#detection) · [Response steps](details/lot-polish-airlines.md#response-steps) · [Verification](details/lot-polish-airlines.md#verification) · [Timeline](details/lot-polish-airlines.md#timeline)
+
+**CVEs:** No CVE is assigned.
+
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. PGL says compromised credentials at an external complaint-system supplier accessed part of PLL LOT’s data; the scope assessment continues. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public notice | 2026-12-12; time/TZ unknown | PGL supplier-incident notice. |
+| **Last updated** | **2026-12-14 05:12 EST (UTC−05:00)** | New incident guide. |
+
+**Response:** Follow the carrier’s verified notice and protect records or credentials that the supplier may have handled. [Guide](details/lot-polish-airlines.md).
 
 ## Gitea: diffpatch Git-hook remote code execution
 
@@ -5301,7 +5423,7 @@ Sources: [OpenJDK advisory](https://openjdk.org/groups/vulnerability/advisories/
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/libreoffice.md):** [Detection](details/libreoffice.md#detection) · [Remediation](details/libreoffice.md#remediation) · [Verification](details/libreoffice.md#verification) · [Timeline](details/libreoffice.md#timeline)
 
-**CVEs:** [CVE-2026-84443](https://www.cve.org/CVERecord?id=CVE-2026-84443), [CVE-2026-100101](https://www.cve.org/CVERecord?id=CVE-2026-100101), [CVE-2026-101892](https://www.cve.org/CVERecord?id=CVE-2026-101892), [CVE-2026-101930](https://www.cve.org/CVERecord?id=CVE-2026-101930), [CVE-2026-104007](https://www.cve.org/CVERecord?id=CVE-2026-104007), [CVE-2026-104692](https://www.cve.org/CVERecord?id=CVE-2026-104692), [CVE-2026-104920](https://www.cve.org/CVERecord?id=CVE-2026-104920), [CVE-2026-108169](https://www.cve.org/CVERecord?id=CVE-2026-108169). The same releases fix five more that the Document Foundation scores 6.7 or lower: CVE-2026-101929, CVE-2026-101933, CVE-2026-104933, CVE-2026-18563, and CVE-2026-97892.
+**CVEs:** [CVE-2026-84443](https://www.cve.org/CVERecord?id=CVE-2026-84443), [CVE-2026-100101](https://www.cve.org/CVERecord?id=CVE-2026-100101), [CVE-2026-101892](https://www.cve.org/CVERecord?id=CVE-2026-101892), [CVE-2026-101930](https://www.cve.org/CVERecord?id=CVE-2026-101930), [CVE-2026-104007](https://www.cve.org/CVERecord?id=CVE-2026-104007), [CVE-2026-104692](https://www.cve.org/CVERecord?id=CVE-2026-104692), [CVE-2026-104920](https://www.cve.org/CVERecord?id=CVE-2026-104920), [CVE-2026-108169](https://www.cve.org/CVERecord?id=CVE-2026-108169). The same releases fix five more that the Document Foundation scores 6.7 or lower: CVE-2026-101929, CVE-2026-101933, CVE-2026-104933, CVE-2026-18563, and CVE-2026-97892. On November 30 the Document Foundation added [CVE-2026-104815](https://www.cve.org/CVERecord?id=CVE-2026-104815), fixed in 26.8.2, and [CVE-2026-126796](https://www.cve.org/CVERecord?id=CVE-2026-126796), fixed in 26.8.3; neither has a 26.2 fix.
 
 **The Document Foundation rates six of these CVSS 4.0 8.5 High, [CVE-2026-100101](https://www.cve.org/CVERecord?id=CVE-2026-100101) 8.4, and [CVE-2026-108169](https://www.cve.org/CVERecord?id=CVE-2026-108169) 7.3.** The Document Foundation is the CNA. The 8.5 vector is `CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N`. NVD has not scored them. [CVE-2026-84443](https://www.cve.org/CVERecord?id=CVE-2026-84443) runs a macro bound to a Base document event without applying the macro security setting, so opening or converting the document can run any command. The other 8.5 records run code from a form control, an HTML document event, a JDBC driver path, an HSQLDB Java call, or a Calc data link. CVE-2026-100101 runs a command through a file name when a document is emailed, on Linux and other Unix-like systems. The records cover the **26.2 series before 26.2.7** and the **26.8 series before 26.8.2**, and they do not speak to older lines. The download page on November 17 offered 26.8.3 and 26.2.7.
 
@@ -5312,9 +5434,10 @@ Sources: [OpenJDK advisory](https://openjdk.org/groups/vulnerability/advisories/
 | **Public announcement** | **2026-11-16 16:40:34 UTC** | The Document Foundation published the records and the advisory. |
 | Debian trixie | 2026-11-18; time/TZ unknown | DSA-6635-1. `4:25.2.3-2+deb13u12`. Bookworm is still vulnerable. |
 | openSUSE Tumbleweed | 2026-11-24 00:00 UTC | openSUSE-SU-2026:12666-1 fixes the batch in `libreoffice-26.8.3.1-1.1`. |
-| **Last updated** | **2026-12-15 05:07 EST (UTC−05:00)** | Added the released openSUSE Tumbleweed package floor. |
+| New security advisories | 2026-11-30; time/TZ unknown | CVE-2026-104815 (fixed in 26.8.2) and CVE-2026-126796 (fixed in 26.8.3). The 26.2 line is end of life. |
+| **Last updated** | **2026-12-15 05:07 EST (UTC−05:00)** | Added the two November 30 advisories, the 26.8.3 floor, 26.2 end of life, and the released openSUSE Tumbleweed package floor. |
 
-**Patch:** Install **LibreOffice 26.2.7 or later**, or **26.8.2 or later**, and restart it. On Debian trixie, `4:25.2.3-2+deb13u12` names the batch; on openSUSE Tumbleweed, install `libreoffice-26.8.3.1-1.1` or later. Bookworm is vulnerable and Ubuntu remains Needs evaluation. A conversion service that runs `soffice` needs the restart too. Until then, do not open a Base document or a spreadsheet data link you did not expect. The update does not show whether a document already ran a command.
+**Patch:** Install **LibreOffice 26.8.3 or later** and restart it; 26.2 is end of life and has no fix for the two November 30 CVEs. On Debian trixie, `4:25.2.3-2+deb13u12` names the batch; on openSUSE Tumbleweed, install `libreoffice-26.8.3.1-1.1` or later, which SUSE lists as fixed for CVE-2026-84443. Bookworm is vulnerable and Ubuntu remains Needs evaluation. A conversion service that runs `soffice` needs the restart too. Until then, do not open a Base document or a spreadsheet data link you did not expect. The update does not show whether a document already ran a command.
 
 Sources: [CVE-2026-84443](https://www.cve.org/CVERecord?id=CVE-2026-84443), [LibreOffice advisories](https://www.libreoffice.org/about-us/security/advisories/), [detailed guide](details/libreoffice.md).
 
@@ -5336,9 +5459,10 @@ Sources: [CVE-2026-84443](https://www.cve.org/CVERecord?id=CVE-2026-84443), [Lib
 | **Public announcement** | **2026-11-16; time unknown** | Advisory and libreswan 5.4.2. The tarball is dated 17:39, timezone not stated. |
 | RHEL 10 advisory | 2026-11-30; time/TZ unknown | RHSA-2026:104955 fixes both CVEs in `libreswan-5.4.2-1.el10_3`. |
 | Oracle Linux 9 advisory | 2026-12-10; time/TZ unknown | ELSA-2026-111605 fixes CVE-2026-110339 in `libreswan-4.15-12.0.1.el9_9`. |
-| **Last updated** | **2026-12-15 05:07 EST (UTC−05:00)** | Added Oracle Linux 9; Ubuntu supported releases remain unresolved. |
+| Rocky Linux 9 advisory | 2026-12-10; time/TZ unknown | RLSA-2026:111605 fixes CVE-2026-110339 in `libreswan-4.15-12.el9_9`. |
+| **Last updated** | **2026-12-15 05:07 EST (UTC−05:00)** | Added Oracle Linux 9 and Rocky Linux 9; Ubuntu supported releases remain unresolved. |
 
-**Patch:** Upgrade to **libreswan 5.4.2 or later** and restart `pluto`. On RHEL 10, install **`libreswan-5.4.2-1.el10_3`** or later from RHSA-2026:104955; on Oracle Linux 9, install **`libreswan-4.15-12.0.1.el9_9`** or later from ELSA-2026-111605. Ubuntu’s supported releases remain Needs evaluation, so the cross-distribution status remains awaiting-distros. The restart does not show whether the daemon was already being crashed.
+**Patch:** Upgrade to **libreswan 5.4.2 or later** and restart `pluto`. On RHEL 10, install **`libreswan-5.4.2-1.el10_3`** or later from RHSA-2026:104955; on Oracle Linux 9, install **`libreswan-4.15-12.0.1.el9_9`** or later from ELSA-2026-111605; on Rocky Linux 9, install **`libreswan-4.15-12.el9_9`** or later from RLSA-2026:111605. Ubuntu’s supported releases remain Needs evaluation, so the cross-distribution status remains awaiting-distros. The restart does not show whether the daemon was already being crashed.
 
 Sources: [CVE-2026-110339](https://www.cve.org/CVERecord?id=CVE-2026-110339), [Libreswan advisory](https://libreswan.org/security/CVE-2026-110339/CVE-2026-110339.txt), [detailed guide](details/libreswan.md).
 

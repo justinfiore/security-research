@@ -1,6 +1,6 @@
 # Linux kernel: November 20 High fixes
 
-**Last updated:** 2026-12-01 (America/New_York)
+**Last updated:** 2026-12-14 (America/New_York)
 
 [Main summary](../black-october-2026.md#linux-kernel-eight-high-fixes-from-november-20) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -43,7 +43,7 @@ Red Hat scores three of these lower and has deferred the kernel: CVE-2026-99794 
 | Upstream stable tags | The CNA unaffected lines name 6.12.117 or 6.12.118, 6.18.61, 6.18.64, or 6.18.65, and 7.3.2 or 7.3.5 | kernel.org released 6.12.118 and 6.18.64 on 2026-11-17, and 6.18.65, 6.12.119, and 7.3.6 on 2026-11-23. CVE-2026-99746's record, updated 2026-11-23, says unaffected from 6.18.65. That tag is released. |
 | Debian security kernel | Tracker read 2026-12-01 | trixie security `linux` 6.12.118-1 is fixed for the rows trixie contains. bookworm security is now 6.1.192-3 and is still vulnerable for those rows. forky and sid are 7.3.6-1, fixed. |
 | 6.18.65 released | 2026-11-23; time unknown | kernel.org. The CVE-2026-99746 record now names this tag. [ChangeLog](https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.65) |
-| **Last updated** | **2026-11-26 (America/New_York)** | 6.18.65 is out. Amazon Linux marks three of the eight not affected. No new package. |
+| **Last updated** | **2026-12-14 (America/New_York)** | Amazon Linux released fixes for CVE-2026-99804 on AL2 Kernel-5.10/5.15 Extra and AL2023, and for CVE-2026-99744 on AL2 Kernel-5.10 Extra. Other tracked distribution and Amazon package rows remain pending. |
 
 ## Detection
 
@@ -69,8 +69,10 @@ Install a distribution kernel that names the CVE and reboot into it. Installing 
 | Ubuntu | Generic `linux` has no released fix for CVE-2026-99794. The page, updated 2026-11-24, rates the priority Medium and marks 16.04 through 26.04 Vulnerable. 26.10 is Vulnerable, work in progress, at `7.3.0-12.13`. A work-in-progress build is not a package a normal upgrade installs. The other seven were not each opened. Do not treat one Ubuntu page as the status of the rest. | No package yet for CVE-2026-99794. |
 | Red Hat | No erratum. CVE-2026-99794 and CVE-2026-99744: RHEL 8, 9, and 10 `kernel`, and RHEL 8 and 9 `kernel-rt`, are Fix deferred. CVE-2026-99804: RHEL 9 and 10 `kernel` are Fix deferred. RHEL 8 `kernel` and `kernel-rt`, and RHEL 9 `kernel-rt`, are Not affected. Red Hat's scores are 6.3, 6.5, and 5.5. | No package. Fix deferred is not a fix. |
 | SUSE | CVE-2026-99794 is Analysis on SLES 12 SP5-LTSS, 15 SP7, 16.0, and 16.1. SUSE repeats the CNA score of 8.3. Analysis is not a released package. The other seven were not each opened. | No released package found. |
-| Amazon Linux | Pages read 2026-11-26. CVE-2026-99794, CVE-2026-99793, and CVE-2026-99746 are Not Affected on AL2 and AL2023, with no advisory. The pages for CVE-2026-99804, CVE-2026-99785, CVE-2026-99773, CVE-2026-99754, and CVE-2026-99744 returned 404. | No package. Not Affected covers three of the eight, not the set. |
+| Amazon Linux | Pages read 2026-12-14. CVE-2026-99804 is fixed in AL2 Kernel-5.10 Extra by [ALAS2KERNEL-5.10-2026-142](https://alas.aws.amazon.com/AL2/ALAS2KERNEL-5.10-2026-142.html), `kernel-5.10.276-277.1163.amzn2`, and Kernel-5.15 Extra by [ALAS2KERNEL-5.15-2026-124](https://alas.aws.amazon.com/AL2/ALAS2KERNEL-5.15-2026-124.html), `kernel-5.15.226-161.273.amzn2`; it is also fixed in AL2023 `kernel-6.1.193-244.420.amzn2023` ([ALAS2023-2026-3613](https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3613.html)) and `kernel6.18-6.18.62-127.179.amzn2023` ([ALAS2023-2026-3538](https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3538.html)). CVE-2026-99744 is fixed only by AL2 Kernel-5.10 Extra ALAS2KERNEL-5.10-2026-142. AL2 Core and Kernel-5.4 Extra remain Pending Fix for CVE-2026-99744; AL2023 `kernel6.12` remains Pending Fix for CVE-2026-99804. | Install the advisory package that matches the booted kernel, then reboot. The fixed AL2 Kernel-5.10 package covers both CVE-2026-99804 and CVE-2026-99744; the AL2 Kernel-5.15 and AL2023 packages above cover CVE-2026-99804 only. |
 | AlmaLinux, Rocky Linux, Oracle Linux | No erratum naming these eight CVEs was found. Do not assume a RHEL rebuild has a fix Red Hat has deferred. | Unknown until the rebuild publishes it. |
+
+The cross-distribution status remains **awaiting-distros** while the pending Amazon package rows and other tracked distribution rows have no released fix.
 
 ## Verification
 
@@ -89,4 +91,5 @@ No compromise indicators were published for these eight records. A kernel oops t
 - [Ubuntu CVE-2026-99794](https://ubuntu.com/security/CVE-2026-99794), page updated 2026-11-24.
 - Red Hat security-data API for CVE-2026-99794, CVE-2026-99744, and CVE-2026-99804.
 - [SUSE CVE-2026-99794](https://www.suse.com/security/cve/CVE-2026-99794.html).
+- Amazon Linux primary CVE pages, read 2026-12-14: [CVE-2026-99804](https://explore.alas.aws.amazon.com/CVE-2026-99804.html) and [CVE-2026-99744](https://explore.alas.aws.amazon.com/CVE-2026-99744.html). They identify the fixed and pending package rows; the linked ALAS advisories provide the package versions.
 - [CISA KEV feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json), catalog 2026.11.24, checked 2026-11-25.
