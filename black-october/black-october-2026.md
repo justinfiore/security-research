@@ -1,6 +1,6 @@
 # Black October: What Broke, What’s Exposed, and What to Patch
 
-**As of December 12, 2026**
+**As of December 15, 2026**
 
 [Security updates](../CHANGELOG.md) · [Maintenance process](MAINTENANCE.md)
 
@@ -27,6 +27,9 @@ This report covers the major disclosures most relevant to developers and operato
 - [Linux kernel: qualifying Copy Fail, Dirty Frag, Fragnesia, DirtyClone, and pedit COW](#linux-kernel-qualifying-copy-fail-dirty-frag-fragnesia-dirtyclone-and-pedit-cow)
 - [Nestlé: unauthorized access to company data](#nestlé-unauthorized-access-to-company-data)
 - [Bunnings: customer and supplier data breach](#bunnings-customer-and-supplier-data-breach)
+- [Firefox add-ons: Banco do Brasil corporate-banking credential-theft campaign](#firefox-add-ons-banco-do-brasil-corporate-banking-credential-theft-campaign)
+- [AOMEI Backupper and EaseUS Todo Backup: update-channel tampering](#aomei-backupper-and-easeus-todo-backup-update-channel-tampering)
+- [Zotero MCP: malicious zotero-mcp-server 0.18.1 release](#zotero-mcp-malicious-zotero-mcp-server-0181-release)
 - [Czechia: Citizen Portal and eDoklady outage after cyberattack](#czechia-citizen-portal-and-edoklady-outage-after-cyberattack)
 - [GitHub: May internal-repository security incident](#github-may-internal-repository-security-incident)
 - [HashiCorp HCP Terraform: unauthorized access and service suspension](#hashicorp-hcp-terraform-unauthorized-access-and-service-suspension)
@@ -995,7 +998,13 @@ House Judiciary Committee Democratic materials say the FBI reported that a Septe
 
 **CVEs:** [CVE-2026-105519](https://www.cve.org/CVERecord?id=CVE-2026-105519).
 
-**Microsoft rates this Critical, CVSS 3.1 8.1.** An unauthenticated request can bypass IIS application restrictions where ASP.NET Forms authentication and configuration-based restrictions protect an endpoint. Install the December 10 out-of-band update and restart. **CISA KEV:** Listed — added 2026-12-10, federal due date 2026-12-13. [Guide](details/iis-path-equivalence.md).
+**Microsoft rates this Critical, CVSS 3.1 8.1.** An unauthenticated request can bypass IIS application access restrictions where an application uses ASP.NET Forms authentication or URL-based authorization; denial of service can occur regardless of authentication method. Install the December 10 out-of-band Windows update, including on systems already updated on December 8, and separately install the applicable December 8 .NET Framework update, then restart the server. Also update affected Visual Studio/IIS Express: Visual Studio 2017 15.9 to 15.9.87, Visual Studio 2019 16.11 to 16.11.65, Visual Studio 2022 17.14 to 17.14.47, or Visual Studio 2026 18.11/18.13 to 18.11.6/18.13.1. **CISA KEV:** Listed — added 2026-12-10, federal due date 2026-12-13. [Guide](details/iis-path-equivalence.md).
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Public announcement** | **2026-12-10; time/TZ unknown** | Microsoft released the out-of-band update. |
+| MSRC revision 2.2 | 2026-12-14; time/TZ unknown | The current revision confirms affected Visual Studio/IIS Express releases and their fixed versions. |
+| **Last updated** | **2026-12-15 05:07 EST (UTC−05:00)** | Added Visual Studio/IIS Express remediation and clarified the separate Windows and .NET Framework updates. |
 
 ## WatchGuard System Manager: an exposed management endpoint accepts no login
 
@@ -1061,11 +1070,54 @@ Install the vendor-fixed kernel that covers every applicable CVE and reboot into
 
 Nestlé confirms unauthorized access to company data including employee and some consumer and partner information. Follow verified notices and treat unsolicited incident outreach as phishing. [Guide](details/nestle.md).
 
-## Bunnings: customer and supplier data breach
+<a name="bunnings-customer-and-supplier-data-breach"></a>
+## Bunnings: customer and supplier data breaches
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/bunnings.md):** [Detection](details/bunnings.md#detection) · [Remediation](details/bunnings.md#remediation) · [Verification](details/bunnings.md#verification) · [Timeline](details/bunnings.md#timeline)
 
-Bunnings reports access to about 70,000 contact records and says passwords and payment data were not accessed. Watch for phishing. [Guide](details/bunnings.md).
+**No CVE is assigned.** Bunnings reports two apparently linked unauthorized-access incidents: about 70,000 customer and supplier records in the first, then customer data from Australian and New Zealand e-commerce order platforms. The latter may include names, addresses, contact details, and order information; Bunnings is still confirming the affected count. It says dates of birth, passwords, and credit-card details were not accessed. **CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. [Guide](details/bunnings.md).
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Public notice** | **2026-12-10; time/TZ unknown** | Bunnings disclosed the initial incident. |
+| Further unauthorized access disclosed | 2026-12-14; time/TZ unknown | The later e-commerce-platform incident remains under investigation. |
+| **Last updated** | **2026-12-15 05:07 EST (UTC−05:00)** | Added the later incident, affected-data scope, and continuing-investigation status. |
+
+## Firefox add-ons: Banco do Brasil corporate-banking credential-theft campaign
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/firefox-malicious-addons.md):** [Detection](details/firefox-malicious-addons.md#detection) · [Remediation](details/firefox-malicious-addons.md#remediation) · [Verification](details/firefox-malicious-addons.md#verification) · [Timeline](details/firefox-malicious-addons.md#timeline)
+
+**CVEs:** No CVE is assigned. Socket reports 19 Firefox add-ons presented as Banco do Brasil diagnostic/support tools that can collect credentials, browser data, and one-time codes. Mozilla's primary evidence is narrower: it restricted one related ID for deceptive or fraudulent functionality, while one Socket-listed AMO record remains public and does not label the extension malicious. **CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. [Guide](details/firefox-malicious-addons.md).
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Mozilla restriction of a related add-on | 2026-08-28 19:11:07 UTC | Mozilla restricted `diagnostico-usuario@websessiondiagnostic.com` for deceptive, misleading, or fraudulent functionality. |
+| **Public technical report** | **2026-12-14; time/TZ unknown** | Socket published its campaign analysis. |
+| **Last updated** | **2026-12-15 05:07 EST (UTC−05:00)** | New incident entry; remove and block the identified IDs, then recover affected credentials and sessions from a clean device. |
+
+## AOMEI Backupper and EaseUS Todo Backup: update-channel tampering
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/aomei-easeus.md):** [Detection](details/aomei-easeus.md#detection) · [Remediation](details/aomei-easeus.md#remediation) · [Verification](details/aomei-easeus.md#verification) · [Timeline](details/aomei-easeus.md#timeline)
+
+**CVEs:** No CVE is assigned. Google Threat Intelligence Group and Mandiant attribute ephemeral update-channel tampering affecting AOMEI Backupper and EaseUS Todo Backup to UNC7017. AOMEI offers Backupper 8.5.1 and a scanner; the cited sources establish EaseUS exposure but no product-specific vendor remediation. **CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. [Guide](details/aomei-easeus.md).
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Public announcement** | **2026-10-15; time/TZ unknown** | GTIG/Mandiant published the supply-chain-tampering investigation. |
+| AOMEI statement | 2026-10-19; time/TZ unknown | AOMEI published its incident response and scanner. |
+| **Last updated** | **2026-12-15 05:07 EST (UTC−05:00)** | New incident entry; investigate affected hosts and rotate credentials available to them. |
+
+## Zotero MCP: malicious `zotero-mcp-server` 0.18.1 release
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/zotero-mcp.md):** [Detection](details/zotero-mcp.md#detection) · [Remediation](details/zotero-mcp.md#remediation) · [Verification](details/zotero-mcp.md#verification) · [Timeline](details/zotero-mcp.md#timeline)
+
+**CVEs:** No CVE is assigned. GitHub's malware advisory identifies PyPI package `zotero-mcp-server` 0.18.1 as malicious, with no patched version. The maintainer identifies 0.18.0 as the last legitimate release and says affected source and container artifacts may also have run a downloader. **CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. [Guide](details/zotero-mcp.md).
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Last legitimate release | 2026-12-09 22:56:31 UTC | Maintainer identifies v0.18.0 as legitimate. |
+| **Public report** | **2026-12-10 17:21:04 UTC** | The malicious PyPI release was reported. |
+| **Last updated** | **2026-12-15 05:07 EST (UTC−05:00)** | New incident entry; roll back to 0.18.0, rebuild affected images, and recover host credentials. |
 
 ## Czechia: Citizen Portal and eDoklady outage after cyberattack
 
@@ -5259,9 +5311,10 @@ Sources: [OpenJDK advisory](https://openjdk.org/groups/vulnerability/advisories/
 |---|---|---|
 | **Public announcement** | **2026-11-16 16:40:34 UTC** | The Document Foundation published the records and the advisory. |
 | Debian trixie | 2026-11-18; time/TZ unknown | DSA-6635-1. `4:25.2.3-2+deb13u12`. Bookworm is still vulnerable. |
-| **Last updated** | **2026-11-19 11:01 EST (UTC−05:00)** | Debian trixie has a package. Bookworm and Ubuntu do not. |
+| openSUSE Tumbleweed | 2026-11-24 00:00 UTC | openSUSE-SU-2026:12666-1 fixes the batch in `libreoffice-26.8.3.1-1.1`. |
+| **Last updated** | **2026-12-15 05:07 EST (UTC−05:00)** | Added the released openSUSE Tumbleweed package floor. |
 
-**Patch:** Install **LibreOffice 26.2.7 or later**, or **26.8.2 or later**, and restart it. On Debian trixie, `4:25.2.3-2+deb13u12` names the batch. Bookworm does not have a package yet. A conversion service that runs `soffice` needs the restart too. Until then, do not open a Base document or a spreadsheet data link you did not expect. The update does not show whether a document already ran a command.
+**Patch:** Install **LibreOffice 26.2.7 or later**, or **26.8.2 or later**, and restart it. On Debian trixie, `4:25.2.3-2+deb13u12` names the batch; on openSUSE Tumbleweed, install `libreoffice-26.8.3.1-1.1` or later. Bookworm is vulnerable and Ubuntu remains Needs evaluation. A conversion service that runs `soffice` needs the restart too. Until then, do not open a Base document or a spreadsheet data link you did not expect. The update does not show whether a document already ran a command.
 
 Sources: [CVE-2026-84443](https://www.cve.org/CVERecord?id=CVE-2026-84443), [LibreOffice advisories](https://www.libreoffice.org/about-us/security/advisories/), [detailed guide](details/libreoffice.md).
 
@@ -5282,9 +5335,10 @@ Sources: [CVE-2026-84443](https://www.cve.org/CVERecord?id=CVE-2026-84443), [Lib
 | Vendor notified | 2026-10-06; time/TZ unknown | The advisory writes 06-10-2026. |
 | **Public announcement** | **2026-11-16; time unknown** | Advisory and libreswan 5.4.2. The tarball is dated 17:39, timezone not stated. |
 | RHEL 10 advisory | 2026-11-30; time/TZ unknown | RHSA-2026:104955 fixes both CVEs in `libreswan-5.4.2-1.el10_3`. |
-| **Last updated** | **2026-12-11 08:41 EST (UTC−05:00)** | RHEL 10 package confirmed; Ubuntu supported releases remain unresolved. |
+| Oracle Linux 9 advisory | 2026-12-10; time/TZ unknown | ELSA-2026-111605 fixes CVE-2026-110339 in `libreswan-4.15-12.0.1.el9_9`. |
+| **Last updated** | **2026-12-15 05:07 EST (UTC−05:00)** | Added Oracle Linux 9; Ubuntu supported releases remain unresolved. |
 
-**Patch:** Upgrade to **libreswan 5.4.2 or later** and restart `pluto`. On RHEL 10, install **`libreswan-5.4.2-1.el10_3`** or later from RHSA-2026:104955. Ubuntu’s supported releases remain Needs evaluation, so the cross-distribution status remains awaiting-distros. The restart does not show whether the daemon was already being crashed.
+**Patch:** Upgrade to **libreswan 5.4.2 or later** and restart `pluto`. On RHEL 10, install **`libreswan-5.4.2-1.el10_3`** or later from RHSA-2026:104955; on Oracle Linux 9, install **`libreswan-4.15-12.0.1.el9_9`** or later from ELSA-2026-111605. Ubuntu’s supported releases remain Needs evaluation, so the cross-distribution status remains awaiting-distros. The restart does not show whether the daemon was already being crashed.
 
 Sources: [CVE-2026-110339](https://www.cve.org/CVERecord?id=CVE-2026-110339), [Libreswan advisory](https://libreswan.org/security/CVE-2026-110339/CVE-2026-110339.txt), [detailed guide](details/libreswan.md).
 

@@ -225,7 +225,7 @@
       "hold": "none"
     },
     "bunnings.md": {
-      "last_checked": "2026-12-11T13:26:25Z",
+      "last_checked": "2026-12-15T09:55:46Z",
       "hold": "none"
     },
     "cacti.md": {
@@ -297,7 +297,7 @@
       "hold": "none"
     },
     "citrix-netscaler-december.md": {
-      "last_checked": "2026-12-11T13:26:25Z",
+      "last_checked": "2026-12-15T09:55:46Z",
       "hold": "none"
     },
     "cleverbridge.md": {
@@ -553,7 +553,7 @@
       "hold": "awaiting-fix"
     },
     "fortimanager-auth-bypass.md": {
-      "last_checked": "2026-12-11T13:26:25Z",
+      "last_checked": "2026-12-15T09:55:46Z",
       "hold": "none"
     },
     "fortinet-october.md": {
@@ -617,7 +617,7 @@
       "hold": "none"
     },
     "github-may-incident.md": {
-      "last_checked": "2026-12-11T13:26:25Z",
+      "last_checked": "2026-12-15T09:55:46Z",
       "hold": "none"
     },
     "gitlab-ruby.md": {
@@ -669,7 +669,7 @@
       "hold": "awaiting-distros"
     },
     "hargreaves-lansdown.md": {
-      "last_checked": "2026-12-11T13:26:25Z",
+      "last_checked": "2026-12-15T09:55:46Z",
       "hold": "none"
     },
     "hcp-terraform.md": {
@@ -689,7 +689,7 @@
       "hold": "none"
     },
     "hikcentral-professional.md": {
-      "last_checked": "2026-12-11T13:26:25Z",
+      "last_checked": "2026-12-15T09:55:46Z",
       "hold": "none"
     },
     "hitachi-rv3000.md": {
@@ -729,7 +729,7 @@
       "hold": "none"
     },
     "iis-path-equivalence.md": {
-      "last_checked": "2026-12-11T13:26:25Z",
+      "last_checked": "2026-12-15T09:55:46Z",
       "hold": "none"
     },
     "iis2bleed.md": {
@@ -757,7 +757,7 @@
       "hold": "none"
     },
     "ivanti-itsm-december.md": {
-      "last_checked": "2026-12-11T13:26:25Z",
+      "last_checked": "2026-12-15T09:55:46Z",
       "hold": "none"
     },
     "java4shell.md": {
@@ -845,15 +845,15 @@
       "hold": "none"
     },
     "libreoffice.md": {
-      "last_checked": "2026-12-11T13:41:41Z",
+      "last_checked": "2026-12-15T09:55:46Z",
       "hold": "awaiting-distros"
     },
     "libreswan.md": {
-      "last_checked": "2026-12-11T13:41:41Z",
+      "last_checked": "2026-12-15T09:55:46Z",
       "hold": "awaiting-distros"
     },
     "libslirp.md": {
-      "last_checked": "2026-12-11T13:41:41Z",
+      "last_checked": "2026-12-15T09:55:46Z",
       "hold": "awaiting-distros"
     },
     "linux-december-3.md": {
@@ -865,7 +865,7 @@
       "hold": "awaiting-distros"
     },
     "linux-fragnesia.md": {
-      "last_checked": "2026-12-11T13:41:41Z",
+      "last_checked": "2026-12-15T09:55:46Z",
       "hold": "awaiting-distros"
     },
     "linux-kvm-nested-init.md": {
@@ -885,7 +885,7 @@
       "hold": "awaiting-distros"
     },
     "linux-november-20.md": {
-      "last_checked": "2026-12-11T13:41:41Z",
+      "last_checked": "2026-12-15T09:55:46Z",
       "hold": "awaiting-distros"
     },
     "linux-november-30.md": {
@@ -1013,8 +1013,8 @@
       "hold": "awaiting-fix"
     },
     "msi-membership.md": {
-      "last_checked": "2026-12-11T13:26:25Z",
-      "hold": "awaiting-fix"
+      "last_checked": "2026-12-15T09:55:46Z",
+      "hold": "none"
     },
     "n-central.md": {
       "last_checked": "2026-12-11T14:22:55Z",
@@ -1033,8 +1033,8 @@
       "hold": "none"
     },
     "nestle.md": {
-      "last_checked": "2026-12-11T13:26:25Z",
-      "hold": "awaiting-fix"
+      "last_checked": "2026-12-15T09:55:46Z",
+      "hold": "none"
     },
     "netscaler-november.md": {
       "last_checked": "2026-12-12T05:17:17Z",

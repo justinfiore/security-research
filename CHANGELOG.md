@@ -2,6 +2,12 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-15 05:07 EST (UTC−05:00) — Supply-chain incidents and released fixes
+
+- **AOMEI Backupper, EaseUS Todo Backup, Firefox add-ons, and Zotero MCP:** Added recovery guidance for [update-channel tampering](black-october/details/aomei-easeus.md), a Banco do Brasil credential-theft add-on campaign, and malicious `zotero-mcp-server` 0.18.1. Investigate affected hosts, remove or roll back the named software, and rotate reachable credentials from a clean device. [Firefox](black-october/details/firefox-malicious-addons.md#remediation) · [Zotero MCP](black-october/details/zotero-mcp.md#remediation)
+- **Bunnings and Microsoft IIS:** Bunnings disclosed a further e-commerce-platform incident that may expose order information, while Microsoft added Visual Studio/IIS Express remediation to its IIS guidance. Use only verified Bunnings contacts; install the required [Windows, .NET, and Visual Studio updates](black-october/details/iis-path-equivalence.md#remediation), then restart affected systems.
+- **LibreOffice and Libreswan:** openSUSE Tumbleweed now fixes LibreOffice in `libreoffice-26.8.3.1-1.1`; Oracle Linux 9 now fixes Libreswan in `libreswan-4.15-12.0.1.el9_9`. Install the applicable vendor package and restart; Ubuntu status remains unresolved for Libreswan.
+
 ## 2026-12-13 05:09 EST (UTC−05:00) — Campaign evidence and incident updates
 
 - **SharePoint and NetScaler:** Added GTIG/Mandiant’s May zero-day evidence for [CVE-2026-56164](black-october/details/sharepoint-cve-2026-56164.md) and [FLASHHILL bootkit recovery guidance](black-october/details/citrix-netscaler-december.md). Investigate suspected compromises and rebuild affected NetScaler appliances rather than trusting an upgrade or reset.
