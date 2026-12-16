@@ -64,6 +64,10 @@
       "last_checked": "2026-12-11T16:22:25Z",
       "hold": "none"
     },
+    "aomei-easeus.md": {
+      "last_checked": "2026-12-16T09:56:02Z",
+      "hold": "none"
+    },
     "apache-allura.md": {
       "last_checked": "2026-12-12T01:42:02Z",
       "hold": "none"
@@ -268,6 +272,10 @@
       "last_checked": "2026-12-12T05:25:05Z",
       "hold": "none"
     },
+    "cirrus-link-mqtt.md": {
+      "last_checked": "2026-12-16T09:56:02Z",
+      "hold": "none"
+    },
     "cisco-broadworks.md": {
       "last_checked": "2026-12-12T07:15:28Z",
       "hold": "none"
@@ -360,6 +368,10 @@
       "last_checked": "2026-12-12T07:15:28Z",
       "hold": "none"
     },
+    "cyberpower-ppbe.md": {
+      "last_checked": "2026-12-16T09:56:02Z",
+      "hold": "none"
+    },
     "cyrus-sasl.md": {
       "last_checked": "2026-12-12T09:56:11Z",
       "hold": "awaiting-fix"
@@ -435,6 +447,10 @@
     "drupal.md": {
       "last_checked": "2026-12-11T16:22:25Z",
       "hold": "none"
+    },
+    "dynon-skyview.md": {
+      "last_checked": "2026-12-16T09:56:02Z",
+      "hold": "awaiting-fix"
     },
     "eclipse-ditto.md": {
       "last_checked": "2026-12-12T05:08:45Z",
@@ -526,6 +542,10 @@
     },
     "fincen.md": {
       "last_checked": "2026-12-11T16:13:19Z",
+      "hold": "none"
+    },
+    "firefox-malicious-addons.md": {
+      "last_checked": "2026-12-16T09:56:02Z",
       "hold": "none"
     },
     "firefox.md": {
@@ -897,7 +917,7 @@
       "hold": "awaiting-distros"
     },
     "linux-november-batch.md": {
-      "last_checked": "2026-12-11T13:41:41Z",
+      "last_checked": "2026-12-16T09:56:02Z",
       "hold": "awaiting-distros"
     },
     "linux-reuseport-december.md": {
@@ -905,11 +925,11 @@
       "hold": "awaiting-distros"
     },
     "linux-tcp-options.md": {
-      "last_checked": "2026-12-11T13:41:41Z",
+      "last_checked": "2026-12-16T09:56:02Z",
       "hold": "awaiting-distros"
     },
     "linux-tcp-rcu.md": {
-      "last_checked": "2026-12-11T13:41:41Z",
+      "last_checked": "2026-12-16T09:56:02Z",
       "hold": "awaiting-distros"
     },
     "linux-usb2shell.md": {
@@ -940,6 +960,10 @@
       "last_checked": "2026-12-12T01:47:56Z",
       "hold": "none"
     },
+    "lot-polish-airlines.md": {
+      "last_checked": "2026-12-16T09:56:02Z",
+      "hold": "none"
+    },
     "lxd-mtls.md": {
       "last_checked": "2026-12-12T05:28:36Z",
       "hold": "none"
@@ -949,7 +973,7 @@
       "hold": "none"
     },
     "macos-unicode-paths.md": {
-      "last_checked": "2026-12-11T13:41:41Z",
+      "last_checked": "2026-12-16T09:56:02Z",
       "hold": "awaiting-fix"
     },
     "magento-blockstrap.md": {
@@ -1061,7 +1085,7 @@
       "hold": "none"
     },
     "nginx.md": {
-      "last_checked": "2026-12-11T13:41:41Z",
+      "last_checked": "2026-12-16T09:56:02Z",
       "hold": "awaiting-fix"
     },
     "nodejs-december.md": {
@@ -1248,6 +1272,10 @@
       "last_checked": "2026-12-11T15:33:11Z",
       "hold": "awaiting-distros"
     },
+    "queensland-justice.md": {
+      "last_checked": "2026-12-16T09:56:02Z",
+      "hold": "none"
+    },
     "rabbitmq.md": {
       "last_checked": "2026-12-11T15:42:17Z",
       "hold": "none"
@@ -1418,6 +1446,14 @@
     },
     "ssm-agent.md": {
       "last_checked": "2026-12-12T04:46:35Z",
+      "hold": "none"
+    },
+    "sungrow-logger1000a.md": {
+      "last_checked": "2026-12-16T09:56:02Z",
+      "hold": "none"
+    },
+    "sunhillo-sureline.md": {
+      "last_checked": "2026-12-16T09:56:02Z",
       "hold": "none"
     },
     "supermicro-bmc.md": {
@@ -1762,6 +1798,10 @@
     },
     "zoom-workplace.md": {
       "last_checked": "2026-12-12T07:15:28Z",
+      "hold": "none"
+    },
+    "zotero-mcp.md": {
+      "last_checked": "2026-12-16T09:56:02Z",
       "hold": "none"
     },
     "zyxel-aps.md": {

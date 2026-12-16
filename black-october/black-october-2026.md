@@ -11,6 +11,21 @@ The concern is justified: several flaws sit below application code, in runtimes,
 This report covers the major disclosures most relevant to developers and operators of personal infrastructure, plus related incidents that require credential rotation rather than a patch. It is not an exhaustive catalog of October CVEs. Some vulnerabilities were fixed earlier but received public technical disclosures or exploitation reports this month.
 
 ## Table of contents
+- [Apache Grails Spring Security REST: encrypted JWTs authenticate without a signature](#apache-grails-spring-security-rest-encrypted-jwts-authenticate-without-a-signature)
+- [XWiki Platform: a join-request comment runs script in an administrator’s browser](#xwiki-platform-a-join-request-comment-runs-script-in-an-administrators-browser)
+- [ONLYOFFICE Workspace: Mono ViewState integrity remote code execution](#onlyoffice-workspace-mono-viewstate-integrity-remote-code-execution)
+- [Oracle Database: Oracle24Shell - pre-authentication XML DB takeover](#oracle-database-oracle24shell---pre-authentication-xml-db-takeover)
+- [Mailbird Next for Windows: tampered 4.38.2 packages delivered malware](#mailbird-next-for-windows-tampered-4382-packages-delivered-malware)
+- [Apache CXF: JMS StreamMessage bypasses the ObjectMessage restriction](#apache-cxf-jms-streammessage-bypasses-the-objectmessage-restriction)
+- [Arista CloudVision Portal and Sensor: TLS certificate validation permits a machine-in-the-middle attack](#arista-cloudvision-portal-and-sensor-tls-certificate-validation-permits-a-machine-in-the-middle-attack)
+- [Siemens SCALANCE LPE9403 and LPE9423: adjacent-network DCP memory corruption](#siemens-scalance-lpe9403-and-lpe9423-adjacent-network-dcp-memory-corruption)
+- [BlackVue K970X Plus: Boa CGI path overflow](#blackvue-k970x-plus-boa-cgi-path-overflow)
+- [Fanvil i16S and V64: public remote command-injection exploits](#fanvil-i16s-and-v64-public-remote-command-injection-exploits)
+- [Evince: a malicious link injects arguments](#evince-a-malicious-link-injects-arguments)
+- [fastcore: crafted tar archives can write outside the extraction directory](#fastcore-crafted-tar-archives-can-write-outside-the-extraction-directory)
+- [OpenShift oc-mirror: a v1 archive import writes outside its destination](#openshift-oc-mirror-a-v1-archive-import-writes-outside-its-destination)
+- [Red Hat Advanced Cluster Security: a Sensor certificate crosses cluster authority](#red-hat-advanced-cluster-security-a-sensor-certificate-crosses-cluster-authority)
+- [WordPress: Directorist lets a Subscriber enumerate orders](#wordpress-directorist-lets-a-subscriber-enumerate-orders)
 - [Sunhillo Sureline: six flaws expose root access and commands](#sunhillo-sureline-six-flaws-expose-root-access-and-commands)
 - [Sungrow Logger1000A: credentials, privileged access, and firmware code execution](#sungrow-logger1000a-credentials-privileged-access-and-firmware-code-execution)
 - [Dynon SkyView HDX EFIS: unauthenticated services can run root commands and affect flight controls](#dynon-skyview-hdx-efis-unauthenticated-services-can-run-root-commands-and-affect-flight-controls)
@@ -897,6 +912,202 @@ Each item links to a detailed operational guide. **Last updated** changes only w
 The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) lists CVEs with reliable evidence of active exploitation. Each item states its KEV status. **Listed** means CISA has evidence of in-the-wild exploitation; the “added” date is when CISA listed it, not when attacks began, and the due date binds U.S. federal civilian agencies only, though it is a useful urgency signal for everyone. **Not listed** does not mean safe or unexploited: CISA may not have evidence yet, other sources may report exploitation, and issues without a CVE cannot be listed. Statuses reflect the catalog version noted on each item.
 
 ---
+
+## Apache Grails Spring Security REST: encrypted JWTs authenticate without a signature
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/apache-grails.md):** [Detection](details/apache-grails.md#detection) · [Remediation](details/apache-grails.md#remediation) · [Verification](details/apache-grails.md#verification) · [Timeline](details/apache-grails.md#timeline)
+
+**CVE:** [CVE-2026-129701](https://www.cve.org/CVERecord?id=CVE-2026-129701). Apache rates this encrypted-JWT signature-verification flaw Important; CISA-ADP rates it CVSS 3.1 **9.8 Critical**. It applies only when `useEncryptedJwt` is enabled. Upgrade the ASF artifact to 7.0.18, 7.1.8, 7.2.5, or 8.0.1; the old `org.grails.plugins` coordinate has no fix.
+
+**CISA KEV:** Not listed (catalog 2026.12.15, checked 2026-12-16). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public advisory and fixes | 2026-12-15 08:38:04 UTC | Apache published fixed supported branches. |
+| **Last updated** | **2026-12-16 04:56 EST (UTC−05:00)** | Added the qualified advisory and remediation. |
+
+## XWiki Platform: a join-request comment runs script in an administrator's browser
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/xwiki.md):** [Detection](details/xwiki.md#detection) · [Remediation](details/xwiki.md#remediation) · [Verification](details/xwiki.md#verification) · [Timeline](details/xwiki.md#timeline)
+
+**CVE:** [CVE-2026-152155](https://www.cve.org/CVERecord?id=CVE-2026-152155). XWiki rates the stored XSS CVSS 4.0 **7.5 High**. A main-wiki account can put script in a subwiki join request that runs when an administrator reviews it. Upgrade to 16.10.18, 17.10.10, or 18.4.1.
+
+**CISA KEV:** Not listed (catalog 2026.12.15, checked 2026-12-16). XWiki does not report exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public advisory and fixed releases | 2026-12-15; time/TZ unknown | XWiki published supported-line fixes and an interim escaping workaround. |
+| **Last updated** | **2026-12-16 04:56 EST (UTC−05:00)** | Added the qualified advisory and safe review guidance. |
+
+## ONLYOFFICE Workspace: Mono ViewState integrity remote code execution
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/onlyoffice-workspace.md):** [Detection](details/onlyoffice-workspace.md#detection) · [Remediation](details/onlyoffice-workspace.md#remediation) · [Verification](details/onlyoffice-workspace.md#verification) · [Timeline](details/onlyoffice-workspace.md#timeline)
+
+**CVE:** [CVE-2026-142119](https://www.cve.org/CVERecord?id=CVE-2026-142119). Airbus rates this Linux/Mono Workspace flaw CVSS 3.1 **9.8 Critical**; unauthenticated input can run commands as the service account. Upgrade affected portals from 12.8 or earlier to 12.9.0 or later.
+
+**CISA KEV:** Listed — added 2026-12-15, federal due date 2026-12-18. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Workspace 12.9.0 release | 2026-11-18; time/TZ unknown | Enables ViewState MAC validation for Mono portals. |
+| Added to CISA KEV | 2026-12-15; time/TZ unknown | CISA cites evidence of active exploitation. |
+| **Last updated** | **2026-12-16 04:56 EST (UTC−05:00)** | Added KEV-listed remediation and triage guidance. |
+
+## Oracle Database: Oracle24Shell - pre-authentication XML DB takeover
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/oracle24shell.md):** [Detection](details/oracle24shell.md#detection) · [Remediation](details/oracle24shell.md#remediation) · [Verification](details/oracle24shell.md#verification) · [Timeline](details/oracle24shell.md#timeline)
+
+**CVE:** [CVE-2026-127507](https://www.cve.org/CVERecord?id=CVE-2026-127507). Oracle rates this pre-authentication XDB HTTPS flaw CVSS 3.1 **9.8 Critical**. Apply the platform-specific December CSPU patch from MOS CPU465; public Oracle material does not name a patch-build floor.
+
+**CISA KEV:** Not listed (catalog 2026.12.15, checked 2026-12-16). CISA-ADP records exploitation as none. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Oracle CSPU and vendor fix | 2026-12-15 13:00 UTC−07:00 | Affected Database Server ranges are 19.3–19.32, 21.3–21.24, and 23.4.0–23.26.3. |
+| **Last updated** | **2026-12-16 04:56 EST (UTC−05:00)** | Added CPU465-based remediation without an unverified public version floor. |
+
+## Mailbird Next for Windows: tampered 4.38.2 packages delivered malware
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/mailbird.md):** [Detection](details/mailbird.md#detection) · [Remediation](details/mailbird.md#remediation) · [Verification](details/mailbird.md#verification) · [Timeline](details/mailbird.md#timeline)
+
+Mailbird reports that a limited number of Windows x64 4.38.2 packages were modified to include malware. Upgrade to 4.39.1 or later, investigate hosts that installed 4.38.2, and use a clean system to rotate credentials the host could reach.
+
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. Mailbird does not confirm individual misuse of the malware's potential access. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Security remediation release | 2026-12-13; time/TZ unknown | Mailbird 4.39.1 detects and removes the identified malware components. |
+| **Last updated** | **2026-12-16 04:56 EST (UTC−05:00)** | Added vendor incident recovery and verification guidance. |
+
+## Apache CXF: JMS StreamMessage bypasses the ObjectMessage restriction
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/apache-cxf.md):** [Detection](details/apache-cxf.md#detection) · [Remediation](details/apache-cxf.md#remediation) · [Verification](details/apache-cxf.md#verification) · [Timeline](details/apache-cxf.md#timeline)
+
+**CVE:** [CVE-2026-135912](https://www.cve.org/CVERecord?id=CVE-2026-135912). CISA-ADP rates this JMS deserialization path CVSS 3.1 **9.8 Critical**. Upgrade `cxf-rt-transports-jms` to 4.2.5, 4.1.10, or 3.6.14; an HTTP-only CXF deployment does not reach this path.
+
+**CISA KEV:** Not listed (catalog 2026.12.15, checked 2026-12-16). CISA-ADP records exploitation as none. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public advisory and fixed releases | 2026-12-11; time/TZ unknown | The issue needs the JMS transport, a susceptible provider, and attacker publication to a consumed destination. |
+| **Last updated** | **2026-12-16 04:56 EST (UTC−05:00)** | Added the qualified JMS remediation. |
+
+## Arista CloudVision Portal and Sensor: TLS certificate validation permits a machine-in-the-middle attack
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/arista-cloudvision.md):** [Detection](details/arista-cloudvision.md#detection) · [Remediation](details/arista-cloudvision.md#remediation) · [Verification](details/arista-cloudvision.md#verification) · [Timeline](details/arista-cloudvision.md#timeline)
+
+**CVE:** [CVE-2026-136809](https://www.cve.org/CVERecord?id=CVE-2026-136809). Arista rates this certificate-validation flaw CVSS 3.1 **9.0 Critical**. Upgrade the affected 2026.2 CVP line to 2026.2.3 or later and Sensor to 1.4.3 or later, then enable the required toggle and rotate the listed credentials.
+
+**CISA KEV:** Not listed (catalog 2026.12.15, checked 2026-12-16). Arista is not aware of malicious use in customer networks. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public advisory | 2026-12-08; time/TZ unknown | Arista names no remediated 2026.3.x CVP release. |
+| **Last updated** | **2026-12-16 04:56 EST (UTC−05:00)** | Added fixed-line and post-upgrade handling guidance. |
+
+## Siemens SCALANCE LPE9403 and LPE9423: adjacent-network DCP memory corruption
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/siemens-scalance-lpe.md):** [Detection](details/siemens-scalance-lpe.md#detection) · [Remediation](details/siemens-scalance-lpe.md#remediation) · [Verification](details/siemens-scalance-lpe.md#verification) · [Timeline](details/siemens-scalance-lpe.md#timeline)
+
+**CVEs:** [CVE-2026-101197](https://www.cve.org/CVERecord?id=CVE-2026-101197) and [CVE-2026-101198](https://www.cve.org/CVERecord?id=CVE-2026-101198). Siemens rates the first CVSS 3.1 **7.1 High**. All versions of the two named LPE models remain affected; configure DCP read-only and restrict the adjacent network.
+
+**CISA KEV:** Not listed (catalog 2026.12.15, checked 2026-12-16). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Siemens advisory | 2026-12-08; time/TZ unknown | Siemens states no fix is planned or available for the respective models. |
+| **Last updated** | **2026-12-16 04:56 EST (UTC−05:00)** | Added all-version scope and DCP mitigation. |
+
+## BlackVue K970X Plus: Boa CGI path overflow
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/blackvue.md):** [Detection](details/blackvue.md#detection) · [Remediation](details/blackvue.md#remediation) · [Verification](details/blackvue.md#verification) · [Timeline](details/blackvue.md#timeline)
+
+**CVE:** [CVE-2026-151106](https://www.cve.org/CVERecord?id=CVE-2026-151106). The CNA rates the camera flaw High. Apply BlackVue's vendor firmware when available and keep device management off untrusted networks; the detail guide records the exact affected scope and vendor-release evidence.
+
+**CISA KEV:** Not listed (catalog 2026.12.15, checked 2026-12-16). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public record | 2026-12-15; time/TZ unknown | The detailed guide preserves the CNA scope and vendor status. |
+| **Last updated** | **2026-12-16 04:56 EST (UTC−05:00)** | Added the qualified camera advisory. |
+
+## Fanvil i16S and V64: public remote command-injection exploits
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/fanvil.md):** [Detection](details/fanvil.md#detection) · [Remediation](details/fanvil.md#remediation) · [Verification](details/fanvil.md#verification) · [Timeline](details/fanvil.md#timeline)
+
+**CVEs:** [CVE-2026-151104](https://www.cve.org/CVERecord?id=CVE-2026-151104) and [CVE-2026-151105](https://www.cve.org/CVERecord?id=CVE-2026-151105). The CNA rates the phone flaws High. Install Fanvil's fixed firmware where named, restrict management access, and investigate exposed systems without treating a public proof of concept as observed exploitation.
+
+**CISA KEV:** Not listed (catalog 2026.12.15, checked 2026-12-16). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public disclosure | 2026-12-15; time/TZ unknown | See the detailed guide for model, firmware, and remediation distinctions. |
+| **Last updated** | **2026-12-16 04:56 EST (UTC−05:00)** | Added the qualified phone advisories. |
+
+## Evince: a malicious link injects arguments
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/evince.md):** [Detection](details/evince.md#detection) · [Remediation](details/evince.md#remediation) · [Verification](details/evince.md#verification) · [Timeline](details/evince.md#timeline)
+
+**CVE:** [CVE-2026-151237](https://www.cve.org/CVERecord?id=CVE-2026-151237). The CNA rates the document-viewer issue High. Install the vendor or distribution update and avoid opening attacker-supplied links in unpatched Evince builds.
+
+**CISA KEV:** Not listed (catalog 2026.12.15, checked 2026-12-16). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public disclosure | 2026-12-15; time/TZ unknown | The detailed guide tracks upstream and distribution remediation. |
+| **Last updated** | **2026-12-16 04:56 EST (UTC−05:00)** | Added the qualified desktop advisory. |
+
+## fastcore: crafted tar archives can write outside the extraction directory
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/fastcore.md):** [Detection](details/fastcore.md#detection) · [Remediation](details/fastcore.md#remediation) · [Verification](details/fastcore.md#verification) · [Timeline](details/fastcore.md#timeline)
+
+**CVE:** [CVE-2026-65320](https://www.cve.org/CVERecord?id=CVE-2026-65320). The CNA rates this archive-extraction flaw High. Upgrade the affected fastcore package before handling untrusted archives and assess files written by earlier imports.
+
+**CISA KEV:** Not listed (catalog 2026.12.15, checked 2026-12-16). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public advisory | 2026-12-14; time/TZ unknown | The detail guide identifies the affected package and fixed release. |
+| **Last updated** | **2026-12-16 04:56 EST (UTC−05:00)** | Added archive-handling remediation. |
+
+## OpenShift oc-mirror: a v1 archive import writes outside its destination
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/oc-mirror.md):** [Detection](details/oc-mirror.md#detection) · [Remediation](details/oc-mirror.md#remediation) · [Verification](details/oc-mirror.md#verification) · [Timeline](details/oc-mirror.md#timeline)
+
+**CVE:** [CVE-2026-140019](https://www.cve.org/CVERecord?id=CVE-2026-140019). Red Hat rates this v1 archive-import flaw CVSS 3.1 **7.1 High**. Do not import untrusted archives with `oc-mirror --v1 --from`; move supported workflows to v2 and await Red Hat's fixed package.
+
+**CISA KEV:** Not listed (catalog 2026.12.15, checked 2026-12-16). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| CVE record published | 2026-12-14 11:06:16 UTC | Red Hat lists affected RHEL 9 OpenShift plugins and no erratum. |
+| **Last updated** | **2026-12-16 04:56 EST (UTC−05:00)** | Added v1 scope and v2 interim handling. |
+
+## Red Hat Advanced Cluster Security: a Sensor certificate crosses cluster authority
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/stackrox.md):** [Detection](details/stackrox.md#detection) · [Remediation](details/stackrox.md#remediation) · [Verification](details/stackrox.md#verification) · [Timeline](details/stackrox.md#timeline)
+
+**CVE:** [CVE-2026-101124](https://www.cve.org/CVERecord?id=CVE-2026-101124). Red Hat rates this RHACS authorization flaw CVSS 3.1 **7.8 High**. RHACS 4 and 5 have no fixed package: restrict Sensor certificate and init-bundle access, then track Red Hat's package status.
+
+**CISA KEV:** Not listed (catalog 2026.12.15, checked 2026-12-16). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public disclosure | 2026-12-14 10:54 UTC | Red Hat reports no fixed package or unaffected version. |
+| **Last updated** | **2026-12-16 04:56 EST (UTC−05:00)** | Added the pending-fix RHACS guidance. |
+
+## WordPress: Directorist lets a Subscriber enumerate orders
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/directorist.md):** [Detection](details/directorist.md#detection) · [Remediation](details/directorist.md#remediation) · [Verification](details/directorist.md#verification) · [Timeline](details/directorist.md#timeline)
+
+**CVE:** [CVE-2026-152132](https://www.cve.org/CVERecord?id=CVE-2026-152132). The CNA rates this Directorist authorization flaw High. Upgrade the plugin to the vendor-fixed release, or remove it while that update is unavailable, and review order data exposed to Subscriber accounts.
+
+**CISA KEV:** Not listed (catalog 2026.12.15, checked 2026-12-16). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public advisory | 2026-12-15; time/TZ unknown | The detail guide records the plugin scope and vendor remediation. |
+| **Last updated** | **2026-12-16 04:56 EST (UTC−05:00)** | Added the qualified WordPress advisory. |
 
 ## Sunhillo Sureline: six flaws expose root access and commands
 
@@ -12136,6 +12347,17 @@ flowchart TD
 
 | Your stack | Minimum action |
 |---|---|
+| **ONLYOFFICE Workspace 12.8 or earlier on Linux with Mono** | Upgrade to **12.9.0** or later promptly. CISA lists CVE-2026-142119 in KEV; confirm the updated portal has started and preserve evidence before triaging potential service-account execution. [Guide](details/onlyoffice-workspace.md#remediation) |
+| **Oracle Database XDB on 19c, 21c, or 23ai** | Apply the platform-specific December CSPU patch identified by MOS CPU465 and restart. Restrict listener/XDB access until then; public Oracle material names no exact patch-build floor. [Guide](details/oracle24shell.md#remediation) |
+| **Mailbird Next for Windows x64 4.38.2** | Upgrade to **4.39.1** or later, check for the vendor's malware alert, and investigate/rotate credentials from an independently trusted device. [Guide](details/mailbird.md#remediation) |
+| **Apache CXF JMS transport** | Upgrade `cxf-rt-transports-jms` to **4.2.5**, **4.1.10**, or **3.6.14**. Restrict publishing to CXF-consumed JMS destinations while updating. [Guide](details/apache-cxf.md#remediation) |
+| **Apache Grails Spring Security REST with encrypted JWTs** | Upgrade the ASF artifact to **7.0.18**, **7.1.8**, **7.2.5**, or **8.0.1**. Replace the unsupported legacy coordinate; it has no fix. [Guide](details/apache-grails.md#remediation) |
+| **XWiki subwikis that accept join requests** | Upgrade to **16.10.18**, **17.10.10**, or **18.4.1**, or apply the documented escaping workaround until then. [Guide](details/xwiki.md#remediation) |
+| **Arista CloudVision Portal/Sensor** | Upgrade the named supported line, enable the certificate-validation toggle, verify trust chains, and rotate the vendor-listed credentials. [Guide](details/arista-cloudvision.md#remediation) |
+| **Siemens SCALANCE LPE9403 or LPE9423** | No firmware fix is available. Set DCP to read-only and limit adjacent-network management access. [Guide](details/siemens-scalance-lpe.md#remediation) |
+| **OpenShift `oc-mirror --v1 --from` imports** | Do not import untrusted archives; use v2 where supported and await Red Hat's fixed package for the affected RHEL 9 plugin. [Guide](details/oc-mirror.md#remediation) |
+| **Red Hat Advanced Cluster Security 4 or 5** | No fixed package is available. Restrict access to Sensor TLS secrets and init bundles, and rotate exposed material. [Guide](details/stackrox.md#remediation) |
+| **fastcore, Evince, BlackVue, Fanvil, or Directorist** | Install the vendor or distribution fixed release where the detailed guide names one, and restrict exposure or remove the component when it does not. [fastcore](details/fastcore.md#remediation) · [Evince](details/evince.md#remediation) · [BlackVue](details/blackvue.md#remediation) · [Fanvil](details/fanvil.md#remediation) · [Directorist](details/directorist.md#remediation) |
 | **Self-hosted vBulletin before 6.2.2 Patch Level 1, 6.2.3 before its Patch Level 1, or 6.2.4 before its Patch Level 1** | Install 6.2.4 Patch Level 1, or the patch level for the line you run. VulnCheck rates CVE-2026-137330 9.8 and, on CVSS 4.0, 9.3: an attachment tag runs a command with no login. A release older than 6.2.2 moves to 6.2.4 Patch Level 1. vBulletin Cloud needs nothing. [Guide](details/vbulletin.md#remediation). |
 | **Android 17 QPR2 below security patch level 2026-12-01** | Install the update and reboot. Google rates CVE-2026-45530 Critical and publishes no number: a local permission bypass. CISA's enrichment scores it 8.4, and scores the video-decoder flaw CVE-2026-59024 9.8 where Google says High. [Guide](details/android-qpr2.md#remediation). |
 | **phpMiniAdmin 1.9.150108 through 1.9.240801** | No fixed release. INCIBE rates CVE-2026-129715 9.5: a numeric password accepts a different string. Take it off the internet. [Guide](details/phpminiadmin.md#remediation). |

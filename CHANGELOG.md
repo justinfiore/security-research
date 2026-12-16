@@ -2,6 +2,12 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-16 04:56 EST (UTC−05:00) — KEV additions, critical fixes, and incident response
+
+- **ONLYOFFICE, Oracle, Apache, XWiki, and Arista:** Added the KEV-listed ONLYOFFICE Workspace 12.9.0 fix, Oracle24Shell CPU465 patch path, Apache CXF/Grails fixed branches, XWiki releases, and CloudVision remediation. Prioritize the KEV item, and follow each vendor-supported branch-specific update. [Details](black-october/black-october-2026.md#onlyoffice-workspace-mono-viewstate-integrity-remote-code-execution)
+- **Mailbird and infrastructure components:** Added recovery guidance for tampered Mailbird Next 4.38.2 packages, plus High-severity fastcore, oc-mirror, RHACS, Siemens, BlackVue, Fanvil, Evince, and Directorist advisories. Update where a vendor fix exists; otherwise limit exposure and follow the detailed mitigations. [Mailbird](black-october/details/mailbird.md#remediation) · [oc-mirror](black-october/details/oc-mirror.md#remediation)
+- **Current tracked fixes:** Updated Apple, Chrome, .NET/IIS, GitLab, vCenter, Linux distribution status, macOS Unicode-path guidance, nginx/Cisco status, and Queensland Justice response facts. Apply the newly named fixed releases and keep unresolved distribution or vendor-fix gaps under review. [Main guide](black-october/black-october-2026.md#what-should-i-patch-a-stack-based-decision-guide)
+
 ## 2026-12-16 — Linux kernel
 
 - **Linux kernel:** kernel.org now rates [two older flaws](black-october/details/linux-gro-nfsd.md#what-each-flaw-needs) CVSS 3.1 9.8. The records were published in August and September with no score, and the score arrived December 14. One lets generic receive offload aggregate packets it should not. The other frees an NFS callback session while a callback is still using it. Debian trixie and forky already have both fixes. bookworm security 6.1.194-1 fixes only the first. Red Hat scores them 8.6 and 7.5 and has errata for both. Neither is in KEV.
