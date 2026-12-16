@@ -2,6 +2,10 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-16 — Linux kernel
+
+- **Linux kernel:** kernel.org now rates [two older flaws](black-october/details/linux-gro-nfsd.md#what-each-flaw-needs) CVSS 3.1 9.8. The records were published in August and September with no score, and the score arrived December 14. One lets generic receive offload aggregate packets it should not. The other frees an NFS callback session while a callback is still using it. Debian trixie and forky already have both fixes. bookworm security 6.1.194-1 fixes only the first. Red Hat scores them 8.6 and 7.5 and has errata for both. Neither is in KEV.
+
 ## 2026-12-15 05:07 EST (UTC−05:00) — Supply-chain incidents and released fixes
 
 - **AOMEI Backupper, EaseUS Todo Backup, Firefox add-ons, and Zotero MCP:** Added recovery guidance for [update-channel tampering](black-october/details/aomei-easeus.md), a Banco do Brasil credential-theft add-on campaign, and malicious `zotero-mcp-server` 0.18.1. Investigate affected hosts, remove or roll back the named software, and rotate reachable credentials from a clean device. [Firefox](black-october/details/firefox-malicious-addons.md#remediation) · [Zotero MCP](black-october/details/zotero-mcp.md#remediation)

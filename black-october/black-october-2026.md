@@ -1,6 +1,6 @@
 # Black October: What Broke, What’s Exposed, and What to Patch
 
-**As of December 15, 2026**
+**As of December 16, 2026**
 
 [Security updates](../CHANGELOG.md) · [Maintenance process](MAINTENANCE.md)
 
@@ -87,6 +87,7 @@ This report covers the major disclosures most relevant to developers and operato
 - [Node.js: cross-spawn runs a command from a batch argument](#nodejs-cross-spawn-runs-a-command-from-a-batch-argument)
 - [WordPress: WP Remote Users Sync overwrites a password](#wordpress-wp-remote-users-sync-overwrites-a-password)
 - [Government of Canada: unauthorized activity, and the export-permit system](#government-of-canada-unauthorized-activity-and-the-export-permit-system)
+- [Linux kernel: GRO aggregation, and an NFS callback session](#linux-kernel-gro-aggregation-and-an-nfs-callback-session)
 - [Linux kernel: three Critical fixes from December 7](#linux-kernel-three-critical-fixes-from-december-7)
 - [Linux kernel: three Critical fixes from December 3](#linux-kernel-three-critical-fixes-from-december-3)
 - [Linux kernel: USB2Shell - a USB device runs a command as root](#linux-kernel-usb2shell---a-usb-device-runs-a-command-as-root)
@@ -2170,6 +2171,28 @@ Sources: [CVE-2026-124997](https://www.cve.org/CVERecord?id=CVE-2026-124997), [w
 **Patch:** Nothing to install. A NEXCOL user waits for the department's own contact. Do not give a password to a message that cites this notice.
 
 Sources: [CIO statement, November 30](https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html), [The Hacker News, December 1](https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html), [detailed guide](details/canada-nexcol.md).
+
+---
+
+## Linux kernel: GRO aggregation, and an NFS callback session
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/linux-gro-nfsd.md):** [Detection](details/linux-gro-nfsd.md#detection) · [Remediation](details/linux-gro-nfsd.md#remediation) · [Verification](details/linux-gro-nfsd.md#verification) · [Timeline](details/linux-gro-nfsd.md#timeline)
+
+**CVEs:** [CVE-2026-80725](https://www.cve.org/CVERecord?id=CVE-2026-80725), [CVE-2026-89708](https://www.cve.org/CVERecord?id=CVE-2026-89708)
+
+**kernel.org rates both CVSS 3.1 9.8 Critical.** The records were published in August and September with no score, and kernel.org added the 9.8 on December 14. [CVE-2026-80725](https://www.cve.org/CVERecord?id=CVE-2026-80725) is in generic receive offload: aggregating packets past 64 KB is supposed to be limited to plain TCP, and the CNA says that check was loosened. [CVE-2026-89708](https://www.cve.org/CVERecord?id=CVE-2026-89708) is in the NFS server: a client destroys a session while a callback is still running, and the server uses the session after freeing it. Red Hat scores them 8.6 and 7.5 and has errata for both. NVD has not scored them. The CNA does not report exploitation. This is not the [December 7 set](#linux-kernel-three-critical-fixes-from-december-7).
+
+**CISA KEV:** Not listed (catalog 2026.12.15, checked 2026-12-16). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Records published, unscored | 2026-08-29 and 2026-09-11 | kernel.org CNA. |
+| **Scored 9.8** | **2026-12-14; time unknown** | Both records updated. |
+| **Last updated** | **2026-12-16 (America/New_York)** | New item. Debian and Red Hat already have kernels. |
+
+**Patch:** Reboot into a kernel that names the CVE. Debian trixie 6.12.117-1 and forky 7.3.8-1 fix both. bookworm security 6.1.194-1 fixes only the GRO flaw. On RHEL 9 the GRO flaw is `kernel-5.14.0-741.31.1.el9_9` and the NFS flaw is `kernel-5.14.0-741.29.1.el9_9`, so the newer of the two covers both. Red Hat marks RHEL 6, 7, and 8 not affected by the GRO flaw. See the [per-CVE table](details/linux-gro-nfsd.md#what-each-flaw-needs).
+
+Sources: [CVE-2026-80725](https://www.cve.org/CVERecord?id=CVE-2026-80725), [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2026-80725), [detailed guide](details/linux-gro-nfsd.md).
 
 ---
 
