@@ -23,7 +23,9 @@ This report covers the major disclosures most relevant to developers and operato
 - [Zyxel firewalls: CGI authentication bypass](#zyxel-firewalls-cgi-authentication-bypass)
 - [Fortinet FortiWeb: unauthenticated GUI path confusion](#fortinet-fortiweb-unauthenticated-gui-path-confusion)
 - [Cisco Secure Firewall ASA and FTD: exploited VPN web-server code execution](#cisco-secure-firewall-asa-and-ftd-exploited-vpn-web-server-code-execution)
-- [PHP: December 17 Critical security release advance notice](#php-december-17-critical-security-release-advance-notice)
+- [WeChat for Android: BADFRIEND - a friend request loads attacker code](#wechat-for-android-badfriend---a-friend-request-loads-attacker-code)
+- [jsDelivr: WebRTC skimmer loaders published from GitHub accounts](#jsdelivr-webrtc-skimmer-loaders-published-from-github-accounts)
+- [PHP: December 17 security releases](#php-december-17-security-releases)
 - [Drupal core JSON:API: actively exploited restricted-data disclosure](#drupal-core-jsonapi-actively-exploited-restricted-data-disclosure)
 - [Barracuda Email Security Gateway: unauthenticated command injection from mail logs](#barracuda-email-security-gateway-unauthenticated-command-injection-from-mail-logs)
 - [Linux kernel kTLS: Dirty Wrap local page-cache modification](#linux-kernel-ktls-dirty-wrap-local-page-cache-modification)
@@ -1090,18 +1092,51 @@ The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited V
 | Vendor advisory and KEV listing | 2026-12-16; time/TZ unknown | Cisco says exploitation began before public disclosure. |
 | **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added KEV-listed remediation and triage guidance. |
 
-## PHP: December 17 Critical security release advance notice
+## WeChat for Android: BADFRIEND - a friend request loads attacker code
 
-[Back to TOC](#table-of-contents) · **[Detailed guide](details/php-december-17.md):** [Detection](details/php-december-17.md#detection) · [Remediation](details/php-december-17.md#remediation) · [Verification](details/php-december-17.md#verification) · [Timeline](details/php-december-17.md#timeline)
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/wechat-badfriend.md):** [Detection](details/wechat-badfriend.md#detection) · [Remediation](details/wechat-badfriend.md#remediation) · [Verification](details/wechat-badfriend.md#verification) · [Timeline](details/wechat-badfriend.md#timeline)
 
-PHP announced a Critical release affecting every supported branch, scheduled for 2026-12-17 14:00–14:30 UTC. Prepare to install the published fixed releases when PHP names them; no CVEs or fixed versions were available during this review.
+**CVE:** [CVE-2026-51936](https://www.cve.org/CVERecord?id=CVE-2026-51936). Citizen Lab reports a Candiru-linked zero-click chain in Android WeChat: a crafted friend request can ultimately load attacker code with WeChat's app privileges when the recipient opens or foregrounds the app. Tencent implemented server-side mitigation that Citizen Lab verified by 2026-10-10; update Android WeChat to **8.0.80 or later**. Citizen Lab's logs show exploit attempts but do not confirm any actual victim compromise. CVE-2026-51936 covers only the bundled SQLCipher `sqlcipher_export` link and is **CVSS 4.0 2.1 Low**, not a High/Critical score for the full chain.
 
-**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. [What KEV means](#what-cisa-kev-means)
+**CISA KEV:** Not listed (catalog 2026.12.16, checked 2026-12-17). Citizen Lab reports active use of the broader chain; that is separate from a KEV listing and does not establish a confirmed victim for the observed server. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
-| Release announcement | 2026-12-16; time/TZ unknown | PHP had not published fixed versions at review time. |
-| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added advance-release guidance. |
+| Tencent server mitigation verified | 2026-10-10; time/TZ unknown | Citizen Lab verified server-side mitigation or fixes. |
+| First mainline fixed Android WeChat release | 2026-10-28; time/TZ unknown | Citizen Lab identifies 8.0.80 as the first mainline release with client fixes. |
+| **Public announcement** | **2026-12-17; time/TZ unknown** | Citizen Lab published BADFRIEND and its evidence limits. |
+| **Last updated** | **2026-12-17 10:42 EST (UTC−05:00)** | Added the chain, client floor, and evidence limits. |
+
+## jsDelivr: WebRTC skimmer loaders published from GitHub accounts
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/jsdelivr-webrtc-skimmer.md):** [Detection](details/jsdelivr-webrtc-skimmer.md#detection) · [Remediation](details/jsdelivr-webrtc-skimmer.md#remediation) · [Verification](details/jsdelivr-webrtc-skimmer.md#verification) · [Timeline](details/jsdelivr-webrtc-skimmer.md#timeline)
+
+**CVEs:** No CVE is assigned. Reflectiz verified malicious WebRTC loaders on eight websites, served through genuine jsDelivr URLs from look-alike libraries published by five personal GitHub accounts. Replace unapproved mutable script URLs, preserve deployment evidence, and assess affected payment pages with the processor or acquirer. The research does not establish a compromise of jsDelivr, GitHub, an official library, or confirmed card theft.
+
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. Reflectiz verified malicious loaders on live sites, but says whether anyone stole card data is unknown. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Malicious loader captured | 2026-12-15 16:06 UTC | Reflectiz captured a fake-library loader on the first affected site. |
+| Notifications and GitHub removals | 2026-12-16; time/TZ unknown | GitHub removed the five identified accounts; the report did not confirm jsDelivr removal. |
+| **Public report** | **2026-12 (exact publication day not established)** | Reflectiz reported eight websites and kept the potential impact distinct from confirmed theft. |
+| **Last updated** | **2026-12-17 10:42 EST (UTC−05:00)** | Added incident response guidance separate from the Lowe's CDN incident. |
+
+<a id="php-december-17-critical-security-release-advance-notice"></a>
+
+## PHP: December 17 security releases
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/php-december-17.md):** [Detection](details/php-december-17.md#detection) · [Remediation](details/php-december-17.md#remediation) · [Verification](details/php-december-17.md#verification) · [Timeline](details/php-december-17.md#timeline)
+
+**CVEs:** [CVE-2024-8928](https://www.cve.org/CVERecord?id=CVE-2024-8928), [CVE-2026-128988](https://www.cve.org/CVERecord?id=CVE-2026-128988), [CVE-2026-150185](https://www.cve.org/CVERecord?id=CVE-2026-150185), [CVE-2026-150387](https://www.cve.org/CVERecord?id=CVE-2026-150387), [CVE-2026-150630](https://www.cve.org/CVERecord?id=CVE-2026-150630), [CVE-2026-150690](https://www.cve.org/CVERecord?id=CVE-2026-150690), [CVE-2026-150691](https://www.cve.org/CVERecord?id=CVE-2026-150691), [CVE-2026-150728](https://www.cve.org/CVERecord?id=CVE-2026-150728), [CVE-2026-150739](https://www.cve.org/CVERecord?id=CVE-2026-150739), [CVE-2026-151055](https://www.cve.org/CVERecord?id=CVE-2026-151055), [CVE-2026-151056](https://www.cve.org/CVERecord?id=CVE-2026-151056), [CVE-2026-151070](https://www.cve.org/CVERecord?id=CVE-2026-151070), [CVE-2026-151083](https://www.cve.org/CVERecord?id=CVE-2026-151083), [CVE-2026-151112](https://www.cve.org/CVERecord?id=CVE-2026-151112), and [CVE-2026-151113](https://www.cve.org/CVERecord?id=CVE-2026-151113). PHP released **8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1** on December 17, fixing five Critical and ten High/Medium flaws across every supported branch. Upgrade the running web runtime and restart workers; November 19's releases do not contain these fixes.
+
+**CISA KEV:** Not listed (catalog 2026.12.16, checked 2026-12-17). PHP has not reported exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Advance notice | 2026-12-16 18:30:14 UTC | PHP said the all-branch release's highest severity was Critical. |
+| **Public release** | **2026-12-17 14:00 UTC** | Fixed builds: 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1. |
+| **Last updated** | **2026-12-17 10:28 EST (UTC−05:00)** | Replaced advance guidance with the released CVEs and fixed versions. |
 
 ## Drupal core JSON:API: actively exploited restricted-data disclosure
 
@@ -7266,7 +7301,7 @@ Sources: [iOS 27.2.1](https://support.apple.com/en-us/149715), [CVE-2026-113961]
 
 **SAP (CNA) CVSS 3.1: four at 10.0 Critical, three at 9.9, one at 9.6, one at 9.1. NVD has added no score of its own.**
 
-**CISA KEV:** Not listed (catalog 2026.11.10, checked 2026-11-11). Absence from KEV is not evidence that exploitation has not occurred.
+**CISA KEV:** [CVE-2026-120017](https://www.cve.org/CVERecord?id=CVE-2026-120017) is listed — added 2026-12-16, federal due date 2026-12-19; CISA requires forensic triage. The other tracked CVEs are not listed. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
@@ -7274,7 +7309,8 @@ Sources: [iOS 27.2.1](https://support.apple.com/en-us/149715), [CVE-2026-113961]
 | CVE records published | 2026-11-10 00:17–00:43 UTC | SAP CNA. Nine records. |
 | SAP Security Patch Day | 2026-11-10; time/TZ unknown | Second Tuesday of November. |
 | Public bulletin | 2026-11-10; time/TZ unknown | 35 new notes and 4 GitHub advisories, plus 3 updates. No fixed patch level. |
-| **Last updated** | **2026-11-11 03:04 EST (UTC−05:00)** | The patch-day index now links the November bulletin. |
+| KEV listing | 2026-12-16; time/TZ unknown | CISA lists active exploitation of CVE-2026-120017 and requires forensic triage. |
+| **Last updated** | **2026-12-17 10:28 EST (UTC−05:00)** | Added the KEV and exploitation update for CVE-2026-120017. |
 
 SAP's November 10 patch day fixes nine Critical flaws. Four need no account. [CVE-2026-120017](https://www.cve.org/CVERecord?id=CVE-2026-120017) lets an attacker forge a SAML2 login and impersonate any user on SAP NetWeaver AS ABAP, SAP_BASIS 702 through 922. [CVE-2026-89126](https://www.cve.org/CVERecord?id=CVE-2026-89126) and [CVE-2026-76964](https://www.cve.org/CVERecord?id=CVE-2026-76964) are memory corruption in SAP Web Dispatcher and in the Internet Communication Manager: crafted traffic can run code. [CVE-2026-89103](https://www.cve.org/CVERecord?id=CVE-2026-89103) activates SAP Gateway's default access control list with high privileges, so an outside attacker is treated as an internal application server.
 
@@ -7282,7 +7318,7 @@ Three more need only a low-privileged account and score 9.9. [CVE-2026-76965](ht
 
 **Worst case:** An internet-reachable Web Dispatcher, ICM, or Gateway on an affected kernel is code execution with no account. The SAML2 flaw is any user on the ABAP system.
 
-**Exploitation:** None reported. The same day also published High flaws, including [CVE-2026-76966](https://www.cve.org/CVERecord?id=CVE-2026-76966) at 8.9, which this entry does not track individually.
+**Exploitation:** CISA added **CVE-2026-120017** to KEV on 2026-12-16, which establishes active exploitation for that SAML2 authentication-bypass flaw. Onapsis also reports observed attacks impersonating privileged accounts. This does not establish exploitation of the other patch-day CVEs. The same day also published High flaws, including [CVE-2026-76966](https://www.cve.org/CVERecord?id=CVE-2026-76966) at 8.9, which this entry does not track individually.
 
 **Am I impacted?** Check the kernel release and the component versions against the affected list in [the detail guide](details/sap-november.md#detection). SAP's November bulletin lists KERNEL 7.54, 7.77, 7.93, and 9.16 for the Web Dispatcher flaw, and KRNL64UC 7.22EXT plus KERNEL 7.53 and 8.04 for the Gateway flaw. The CVE records do not. Neither source names a fixed version. The correction is inside the SAP Note, which needs an SAP login.
 
@@ -7290,7 +7326,7 @@ Three more need only a low-privileged account and score 9.9. [CVE-2026-76965](ht
 
 October's Visual Composer flaw and the SAP Cloud SDK for Python flaw are earlier patch days and are tracked separately.
 
-Sources: [CVE-2026-120017](https://cveawg.mitre.org/api/cve/CVE-2026-120017), [CVE-2026-89126](https://cveawg.mitre.org/api/cve/CVE-2026-89126), [CVE-2026-76964](https://cveawg.mitre.org/api/cve/CVE-2026-76964), [CVE-2026-89103](https://cveawg.mitre.org/api/cve/CVE-2026-89103), [CVE-2026-76965](https://cveawg.mitre.org/api/cve/CVE-2026-76965), [CVE-2026-109803](https://cveawg.mitre.org/api/cve/CVE-2026-109803), [CVE-2026-109795](https://cveawg.mitre.org/api/cve/CVE-2026-109795), [CVE-2026-89119](https://cveawg.mitre.org/api/cve/CVE-2026-89119), [CVE-2026-109798](https://cveawg.mitre.org/api/cve/CVE-2026-109798), [SAP November bulletin](https://support.sap.com/en/my-support/knowledge-base/security-notes-news/november-2026.html), [SAP Security Patch Day index](https://support.sap.com/en/my-support/knowledge-base/security-notes-news.html), [CISA KEV feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json).
+Sources: [CVE-2026-120017](https://cveawg.mitre.org/api/cve/CVE-2026-120017), [CVE-2026-89126](https://cveawg.mitre.org/api/cve/CVE-2026-89126), [CVE-2026-76964](https://cveawg.mitre.org/api/cve/CVE-2026-76964), [CVE-2026-89103](https://cveawg.mitre.org/api/cve/CVE-2026-89103), [CVE-2026-76965](https://cveawg.mitre.org/api/cve/CVE-2026-76965), [CVE-2026-109803](https://cveawg.mitre.org/api/cve/CVE-2026-109803), [CVE-2026-109795](https://cveawg.mitre.org/api/cve/CVE-2026-109795), [CVE-2026-89119](https://cveawg.mitre.org/api/cve/CVE-2026-89119), [CVE-2026-109798](https://cveawg.mitre.org/api/cve/CVE-2026-109798), [SAP November bulletin](https://support.sap.com/en/my-support/knowledge-base/security-notes-news/november-2026.html), [SAP Security Patch Day index](https://support.sap.com/en/my-support/knowledge-base/security-notes-news.html), [Onapsis exploitation report](https://onapsis.com/blog/cve-2026-120017-sap-netweaver-saml-auth-bypass/), [CISA KEV feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json).
 
 ## N-central: critical vulnerabilities, hotfix 2026.4.1.26
 
@@ -12014,11 +12050,13 @@ Additional patch sources: [Microsoft .NET advisory](https://github.com/dotnet/an
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/gitlab-ruby.md):** [Detection](details/gitlab-ruby.md#detection) · [Remediation](details/gitlab-ruby.md#remediation) · [Verification](details/gitlab-ruby.md#verification) · [Timeline](details/gitlab-ruby.md#timeline)
 
-**CVEs:** [CVE-2026-97229](https://www.cve.org/CVERecord?id=CVE-2026-97229), [CVE-2026-110264](https://www.cve.org/CVERecord?id=CVE-2026-110264), [CVE-2026-15723](https://www.cve.org/CVERecord?id=CVE-2026-15723), [CVE-2026-112212](https://www.cve.org/CVERecord?id=CVE-2026-112212)
+**CVEs:** [CVE-2026-97229](https://www.cve.org/CVERecord?id=CVE-2026-97229), [CVE-2026-110264](https://www.cve.org/CVERecord?id=CVE-2026-110264), [CVE-2026-15723](https://www.cve.org/CVERecord?id=CVE-2026-15723), [CVE-2026-112212](https://www.cve.org/CVERecord?id=CVE-2026-112212), [CVE-2026-151084](https://www.cve.org/CVERecord?id=CVE-2026-151084)
 
 **[CVE-2026-97229](https://www.cve.org/CVERecord?id=CVE-2026-97229) and [CVE-2026-110264](https://www.cve.org/CVERecord?id=CVE-2026-110264) — Critical, CVSS 3.1: 10.0 each**
 
-**CISA KEV:** [CVE-2026-97229](https://www.cve.org/CVERecord?id=CVE-2026-97229) is listed — added 2026-10-29, federal due date 2026-11-01. The other tracked GitLab CVEs are not listed; CISA’s listing establishes active exploitation of CVE-2026-97229.
+**CVE-2026-151084 — GitLab: Critical.** Upgrade affected self-managed CE/EE installations to **19.4.13 / 19.5.11 / 19.6.4** or later. Official packages and container images include ExifTool 13.68; self-compiled installations must upgrade GitLab and use system **ExifTool 13.68 or later**. GitLab and the CVE record describe possible code execution under specified metadata-copying conditions but do not report exploitation.
+
+**CISA KEV:** [CVE-2026-97229](https://www.cve.org/CVERecord?id=CVE-2026-97229) is listed — added 2026-10-29, federal due date 2026-11-01. [CVE-2026-151084](https://www.cve.org/CVERecord?id=CVE-2026-151084) is not listed (catalog 2026.12.16, checked 2026-12-17); absence from KEV is not evidence that exploitation has not occurred.
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
@@ -12033,7 +12071,8 @@ Additional patch sources: [Microsoft .NET advisory](https://github.com/dotnet/an
 | Alpine Linux rebuild | 2026-10-28; time/TZ unknown | Alpine rebuilt gitlab.alpinelinux.org after October 20–21 attempts against 19.3.4. It found no tampering of aports, packages, or the October 21 releases, and could not rule code execution out. Its custom image stayed vulnerable after the move to 19.3.6 because that image used stock Ruby. |
 | Bundled Git | 2026-11-10; time/TZ unknown | 19.5.4, 19.4.6, and 19.3.8 update Gitaly's Git for CVE-2026-105437. |
 | **November 25 packages** | **2026-11-25; time/TZ unknown** | 19.6.2, 19.5.9, and 19.4.11. New issues are Medium and Low. |
-| **Last updated** | **2026-11-26 11:56 EST (UTC−05:00)** | The current packages are 19.6.2, 19.5.9, and 19.4.11. The Ruby floor is unchanged. |
+| ExifTool release | 2026-12-15; time/TZ unknown | GitLab released 19.6.4, 19.5.11, and 19.4.13 for CVE-2026-151084. |
+| **Last updated** | **2026-12-17 10:28 EST (UTC−05:00)** | Added GitLab's Critical ExifTool release and self-compiled requirement. |
 
 Both vulnerabilities involve memory corruption while compiling specially crafted regular expressions.
 

@@ -2,6 +2,12 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-17 10:42 EST (UTC−05:00) — Released PHP fixes and incident guidance
+
+- **PHP:** PHP released 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1 for 15 CVEs. Upgrade the runtime actually serving requests, restart workers, and verify every deployed branch reaches its fixed build or supported vendor backport. [PHP guidance](black-october/details/php-december-17.md#remediation)
+- **WeChat and web supply chain:** Added [BADFRIEND guidance](black-october/details/wechat-badfriend.md#remediation) for Android WeChat 8.0.80 or later, plus [jsDelivr loader response](black-october/details/jsdelivr-webrtc-skimmer.md#remediation) for eight affected websites. Preserve evidence before cleanup; neither report establishes confirmed victim compromise or card theft.
+- **SAP and GitLab:** CISA KEV now lists exploited SAP CVE-2026-120017, so complete forensic triage alongside the SAP update. GitLab’s Critical ExifTool release requires 19.4.13, 19.5.11, or 19.6.4 for self-managed installations, and self-compiled installs need ExifTool 13.68 or later. [SAP](black-october/details/sap-november.md#remediation) · [GitLab](black-october/details/gitlab-ruby.md#remediation)
+
 ## 2026-12-17 04:56 EST (UTC−05:00) — KEV additions, exploited infrastructure flaws, and supply-chain response
 
 - **KEV additions:** Added remediation for Apple GPU and IOSurfaceAccelerator flaws, Chrome Compositing, FileMaker Server, F5 BIG-IP, Grafana, ADOdb, Apache HTTP Server, Argo CD, Zyxel firewalls, FortiWeb, and Cisco ASA/FTD. Prioritize the named vendor updates and forensic triage for exposed systems. [Details](black-october/black-october-2026.md#apple-gpu-drivers-an-app-can-disclose-kernel-memory)
