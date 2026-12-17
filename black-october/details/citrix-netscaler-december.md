@@ -1,6 +1,6 @@
 # Citrix NetScaler: December ADC, Gateway, and SVM vulnerabilities
 
-**Last updated:** 2026-12-13 (America/New_York)
+**Last updated:** 2026-12-17 (America/New_York)
 
 [Main guide](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -8,7 +8,9 @@ Citrix bulletin **CTX697390** rates this twelve-CVE release **Critical**. The fo
 
 Separately, GTIG and Mandiant report that PLUME CASTLE installed the FLASHHILL bootkit after compromising perimeter NetScaler appliances through a **suspected, unspecified NetScaler vulnerability**. FLASHHILL persists through reboots, configuration resets, and firmware upgrades; GTIG says SMOKEHILL restores the altered bootloader during an upgrade. This is not evidence that any CVE in CTX697390 was the initial-access vector. Citrix's updated compromise guidance specifically directs customers whose IoC v7 scan reports FLASHHILL/SMOKEHILL to open a support case. [GTIG/Mandiant][gtig] [Citrix compromise response][citrix-response]
 
-**CISA KEV:** Not listed (catalog 2026.12.10, checked 2026-12-11): CVE-2026-141110 through CVE-2026-141121. Citrix does not report exploitation in CTX697390. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
+On 2026-12-15, Defused Cyber reported that it observed one actor, which it assessed as a possible AI penetration-testing agent, use a public proof of concept for **CVE-2026-141110** from three rotating IP addresses. It reported subsequent reconnaissance, configuration collection, egress tests, shell setup, and other changes over about six hours. The researcher did not name a victim; this is not a Citrix confirmation or evidence that every CTX697390 CVE is exploited. [Defused Cyber][defused]
+
+**CISA KEV:** Not listed (catalog 2026.12.16, checked 2026-12-17): CVE-2026-141110 through CVE-2026-141121. Citrix does not report exploitation in CTX697390; Defused Cyber has separately reported the limited activity above. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
 ## Table of contents
 
@@ -29,6 +31,7 @@ Separately, GTIG and Mandiant report that PLUME CASTLE installed the FLASHHILL b
 | Citrix CTX697390 published with fixed builds | 2026-12-10; time/TZ not established | Initial publication of the Critical bulletin covering twelve NetScaler ADC, Gateway, and SVM CVEs. [Citrix bulletin][ctx] |
 | CVE records published | 2026-12-10; time/TZ not established | NetScaler CNA records describe individual vulnerabilities and reference CTX697390. [CVE records][cve] |
 | GTIG/Mandiant FLASHHILL report and Citrix response update | 2026-12-10; time/TZ not established | GTIG/Mandiant published campaign findings; Citrix's compromise guidance now names IoC v7 results for FLASHHILL/SMOKEHILL. Neither source identifies an initial-access CVE. [GTIG/Mandiant][gtig] [Citrix compromise response][citrix-response] |
+| Defused Cyber observation | 2026-12-15 10:20 EST | The researcher reported public-CVE-2026-141110 proof-of-concept activity but did not name a victim; Citrix has not confirmed exploitation. [Defused Cyber][defused] |
 | KEV check | 2026-12-11 | No CVE in this bulletin is in CISA's catalog version 2026.12.10. [KEV][kev] |
 
 ## Detection
@@ -96,11 +99,13 @@ For a potential FLASHHILL/SMOKEHILL incident, do not rely on a firmware upgrade 
 - [Citrix security bulletin CTX697390][ctx] — bulletin severity, all CVSS 4.0 scores, CVE preconditions and configuration checks, affected versions, fixed builds, and managed-service scope.
 - [NetScaler CNA CVE records][cve] — individual CVE descriptions and vendor attribution.
 - [CISA KEV JSON feed][kev] — explicit KEV check; catalog 2026.12.10 checked 2026-12-11.
+- [Defused Cyber's 2026-12-15 observation][defused] — reported CVE-2026-141110 proof-of-concept activity; no victim was named and it is not a vendor confirmation.
 - [GTIG/Mandiant PLUME CASTLE report][gtig] — FLASHHILL/SMOKEHILL persistence, campaign indicators, and the qualification that the initial NetScaler vulnerability is unspecified; published 2026-12-10.
 - [Citrix compromise response CTX694799][citrix-response] — evidence preservation, isolation, recovery, secret rotation, and support direction for a FLASHHILL/SMOKEHILL IoC v7 finding; updated 2026-12-10.
 
 [ctx]: https://support.citrix.com/external/article/CTX697390
 [cve]: https://www.cve.org/CVERecord?id=CVE-2026-141110
 [kev]: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+[defused]: https://x.com/DefusedCyber/status/2132782908788060634
 [gtig]: https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework
 [citrix-response]: https://support.citrix.com/external/article/CTX694799/steps-to-take-if-netscaler-adc-is-suspected-to-be-compromised.html

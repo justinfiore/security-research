@@ -1,6 +1,6 @@
 # Evince: a malicious link injects arguments
 
-**Last updated:** 2026-12-16 (America/New_York)
+**Last updated:** 2026-12-17 (America/New_York)
 
 [Main Evince summary](../black-october-2026.md#evince-a-malicious-link-injects-arguments) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -29,6 +29,7 @@ GNOME's upstream **Evince 48.5** release notes identify the fix: escaping field 
 | Upstream fix committed | 2026-11-15 14:02:35 UTC−03:00 | GNOME commit `cf6dfa30d54b90af03a8fa52481efe792ea0bfd1`, “Escape field codes in the arguments passed to ev_spawn.” [Fix][fix] |
 | Evince 48.5 published | 2026-11-16 04:09; timezone unknown | GNOME's source index timestamps the 48.5 archive and release notes; the notes list the field-code escaping fix. [Release index][release-index] [Release notes][release] |
 | CVE record published | 2026-12-14; time/TZ unknown | Red Hat is the CNA and assigns CVSS 3.1 7.8 High. [CVE record][cve] [Red Hat advisory][redhat] |
+| RHEL 8 erratum published | 2026-12-16; time/TZ unknown | RHSA-2026:116919 fixes RHEL 8 with `evince-3.28.4-19.el8_10`; Red Hat still lists RHEL 7 and RHEL 9 as Affected. [RHSA-2026:116919][rhsa] [Red Hat advisory][redhat] |
 
 ## Detection
 
@@ -41,12 +42,13 @@ GNOME's upstream **Evince 48.5** release notes identify the fix: escaping field 
 
 1. Upgrade to **Evince 48.5 or later**, or install a distribution package whose vendor documents the backport of GNOME commit `cf6dfa30d54b90af03a8fa52481efe792ea0bfd1`. Close and relaunch running Evince instances after the update. Do not substitute the prior quoting-only fix for this field-code escaping change.
 2. If an update cannot yet be deployed, follow Red Hat's published mitigation: do not click links inside PDF documents from untrusted or unverified sources. This reduces one required user action; it does not patch an affected installation.
-3. Red Hat's reviewed advisory identifies the flaw and mitigation but does not publish a Red Hat fixed package/version there. Obtain the applicable distribution's supported update rather than assuming the upstream 48.5 package is compatible with the installed platform.
+3. On RHEL 8, install `evince-3.28.4-19.el8_10` or a later Red Hat-supplied build through RHSA-2026:116919. Red Hat continues to list RHEL 7 and RHEL 9 as Affected; do not treat the RHEL 8 erratum as remediation for those releases. [RHSA-2026:116919][rhsa] [Red Hat advisory][redhat]
 4. Preserve rollback capability according to the operating system's package-management process. Rolling back to a build before 48.5 restores the vulnerable argument construction.
 
 ## Verification
 
 - Confirm the executed Evince build is **48.5 or later**, or retain the distribution advisory/changelog proving its installed package includes the field-code escaping fix.
+- On RHEL 8, verify `rpm -q evince` reports `3.28.4-19.el8_10` or a later Red Hat-supplied build. RHEL 7 and RHEL 9 remain affected in Red Hat's tracking and require the mitigation until Red Hat publishes remediation for those releases.
 - Close all existing Evince windows and relaunch the application so a running process does not retain the older code.
 - Use ordinary trusted-document navigation to confirm normal operation after the update. Do not use a crafted document or malicious link to test this flaw in production.
 - Record the package/build, repository or Flatpak source, and restart/relaunch result. A version check validates the deployed artifact, not whether an earlier malicious link was clicked.
@@ -60,6 +62,7 @@ Update or replace the affected Evince build, but do not treat the update as evid
 ## Sources
 
 - [Red Hat CVE-2026-151237 advisory][redhat] — Red Hat CNA description, Important rating, CVSS 3.1 7.8 vector, attack conditions, code-execution impact, and mitigation.
+- [RHSA-2026:116919][rhsa] — Red Hat's RHEL 8 erratum, issued 2026-12-16, with `evince-3.28.4-19.el8_10` packages.
 - [CVE record][cve] — Red Hat CNA record, published 2026-12-14, and references to the upstream release and fix.
 - [Evince 48.5 release notes][release] — GNOME's primary release note: “Escape field codes in the arguments passed to ev_spawn.”
 - [Evince 48 source index][release-index] — 48.5 release-archive and release-note timestamp.
@@ -67,6 +70,7 @@ Update or replace the affected Evince build, but do not treat the update as evid
 - [CISA KEV JSON feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) — catalog 2026.12.15, checked 2026-12-16; CVE-2026-151237 not listed.
 
 [redhat]: https://access.redhat.com/security/cve/CVE-2026-151237
+[rhsa]: https://access.redhat.com/errata/RHSA-2026:116919
 [cve]: https://www.cve.org/CVERecord?id=CVE-2026-151237
 [release]: https://download.gnome.org/sources/evince/48/evince-48.5.news
 [release-index]: https://download.gnome.org/sources/evince/48/

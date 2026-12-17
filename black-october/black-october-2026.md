@@ -1,6 +1,6 @@
 # Black October: What Broke, What’s Exposed, and What to Patch
 
-**As of December 16, 2026**
+**As of December 17, 2026**
 
 [Security updates](../CHANGELOG.md) · [Maintenance process](MAINTENANCE.md)
 
@@ -11,6 +11,27 @@ The concern is justified: several flaws sit below application code, in runtimes,
 This report covers the major disclosures most relevant to developers and operators of personal infrastructure, plus related incidents that require credential rotation rather than a patch. It is not an exhaustive catalog of October CVEs. Some vulnerabilities were fixed earlier but received public technical disclosures or exploitation reports this month.
 
 ## Table of contents
+- [Apple GPU Drivers: an app can disclose kernel memory](#apple-gpu-drivers-an-app-can-disclose-kernel-memory)
+- [Apple IOSurfaceAccelerator: a malicious app reaches kernel privileges](#apple-iosurfaceaccelerator-a-malicious-app-reaches-kernel-privileges)
+- [Google Chrome Compositing: a compromised GPU process can escape its sandbox](#google-chrome-compositing-a-compromised-gpu-process-can-escape-its-sandbox)
+- [Claris FileMaker Server: XML Web Publishing authorization bypass](#claris-filemaker-server-xml-web-publishing-authorization-bypass)
+- [F5 BIG-IP iControl REST: authenticated configuration command execution](#f5-big-ip-icontrol-rest-authenticated-configuration-command-execution)
+- [Grafana: frontend-plugin XSS and open redirect](#grafana-frontend-plugin-xss-and-open-redirect)
+- [ADOdb: PostgreSQL pg_insert_id SQL injection](#adodb-postgresql-pg_insert_id-sql-injection)
+- [Apache HTTP Server: encoded question marks in rewrite backreferences](#apache-http-server-encoded-question-marks-in-rewrite-backreferences)
+- [Argo CD: unauthenticated settings endpoint disclosure](#argo-cd-unauthenticated-settings-endpoint-disclosure)
+- [Zyxel firewalls: CGI authentication bypass](#zyxel-firewalls-cgi-authentication-bypass)
+- [Fortinet FortiWeb: unauthenticated GUI path confusion](#fortinet-fortiweb-unauthenticated-gui-path-confusion)
+- [Cisco Secure Firewall ASA and FTD: exploited VPN web-server code execution](#cisco-secure-firewall-asa-and-ftd-exploited-vpn-web-server-code-execution)
+- [PHP: December 17 Critical security release advance notice](#php-december-17-critical-security-release-advance-notice)
+- [Drupal core JSON:API: actively exploited restricted-data disclosure](#drupal-core-jsonapi-actively-exploited-restricted-data-disclosure)
+- [Barracuda Email Security Gateway: unauthenticated command injection from mail logs](#barracuda-email-security-gateway-unauthenticated-command-injection-from-mail-logs)
+- [Linux kernel kTLS: Dirty Wrap local page-cache modification](#linux-kernel-ktls-dirty-wrap-local-page-cache-modification)
+- [Oracle VM VirtualBox: December 2026 security fixes](#oracle-vm-virtualbox-december-2026-security-fixes)
+- [Lowe's: checkout JavaScript card skimmer on the first-party CDN](#lowes-checkout-javascript-card-skimmer-on-the-first-party-cdn)
+- [Julia: CI-secrets compromise and signing-key revocation](#julia-ci-secrets-compromise-and-signing-key-revocation)
+- [Redis: compromised GitHub tokens ran unauthorized CI workflows](#redis-compromised-github-tokens-ran-unauthorized-ci-workflows)
+- [Bex: compromised GitHub Actions exposed cloud and Kubernetes secrets](#bex-compromised-github-actions-exposed-cloud-and-kubernetes-secrets)
 - [Apache Grails Spring Security REST: encrypted JWTs authenticate without a signature](#apache-grails-spring-security-rest-encrypted-jwts-authenticate-without-a-signature)
 - [XWiki Platform: a join-request comment runs script in an administrator’s browser](#xwiki-platform-a-join-request-comment-runs-script-in-an-administrators-browser)
 - [ONLYOFFICE Workspace: Mono ViewState integrity remote code execution](#onlyoffice-workspace-mono-viewstate-integrity-remote-code-execution)
@@ -912,6 +933,279 @@ Each item links to a detailed operational guide. **Last updated** changes only w
 The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) lists CVEs with reliable evidence of active exploitation. Each item states its KEV status. **Listed** means CISA has evidence of in-the-wild exploitation; the “added” date is when CISA listed it, not when attacks began, and the due date binds U.S. federal civilian agencies only, though it is a useful urgency signal for everyone. **Not listed** does not mean safe or unexploited: CISA may not have evidence yet, other sources may report exploitation, and issues without a CVE cannot be listed. Statuses reflect the catalog version noted on each item.
 
 ---
+
+## Apple GPU Drivers: an app can disclose kernel memory
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/apple-gpu-drivers.md):** [Detection](details/apple-gpu-drivers.md#detection) · [Remediation](details/apple-gpu-drivers.md#remediation) · [Verification](details/apple-gpu-drivers.md#verification) · [Timeline](details/apple-gpu-drivers.md#timeline)
+
+**CVE:** [CVE-2022-32793](https://www.cve.org/CVERecord?id=CVE-2022-32793). NVD rates the Apple GPU-driver out-of-bounds write CVSS 3.1 **7.5 High**. Update affected macOS Monterey to 12.5 or later and the documented iOS, iPadOS, tvOS, and watchOS releases.
+
+**CISA KEV:** Listed — added 2026-12-16, federal due date 2026-12-19. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Added to CISA KEV | 2026-12-16; time/TZ unknown | CISA lists active exploitation evidence. |
+| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added KEV remediation guidance. |
+
+## Apple IOSurfaceAccelerator: a malicious app reaches kernel privileges
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/apple-iosurfaceaccelerator.md):** [Detection](details/apple-iosurfaceaccelerator.md#detection) · [Remediation](details/apple-iosurfaceaccelerator.md#remediation) · [Verification](details/apple-iosurfaceaccelerator.md#verification) · [Timeline](details/apple-iosurfaceaccelerator.md#timeline)
+
+**CVE:** [CVE-2022-26771](https://www.cve.org/CVERecord?id=CVE-2022-26771). NVD rates this IOSurfaceAccelerator memory-corruption flaw CVSS 3.1 **7.8 High**. Update iOS/iPadOS to 15.5, tvOS to 15.5, and watchOS to 8.6 or later.
+
+**CISA KEV:** Listed — added 2026-12-16, federal due date 2026-12-19. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Added to CISA KEV | 2026-12-16; time/TZ unknown | CISA lists active exploitation evidence. |
+| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added KEV remediation guidance. |
+
+## Google Chrome Compositing: a compromised GPU process can escape its sandbox
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/chrome-compositing.md):** [Detection](details/chrome-compositing.md#detection) · [Remediation](details/chrome-compositing.md#remediation) · [Verification](details/chrome-compositing.md#verification) · [Timeline](details/chrome-compositing.md#timeline)
+
+**CVE:** [CVE-2024-3157](https://www.cve.org/CVERecord?id=CVE-2024-3157). Google rates this compositing flaw High and NVD rates it CVSS 3.1 **9.6 Critical**. Update Chrome and relaunch; obtain fixes from other Chromium-based browser vendors.
+
+**CISA KEV:** Listed — added 2026-12-16, federal due date 2026-12-19. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Added to CISA KEV | 2026-12-16; time/TZ unknown | CISA lists active exploitation evidence. |
+| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added KEV remediation guidance. |
+
+## Claris FileMaker Server: XML Web Publishing authorization bypass
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/claris-filemaker-server.md):** [Detection](details/claris-filemaker-server.md#detection) · [Remediation](details/claris-filemaker-server.md#remediation) · [Verification](details/claris-filemaker-server.md#verification) · [Timeline](details/claris-filemaker-server.md#timeline)
+
+**CVE:** [CVE-2026-86934](https://www.cve.org/CVERecord?id=CVE-2026-86934). CISA-ADP rates the XML Web Publishing authorization bypass CVSS 3.1 **9.1 Critical**. Upgrade FileMaker Server to 26.0.3 or later.
+
+**CISA KEV:** Listed — added 2026-12-16, federal due date 2026-12-19. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Vendor fix | 2026-12-16; time/TZ unknown | Claris documents 26.0.3 as fixed. |
+| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added KEV-listed remediation. |
+
+## F5 BIG-IP iControl REST: authenticated configuration command execution
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/f5-bigip-icontrol-rest.md):** [Detection](details/f5-bigip-icontrol-rest.md#detection) · [Remediation](details/f5-bigip-icontrol-rest.md#remediation) · [Verification](details/f5-bigip-icontrol-rest.md#verification) · [Timeline](details/f5-bigip-icontrol-rest.md#timeline)
+
+**CVE:** [CVE-2026-41225](https://www.cve.org/CVERecord?id=CVE-2026-41225). F5 rates this iControl REST privileged-API flaw High or Critical by branch. Install 21.0.0.2, 17.5.1.6, or 17.1.3.2, and move 16.1 to a supported fixed branch.
+
+**CISA KEV:** Listed — added 2026-12-16, federal due date 2026-12-19. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Vendor fixes | 2026-12-16; time/TZ unknown | Fixed builds differ by supported branch. |
+| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added KEV-listed remediation. |
+
+## Grafana: frontend-plugin XSS and open redirect
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/grafana-frontend-plugins.md):** [Detection](details/grafana-frontend-plugins.md#detection) · [Remediation](details/grafana-frontend-plugins.md#remediation) · [Verification](details/grafana-frontend-plugins.md#verification) · [Timeline](details/grafana-frontend-plugins.md#timeline)
+
+**CVE:** [CVE-2025-4123](https://www.cve.org/CVERecord?id=CVE-2025-4123). Grafana rates the frontend-plugin XSS and open redirect CVSS 3.1 **7.6 High**. Upgrade to Grafana's listed security build and assess anonymous access and Image Renderer exposure.
+
+**CISA KEV:** Listed — added 2026-12-16, federal due date 2026-12-30. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Added to CISA KEV | 2026-12-16; time/TZ unknown | Prioritize the vendor security update. |
+| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added KEV-listed remediation. |
+
+## ADOdb: PostgreSQL pg_insert_id SQL injection
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/adodb-postgresql.md):** [Detection](details/adodb-postgresql.md#detection) · [Remediation](details/adodb-postgresql.md#remediation) · [Verification](details/adodb-postgresql.md#verification) · [Timeline](details/adodb-postgresql.md#timeline)
+
+**CVE:** [CVE-2025-46337](https://www.cve.org/CVERecord?id=CVE-2025-46337). The maintainer rates the PostgreSQL `pg_insert_id()` SQL injection CVSS 3.1 **10.0 Critical**. Upgrade `adodb/adodb-php` to 5.22.9 or later.
+
+**CISA KEV:** Listed — added 2026-12-16, federal due date 2026-12-19. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Vendor fix | 2026-12-16; time/TZ unknown | The maintainer identifies 5.22.9 as fixed. |
+| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added KEV-listed remediation. |
+
+## Apache HTTP Server: encoded question marks in rewrite backreferences
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/apache-http-server-rewrite.md):** [Detection](details/apache-http-server-rewrite.md#detection) · [Remediation](details/apache-http-server-rewrite.md#remediation) · [Verification](details/apache-http-server-rewrite.md#verification) · [Timeline](details/apache-http-server-rewrite.md#timeline)
+
+**CVE:** [CVE-2024-38474](https://www.cve.org/CVERecord?id=CVE-2024-38474). Apache documents an encoded-question-mark rewrite issue. Apply the vendor's fixed Apache HTTP Server release and review affected `mod_rewrite` rules.
+
+**CISA KEV:** Listed — added 2026-12-16, federal due date 2026-12-19. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Added to CISA KEV | 2026-12-16; time/TZ unknown | Review exposed rewrite paths after patching. |
+| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added KEV remediation guidance. |
+
+## Argo CD: unauthenticated settings endpoint disclosure
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/argo-cd-settings.md):** [Detection](details/argo-cd-settings.md#detection) · [Remediation](details/argo-cd-settings.md#remediation) · [Verification](details/argo-cd-settings.md#verification) · [Timeline](details/argo-cd-settings.md#timeline)
+
+**CVE:** [CVE-2024-37152](https://www.cve.org/CVERecord?id=CVE-2024-37152). The Argo CD advisory covers unauthenticated access to the settings endpoint. Install the vendor's supported fixed release and assess exposed instances.
+
+**CISA KEV:** Listed — added 2026-12-16, federal due date 2026-12-19. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Added to CISA KEV | 2026-12-16; time/TZ unknown | CISA lists active exploitation evidence. |
+| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added KEV remediation guidance. |
+
+## Zyxel firewalls: CGI authentication bypass
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/zyxel-firewalls.md):** [Detection](details/zyxel-firewalls.md#detection) · [Remediation](details/zyxel-firewalls.md#remediation) · [Verification](details/zyxel-firewalls.md#verification) · [Timeline](details/zyxel-firewalls.md#timeline)
+
+**CVE:** [CVE-2022-0342](https://www.cve.org/CVERecord?id=CVE-2022-0342). Zyxel documents an unauthenticated CGI authentication bypass affecting named firewall lines. Install the vendor firmware and remove management interfaces from untrusted networks.
+
+**CISA KEV:** Listed — added 2026-12-16, federal due date 2026-12-19. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Added to CISA KEV | 2026-12-16; time/TZ unknown | CISA lists active exploitation evidence. |
+| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added KEV remediation guidance. |
+
+## Fortinet FortiWeb: unauthenticated GUI path confusion
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/fortiweb-path-confusion.md):** [Detection](details/fortiweb-path-confusion.md#detection) · [Remediation](details/fortiweb-path-confusion.md#remediation) · [Verification](details/fortiweb-path-confusion.md#verification) · [Timeline](details/fortiweb-path-confusion.md#timeline)
+
+**CVE:** [CVE-2026-142383](https://www.cve.org/CVERecord?id=CVE-2026-142383). Fortinet rates the GUI path-confusion issue Critical. Install Fortinet's fixed build and investigate appliances because reported attacker backdoors can survive patching.
+
+**CISA KEV:** Listed — added 2026-12-16, federal due date 2026-12-19. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Added to CISA KEV | 2026-12-16; time/TZ unknown | Treat an exposed appliance as potentially compromised. |
+| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added KEV remediation and response guidance. |
+
+## Cisco Secure Firewall ASA and FTD: exploited VPN web-server code execution
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/cisco-asa-ftd-vpn-rce.md):** [Detection](details/cisco-asa-ftd-vpn-rce.md#detection) · [Remediation](details/cisco-asa-ftd-vpn-rce.md#remediation) · [Verification](details/cisco-asa-ftd-vpn-rce.md#verification) · [Timeline](details/cisco-asa-ftd-vpn-rce.md#timeline)
+
+**CVE:** [CVE-2026-131524](https://www.cve.org/CVERecord?id=CVE-2026-131524). Cisco rates the ASA/FTD VPN web-server flaw CVSS 3.1 **10.0 Critical** and confirms exploitation. Install Cisco's branch-specific fixed release and perform forensic triage.
+
+**CISA KEV:** Listed — added 2026-12-16, federal due date 2026-12-19. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Vendor advisory and KEV listing | 2026-12-16; time/TZ unknown | Cisco says exploitation began before public disclosure. |
+| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added KEV-listed remediation and triage guidance. |
+
+## PHP: December 17 Critical security release advance notice
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/php-december-17.md):** [Detection](details/php-december-17.md#detection) · [Remediation](details/php-december-17.md#remediation) · [Verification](details/php-december-17.md#verification) · [Timeline](details/php-december-17.md#timeline)
+
+PHP announced a Critical release affecting every supported branch, scheduled for 2026-12-17 14:00–14:30 UTC. Prepare to install the published fixed releases when PHP names them; no CVEs or fixed versions were available during this review.
+
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Release announcement | 2026-12-16; time/TZ unknown | PHP had not published fixed versions at review time. |
+| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added advance-release guidance. |
+
+## Drupal core JSON:API: actively exploited restricted-data disclosure
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/drupal-json-api-december.md):** [Detection](details/drupal-json-api-december.md#detection) · [Remediation](details/drupal-json-api-december.md#remediation) · [Verification](details/drupal-json-api-december.md#verification) · [Timeline](details/drupal-json-api-december.md#timeline)
+
+**CVE:** [CVE-2026-154269](https://www.cve.org/CVERecord?id=CVE-2026-154269). Drupal rates this actively exploited JSON:API exposure Critical. Upgrade to 10.6.24, 11.4.15, 11.5.1, or 12.0.1 and investigate exposed data.
+
+**CISA KEV:** Not listed (catalog 2026.12.16, checked 2026-12-17). Drupal reports exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Drupal advisory and fixes | 2026-12-17; time/TZ unknown | The vendor reports active exploitation. |
+| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added emergency remediation guidance. |
+
+## Barracuda Email Security Gateway: unauthenticated command injection from mail logs
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/barracuda-esg-december.md):** [Detection](details/barracuda-esg-december.md#detection) · [Remediation](details/barracuda-esg-december.md#remediation) · [Verification](details/barracuda-esg-december.md#verification) · [Timeline](details/barracuda-esg-december.md#timeline)
+
+**CVE:** [CVE-2026-151754](https://www.cve.org/CVERecord?id=CVE-2026-151754). Barracuda rates this unauthenticated ESG command injection CVSS 3.1 **9.2 Critical** and reports limited exploitation. Apply BNSF-40690 or upgrade to 9.4.0.033, then investigate the appliance.
+
+**CISA KEV:** Not listed (catalog 2026.12.16, checked 2026-12-17). Barracuda reports exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Vendor advisory and fix | 2026-12-17; time/TZ unknown | The vendor names a patch and fixed appliance build. |
+| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added remediation and incident-response guidance. |
+
+## Linux kernel kTLS: Dirty Wrap local page-cache modification
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/linux-dirty-wrap.md):** [Detection](details/linux-dirty-wrap.md#detection) · [Remediation](details/linux-dirty-wrap.md#remediation) · [Verification](details/linux-dirty-wrap.md#verification) · [Timeline](details/linux-dirty-wrap.md#timeline)
+
+**CVE:** [CVE-2026-145930](https://www.cve.org/CVERecord?id=CVE-2026-145930). The vendor rates the kTLS local page-cache overwrite High; a public exploit exists. Install a distribution kernel containing upstream 6.1.195, 6.6.165, 6.12.122, 6.18.68, or 7.3.9 and reboot.
+
+**CISA KEV:** Not listed (catalog 2026.12.16, checked 2026-12-17). A public exploit is not evidence of in-the-wild exploitation. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Upstream stable fixes | 2026-12-16; time/TZ unknown | Distribution package coverage remains tracked in the detailed guide. |
+| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added upstream and mitigation guidance. |
+
+## Oracle VM VirtualBox: December 2026 security fixes
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/oracle-virtualbox-december.md):** [Detection](details/oracle-virtualbox-december.md#detection) · [Remediation](details/oracle-virtualbox-december.md#remediation) · [Verification](details/oracle-virtualbox-december.md#verification) · [Timeline](details/oracle-virtualbox-december.md#timeline)
+
+Oracle's December update covers 15 VirtualBox 7.2.22 CVEs, ten rated High. Upgrade to 7.2.24 or later.
+
+**CISA KEV:** Not applicable — this release cluster has no single CVE status. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| VirtualBox 7.2.24 release | 2026-12-15; time/TZ unknown | Oracle published current packages after its December advisory. |
+| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added release-cluster remediation. |
+
+## Lowe's: checkout JavaScript card skimmer on the first-party CDN
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/lowes-checkout-skimmer.md):** [Detection](details/lowes-checkout-skimmer.md#detection) · [Remediation](details/lowes-checkout-skimmer.md#remediation) · [Verification](details/lowes-checkout-skimmer.md#verification) · [Timeline](details/lowes-checkout-skimmer.md#timeline)
+
+Researcher evidence demonstrated first-party CDN checkout JavaScript that sent a test card over WebRTC. Preserve evidence, rotate CDN and deployment access, purge caches, and replace the immutable asset URL; affected customers should contact their card issuer.
+
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Research disclosure | 2026-12-16; time/TZ unknown | No Lowe's public incident notice was located. |
+| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added evidence-limited recovery guidance. |
+
+## Julia: CI-secrets compromise and signing-key revocation
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/julia-ci-credential-theft.md):** [Detection](details/julia-ci-credential-theft.md#detection) · [Remediation](details/julia-ci-credential-theft.md#remediation) · [Verification](details/julia-ci-credential-theft.md#verification) · [Timeline](details/julia-ci-credential-theft.md#timeline)
+
+Julia confirmed a CI-secret compromise and revoked exposed credentials and signing material. No compromised Julia release is reported; update older binaries only if normal signature or trust checks fail.
+
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Project advisory | 2026-12-16; time/TZ unknown | Julia names the scope and credential response. |
+| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added project recovery guidance. |
+
+## Redis: compromised GitHub tokens ran unauthorized CI workflows
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/redis-github-actions.md):** [Detection](details/redis-github-actions.md#detection) · [Remediation](details/redis-github-actions.md#remediation) · [Verification](details/redis-github-actions.md#verification) · [Timeline](details/redis-github-actions.md#timeline)
+
+Redis confirmed unauthorized CI workflows, credential exposure, and 26 exposed entry-level database backups. Replace the `packages.redis.io` signing key before the next install or update.
+
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Redis incident notice | 2026-12-16; time/TZ unknown | Redis reported no confirmed modified package or image. |
+| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added signing-key and incident response. |
+
+## Bex: compromised GitHub Actions exposed cloud and Kubernetes secrets
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/bex-github-actions.md):** [Detection](details/bex-github-actions.md#detection) · [Remediation](details/bex-github-actions.md#remediation) · [Verification](details/bex-github-actions.md#verification) · [Timeline](details/bex-github-actions.md#timeline)
+
+Public GitHub evidence shows workflow implants bypassing log redaction to expose cloud and Kubernetes secrets. Disable scheduled workflows, remove implants, and rotate exposed credentials; a first-party Bex incident notice or clean-release statement was not available.
+
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public implant evidence | 2026-12-15; time/TZ unknown | Treat workflow secrets as compromised. |
+| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added evidence-limited recovery guidance. |
 
 ## Apache Grails Spring Security REST: encrypted JWTs authenticate without a signature
 

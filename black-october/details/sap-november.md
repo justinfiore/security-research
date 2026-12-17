@@ -1,6 +1,6 @@
 # SAP: November patch day - unauthenticated code execution in Web Dispatcher, ICM, and Gateway
 
-**Last updated:** 2026-12-12 (America/New_York)
+**Last updated:** 2026-12-17 (America/New_York)
 
 [Main SAP November summary](../black-october-2026.md#sap-november-patch-day---unauthenticated-code-execution-in-web-dispatcher-icm-and-gateway) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -29,7 +29,7 @@ The other five Critical flaws:
 
 **Related items:** October's Visual Composer flaw, [CVE-2026-89110](https://www.cve.org/CVERecord?id=CVE-2026-89110), is tracked in [sap-netweaver-visual-composer.md](sap-netweaver-visual-composer.md). The SAP Cloud SDK for Python flaw, [CVE-2026-89111](https://www.cve.org/CVERecord?id=CVE-2026-89111), is tracked in [sap-cloud-sdk-python.md](sap-cloud-sdk-python.md). Neither is part of this patch day.
 
-**CISA KEV:** Not listed (catalog 2026.11.10, checked 2026-11-11). None of the nine CVEs is in the feed. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
+**CISA KEV:** [CVE-2026-120017](https://www.cve.org/CVERecord?id=CVE-2026-120017) is listed — added 2026-12-16, federal due date 2026-12-19. CISA's listing is evidence of active exploitation; it marks ransomware use **Unknown** and forensic triage **Yes**. The other eight Critical CVEs in this guide are not listed in catalog 2026.12.16, checked 2026-12-17. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
 ## Table of contents
 
@@ -51,8 +51,7 @@ The other five Critical flaws:
 | Public bulletin | 2026-11-10; time/TZ unknown | SAP's page lists 35 new notes and 4 GitHub advisories, plus 3 updates. It names no fixed patch level. [November bulletin][nov] |
 | December updates | 2026-12-08; time/TZ unknown | December Patch Day identifies Notes 3834842 (CVE-2026-109795) and 3809953 (CVE-2026-120008) as updates to November notes. The note contents require SAP login. [December bulletin][dec] |
 | CVE records published | 2026-11-10 00:17–00:43 UTC | Nine Critical records, SAP CNA. [CNA records][cve-list] |
-| Exploitation evidence | None found | No vendor or government report of exploitation was found. |
-| CISA KEV | Not listed (catalog 2026.11.10) | Checked 2026-11-11 against the live feed. [KEV JSON][kev] |
+| CISA KEV | 2026-12-16; time/TZ unknown | CISA added CVE-2026-120017 based on evidence of active exploitation; federal due date 2026-12-19, ransomware use Unknown, forensic triage Yes. The listing date is not the exploitation start date. [KEV JSON][kev] |
 
 ## Detection
 
@@ -71,7 +70,7 @@ SAP and the reviewed sources have published no indicators of compromise and no r
 
 ## Remediation
 
-1. **Apply the November 10 SAP Security Notes** through your normal SAP maintenance process, starting with the four 10.0 notes on anything reachable from the internet: [3849308][n3849308], [3778556][n3778556], [3778530][n3778530], and [3798345][n3798345]. Then the 9.9 and 9.6 notes: [3792735][n3792735], [3809153][n3809153], [3834842][n3834842], and [3804858][n3804858]. Then [3799117][n3799117]. Each note is behind an SAP login and names the correction for your release. This guide does not repeat a patch level it has not read.
+1. **Prioritize CVE-2026-120017 as actively exploited and apply November Note [3849308][n3849308]** through the normal SAP maintenance process. CISA requires its federal civilian executive-branch agencies to remediate by 2026-12-19; that date is an urgency signal for other operators. Then apply the remaining 10.0 notes on anything reachable from the internet: [3778556][n3778556], [3778530][n3778530], and [3798345][n3798345]. Then the 9.9 and 9.6 notes: [3792735][n3792735], [3809153][n3809153], [3834842][n3834842], and [3804858][n3804858]. Then [3799117][n3799117]. Each note is behind an SAP login and names the correction for the installed release. This guide does not repeat a patch level it has not read.
 2. **Apply the rest of the November note set.** The day also includes High flaws, including an 8.9 memory corruption from an unauthenticated RFC request ([CVE-2026-76966](https://www.cve.org/CVERecord?id=CVE-2026-76966), note [3769130][n3769130]) and an 8.2 out-of-bounds write in the Internet Graphics Service ([CVE-2026-120008](https://www.cve.org/CVERecord?id=CVE-2026-120008), note [3809953][n3809953]).
 3. **Review the December updates before closing either November note.** December Patch Day identifies [3834842][n3834842] and [3809953][n3809953] as updates. Use an SAP login to review the current instructions and apply any update for the affected release; the public bulletin does not say what changed. [December bulletin][dec]
 4. **Until the kernel notes are applied, limit who can reach the ports.** Restrict network access to SAP Gateway, Web Dispatcher, and ICM to the networks that need them. Review the SAML2 configuration on ABAP systems. Neither step replaces the note.
@@ -86,7 +85,8 @@ SAP and the reviewed sources have published no indicators of compromise and no r
 
 ## Compromise response
 
-- A system that exposed Web Dispatcher, ICM, or Gateway to the internet before the update should be treated as possibly compromised. Preserve its logs before changing anything.
+- Treat a NetWeaver AS ABAP or ABAP Platform SAML2 service-provider configuration covered by CVE-2026-120017 as possibly compromised if it was exposed before the correction. CISA requires forensic triage for its KEV listing; preserve relevant system and authentication evidence before changing anything. The KEV record supplies no incident-specific indicators.
+- A system that exposed Web Dispatcher, ICM, or Gateway to the internet before the update should likewise be treated as possibly compromised. Preserve its logs before changing anything.
 - On ABAP systems, review the Security Audit Log for logins that do not match a real user, new or changed privileged accounts, and unexpected RFC calls.
 - Rotate credentials that such a system could have read, including RFC destinations and technical users.
 - Applying the notes does not undo a change an attacker already made.
@@ -98,7 +98,7 @@ SAP and the reviewed sources have published no indicators of compromise and no r
 - [SAP Security Patch Day, November 2026][nov] — reread 2026-11-11. 35 new notes and 4 GitHub advisories, plus 3 updates. Affected versions and scores. No fixed patch level. Note 3804858 also lists CVE-2026-120014 at 7.6. The nine `me.sap.com` notes still return an unauthenticated redirect to SAP login.
 - [SAP Security Patch Day, December 2026][dec] — reread 2026-12-12. Identifies Notes 3834842 and 3809953 as updates to notes released on November Patch Day. It does not describe the note-level changes; the linked notes require SAP login.
 - [SecurityOnline, November 10 2026][news] — secondary count of the day's notes (9 Critical, 15 High, 13 Medium, 1 Low). Not a source for versions or scores.
-- [CISA KEV JSON feed][kev] — none of the nine is listed in catalog 2026.11.10, checked 2026-11-11.
+- [CISA KEV JSON feed][kev] — catalog 2026.12.16 checked 2026-12-17: CVE-2026-120017 was added 2026-12-16, due 2026-12-19, ransomware use Unknown, forensic triage Yes; the other eight Critical CVEs are not listed.
 
 [cve-list]: https://www.cve.org/CVERecord?id=CVE-2026-120017
 [c120017]: https://cveawg.mitre.org/api/cve/CVE-2026-120017

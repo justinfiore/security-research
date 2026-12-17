@@ -2,6 +2,13 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-17 04:56 EST (UTC−05:00) — KEV additions, exploited infrastructure flaws, and supply-chain response
+
+- **KEV additions:** Added remediation for Apple GPU and IOSurfaceAccelerator flaws, Chrome Compositing, FileMaker Server, F5 BIG-IP, Grafana, ADOdb, Apache HTTP Server, Argo CD, Zyxel firewalls, FortiWeb, and Cisco ASA/FTD. Prioritize the named vendor updates and forensic triage for exposed systems. [Details](black-october/black-october-2026.md#apple-gpu-drivers-an-app-can-disclose-kernel-memory)
+- **Current exploitation:** Added Drupal JSON:API, Barracuda ESG, Linux Dirty Wrap, and PHP release guidance. Patch the published Drupal and Barracuda builds, boot a vendor-fixed kernel, and plan the scheduled PHP release without assuming a version before PHP publishes it. [Drupal](black-october/details/drupal-json-api-december.md#remediation) · [Barracuda](black-october/details/barracuda-esg-december.md#remediation)
+- **Incidents and releases:** Added Oracle VirtualBox 7.2.24, Lowe’s checkout skimmer, Julia CI-secret, Redis GitHub Actions, and Bex Actions response guides. Replace the Redis signing key before the next update and rotate secrets potentially exposed by affected CI workflows. [Details](black-october/black-october-2026.md#oracle-vm-virtualbox-december-2026-security-fixes)
+- **Tracked corrections:** CISA added SAP CVE-2026-120017 to KEV; Citrix activity remains researcher-reported rather than vendor-confirmed. RHEL 8 now has an Evince fix, while Directorist’s and fastcore’s newer releases do not establish a verified CVE fix. [SAP](black-october/details/sap-november.md#remediation) · [Evince](black-october/details/evince.md#remediation)
+
 ## 2026-12-16 04:56 EST (UTC−05:00) — KEV additions, critical fixes, and incident response
 
 - **ONLYOFFICE, Oracle, Apache, XWiki, and Arista:** Added the KEV-listed ONLYOFFICE Workspace 12.9.0 fix, Oracle24Shell CPU465 patch path, Apache CXF/Grails fixed branches, XWiki releases, and CloudVision remediation. Prioritize the KEV item, and follow each vendor-supported branch-specific update. [Details](black-october/black-october-2026.md#onlyoffice-workspace-mono-viewstate-integrity-remote-code-execution)

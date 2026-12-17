@@ -1,12 +1,12 @@
 # WordPress: Directorist lets a Subscriber enumerate orders
 
-**Last updated:** 2026-12-16 (America/New_York)
+**Last updated:** 2026-12-17 (America/New_York)
 
 [Main guide](../black-october-2026.md#wordpress-directorist-lets-a-subscriber-enumerate-orders) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
 **CIRCL rates [CVE-2026-152132](https://www.cve.org/CVERecord?id=CVE-2026-152132) CVSS 4.0 7.1 High.** The vector is `CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N`. Directorist for WordPress is affected through **8.7.3**. An authenticated user with the Subscriber role can retrieve the complete order database from `/wp-json/directorist/v1/orders` when the `customer` parameter is omitted. The record says the orders controller replaces the parent capability check with a logged-in-user check and does not limit that query to the current user. Exposed order records can include transaction IDs, payment amounts, currencies, gateways, statuses, customer user IDs, and listing IDs. CIRCL classifies the issue as CWE-284, Improper Access Control.
 
-The CNA record says that the vendor stated on 2026-12-12 that the latest Directorist release fixes the four reported issues, but it identifies **no fixed release number**. The official WordPress.org listing currently offers Directorist 8.13, but it does not identify CVE-2026-152132 or say which release fixes it. Treat the fixed release as unconfirmed; do not assume a particular release is fixed merely because it is newer than 8.7.3.
+The CNA record says that the vendor stated on 2026-12-12 that the latest Directorist release fixes the four reported issues, but it identifies **no fixed release number**. The official WordPress.org listing currently offers Directorist 8.13.1. Its changelog says that 8.9.5 fixed an order-REST security issue, but it does not name CVE-2026-152132. Treat the fixed release as unconfirmed; do not link this CVE to 8.9.5 or assume a particular release is fixed merely because it is newer than 8.7.3.
 
 **CISA KEV:** Not listed (catalog 2026.12.09, checked 2026-12-16). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
@@ -29,7 +29,7 @@ The CNA record says that the vendor stated on 2026-12-12 that the latest Directo
 | Vendor says an upcoming release will fix the reports | 2026-12-01 03:54:09 UTC | No release number was supplied. [CVE record][cve] |
 | Vendor says the latest release is fixed | 2026-12-12 07:00:05 UTC | The vendor supplied no specific release number. [CVE record][cve] |
 | **Public CVE record** | **2026-12-15 07:46:51 UTC** | CIRCL published CVE-2026-152132 with CVSS 4.0 7.1 High. [CVE record][cve] |
-| **Last updated** | **2026-12-16 (America/New_York)** | New guide; fixed release remains unidentified. |
+| **Last updated** | **2026-12-17 (America/New_York)** | WordPress.org now offers 8.13.1; its 8.9.5 order-REST changelog entry does not identify this CVE. |
 
 ## Detection
 
@@ -62,7 +62,7 @@ The reviewed sources do not report exploitation or publish indicators. If an aff
 ## Sources
 
 - [CIRCL CNA record for CVE-2026-152132][cve] — published 2026-12-15. CVSS 4.0 7.1 High and vector; affected Directorist versions through 8.7.3; authenticated Subscriber order enumeration; transaction and customer metadata; CWE-284; disclosure timeline; vendor's latest-release statement with no specific version; and the trusted-users workaround.
-- [wpWax Directorist listing on WordPress.org][listing] — official plugin listing, read 2026-12-16. It offers version 8.13 and is last modified 2026-12-12, but does not identify this CVE or a fixed release number.
+- [wpWax Directorist listing on WordPress.org][listing] — official plugin listing, read 2026-12-17 and modified 2026-12-16. It offers version 8.13.1; its 8.9.5 changelog says it fixed an order-REST security issue, but neither it nor the listing identifies CVE-2026-152132 or a fixed release number for it.
 - [Directorist 8.7.3 orders-controller source][source] — official WordPress.org plugin-repository reference supplied by the CNA record for the affected controller.
 - [CISA KEV JSON][kev] — catalog 2026.12.09, checked 2026-12-16. CVE-2026-152132 is not listed.
 
