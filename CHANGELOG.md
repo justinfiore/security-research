@@ -2,6 +2,12 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-18 05:09 EST (UTC−05:00) — Critical platform fixes and incident updates
+
+- **Critical fixes:** Added guidance for Node.js 26 JSON parsing, Dell System Update, SonicWall SMA 1000, VMware ESX, Govee Home, and KEV-listed PingAM. Upgrade the named affected builds, restrict exposed PingAM registration until Ping confirms its update path, and rotate/review Govee accounts and devices. [Main guide](black-october/black-october-2026.md#nodejs-jsonparse-corrupts-memory-after-rejecting-malformed-input)
+- **ServiceNow and Acronis:** ServiceNow added a Critical unauthenticated sandbox escape with conflicting primary-source exploitation statements; apply its December patched release. Acronis cPanel users need **1.9.3.1039 (HF5)** for two new High flaws. [ServiceNow](black-october/details/servicenow-ai-platform.md#remediation) · [Acronis](black-october/details/acronis-backup-december.md#remediation)
+- **Incidents and downstream fixes:** Added Booking.com’s evidence-limited identity-verification provider incident and refreshed Lowe’s/jsDelivr skimmer evidence. CloudLinux 7 KernelCare main-feed patch `K20261205_0044` covers PwnEscape. [Booking](black-october/details/booking-identity-verification.md#remediation) · [PwnEscape](black-october/details/pwnescape.md#remediation)
+
 ## 2026-12-17 10:42 EST (UTC−05:00) — Released PHP fixes and incident guidance
 
 - **PHP:** PHP released 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1 for 15 CVEs. Upgrade the runtime actually serving requests, restart workers, and verify every deployed branch reaches its fixed build or supported vendor backport. [PHP guidance](black-october/details/php-december-17.md#remediation)

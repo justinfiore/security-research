@@ -892,6 +892,10 @@
       "last_checked": "2026-12-11T14:48:11Z",
       "hold": "none"
     },
+    "jsdelivr-webrtc-skimmer.md": {
+      "last_checked": "2026-12-18T09:56:19Z",
+      "hold": "none"
+    },
     "jspwiki.md": {
       "last_checked": "2026-12-12T01:47:56Z",
       "hold": "none"
@@ -976,6 +980,10 @@
       "last_checked": "2026-12-12T07:19:32Z",
       "hold": "awaiting-distros"
     },
+    "linux-dirty-wrap.md": {
+      "last_checked": "2026-12-18T09:56:19Z",
+      "hold": "awaiting-distros"
+    },
     "linux-fragnesia.md": {
       "last_checked": "2026-12-15T09:55:46Z",
       "hold": "awaiting-distros"
@@ -1054,6 +1062,10 @@
     },
     "lot-polish-airlines.md": {
       "last_checked": "2026-12-16T09:56:02Z",
+      "hold": "none"
+    },
+    "lowes-checkout-skimmer.md": {
+      "last_checked": "2026-12-18T09:56:19Z",
       "hold": "none"
     },
     "lxd-mtls.md": {
@@ -1272,6 +1284,10 @@
       "last_checked": "2026-12-12T05:25:05Z",
       "hold": "none"
     },
+    "oracle-virtualbox-december.md": {
+      "last_checked": "2026-12-18T09:56:19Z",
+      "hold": "none"
+    },
     "oracle24shell.md": {
       "last_checked": "2026-12-17T09:56:39Z",
       "hold": "none"
@@ -1285,7 +1301,7 @@
       "hold": "none"
     },
     "pam-mysql.md": {
-      "last_checked": "2026-12-11T13:41:41Z",
+      "last_checked": "2026-12-18T09:56:19Z",
       "hold": "awaiting-fix"
     },
     "pan-os-saml-december.md": {
@@ -1316,6 +1332,10 @@
       "last_checked": "2026-12-11T14:22:55Z",
       "hold": "none"
     },
+    "php-december-17.md": {
+      "last_checked": "2026-12-18T09:56:19Z",
+      "hold": "none"
+    },
     "php-november-19.md": {
       "last_checked": "2026-12-12T04:46:35Z",
       "hold": "none"
@@ -1325,7 +1345,7 @@
       "hold": "none"
     },
     "phpminiadmin.md": {
-      "last_checked": "2026-12-11T13:41:41Z",
+      "last_checked": "2026-12-18T09:56:19Z",
       "hold": "awaiting-fix"
     },
     "phpmyfaq.md": {
@@ -1373,7 +1393,7 @@
       "hold": "none"
     },
     "pwnescape.md": {
-      "last_checked": "2026-12-11T14:02:03Z",
+      "last_checked": "2026-12-18T09:56:19Z",
       "hold": "awaiting-distros"
     },
     "qt-qxml.md": {
@@ -1428,6 +1448,10 @@
       "last_checked": "2026-12-12T05:25:05Z",
       "hold": "none"
     },
+    "redis-github-actions.md": {
+      "last_checked": "2026-12-18T09:56:19Z",
+      "hold": "none"
+    },
     "rejetto-hfs.md": {
       "last_checked": "2026-12-11T16:22:25Z",
       "hold": "none"
@@ -1441,8 +1465,8 @@
       "hold": "none"
     },
     "ruby-november.md": {
-      "last_checked": "2026-12-11T14:02:03Z",
-      "hold": "awaiting-distros"
+      "last_checked": "2026-12-18T09:56:19Z",
+      "hold": "none"
     },
     "rubygems.md": {
       "last_checked": "2026-12-11T15:42:17Z",
@@ -1469,7 +1493,7 @@
       "hold": "none"
     },
     "screenconnect-rmm.md": {
-      "last_checked": "2026-12-11T14:02:03Z",
+      "last_checked": "2026-12-18T09:56:19Z",
       "hold": "awaiting-fix"
     },
     "seppmail.md": {
@@ -1481,7 +1505,7 @@
       "hold": "none"
     },
     "sharepoint-cve-2026-56164.md": {
-      "last_checked": "2026-12-11T13:41:41Z",
+      "last_checked": "2026-12-18T09:56:19Z",
       "hold": "none"
     },
     "shirasagi.md": {
@@ -1673,7 +1697,7 @@
       "hold": "awaiting-fix"
     },
     "us-water-plcs.md": {
-      "last_checked": "2026-12-11T13:41:41Z",
+      "last_checked": "2026-12-18T09:56:19Z",
       "hold": "none"
     },
     "usmp.md": {
@@ -1750,6 +1774,10 @@
     },
     "websocket-driver.md": {
       "last_checked": "2026-12-11T16:22:25Z",
+      "hold": "none"
+    },
+    "wechat-badfriend.md": {
+      "last_checked": "2026-12-18T09:56:19Z",
       "hold": "none"
     },
     "whmcs.md": {
@@ -1930,6 +1958,10 @@
     },
     "zyxel-cpe-nov17.md": {
       "last_checked": "2026-12-12T05:25:05Z",
+      "hold": "none"
+    },
+    "zyxel-firewalls.md": {
+      "last_checked": "2026-12-18T09:56:19Z",
       "hold": "none"
     },
     "zyxel-gs1900.md": {

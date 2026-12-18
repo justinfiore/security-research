@@ -1,12 +1,14 @@
 # jsDelivr: WebRTC skimmer loaders published from GitHub accounts
 
-**Last updated:** 2026-12-17 (America/New_York)
+**Last updated:** 2026-12-18 (America/New_York)
 
 [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
 Reflectiz verified malicious WebRTC **loaders on eight websites**. The loaders were served through the genuine `cdn.jsdelivr.net` CDN from attacker-controlled files published by five personal GitHub accounts, while impersonating Vue, jQuery, or Bootstrap. They exposed a `ChatSDK` global, waited for a payment-form field, opened a WebRTC data channel to a configured peer on UDP port 40000, and could pass received text to `eval`. The fake Vue file found on six regional sites was 12,099 bytes and contained Vue's license header but no Vue code. This is a web-supply-chain incident, not a CVE-assigned vulnerability or a confirmed compromise of jsDelivr, GitHub, or an official library package. [Reflectiz][reflectiz]
 
 Reflectiz confirmed the loader on live sites, but did not connect to the remote servers, retrieve the second stage, or assess checkout. **There is no confirmed card theft.** The potential impact is serious because a remote second stage could read payment data accessible to the page, but the reported jsDelivr request counts cannot determine how many shoppers were exposed. Reflectiz says its five GitHub accounts and nine configured server IPs do not overlap the November PaperCut report's indicators, and that a common operator has not been established. [Reflectiz][reflectiz]
+
+On December 17, Guardio VP of Research and Innovation Yuval Barkan told *The Hacker News* that Guardio had found the same loader on additional payment pages, served from two GitHub accounts still online; he said three loader files were being served on two live payment portals, including one card-entry page. This is a direct researcher statement reported by a news outlet, not a public Guardio technical report, and it does not identify the accounts or portals or establish that they overlap Reflectiz's five removed accounts. Reflectiz's public report separately says it had not verified a new deployment after those removals. Treat the claimed continued activity and common-operator attribution as Guardio's assessment, not as confirmed cross-researcher attribution. [Guardio statement reported by *The Hacker News*][guardio-thn] [Reflectiz][reflectiz]
 
 This is separate from the [Lowe's first-party CDN checkout incident](lowes-checkout-skimmer.md): that guide documents a modified `www.lowescdn.com` asset and a researcher's test-card transmission. This incident concerns look-alike library files published from personal GitHub accounts and delivered through jsDelivr; it does not establish that Lowe's, jsDelivr, GitHub, or an official library was compromised. [Lowe's guide][lowes]
 
@@ -33,8 +35,9 @@ This is separate from the [Lowe's first-party CDN checkout incident](lowes-check
 | Reflectiz captures loader on first site | 2026-12-15 16:06 UTC | The assessment captured the script a little over 12 hours after the commit. [Reflectiz][reflectiz] |
 | Notifications and GitHub account removals | 2026-12-16; time/TZ unknown | Reflectiz notified affected organizations, GitHub, and jsDelivr. GitHub removed all five identified accounts; Reflectiz says jsDelivr had not taken down the malicious files. [Reflectiz][reflectiz] |
 | Cleanup recheck | After 2026-12-16; exact time unknown | Reflectiz rechecked all six regional sites and found the injected code gone from their public pages. It had not verified a new deployment since GitHub removed the accounts. This is not a clean bill for the seventh/eighth sites, browser caches, or unknown variants. [Reflectiz][reflectiz] |
+| Guardio continued-activity statement | 2026-12-17; time/TZ unknown | Guardio's Yuval Barkan told *The Hacker News* that three loader files were still served from two online GitHub accounts and appeared on two live payment portals. The statement does not name the accounts or portals or tie them to Reflectiz's five removed accounts. [Guardio statement reported by *The Hacker News*][guardio-thn] |
 | **Public report** | **2026-12 (exact publication day not established)** | Reflectiz published its findings on eight websites, 11 variants, five accounts, and nine distinct configured WebRTC peer IP addresses. [Reflectiz][reflectiz] |
-| **Last updated** | **2026-12-17 (America/New_York)** | New guide based on Reflectiz's primary research; kept separate from the Lowe's first-party-CDN incident. |
+| **Last updated** | **2026-12-18 (America/New_York)** | Added a carefully bounded report of Guardio's claimed continued loader activity; it is not evidence that Reflectiz's removed accounts returned. |
 
 ## Detection
 
@@ -61,7 +64,7 @@ Reflectiz found nine distinct configured peer IP addresses across 11 files but d
 
 Reflectiz did not retrieve the WebRTC-delivered second stage or inspect checkout, so the loaders establish capability—not confirmed collection or exfiltration of card data. The reported 240,383 jsDelivr requests over 30 days across nine files include repeat visits, automation, and pages that might never reach checkout; the two fake Vue files had unavailable counts. Those figures do not prove shopper exposure or card theft. [Reflectiz][reflectiz]
 
-GitHub's removal of the five identified accounts does not remove files already cached or prove other accounts/variants are absent. Reflectiz says jsDelivr had not taken down the malicious files when it reported. Conversely, Reflectiz's later clean public-page check covers the six regional sites only. Absence of the listed hash or an observed WebRTC session in incomplete logs is unknown, not evidence that no malicious script was delivered.
+GitHub's removal of the five identified accounts does not remove files already cached or prove other accounts/variants are absent. Reflectiz says jsDelivr had not taken down the malicious files when it reported. In a December 17 statement reported by *The Hacker News*, Guardio's Yuval Barkan said three loader files from two other online GitHub accounts remained live on two payment portals; the public report names neither the accounts nor portals and does not link them to Reflectiz's five accounts. Conversely, Reflectiz's later clean public-page check covers the six regional sites only. Absence of the listed hash or an observed WebRTC session in incomplete logs is unknown, not evidence that no malicious script was delivered. [Guardio statement reported by *The Hacker News*][guardio-thn] [Reflectiz][reflectiz]
 
 ## Remediation
 
@@ -87,7 +90,9 @@ Coordinate potential payment-card exposure assessment, customer communications, 
 ## Sources
 
 - [Reflectiz, “WebRTC Skimmer: How GitHub Repos and jsDelivr Served Malicious Code to E-Commerce Sites”][reflectiz] — primary researcher source for the eight-site finding, loader behavior, fake-library/source evidence, hash, variants, GitHub removals, jsDelivr status, cleanup recheck, and stated limits.
+- [*The Hacker News*, “Hackers Abuse jsDelivr and Lowe's CDNs to Deploy WebRTC Payment Card Skimmers”][guardio-thn] — secondary publication of a direct December 17 statement from Guardio VP of Research and Innovation Yuval Barkan about three then-live loader files, two online GitHub accounts, and two live payment portals. Guardio has not published those additional account or portal details in its technical report.
 - [Lowe's checkout-skimmer guide][lowes] — related existing guide used only to distinguish the separate first-party-CDN incident; it is not evidence for the Reflectiz findings.
 
 [reflectiz]: https://www.reflectiz.com/blog/webrtc-skimmer-github-jsdelivr/
+[guardio-thn]: https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html
 [lowes]: lowes-checkout-skimmer.md

@@ -1,6 +1,6 @@
 # Linux kernel: PwnEscape - guest-to-host escape via IPv4 checksum metadata
 
-**Last updated:** 2026-12-11 (America/New_York)
+**Last updated:** 2026-12-18 (America/New_York)
 
 [Main PwnEscape summary](../black-october-2026.md#linux-kernel-pwnescape---guest-to-host-escape-via-ipv4-checksum-metadata) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -115,6 +115,7 @@ Upstream fixed versions (CNA): **5.10.272, 5.15.223, 6.1.190, 6.6.159, 6.12.113,
   - **Debian:** bookworm-security is now `6.1.192-3`, bookworm `linux-6.12` is `6.12.118-1~deb12u1`, and trixie-security is `6.12.118-1`. The earlier fixed rows were `6.1.190-1` (DLA-4841-1), `6.12.115-2~deb12u1`, and `6.12.113-1` (DSA-6568-1). The tracker, read 2026-12-01, marks all three fixed. [Debian][debian]
   - **Oracle Linux UEK:** ELSA-2026-500397, -500398 and -500399. [Oracle][oracle]
   - **Amazon Linux:** advisories ALAS2-2026-3962, ALAS2KERNEL-5.4-2026-131, ALAS2KERNEL-5.10-2026-133, ALAS2KERNEL-5.15-2026-117, ALAS2023-2026-3197, ALAS2023-2026-3196 and ALAS2023-2026-3192. [Amazon Linux][alas]
+  - **CloudLinux 7:** KernelCare's production (main) feed has carried a livepatch for this CVE since 7 December in `K20261205_0044`. On a subscribed server, run `kcarectl --update`, then verify with `kcarectl --patch-info | grep CVE-2026-99999`; this remediation does not require a reboot. Separately, CloudLinux lists `kernel-3.10.0-962.3.2.lve1.5.93.el7` or later as fixed, but in its beta channel. [CloudLinux][cloudlinux]
 - **`uname -r` alone does not prove the fix is present.** It shows the running build string, not which patches the vendor backported. Check the vendor's advisory or package changelog for this CVE or the fix title `ipv4: validate checksum_start before completing checksum`. Also confirm the host has **rebooted** into that kernel.
 
 ### Read-only inventory
@@ -238,7 +239,7 @@ Also review container runtime configuration for vhost devices passed into contai
 - [pwn.ai PwnEscape write-up][pwn]: discovery, report dates, lab-only escape, fix history.
 - [Vercel challenge findings (2026-10-14)][vercel]: production leak, lab crash and code execution.
 - [oss-security 2026-10-15][oss]; [researcher's netdev v4 patch series][netdev-v4]; [upstream fix `6785011f8b16`][fix].
-- Vendor trackers: [Red Hat][rh] ([security data API][rhapi]), [Ubuntu][ubuntu], [Amazon Linux][alas], [AlmaLinux][alma], [Debian][debian], [Oracle Linux][oracle].
+- Vendor trackers: [Red Hat][rh] ([security data API][rhapi]), [Ubuntu][ubuntu], [Amazon Linux][alas], [AlmaLinux][alma], [Debian][debian], [Oracle Linux][oracle], [CloudLinux][cloudlinux].
 - [kernel.org releases][kreleases] and [stable ChangeLog files][korg] (upload times).
 - Vghost: [kernel.org CNA record CVE-2026-74580][cve-vg], [NVD][nvd-vg], [Tencent Zhuque Lab write-up][tencent], [oss-security 2026-10-14][oss-vg], [Linux CVE announcement][lore-vg], [Ubuntu CVE status][ubuntu-vg], [USN-9778-1][usn-9778] and [USN-9779-1][usn-9779].
 
@@ -257,6 +258,7 @@ Also review container runtime configuration for vhost devices passed into contai
 [rhapi]: https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-99999.json
 [debian]: https://security-tracker.debian.org/tracker/CVE-2026-99999
 [oracle]: https://linux.oracle.com/cve/CVE-2026-99999.html
+[cloudlinux]: https://cloudlinux.com/security/cve-2026-99999-guest-to-host-escape
 [kreleases]: https://www.kernel.org/releases.json
 [korg]: https://cdn.kernel.org/pub/linux/kernel/
 [cve-vg]: https://cveawg.mitre.org/api/cve/CVE-2026-74580

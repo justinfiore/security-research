@@ -1,6 +1,6 @@
 # US water utilities: internet-facing PLC attacks disrupted operations
 
-**Last updated:** 2026-12-12 (America/New_York)
+**Last updated:** 2026-12-18 (America/New_York)
 
 [Main US water-utilities incident summary](../black-october-2026.md#us-water-utilities-internet-facing-plc-attacks-disrupted-operations) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -46,7 +46,7 @@ The agencies do not name an actor, common exploit, CVE, every affected utility, 
 
 1. Remove PLCs and other OT from direct internet exposure. For necessary remote access, use a monitored, controlled gateway or jump host; do not expose the PLC directly. Secure and update cellular modems.
 2. Set strong, unique PLC passwords; replace defaults; and restrict communication with firewall rules or PLC access-control lists to known engineering and control-system devices. Put physical and software key switches in the run position except during authorized changes.
-3. Preserve and validate a known-clean PLC image before recovery. For a MicroLogix 1400 with an unknown password, follow Rockwell's official restoration guidance. Do not restore a backup until its logic has been checked for malicious changes.
+3. Preserve and validate a known-clean PLC image before recovery. For a MicroLogix 1400 with an unknown password, follow Rockwell's official restoration guidance. For a MicroLogix 1100 with an unknown password, Rockwell SD1790 directs operators to set Program mode through the LCD and use ControlFLASH over a DF1 serial connection to update firmware; this erases the user program and configured password, after which an offline `.RSS` backup can be checked and redownloaded with RSLogix 500. ControlFLASH over Ethernet is not supported for that recovery. This MicroLogix 1100 procedure is vendor guidance: CISA's July 30 alert linked the then-1400-only notice, and the FBI PSA does not independently prescribe the procedure. Do not restore a backup until its logic has been checked for malicious changes. [Rockwell SD1790][rockwell]
 4. Test safe manual operation, fail-safe mechanisms, backups, and recovery procedures. Plan to replace or isolate end-of-life hardware. These controls reduce exposure; they do not establish that a prior compromise was removed.
 5. For the AA26-097A activity, place a controller with a physical mode switch in run position except during an authorized update, then return it to run immediately after the update. Where the controller supports it, enable programming protection through its configuration software to limit remote modification. [Joint advisory AA26-097A][aa26]
 6. Create and test strong backups of PLC logic and configuration, store them offline, and secure the removable media. Require MFA for external access to the OT network; where remote access is necessary, use a proxy, gateway, firewall, and/or VPN in front of the PLC and control access with approved device or workstation lists. Apply manufacturer software patches during established downtime windows, prioritizing known-exploited vulnerabilities when necessary. [Joint advisory AA26-097A][aa26]
@@ -66,7 +66,7 @@ Prioritize safe process operation: switch to approved manual or fail-safe contro
 - [FBI/EPA public service announcement][fbi] — 2026-07-30. Observed MicroLogix 1100/1400 activity, reported incidents since July 27, configuration changes, operational effects, detection, containment, and recovery guidance.
 - [CISA water and wastewater PLC alert][cisa] — 2026-07-30. Increased targeting, cellular-modem caveat, immediate mitigations, clean backups, and reporting paths.
 - [Joint advisory AA26-097A: Iranian-Affiliated Cyber Actors Exploit Programmable Logic Controllers Across US Critical Infrastructure][aa26] — 2026-04-07. Iranian-affiliated activity since at least March; CompactLogix/Micro850 targets; campaign-specific IOCs, detection observations, and mitigations.
-- [Rockwell MicroLogix 1400 password recovery notice][rockwell] — vendor recovery guidance linked by CISA; use only for the stated controller condition.
+- [Rockwell SD1790 password-recovery and hardening notice][rockwell] — Rockwell's vendor recovery guidance for the stated controller conditions; revision history says MicroLogix 1100 instructions were added July 31. CISA's July 30 alert linked the earlier MicroLogix 1400 notice, rather than independently publishing the MicroLogix 1100 procedure.
 
 [fbi]: https://www.fbi.gov/investigate/cyber/alerts/2026/malicious-cyber-actors-targeting-water-and-wastewater-sector-internet--facing-programmable-logic-controllers-causing-operational-disruptions
 [cisa]: https://www.cisa.gov/news-events/alerts/2026/07/30/cisa-urges-water-and-wastewater-systems-sector-protect-ot-against-activity-targeting-plcs

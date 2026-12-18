@@ -1,6 +1,6 @@
 # Black October: What Broke, What’s Exposed, and What to Patch
 
-**As of December 17, 2026**
+**As of December 18, 2026**
 
 [Security updates](../CHANGELOG.md) · [Maintenance process](MAINTENANCE.md)
 
@@ -11,6 +11,14 @@ The concern is justified: several flaws sit below application code, in runtimes,
 This report covers the major disclosures most relevant to developers and operators of personal infrastructure, plus related incidents that require credential rotation rather than a patch. It is not an exhaustive catalog of October CVEs. Some vulnerabilities were fixed earlier but received public technical disclosures or exploitation reports this month.
 
 ## Table of contents
+- [ServiceNow AI Platform: admin sandbox escape and stored plaintext passwords](#servicenow-ai-platform-admin-sandbox-escape-and-stored-plaintext-passwords)
+- [Node.js: JSON.parse() corrupts memory after rejecting malformed input](#nodejs-jsonparse-corrupts-memory-after-rejecting-malformed-input)
+- [Govee Home: cloud account takeover and smart-device control](#govee-home-cloud-account-takeover-and-smart-device-control)
+- [SonicWall SMA 1000: management API authentication bypass](#sonicwall-sma-1000-management-api-authentication-bypass)
+- [VMware ESX: a 3D-enabled VM can run code on the host](#vmware-esx-a-3d-enabled-vm-can-run-code-on-the-host)
+- [PingAM: self-service registration can collide with a reserved identity](#pingam-self-service-registration-can-collide-with-a-reserved-identity)
+- [Booking.com: identity-verification provider incident](#bookingcom-identity-verification-provider-incident)
+- [Dell System Update: a remote request runs code before login](#dell-system-update-a-remote-request-runs-code-before-login)
 - [Apple GPU Drivers: an app can disclose kernel memory](#apple-gpu-drivers-an-app-can-disclose-kernel-memory)
 - [Apple IOSurfaceAccelerator: a malicious app reaches kernel privileges](#apple-iosurfaceaccelerator-a-malicious-app-reaches-kernel-privileges)
 - [Google Chrome Compositing: a compromised GPU process can escape its sandbox](#google-chrome-compositing-a-compromised-gpu-process-can-escape-its-sandbox)
@@ -936,6 +944,97 @@ The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited V
 
 ---
 
+## Node.js: JSON.parse() corrupts memory after rejecting malformed input
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/nodejs-json-parse.md):** [Detection](details/nodejs-json-parse.md#detection) · [Remediation](details/nodejs-json-parse.md#remediation) · [Verification](details/nodejs-json-parse.md#verification) · [Timeline](details/nodejs-json-parse.md#timeline)
+
+**CVE:** [CVE-2026-143945](https://www.cve.org/CVERecord?id=CVE-2026-143945). **OpenJS rates it CVSS 3.0 9.8 Critical.** Malformed nested JSON can leave a Node.js 26 process with corrupted memory even after `JSON.parse()` throws. Upgrade affected Node.js 26 deployments to **26.15.1 or later** and restart processes; Node.js 22 and 24 are not affected.
+
+**CISA KEV:** Not listed (catalog 2026.12.09, checked 2026-12-18). Node.js documented a reproduced exploit, not in-the-wild use. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public advisory and fixed release | 2026-12-17; time/TZ unknown | Node.js released 26.15.1. |
+| **Last updated** | **2026-12-18 05:09 EST (UTC−05:00)** | Added the Node.js 26-specific Critical fix. |
+
+## Govee Home: cloud account takeover and smart-device control
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/govee.md):** [Detection](details/govee.md#detection) · [Remediation](details/govee.md#remediation) · [Verification](details/govee.md#verification) · [Timeline](details/govee.md#timeline)
+
+**CVEs:** [CVE-2026-127225](https://www.cve.org/CVERecord?id=CVE-2026-127225) and [CVE-2026-127226](https://www.cve.org/CVERecord?id=CVE-2026-127226). **VulnCheck rates both Critical: CVSS 4.0 9.3 and CVSS 3.1 9.1.** Govee deployed server-side fixes for token forgery and reset-rate limiting; users should rotate the account password and review connected devices and shares.
+
+**CISA KEV:** Not listed (catalog 2026.12.17, checked 2026-12-18). [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Public disclosure | 2026-12-17; time/TZ unknown | Researcher disclosure and CNA records document the two flaws and server-side fixes. |
+| **Last updated** | **2026-12-18 05:09 EST (UTC−05:00)** | Added account and device response guidance. |
+
+## SonicWall SMA 1000: management API authentication bypass
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/sonicwall-sma-1000.md):** [Detection](details/sonicwall-sma-1000.md#detection) · [Remediation](details/sonicwall-sma-1000.md#remediation) · [Verification](details/sonicwall-sma-1000.md#verification) · [Timeline](details/sonicwall-sma-1000.md#timeline)
+
+**CVE:** [CVE-2026-152654](https://www.cve.org/CVERecord?id=CVE-2026-152654). **SonicWall rates it CVSS 3.0 9.8 Critical.** Install **12.4.3-04052 or later** on affected SMA 1000 models. SonicWall reports suspected attempts, not confirmed compromise.
+
+**CISA KEV:** Not listed (catalog 2026.12.17, checked 2026-12-18). [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Vendor advisory and fix | 2026-12-17; time/TZ unknown | Advisory covers affected 12.4.3 platform-hotfix builds. |
+| **Last updated** | **2026-12-18 05:09 EST (UTC−05:00)** | Added fixed floor and exposure guidance. |
+
+## VMware ESX: a 3D-enabled VM can run code on the host
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/vmware-vm-escape.md):** [Detection](details/vmware-vm-escape.md#detection) · [Remediation](details/vmware-vm-escape.md#remediation) · [Verification](details/vmware-vm-escape.md#verification) · [Timeline](details/vmware-vm-escape.md#timeline)
+
+**CVE:** [CVE-2026-149556](https://www.cve.org/CVERecord?id=CVE-2026-149556). **Broadcom rates it CVSS 3.1 9.3 Critical.** A guest administrator with 3D acceleration can escape to an ESX host. Apply the cumulative VMSA-2026-0012 build for the product branch and disable 3D acceleration where it is unnecessary.
+
+**CISA KEV:** Not listed (catalog 2026.12.17, checked 2026-12-18). [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| VMSA-2026-0012 | 2026-12-17; time/TZ unknown | Broadcom published cumulative fixed builds. |
+| **Last updated** | **2026-12-18 05:09 EST (UTC−05:00)** | Added VM-escape scope and patch guidance. |
+
+## PingAM: self-service registration can collide with a reserved identity
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/pingam-self-registration.md):** [Detection](details/pingam-self-registration.md#detection) · [Remediation](details/pingam-self-registration.md#remediation) · [Verification](details/pingam-self-registration.md#verification) · [Timeline](details/pingam-self-registration.md#timeline)
+
+**CVE:** [CVE-2026-133146](https://www.cve.org/CVERecord?id=CVE-2026-133146). **Ping Identity rates it CVSS 4.0 9.5 Critical.** It affects default, unhardened self-hosted PingAM deployments with top-level self-registration. CISA KEV lists the issue, but Ping's public materials do not provide a verified fixed release; restrict the registration journey and obtain the supported update path from Ping.
+
+**CISA KEV:** Listed — added 2026-12-17, federal due date 2026-12-20. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| KEV addition | 2026-12-17; time/TZ unknown | CISA lists active exploitation. |
+| **Last updated** | **2026-12-18 05:09 EST (UTC−05:00)** | Added affected builds and public-remediation limitation. |
+
+## Booking.com: identity-verification provider incident
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/booking-identity-verification.md):** [Detection](details/booking-identity-verification.md#detection) · [Remediation](details/booking-identity-verification.md#remediation) · [Verification](details/booking-identity-verification.md#verification) · [Timeline](details/booking-identity-verification.md#timeline)
+
+**CVEs:** No CVE is assigned. Booking.com says an unauthorized party may have accessed identity-verification data at an unnamed independent provider; it says Booking.com's own systems were not affected. Follow Booking.com's notices, defend against identity-document phishing, and do not attribute the incident to AU10TIX without confirmation.
+
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Customer notification reported | 2026-12-17; time/TZ unknown | Public reporting describes possible provider-side access. |
+| **Last updated** | **2026-12-18 05:09 EST (UTC−05:00)** | Added evidence-limited incident guidance. |
+
+## Dell System Update: a remote request runs code before login
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/dell-system-update.md):** [Detection](details/dell-system-update.md#detection) · [Remediation](details/dell-system-update.md#remediation) · [Verification](details/dell-system-update.md#verification) · [Timeline](details/dell-system-update.md#timeline)
+
+**CVE:** [CVE-2026-128955](https://www.cve.org/CVERecord?id=CVE-2026-128955). **Dell rates it CVSS 3.1 9.8 Critical.** Upgrade Dell System Update to **2.3.0.2 or later**. The public CVE record remains reserved, so Dell's advisory is the authoritative source for the affected range and fixed version.
+
+**CISA KEV:** Not listed (catalog 2026.12.17, checked 2026-12-18). [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Fixed DSU package | 2026-11-10; time/TZ unknown | Dell released DSU 2.3.0.2, A00. |
+| **Last updated** | **2026-12-18 05:09 EST (UTC−05:00)** | Added Dell's Critical advisory. |
+
 ## Apple GPU Drivers: an app can disclose kernel memory
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/apple-gpu-drivers.md):** [Detection](details/apple-gpu-drivers.md#detection) · [Remediation](details/apple-gpu-drivers.md#remediation) · [Verification](details/apple-gpu-drivers.md#verification) · [Timeline](details/apple-gpu-drivers.md#timeline)
@@ -1111,7 +1210,7 @@ The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited V
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/jsdelivr-webrtc-skimmer.md):** [Detection](details/jsdelivr-webrtc-skimmer.md#detection) · [Remediation](details/jsdelivr-webrtc-skimmer.md#remediation) · [Verification](details/jsdelivr-webrtc-skimmer.md#verification) · [Timeline](details/jsdelivr-webrtc-skimmer.md#timeline)
 
-**CVEs:** No CVE is assigned. Reflectiz verified malicious WebRTC loaders on eight websites, served through genuine jsDelivr URLs from look-alike libraries published by five personal GitHub accounts. Replace unapproved mutable script URLs, preserve deployment evidence, and assess affected payment pages with the processor or acquirer. The research does not establish a compromise of jsDelivr, GitHub, an official library, or confirmed card theft.
+**CVEs:** No CVE is assigned. Reflectiz verified malicious WebRTC loaders on eight websites, served through genuine jsDelivr URLs from look-alike libraries published by five personal GitHub accounts. A Guardio researcher later reported similar loaders on two live payment portals, but that secondary statement does not establish overlap with Reflectiz's cases or a common operator. Replace unapproved mutable script URLs, preserve deployment evidence, and assess affected payment pages with the processor or acquirer. The research does not establish a compromise of jsDelivr, GitHub, an official library, or confirmed card theft.
 
 **CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. Reflectiz verified malicious loaders on live sites, but says whether anyone stole card data is unknown. [What KEV means](#what-cisa-kev-means)
 
@@ -1120,7 +1219,7 @@ The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited V
 | Malicious loader captured | 2026-12-15 16:06 UTC | Reflectiz captured a fake-library loader on the first affected site. |
 | Notifications and GitHub removals | 2026-12-16; time/TZ unknown | GitHub removed the five identified accounts; the report did not confirm jsDelivr removal. |
 | **Public report** | **2026-12 (exact publication day not established)** | Reflectiz reported eight websites and kept the potential impact distinct from confirmed theft. |
-| **Last updated** | **2026-12-17 10:42 EST (UTC−05:00)** | Added incident response guidance separate from the Lowe's CDN incident. |
+| **Last updated** | **2026-12-18 05:09 EST (UTC−05:00)** | Added the bounded secondary report of continuing loaders. |
 
 <a id="php-december-17-critical-security-release-advance-notice"></a>
 
@@ -1194,14 +1293,14 @@ Oracle's December update covers 15 VirtualBox 7.2.22 CVEs, ten rated High. Upgra
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/lowes-checkout-skimmer.md):** [Detection](details/lowes-checkout-skimmer.md#detection) · [Remediation](details/lowes-checkout-skimmer.md#remediation) · [Verification](details/lowes-checkout-skimmer.md#verification) · [Timeline](details/lowes-checkout-skimmer.md#timeline)
 
-Researcher evidence demonstrated first-party CDN checkout JavaScript that sent a test card over WebRTC. Preserve evidence, rotate CDN and deployment access, purge caches, and replace the immutable asset URL; affected customers should contact their card issuer.
+Researcher evidence demonstrated first-party CDN checkout JavaScript that sent a test card over WebRTC. A second researcher identified another altered CDN asset, `load-chat-invite.min.js`, and reports a broader exposure window; Lowe's has not published a notice, so neither researcher's observations establish a complete victim scope. Preserve evidence, rotate CDN and deployment access, purge caches, and replace the immutable asset URL; affected customers should contact their card issuer.
 
 **CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | Research disclosure | 2026-12-16; time/TZ unknown | No Lowe's public incident notice was located. |
-| **Last updated** | **2026-12-17 04:56 EST (UTC−05:00)** | Added evidence-limited recovery guidance. |
+| **Last updated** | **2026-12-18 05:09 EST (UTC−05:00)** | Added the second altered asset and its bounded exposure evidence. |
 
 ## Julia: CI-secrets compromise and signing-key revocation
 
@@ -1822,7 +1921,7 @@ Hargreaves Lansdown confirms an unauthorized party obtained some client data, bu
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/us-water-plcs.md):** [Detection](details/us-water-plcs.md#detection) · [Remediation](details/us-water-plcs.md#remediation) · [Verification](details/us-water-plcs.md#verification) · [Timeline](details/us-water-plcs.md#timeline)
 
-FBI and EPA report July disruptions after attacks on internet-facing Rockwell MicroLogix 1100/1400 PLCs. Separately, AA26-097A assesses Iranian-affiliated actors targeted internet-exposed CompactLogix and Micro850 PLCs since at least March; the available notices do not link the activities. Remove direct exposure, rotate controller credentials, and validate clean controller images. [Guide](details/us-water-plcs.md).
+FBI and EPA report July disruptions after attacks on internet-facing Rockwell MicroLogix 1100/1400 PLCs. Separately, AA26-097A assesses Iranian-affiliated actors targeted internet-exposed CompactLogix and Micro850 PLCs since at least March; the available notices do not link the activities. Remove direct exposure, rotate controller credentials, validate clean controller images, and follow Rockwell's MicroLogix 1100 recovery guidance where applicable; CISA and FBI did not independently prescribe those recovery steps. [Guide](details/us-water-plcs.md).
 
 ## PAN-OS: SAML signature validation
 
@@ -2036,18 +2135,19 @@ FBI and EPA report July disruptions after attacks on internet-facing Rockwell Mi
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/acronis-backup-december.md):** [Detection](details/acronis-backup-december.md#detection) · [Remediation](details/acronis-backup-december.md#remediation) · [Verification](details/acronis-backup-december.md#verification) · [Timeline](details/acronis-backup-december.md#timeline)
 
-**CVEs:** [CVE-2026-87887](https://www.cve.org/CVERecord?id=CVE-2026-87887)
+**CVEs:** [CVE-2026-87887](https://www.cve.org/CVERecord?id=CVE-2026-87887), [CVE-2026-152070](https://www.cve.org/CVERecord?id=CVE-2026-152070), and [CVE-2026-152079](https://www.cve.org/CVERecord?id=CVE-2026-152079).
 
-**Acronis rates this High, CVSS 3.0 7.5.** Incorrect authorization exposes information in Linux Acronis Backup plugins for cPanel & WHM and Plesk. Acronis reports limited targeted exploitation against cPanel & WHM deployments.
+**Acronis rates the original issue High, CVSS 3.0 7.5; it rates the two new cPanel issues High, CVSS 3.0 8.8.** The new flaws affect cPanel & WHM plugin builds before **1.9.3.1039** and include authorization bypass and command injection. Acronis reports limited targeted exploitation against cPanel deployments.
 
 **CISA KEV:** Listed — added 2026-12-03, federal due date 2026-12-17. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | Public advisory and KEV | 2026-12-03; time unknown | Federal due 2026-12-17. |
-| Last updated | 2026-12-10 05:22 EST (UTC−05:00) | New item. |
+| New cPanel advisories | 2026-12-17; time/TZ unknown | Acronis published SEC-12765 and SEC-12778. |
+| Last updated | 2026-12-18 05:09 EST (UTC−05:00) | Added HF5 and the two new cPanel CVEs. |
 
-**Patch:** Update cPanel 1.9.3 to **1.9.3.1031** and Plesk to **1.8.12-659**. Acronis says 1.9.4 is affected and its fix is pending; it recommends downgrading to the fixed 1.9.3 build meanwhile. [Acronis advisory](https://security-advisory.acronis.com/advisories/SEC-12645).
+**Patch:** Update cPanel 1.9.3 to **1.9.3.1039 (HF5)** and Plesk to **1.8.12-659**. Acronis says 1.9.4 is affected and its fix is pending; it recommends downgrading to the HF5-fixed 1.9.3 build meanwhile. [Acronis advisory](https://security-advisory.acronis.com/advisories/SEC-12645).
 
 ---
 
@@ -9455,19 +9555,20 @@ Sources: [GHSA-9fr5-g44g-9526](https://github.com/pow-auth/assent/security/advis
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/servicenow-ai-platform.md):** [Detection](details/servicenow-ai-platform.md#detection) · [Remediation](details/servicenow-ai-platform.md#remediation) · [Verification](details/servicenow-ai-platform.md#verification) · [Timeline](details/servicenow-ai-platform.md#timeline)
 
-**CVEs:** [CVE-2026-103093](https://www.cve.org/CVERecord?id=CVE-2026-103093), [CVE-2026-103094](https://www.cve.org/CVERecord?id=CVE-2026-103094). The same advisory also covers [CVE-2026-6877](https://www.cve.org/CVERecord?id=CVE-2026-6877), which ServiceNow scores 5.3 Medium; that Store-app issue is not this entry's flaw.
+**CVEs:** [CVE-2026-138442](https://www.cve.org/CVERecord?id=CVE-2026-138442), [CVE-2026-103093](https://www.cve.org/CVERecord?id=CVE-2026-103093), [CVE-2026-103094](https://www.cve.org/CVERecord?id=CVE-2026-103094). The same advisory also covers [CVE-2026-6877](https://www.cve.org/CVERecord?id=CVE-2026-6877), which ServiceNow scores 5.3 Medium; that Store-app issue is not this entry's flaw.
 
-**ServiceNow (CNA) rates CVE-2026-103093 CVSS 4.0 9.4 Critical and CVE-2026-103094 CVSS 4.0 7.1 High.** NVD has not scored either record. An authenticated admin can bypass Rhino sandbox restrictions and execute code on the host. Separately, a user's plaintext password can be written to a system table and read by someone who should not see it. ServiceNow's record title for the High flaw says "OAuth credentials"; the description says a plaintext password. The Medium issue lets a specific role create records across domains, and only if SR – CSM – Task Plan Templates is installed.
+**ServiceNow (CNA) rates CVE-2026-138442 CVSS 4.0 9.3 Critical, CVE-2026-103093 CVSS 4.0 9.4 Critical, and CVE-2026-103094 CVSS 4.0 7.1 High.** CVE-2026-138442 is unauthenticated and permits sandbox escape. The October Critical issue needs an authenticated admin; the High issue can store a plaintext password in a system table. The specific CNA record says limited exploitation occurred before remediation, while ServiceNow's batch advisory says it found no evidence of malicious exploitation for the batch.
 
-**CISA KEV:** Not listed (catalog 2026.10.30, checked 2026-10-31) for either CVE. CISA's October 29 enrichment records Exploitation "none" for both, and ServiceNow says it found no malicious exploitation. Absence from KEV is not evidence that exploitation has not occurred.
+**CISA KEV:** Not listed (catalog 2026.12.17, checked 2026-12-18) for the tracked CVEs. The CNA's CVE-2026-138442 exploitation statement conflicts with the December batch advisory's statement. Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | Public advisory | 2026-10-29; time/TZ unknown | [KB3228994](https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3228994), version 1.0. |
 | CVE records published | 2026-10-29 18:40–18:54 UTC | ServiceNow CNA. Critical record at 18:54:22 UTC. |
-| **Last updated** | **2026-10-31 16:05 EDT (UTC−04:00)** | Added from ServiceNow's advisory and CNA records. |
+| December Critical CVE record | 2026-12-17 19:46:43 UTC | ServiceNow CNA reports limited exploitation before remediation. |
+| **Last updated** | **2026-12-18 05:09 EST (UTC−05:00)** | Added the December Critical issue and its conflicting exploitation statements. |
 
-**Patch:** Confirm the instance is on a fixed build for **both** flaws. For the sandbox escape: Yokohama Patch 13 Hot Fix 4a (or Hotfix 5a), Zurich Patch 10 Hot Fix 3b (or Hotfix 4b), Zurich Patch 12, Zurich Patch 13, or Australia Patch 5. The password flaw also needs Xanadu Patch 11 Hot Fix 7a on Xanadu, and earlier Australia hotfixes than Patch 5; a sandbox-only floor is not enough there. Hosted instances already on those builds need no further platform update. Reset passwords that may already have been stored, because the advisory does not say the update deletes them. Families older than the ones ServiceNow names are unknown, not unaffected. The self-hosted FAQ is login-gated.
+**Patch:** Confirm the instance is on a fixed build for **all applicable flaws**. For CVE-2026-138442, use the December advisory's applicable weekly patched release; hosted instances received the update and self-hosted customers must apply it. For the October sandbox escape: Yokohama Patch 13 Hot Fix 4a (or Hotfix 5a), Zurich Patch 10 Hot Fix 3b (or Hotfix 4b), Zurich Patch 12, Zurich Patch 13, or Australia Patch 5. The password flaw also needs Xanadu Patch 11 Hot Fix 7a on Xanadu, and earlier Australia hotfixes than Patch 5; a sandbox-only floor is not enough there. Reset passwords that may already have been stored. Families older than the named ones are unknown, not unaffected.
 
 Sources: [KB3228994](https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3228994), [CVE-2026-103093](https://www.cve.org/CVERecord?id=CVE-2026-103093), [CVE-2026-103094](https://www.cve.org/CVERecord?id=CVE-2026-103094), [CVE-2026-6877](https://www.cve.org/CVERecord?id=CVE-2026-6877), [CISA KEV feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json).
 
@@ -11213,7 +11314,8 @@ Sources: [curl advisory](https://curl.se/docs/CVE-2026-92392.html), [CVE record]
 | Red Hat fixed kernels | 2026-10-19 to 2026-10-24; time/TZ unknown | RHEL 10, 9, 7 ELS, then RHEL 8 (RHSA-2026:89083) on 2026-10-24. |
 | Red Hat real-time fixed kernels | 2026-10-22 to 2026-11-11; time/TZ unknown | RHEL 7 ELS, RHEL 9.2 SAP Solutions and RHEL 8 have fixed `kernel-rt` builds. General RHEL 9 `kernel-rt` is `kernel-rt-5.14.0-741.22.1.el9_9` (RHSA-2026:99135, November 11). |
 | AlmaLinux production kernels | 2026-10-23 17:16 UTC | Moved from testing to production. |
-| **Last updated** | **2026-12-11 09:12 EST (UTC−05:00)** | Ubuntu published Vghost package floors; package and flavour coverage remains distinct. |
+| CloudLinux 7 KernelCare livepatch | 2026-12-11; time/TZ unknown | KernelCare main feed includes `K20261205_0044` for CVE-2026-99999. |
+| **Last updated** | **2026-12-18 05:09 EST (UTC−05:00)** | Added CloudLinux KernelCare production-feed coverage. |
 
 The flaw is in the host kernel's **IPv4 networking stack**, not in KVM. A guest sends crafted virtio-net checksum metadata, and the VMM writes it to a host TAP device. The host then corrupts an already-validated IPv4 header and reads beyond the packet data when it fragments the packet. Red Hat says local attackers can trigger it too.
 
@@ -11228,7 +11330,7 @@ The flaw is in the host kernel's **IPv4 networking stack**, not in KVM. A guest 
 
 **Am I impacted?** Highest priority: KVM/QEMU, Firecracker and other virtio-net hosts that run untrusted guests (cloud and VPS hosts, CI VMs, code-execution and AI sandboxes), then multi-user Linux. If a provider runs the host, only the provider can patch it. Distribution kernels keep older base versions (for example RHEL `5.14.0-*`), so **`uname -r` alone does not prove the backport**. Check the vendor's advisory or package changelog and confirm the host has rebooted. Fixed vendor kernels now include RHEL 10 `kernel-6.12.0-211.67.1.el10_2`, RHEL 9 `kernel-5.14.0-687.59.1.el9_8`, RHEL 8 `kernel-4.18.0-553.178.1.el8_10`, plus RHEL 7 ELS, RHEL 9.2 SAP Solutions and RHEL 8 fixed `kernel-rt` builds (Red Hat); the matching AlmaLinux production kernels (AlmaLinux 8: `553.177.1`), Debian bookworm `6.1.190-1` / trixie `6.12.113-1`, Oracle UEK and Amazon Linux. Ubuntu has shipped Vghost remediation for generic `linux` on 26.04 (`7.0.0-42.42`), 24.04 (`6.8.0-149.149`), and 22.04 (`5.15.0-198.208`), plus Ubuntu Pro generic packages on 20.04 (`5.4.0-248.268`) and 18.04 (`4.15.0-264.276`); these floors are package- and flavour-specific, so install the applicable update and reboot into the fixed kernel. General RHEL 9 `kernel-rt` is `kernel-rt-5.14.0-741.22.1.el9_9` (RHSA-2026:99135, November 11). OpenShift RHCOS images for 4.12–4.22 except 4.13, 4.15 and 4.17 shipped on 2026-10-27; OpenShift Container Platform 5 is still affected. RHEL 6 ELS `kernel-2.6.32-754.66.1.el6` shipped the same day. On AlmaLinux 9, `kernel-5.14.0-687.58.1.el9_8` is newer than the old testing kernel but lacks the fix.
 
-**Patch:** Boot a kernel that contains the fix: an upstream release listed above or a vendor backport. Drain guests first. Upstream lists no fix for the 5.4, 7.0 or 7.1 series. No workaround has been published. For Vghost, also remove world access to `/dev/vhost-*`, treat the `kvm` group as privileged, and do not give untrusted guests vIOMMU with `iommu_platform`.
+**Patch:** Boot a kernel that contains the fix: an upstream release listed above or a vendor backport. On subscribed CloudLinux 7 systems, KernelCare main-feed patch `K20261205_0044` covers CVE-2026-99999 without a reboot; use `kcarectl --update` and confirm its patch information. Drain guests before a reboot. Upstream lists no fix for the 5.4, 7.0 or 7.1 series. No workaround has been published. For Vghost, also remove world access to `/dev/vhost-*`, treat the `kvm` group as privileged, and do not give untrusted guests vIOMMU with `iommu_platform`.
 
 Sources: [kernel.org CNA record](https://cveawg.mitre.org/api/cve/CVE-2026-99999), [pwn.ai write-up](https://pwn.ai/blog/pwnescape), [Vercel findings](https://vercel.com/blog/findings-from-the-1-million-dollar-vercel-sandbox-challenge), [Red Hat](https://access.redhat.com/security/cve/cve-2026-99999), [AlmaLinux](https://almalinux.org/blog/2026-10-16-pwnescape-cve-2026-99999), [Red Hat security data](https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-99999.json), [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2026-99999), [Vghost CNA record](https://cveawg.mitre.org/api/cve/CVE-2026-74580), [Tencent Vghost write-up](https://matrix.tencent.com/en/2026/10/12/vghost-cve-2026-74580), [CISA KEV feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json).
 
