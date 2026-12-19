@@ -2,6 +2,11 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-19 05:05 EST (UTC−05:00) — Apache Traffic Server and KEV updates
+
+- **Apache Traffic Server:** Added remediation for the 9.2.15–9.2.16 and 10.1.4–10.2.1 request-smuggling and remap-ACL flaws. Upgrade to **9.2.17+** on 9.x or **10.2.2+** on affected 10.x, then replace running workers. [Guide](black-october/details/apache-traffic-server-december.md#remediation)
+- **Mitel and Acronis:** CISA KEV added eight actively exploited Mitel MiCollab/MiVB CVEs and two Acronis cPanel CVEs. Deploy Mitel's released fixed builds, and upgrade affected Acronis cPanel plugin installations to **1.9.3.1039 (HF5)** while the 1.9.4 fix remains pending. [Mitel](black-october/details/mitel-micollab-svi-december.md#remediation) · [Acronis](black-october/details/acronis-backup-december.md#remediation)
+
 ## 2026-12-19 — Linux kernel
 
 - **Linux kernel:** kernel.org rates [five flaws](black-october/details/linux-december-16.md#what-each-flaw-needs) CVSS 3.1 9.8, 9.4, and 9.1. An NVMe controller changes its type on reconnect, a USB/IP peer reports a transfer longer than the buffer, and an SMB client drops data it was writing back. The other two need an NFS flexfiles layout, or an IPv6 fragment that misses its IPsec policy. Debian forky and sid are fixed at `linux` 7.3.9-1. trixie security 6.12.122-1 covers two of the five. Red Hat has no erratum. None is in KEV. The same day's 66 High records are not in this item.

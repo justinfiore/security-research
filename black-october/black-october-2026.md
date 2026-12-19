@@ -13,6 +13,7 @@ This report covers the major disclosures most relevant to developers and operato
 ## Table of contents
 - [ServiceNow AI Platform: admin sandbox escape and stored plaintext passwords](#servicenow-ai-platform-admin-sandbox-escape-and-stored-plaintext-passwords)
 - [Node.js: JSON.parse() corrupts memory after rejecting malformed input](#nodejs-jsonparse-corrupts-memory-after-rejecting-malformed-input)
+- [Apache Traffic Server: December fixes close request smuggling and ACL bypasses](#apache-traffic-server-december-fixes-close-request-smuggling-and-acl-bypasses)
 - [Govee Home: cloud account takeover and smart-device control](#govee-home-cloud-account-takeover-and-smart-device-control)
 - [SonicWall SMA 1000: management API authentication bypass](#sonicwall-sma-1000-management-api-authentication-bypass)
 - [VMware ESX: a 3D-enabled VM can run code on the host](#vmware-esx-a-3d-enabled-vm-can-run-code-on-the-host)
@@ -545,7 +546,7 @@ This report covers the major disclosures most relevant to developers and operato
 - **Incidents:** Microsoft restored Agent Framework's repository November 30; Chroma restored service November 27. AO3 is back in a degraded state, so change its password and every reused password. [Details](details/agent-framework.md)
 - **GitLab and LIVE555:** Current targets are GitLab **19.4.12 / 19.5.10 / 19.6.3** and LIVE555 **2026.12.08**; their prior security floors remain valid. [GitLab](details/gitlab-ruby.md#remediation) · [LIVE555](details/live555.md#remediation)
 - **N-able Mail Assure and Optimizely:** N-able event 202672 resolved November 25 with no public RCA yet. Optimizely confirms current snippets are clean and needs no credential or snippet rotation. [N-able](details/nable-mail.md#verification) · [Optimizely](details/optimizely.md#remediation)
-- **Mitel MiCollab and MiVB:** A distinct actively exploited MISA-2026-0015 affects MiCollab through **10.3.0.18** and MiVB through **R2.1.0.9**. Updates remain in development; Mitel's service-impacting hardening guidance requires KB000129466 access. [Guide](details/micollab.md#remediation)
+- **Mitel MiCollab and MiVB:** Actively exploited MISA-2026-0015 affects MiCollab through **10.3.0.18** and MiVB through **R2.1.0.9-5**. Upgrade to **MiCollab 10.3 HF1 (10.3.0.105)+** or **MiVB SVI R2.1.0.9-6+**, and retain Mitel's service-impacting hardening. [Guide](details/mitel-micollab-svi-december.md#remediation)
 - **WordPress and Todoist:** WordPress **7.2** is the current upgrade offer, with the November fixed floors still valid. Todoist's November 26 reset email was precautionary and did not indicate affected accounts. [WordPress](details/wordpress-nov18.md#remediation) · [Todoist](details/todoist.md)
 - **PHP and Red Hat Quay:** Google published patched PHP runtimes November 23; Quay 5 has a fixed build, **5.0.0**, in RHEA-2026:102634. [PHP](details/php-november-19.md) · [Quay](details/red-hat-quay.md#remediation)
 - **BTCPay, Electrum, and SAP:** CISA-ADP's BTCPay CVE enrichment says exploitation is none, separately from BTCPay's confirmed August incident. Electrum's CVE now has CVSS 3.1 **7.5 High**; upgrade to **4.8.3**. Review SAP's updated, login-gated Notes 3834842 and 3809953. [Details](details/btcpay-server.md) · [Electrum](details/electrum.md#remediation) · [SAP](details/sap-november.md#remediation)
@@ -562,7 +563,7 @@ This report covers the major disclosures most relevant to developers and operato
 - **Craft CMS, Fastify, Kaniko, and Fleet:** Fix new Critical Craft CMS GraphQL SQLi in 4.18.10/5.12.6/6.0.0-beta.4. Upgrade Fastify proxy to 11.6.10, Kaniko to 1.25.25, and Fleet/Rancher to their fixed branch releases. [Craft](details/craft-cms.md#remediation) · [Fastify](details/fastify-http-proxy.md#remediation) · [Kaniko](details/kaniko.md#remediation) · [Fleet](details/rancher-fleet.md#remediation)
 - **FortiClient and GPUStack:** The FortiClient issue requires FortiPAM; uninstall that service if it is not needed, or deploy the vendor upgrade. Upgrade GPUStack servers and workers to **2.3.1+** for nine vendor advisories, then rotate exposed credentials. [FortiClient](details/forticlient-nov11.md#remediation) · [GPUStack](details/gpustack.md#remediation)
 - **Exchange, Apache HTTP Server, and PAN-OS:** Deploy Exchange Dec26SU matching builds, Apache 2.4.72+ or the Debian security package, and released PAN-OS branch fixes. Several PAN-OS branches remain pending and require mitigations. [Exchange](details/exchange-december.md#remediation) · [Apache](details/apache-http-server.md#remediation) · [PAN-OS](details/pan-os-saml-december.md#remediation)
-- **Mitel and Tomcat clusters:** Mitel expanded hardening-script compatibility while updates remain in development. Tomcat’s advertised fixed releases are still pending, so use TLS 1.2 mitigation for PSK clusters. [Mitel](details/mitel-micollab-svi-december.md#remediation) · [Tomcat](details/apache-tomcat-cluster.md#remediation)
+- **Mitel and Tomcat clusters:** Mitel's released MiCollab and MiVB fixes are **10.3 HF1 (10.3.0.105)+** and **R2.1.0.9-6+**; retain the service-impacting hardening. Tomcat’s advertised fixed releases are still pending, so use TLS 1.2 mitigation for PSK clusters. [Mitel](details/mitel-micollab-svi-december.md#remediation) · [Tomcat](details/apache-tomcat-cluster.md#remediation)
 - **.NET Framework:** KEV now marks CVE-2026-142748 ransomware use as **known**. Install the applicable December update, restart, and triage affected systems. [Guide](details/dotnet-december.md#remediation)
 
 - Update [PAN-OS and Panorama with active SAML profiles](#pan-os-saml-signature-validation) using the branch-specific fix. Palo Alto reports exploit attempts; some branch fixes have a December 16 ETA.
@@ -570,7 +571,8 @@ This report covers the major disclosures most relevant to developers and operato
 - Update [TeamViewer clients](#teamviewer-december-security-update) to the version for their platform and branch. The vendor rates the chain Critical and recommends stopping affected services if updating must wait.
 - Install the December Windows update for [IIS2Bleed](#microsoft-httpsys-iis2bleed---information-disclosure). Close the leak before rotating potentially exposed keys and secrets. The researchers demonstrated a conditional code-execution chain; the underlying disclosure is not in KEV.
 - Check each [glibc December flaw](#glibc-december-security-flaws) separately. Install the vendor update for CVE-2026-136270 and restart affected processes; that update does not necessarily fix the other two.
-- Apply Mitel's [MiCollab and MiVB SVI hardening](#mitel-micollab-and-mivb-svi-exploited-vulnerabilities). Mitel reports exploitation and says security updates are in development; the hardening affects service functionality.
+- Apply Mitel's [MiCollab and MiVB SVI fixes](#mitel-micollab-and-mivb-svi-exploited-vulnerabilities): upgrade MiCollab to **10.3 HF1 (10.3.0.105)+** or MiVB SVI to **R2.1.0.9-6+**, and retain the service-impacting hardening.
+- **New this update:** Upgrade [Apache Traffic Server](#apache-traffic-server-december-fixes-close-request-smuggling-and-acl-bypasses) 9.x to **9.2.17+** or affected 10.x to **10.2.2+**, then replace running workers. Two ASF CNA records are CVSS 3.1 10.0; neither is in KEV.
 - **New this update:** Update the [Cisco Secure Email Gateway](#cisco-secure-email-gateway-anti-spam-engine-command-injection) Anti-Spam engine to **3.13.3-118 or later**. Cisco reports exploitation; a crafted message can run commands as root. Cisco rates the advisory Critical and the CVSS score 6.5. It is in KEV.
 - **New this update:** Apply the [F5 BIG-IP APM](#f5-big-ip-apm-vdi-remote-code-execution) branch-specific engineering hotfix when APM and a VDI profile are configured. F5 rates the flaw 9.8. It is in KEV.
 - **New this update:** Check [F5 AI Guardrails](#f5-ai-guardrails-and-red-team-server-side-request-forgery) version and the non-default private-URL setting, and confirm the upgrade path with F5. F5 rates the flaw CVSS 4.0 8.5 and reports exploitation. It is in KEV.
@@ -2018,19 +2020,21 @@ FBI and EPA report July disruptions after attacks on internet-facing Rockwell Mi
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/mitel-micollab-svi-december.md):** [Detection](details/mitel-micollab-svi-december.md#detection) · [Remediation](details/mitel-micollab-svi-december.md#remediation) · [Verification](details/mitel-micollab-svi-december.md#verification) · [Timeline](details/mitel-micollab-svi-december.md#timeline)
 
-**CVEs:** Mitel's advisory does not name an assigned CVE.
+**CVEs:** [CVE-2026-146888](https://www.cve.org/CVERecord?id=CVE-2026-146888), [CVE-2026-146879](https://www.cve.org/CVERecord?id=CVE-2026-146879), [CVE-2026-146868](https://www.cve.org/CVERecord?id=CVE-2026-146868), [CVE-2026-146859](https://www.cve.org/CVERecord?id=CVE-2026-146859), [CVE-2026-146857](https://www.cve.org/CVERecord?id=CVE-2026-146857), [CVE-2026-155117](https://www.cve.org/CVERecord?id=CVE-2026-155117), [CVE-2026-155111](https://www.cve.org/CVERecord?id=CVE-2026-155111), and [CVE-2026-155112](https://www.cve.org/CVERecord?id=CVE-2026-155112).
 
-**Mitel rates the advisory Critical and reports active exploitation.** It lists MiCollab 10.3 (10.3.0.18) and earlier, and MiVB SVI R2.1.0.9-2 and earlier; security updates are in development. The advisory does not identify the attack method or specific impact.
+**Mitel rates the advisory Critical and confirms active exploitation of all eight CVEs above.** Affected supported builds are MiCollab 10.3 (10.3.0.18) and earlier, and MiVB SVI R2.1.0.9-5 and earlier. Upgrade to **MiCollab 10.3 HF1 (10.3.0.105) or later** and **MiVB SVI R2.1.0.9-6 or later**; retain the vendor's service-impacting hardening.
 
-**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs. Mitel reports active exploitation. [What KEV means](#what-cisa-kev-means)
+**CISA KEV:** All eight were added 2026-12-18 with a 2026-12-21 due date. CISA requires forensic triage for all except CVE-2026-146879. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | Discovery | Unknown | Mitel does not say when exploitation began. |
 | Public advisory | 2026-12-02; time/TZ unknown | [MISA-2026-0015](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015). |
-| **Last updated** | **2026-12-10 05:36 EST (UTC−05:00)** | Added the advisory and hardening guidance. |
+| Advisory revision 3.0 | 2026-12-17; time/TZ unknown | Mitel named CVEs, published descriptions and CVSS scores, and identified fixed releases. |
+| KEV additions | 2026-12-18; time/TZ unknown | CISA added all eight Mitel-confirmed exploited CVEs; due 2026-12-21. |
+| **Last updated** | **2026-12-19 05:05 EST (UTC−05:00)** | Added KEV status and released fixes. |
 
-**Patch:** Apply the vendor's service-impacting hardening and monitor for the security updates. The detailed KB was inaccessible in this review; contact Mitel or an authorized partner for its instructions. The listed current builds remain in the affected ranges. [Details](details/mitel-micollab-svi-december.md#remediation).
+**Patch:** Upgrade to MiCollab **10.3 HF1 (10.3.0.105) or later** and MiVB SVI **R2.1.0.9-6 or later**. Apply KB000129466 hardening as appropriate; it is service-impacting and does not remove an existing compromise. Complete required forensic triage. [Details](details/mitel-micollab-svi-december.md#remediation).
 
 ## Cisco Secure Email Gateway: Anti-Spam engine command injection
 
@@ -2140,13 +2144,14 @@ FBI and EPA report July disruptions after attacks on internet-facing Rockwell Mi
 
 **Acronis rates the original issue High, CVSS 3.0 7.5; it rates the two new cPanel issues High, CVSS 3.0 8.8.** The new flaws affect cPanel & WHM plugin builds before **1.9.3.1039** and include authorization bypass and command injection. Acronis reports limited targeted exploitation against cPanel deployments.
 
-**CISA KEV:** Listed — added 2026-12-03, federal due date 2026-12-17. [What KEV means](#what-cisa-kev-means)
+**CISA KEV:** [CVE-2026-87887](https://www.cve.org/CVERecord?id=CVE-2026-87887) listed — added 2026-12-03, federal due date 2026-12-17; [CVE-2026-152070](https://www.cve.org/CVERecord?id=CVE-2026-152070) and [CVE-2026-152079](https://www.cve.org/CVERecord?id=CVE-2026-152079) listed — added 2026-12-18, federal due date 2027-01-01. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
 | Public advisory and KEV | 2026-12-03; time unknown | Federal due 2026-12-17. |
 | New cPanel advisories | 2026-12-17; time/TZ unknown | Acronis published SEC-12765 and SEC-12778. |
-| Last updated | 2026-12-18 05:09 EST (UTC−05:00) | Added HF5 and the two new cPanel CVEs. |
+| CISA KEV additions | 2026-12-18; time/TZ unknown | CISA added CVE-2026-152070 and CVE-2026-152079; both have a federal due date of 2027-01-01. |
+| Last updated | 2026-12-19 05:05 EST (UTC−05:00) | Added KEV status for the two new cPanel CVEs. |
 
 **Patch:** Update cPanel 1.9.3 to **1.9.3.1039 (HF5)** and Plesk to **1.8.12-659**. Acronis says 1.9.4 is affected and its fix is pending; it recommends downgrading to the HF5-fixed 1.9.3 build meanwhile. [Acronis advisory](https://security-advisory.acronis.com/advisories/SEC-12645).
 
@@ -3854,9 +3859,9 @@ Sources: [CVE-2026-137577](https://www.cve.org/CVERecord?id=CVE-2026-137577), [i
 
 **CVEs:** [CVE-2026-137584](https://www.cve.org/CVERecord?id=CVE-2026-137584)
 
-**GitHub rates [GHSA-m4vm-35cw-44rq](https://github.com/twentyhq/twenty/security/advisories/GHSA-m4vm-35cw-44rq) High, CVSS 3.1 7.4.** The vector is `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N`. VulnCheck's [CVE-2026-137584](https://www.cve.org/CVERecord?id=CVE-2026-137584) scores the same issue CVSS 3.1 7.4 and CVSS 4.0 9.1 Critical. On a multi-workspace install, the public `signUp` mutation returns the invitation token for any pending invite at the address the caller typed. A second call joins that workspace with the invitation's role, including Admin, and marks the email verified. No mailbox is required. The advisory tested v2.47.0, lists no patched version, and says the live Cloud service was not tested. The CVE record says through 2.63.0. `twenty/v2.69.0`, published 2026-12-07, is the newest checked release. Its tagged source still returns `personalInviteToken` from `appToken.value`, so it is not a confirmed fix. 2.66.0, 2.65.1, 2.65.0, and 2.64.1 do too. The GitHub page still says no CVE is known. The record does not report exploitation.
+**GitHub rates [GHSA-m4vm-35cw-44rq](https://github.com/twentyhq/twenty/security/advisories/GHSA-m4vm-35cw-44rq) High, CVSS 3.1 7.4.** The vector is `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N`. VulnCheck's [CVE-2026-137584](https://www.cve.org/CVERecord?id=CVE-2026-137584) scores the same issue CVSS 3.1 7.4 and CVSS 4.0 9.1 Critical. On a multi-workspace install, the public `signUp` mutation returns the invitation token for any pending invite at the address the caller typed. A second call joins that workspace with the invitation's role, including Admin, and marks the email verified. No mailbox is required. The advisory tested v2.47.0, lists no patched version, and says the live Cloud service was not tested. The CVE record says through 2.63.0. `twenty/v2.74.0`, published 2026-12-18, is the newest checked release. Its tagged source still returns `personalInviteToken` from `appToken.value`, so it is not a confirmed fix. 2.69.0, 2.66.0, 2.65.1, 2.65.0, and 2.64.1 do too. The GitHub page still says no CVE is known. The record does not report exploitation.
 
-**CISA KEV:** Not listed (catalog 2026.11.25, checked 2026-11-26). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+**CISA KEV:** Not listed (catalog 2026.12.18, checked 2026-12-19). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
 
 | Event | Date and time (timezone) | Notes |
 |---|---|---|
@@ -3864,8 +3869,9 @@ Sources: [CVE-2026-137577](https://www.cve.org/CVERecord?id=CVE-2026-137577), [i
 | Release then | 2026-11-24 22:19:18 UTC | twenty/v2.63.0 returns the token. |
 | Public announcement of the CVE | 2026-11-26; time/TZ unknown | VulnCheck published the record. CVSS 4.0 9.1. |
 | Newer tags | 2026-11-27 16:05:14 UTC | twenty/v2.65.0 still returns the token. |
-| **Newest checked release** | **2026-12-07; time unknown** | twenty/v2.69.0 still returns `personalInviteToken` from `appToken.value` and is not a confirmed fix. |
-| **Last updated** | **2026-12-11 09:12 EST (UTC−05:00)** | 2.69.0 is out and is not a confirmed fix. |
+| Newer release | 2026-12-07; time unknown | twenty/v2.69.0 still returns `personalInviteToken` from `appToken.value` and is not a confirmed fix. |
+| **Newest checked release** | **2026-12-18 15:01:03 UTC** | twenty/v2.74.0 still returns `personalInviteToken` from `appToken.value` and is not a confirmed fix. |
+| **Last updated** | **2026-12-19 05:05 EST (UTC−05:00)** | 2.74.0 is out and is not a confirmed fix. |
 
 **Patch:** No release fixes it. Revoke pending invitations on an internet-reachable multi-workspace install, and send a new one only when the recipient can accept it the same day. A CAPTCHA raises the cost and does not close it. A single-workspace install is outside it. Nothing here shows whether an invitation was already consumed.
 
@@ -9574,6 +9580,27 @@ Sources: [CVE-2026-115829](https://www.cve.org/CVERecord?id=CVE-2026-115829), [C
 
 Sources: [GHSA-9fr5-g44g-9526](https://github.com/pow-auth/assent/security/advisories/GHSA-9fr5-g44g-9526), [EEF CNA](https://cna.erlef.org/cves/CVE-2026-117656.html), [CVE-2026-117656](https://www.cve.org/CVERecord?id=CVE-2026-117656), [CISA KEV feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json).
 
+## Apache Traffic Server: December fixes close request smuggling and ACL bypasses
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/apache-traffic-server-december.md):** [Detection](details/apache-traffic-server-december.md#detection) · [Remediation](details/apache-traffic-server-december.md#remediation) · [Verification](details/apache-traffic-server-december.md#verification) · [Timeline](details/apache-traffic-server-december.md#timeline)
+
+**CVEs:** [CVE-2026-150577](https://www.cve.org/CVERecord?id=CVE-2026-150577), [CVE-2026-150543](https://www.cve.org/CVERecord?id=CVE-2026-150543)
+
+**ASF's CNA records rate both CVSS 3.1 10.0 Critical.** Duplicate `Transfer-Encoding: chunked` fields can cause request smuggling, and a 10.2.x remap ACL can fail open when `proxy.config.acl.subjects` is `PLUGIN` without a verified client address. Apache classifies both as Important and rates them CVSS 4.0 7.8 High. Affected releases are 9.2.15–9.2.16, 10.1.4–10.1.5, and 10.2.0–10.2.1. Apache fixed them among 39 issues in **9.2.17** and **10.2.2**; 10.1.x must move to 10.2.2.
+
+**CISA KEV:** Neither CVE is listed (catalog 2026.12.18, checked 2026-12-19). The reviewed Apache sources do not report exploitation. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Fixed releases | 2026-12-15; time/TZ unknown | Apache released 9.2.17 and 10.2.2. |
+| Public announcement | 2026-12-16 00:00; timezone not stated | Apache announced the 39 fixed vulnerabilities. |
+| CNA records updated | 2026-12-17 | ASF CNA records list the two tracked CVEs. |
+| **Last updated** | **2026-12-19 05:05 EST (UTC−05:00)** | Added from Apache primary sources, CNA records, and the live KEV feed. |
+
+**Patch:** Upgrade 9.x to **9.2.17+** and affected 10.x to **10.2.2+**, then replace or restart every running worker. Review `proxy.config.acl.subjects` and protected remap ACLs; a configuration reload does not patch the executable. [Detailed remediation](details/apache-traffic-server-december.md#remediation)
+
+---
+
 ## ServiceNow AI Platform: admin sandbox escape and stored plaintext passwords
 
 [Back to TOC](#table-of-contents) · **[Detailed guide](details/servicenow-ai-platform.md):** [Detection](details/servicenow-ai-platform.md#detection) · [Remediation](details/servicenow-ai-platform.md#remediation) · [Verification](details/servicenow-ai-platform.md#verification) · [Timeline](details/servicenow-ai-platform.md#timeline)
@@ -9929,11 +9956,12 @@ Sources: [Microsoft Edge security release notes](https://learn.microsoft.com/en-
 | Sticker zero-click research presented | 2026-10-28; time/TZ unknown | OffensiveCon Tokyo. Telegram says the issue is "already fixed with tLottie". |
 | Debian 12 Desktop package | 2026-11-06; time/TZ unknown | DLA-4886-1 fixes CVE-2026-107181 in `telegram-desktop 4.6.5+ds-2+deb12u1`. |
 | Ubuntu Pro ESM Desktop packages | 2026-12-07; time/TZ unknown | USN-9699-1 provides CVE-2026-107181 packages for 22.04 and 18.04. |
-| **Last updated** | **2026-12-11 09:12 EST (UTC−05:00)** | Added downstream Desktop packages for CVE-2026-107181 only; rlottie remediation remains unconfirmed. |
+| Desktop 7.5.3 published | 2026-12-11 09:15:49 UTC | Current upstream release. Its notes do not name CVE-2026-111105. |
+| **Last updated** | **2026-12-19 05:05 EST (UTC−05:00)** | Current Desktop release is 7.5.3; its notes do not establish a fix for CVE-2026-111105. |
 
 **Patch:** Update Telegram Desktop to the canonical upstream **7.2.9+** and Android to **12.10.4+**, then restart. Debian 12 provides `telegram-desktop 4.6.5+ds-2+deb12u1` via [DLA-4886-1](https://lists.debian.org/debian-lts-announce/2026/11/msg00013.html); Ubuntu Pro ESM Apps provides 22.04 `3.6.1+ds-2ubuntu0.1~esm1` and 18.04 `1.2.17-1ubuntu0.1~esm1` via [USN-9699-1](https://ubuntu.com/security/notices/USN-9699-1). Those downstream packages remediate the Desktop IPC flaw CVE-2026-107181 only; rlottie CVE-2026-111105 remediation remains unconfirmed. iOS can still switch back to rlottie through a server killswitch. Until Desktop is updated, enable "Ask where to save each file". If an old Desktop may have been targeted, terminate other sessions. See the [client table](details/telegram-clients.md#patch-status-by-client).
 
-Sources: [CVE-2026-107181](https://www.cve.org/CVERecord?id=CVE-2026-107181), [researcher write-up](https://beaksec.github.io/posts/telegram-desktop-one-click-account-takeover/), [ZDI-26-757](https://www.zerodayinitiative.com/advisories/ZDI-26-757/), [OffensiveCon abstract](https://www.offensivecon.jp/speakers/2026/saifeldeen-aziz.html), [Telegram on X](https://x.com/telegram/status/2115546860764963218), [NebuSec on X](https://x.com/nebusecurity/status/2115601122727702634), [CISA KEV feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json).
+Sources: [CVE-2026-107181](https://www.cve.org/CVERecord?id=CVE-2026-107181), [researcher write-up](https://beaksec.github.io/posts/telegram-desktop-one-click-account-takeover/), [ZDI-26-757](https://www.zerodayinitiative.com/advisories/ZDI-26-757/), [OffensiveCon abstract](https://www.offensivecon.jp/speakers/2026/saifeldeen-aziz.html), [Telegram on X](https://x.com/telegram/status/2115546860764963218), [NebuSec on X](https://x.com/nebusecurity/status/2115601122727702634), [CISA KEV feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json), [Telegram Desktop 7.5.3](https://github.com/telegramdesktop/tdesktop/releases/tag/v7.5.3).
 
 ## Mitsubishi Electric ICONICS GENESIS and GENESIS64 SCADA: fixed unlock response and excess DCOM permissions
 
@@ -12810,6 +12838,7 @@ flowchart TD
 | **Mailbird Next for Windows x64 4.38.2** | Upgrade to **4.39.1** or later, check for the vendor's malware alert, and investigate/rotate credentials from an independently trusted device. [Guide](details/mailbird.md#remediation) |
 | **Apache CXF JMS transport** | Upgrade `cxf-rt-transports-jms` to **4.2.5**, **4.1.10**, or **3.6.14**. Restrict publishing to CXF-consumed JMS destinations while updating. [Guide](details/apache-cxf.md#remediation) |
 | **Apache Grails Spring Security REST with encrypted JWTs** | Upgrade the ASF artifact to **7.0.18**, **7.1.8**, **7.2.5**, or **8.0.1**. Replace the unsupported legacy coordinate; it has no fix. [Guide](details/apache-grails.md#remediation) |
+| **Apache Traffic Server 9.2.15–9.2.16, 10.1.4–10.1.5, or 10.2.0–10.2.1** | Upgrade 9.x to **9.2.17+** and 10.x to **10.2.2+**, then replace or restart all workers. Check `proxy.config.acl.subjects`; `PLUGIN` with no verified client address exposes protected remap ACLs on 10.2.0–10.2.1. [Guide](details/apache-traffic-server-december.md#remediation). |
 | **XWiki subwikis that accept join requests** | Upgrade to **16.10.18**, **17.10.10**, or **18.4.1**, or apply the documented escaping workaround until then. [Guide](details/xwiki.md#remediation) |
 | **Arista CloudVision Portal/Sensor** | Upgrade the named supported line, enable the certificate-validation toggle, verify trust chains, and rotate the vendor-listed credentials. [Guide](details/arista-cloudvision.md#remediation) |
 | **Siemens SCALANCE LPE9403 or LPE9423** | No firmware fix is available. Set DCP to read-only and limit adjacent-network management access. [Guide](details/siemens-scalance-lpe.md#remediation) |

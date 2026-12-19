@@ -1,6 +1,6 @@
 # Acronis Backup plugins: information disclosure and cPanel local privilege escalation
 
-**Last updated:** 2026-12-18 (America/New_York)
+**Last updated:** 2026-12-19 (America/New_York)
 
 [Main Acronis Backup summary](../black-october-2026.md#acronis-backup-plugins-unauthorized-information-disclosure) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -8,9 +8,9 @@
 
 **New cPanel flaws: [CVE-2026-152070][cve-152070] and [CVE-2026-152079][cve-152079] are High, CVSS 3.0 8.8 (`AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H`).** They affect the Linux Acronis Backup plugin for cPanel & WHM before build **1.9.3.1039**. CVE-2026-152070 is improper authorization in system-log collection (CWE-863); CVE-2026-152079 is OS command injection (CWE-78). Acronis says exploitation of both was detected in limited, targeted attacks against cPanel deployments. [HF5 update][hf5-update] [CNA records][cve-152070]
 
-**Assessment note:** The Acronis CNA containers describe the flaws but do not make an exploitation claim, while the CISA ADP enrichment currently records `Exploitation: none`. This conflicts with Acronis's explicit report in the HF5 update; the vendor report is the source for the detected-exploitation statement above. [CNA records][cve-152070] [HF5 update][hf5-update]
+**Assessment note:** The Acronis CNA containers describe the flaws but do not make an exploitation claim. CISA added both CVEs to KEV on 2026-12-18, and Acronis independently reports detected exploitation in the HF5 update. [CNA records][cve-152070] [HF5 update][hf5-update] [KEV feed][kev]
 
-**CISA KEV:** [CVE-2026-87887](https://www.cve.org/CVERecord?id=CVE-2026-87887) listed — added 2026-12-03, federal due date 2026-12-17. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
+**CISA KEV:** [CVE-2026-87887](https://www.cve.org/CVERecord?id=CVE-2026-87887) listed — added 2026-12-03, federal due date 2026-12-17; [CVE-2026-152070][cve-152070] and [CVE-2026-152079][cve-152079] listed — added 2026-12-18, federal due date 2027-01-01. [What KEV means](../black-october-2026.md#what-cisa-kev-means).
 
 ## Table of contents
 
@@ -33,6 +33,7 @@
 | cPanel 1.9.3 HF5 published | 2026-12-15, time/TZ unknown | Acronis published fixed build 1.9.3.1039, which fixes five High and one Medium issues. [HF5 update][hf5-update] |
 | New advisories and CNA records published | 2026-12-17, time/TZ unknown | Acronis published SEC-12765 and SEC-12778; the Acronis CNA records identify CVE-2026-152070 and CVE-2026-152079. [SEC-12765][sec-12765] [SEC-12778][sec-12778] [CNA records][cve-152070] |
 | Exploitation of new cPanel flaws reported | Start unknown; reported 2026-12-17 | Acronis reports detected, limited targeted attacks against cPanel & WHM deployments involving SEC-12765 and SEC-12778. [HF5 update][hf5-update] |
+| CISA KEV additions | 2026-12-18, time/TZ unknown | CISA added CVE-2026-152070 and CVE-2026-152079. Both have a federal due date of 2027-01-01; the feed records known ransomware campaign use as Unknown and forensic triage as No. [KEV feed][kev] |
 
 ## Detection
 
@@ -46,7 +47,7 @@
 
 1. **cPanel & WHM 1.9.3:** update to build **1.9.3.1039** (1.9.3 HF5). It is the vendor's stated fixed build for CVE-2026-152070 and CVE-2026-152079; 1.9.3.1031 HF4 alone is not the stated fix for the new cPanel flaws. For **1.9.4**, Acronis says a fixed build is being prepared and recommends downgrading to the HF5-fixed **1.9.3.1039** build in the interim. Follow the current [HF5 update][hf5-update] for its root-privileged RPM command and any later branch-specific update. Check compatibility, change controls and rollback implications before downgrading.
 2. **Plesk:** update to **1.8.12-659**. If the catalog does not yet offer it, use Acronis's [command-line installation and update instructions](https://www.acronis.com/en/support/documentation/Plesk/installation-update-uninstallation.html). [Advisory][advisory]
-3. Prioritize cPanel remediation because Acronis reports detected exploitation of the two new local flaws. Restrict management and local shell access to trusted administrators where operationally possible as defense in depth, not as a vendor-confirmed fix. For CVE-2026-87887, CISA directs affected organizations to apply vendor mitigations or discontinue use if mitigations are unavailable, with applicable federal BOD 26-04 guidance. Its due date applies to federal civilian agencies; other organizations should use it as an urgency signal. [HF5 update][hf5-update] [KEV feed][kev]
+3. Prioritize cPanel remediation because Acronis reports detected exploitation of the two new local flaws. Restrict management and local shell access to trusted administrators where operationally possible as defense in depth, not as a vendor-confirmed fix. CISA added both new CVEs to KEV with a federal due date of 2027-01-01 and directs affected organizations to apply vendor mitigations or discontinue use if mitigations are unavailable, with applicable federal BOD 26-04 guidance. The due date applies to federal civilian agencies; other organizations should use it as an urgency signal. [HF5 update][hf5-update] [KEV feed][kev]
 4. Patching or downgrading does not undo prior disclosure, local privilege escalation or unauthorized configuration changes. Preserve evidence and follow the response steps below when compromise is suspected.
 
 ## Verification
@@ -69,7 +70,7 @@
 - [Acronis cPanel 1.9.3 HF5 update][hf5-update]: fixed build, 1.9.4 downgrade guidance, detected targeted exploitation and post-update compromise actions.
 - [Acronis CNA records for CVE-2026-152070][cve-152070] and [CVE-2026-152079][cve-152079]: publication date, affected product/build, CWE and CVSS vector.
 - [cPanel 1.9.3 HF4 update][cpanel-update] and [Plesk 1.8.12 update][plesk-update]: security update publication and product-specific exploitation statements.
-- [CISA KEV JSON feed][kev]: listing date, federal due date, required action, ransomware and forensic-triage fields.
+- [CISA KEV JSON feed][kev]: listing dates, federal due dates, required action, ransomware and forensic-triage fields.
 
 [advisory]: https://security-advisory.acronis.com/advisories/SEC-12645
 [cve]: https://www.cve.org/CVERecord?id=CVE-2026-87887

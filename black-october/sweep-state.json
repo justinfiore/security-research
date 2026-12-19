@@ -256,6 +256,10 @@
       "last_checked": "2026-12-12T09:56:11Z",
       "hold": "awaiting-fix"
     },
+    "booking-identity-verification.md": {
+      "last_checked": "2026-12-19T09:56:05Z",
+      "hold": "none"
+    },
     "bookit.md": {
       "last_checked": "2026-12-12T05:08:45Z",
       "hold": "none"
@@ -478,6 +482,10 @@
     },
     "dell-scg.md": {
       "last_checked": "2026-12-11T15:42:17Z",
+      "hold": "none"
+    },
+    "dell-system-update.md": {
+      "last_checked": "2026-12-19T09:56:05Z",
       "hold": "none"
     },
     "directorist.md": {
@@ -750,6 +758,10 @@
     },
     "google-mcp-toolbox.md": {
       "last_checked": "2026-12-01T15:56:23Z",
+      "hold": "none"
+    },
+    "govee.md": {
+      "last_checked": "2026-12-19T09:56:05Z",
       "hold": "none"
     },
     "gpgme.md": {
@@ -1204,6 +1216,10 @@
       "last_checked": "2026-12-12T07:26:10Z",
       "hold": "none"
     },
+    "nodejs-json-parse.md": {
+      "last_checked": "2026-12-19T09:56:05Z",
+      "hold": "none"
+    },
     "nodejs-november.md": {
       "last_checked": "2026-12-12T07:15:28Z",
       "hold": "awaiting-fix"
@@ -1360,6 +1376,10 @@
       "last_checked": "2026-12-12T05:01:27Z",
       "hold": "none"
     },
+    "pingam-self-registration.md": {
+      "last_checked": "2026-12-19T09:56:05Z",
+      "hold": "awaiting-fix"
+    },
     "pingidm-december.md": {
       "last_checked": "2026-12-12T07:26:10Z",
       "hold": "none"
@@ -1505,7 +1525,7 @@
       "hold": "none"
     },
     "servicenow-ai-platform.md": {
-      "last_checked": "2026-11-30T15:56:07Z",
+      "last_checked": "2026-12-19T09:56:05Z",
       "hold": "none"
     },
     "sharepoint-cve-2026-56164.md": {
@@ -1517,7 +1537,7 @@
       "hold": "none"
     },
     "siemens-iot2050.md": {
-      "last_checked": "2026-12-11T14:02:03Z",
+      "last_checked": "2026-12-19T09:56:05Z",
       "hold": "awaiting-fix"
     },
     "siemens-scalance-lpe.md": {
@@ -1549,7 +1569,7 @@
       "hold": "none"
     },
     "skb-zerocopy-lpe.md": {
-      "last_checked": "2026-12-11T14:02:03Z",
+      "last_checked": "2026-12-19T09:56:05Z",
       "hold": "awaiting-distros"
     },
     "smartermail.md": {
@@ -1569,8 +1589,12 @@
       "hold": "none"
     },
     "sonicwall-gms.md": {
-      "last_checked": "2026-12-11T14:02:03Z",
+      "last_checked": "2026-12-19T09:56:05Z",
       "hold": "awaiting-fix"
+    },
+    "sonicwall-sma-1000.md": {
+      "last_checked": "2026-12-19T09:56:05Z",
+      "hold": "none"
     },
     "sophos-utm.md": {
       "last_checked": "2026-12-11T14:31:52Z",
@@ -1581,8 +1605,8 @@
       "hold": "awaiting-fix"
     },
     "spring-november.md": {
-      "last_checked": "2026-12-11T14:02:03Z",
-      "hold": "awaiting-fix"
+      "last_checked": "2026-12-19T09:56:05Z",
+      "hold": "none"
     },
     "ssm-agent.md": {
       "last_checked": "2026-12-12T04:46:35Z",
@@ -1601,7 +1625,7 @@
       "hold": "none"
     },
     "supermicro-bmc.md": {
-      "last_checked": "2026-12-11T14:02:03Z",
+      "last_checked": "2026-12-19T09:56:05Z",
       "hold": "awaiting-fix"
     },
     "surrealdb.md": {
@@ -1653,8 +1677,8 @@
       "hold": "none"
     },
     "telegram-clients.md": {
-      "last_checked": "2026-12-11T14:02:03Z",
-      "hold": "awaiting-distros"
+      "last_checked": "2026-12-19T09:56:05Z",
+      "hold": "awaiting-fix"
     },
     "tensei.md": {
       "last_checked": "2026-12-11T15:33:11Z",
@@ -1673,7 +1697,7 @@
       "hold": "none"
     },
     "twenty.md": {
-      "last_checked": "2026-12-11T14:02:03Z",
+      "last_checked": "2026-12-19T09:56:05Z",
       "hold": "awaiting-fix"
     },
     "typo3.md": {
@@ -1743,6 +1767,10 @@
     "vmware-esx.md": {
       "last_checked": "2026-12-11T15:33:11Z",
       "hold": "awaiting-fix"
+    },
+    "vmware-vm-escape.md": {
+      "last_checked": "2026-12-19T09:56:05Z",
+      "hold": "none"
     },
     "voapi.md": {
       "last_checked": "2026-12-11T14:02:03Z",
