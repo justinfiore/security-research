@@ -1,6 +1,6 @@
 # Black October: What Broke, What’s Exposed, and What to Patch
 
-**As of December 18, 2026**
+**As of December 19, 2026**
 
 [Security updates](../CHANGELOG.md) · [Maintenance process](MAINTENANCE.md)
 
@@ -133,6 +133,7 @@ This report covers the major disclosures most relevant to developers and operato
 - [Node.js: cross-spawn runs a command from a batch argument](#nodejs-cross-spawn-runs-a-command-from-a-batch-argument)
 - [WordPress: WP Remote Users Sync overwrites a password](#wordpress-wp-remote-users-sync-overwrites-a-password)
 - [Government of Canada: unauthorized activity, and the export-permit system](#government-of-canada-unauthorized-activity-and-the-export-permit-system)
+- [Linux kernel: five Critical fixes from December 16](#linux-kernel-five-critical-fixes-from-december-16)
 - [Linux kernel: GRO aggregation, and an NFS callback session](#linux-kernel-gro-aggregation-and-an-nfs-callback-session)
 - [Linux kernel: three Critical fixes from December 7](#linux-kernel-three-critical-fixes-from-december-7)
 - [Linux kernel: three Critical fixes from December 3](#linux-kernel-three-critical-fixes-from-december-3)
@@ -2811,6 +2812,28 @@ Sources: [CVE-2026-124997](https://www.cve.org/CVERecord?id=CVE-2026-124997), [w
 **Patch:** Nothing to install. A NEXCOL user waits for the department's own contact. Do not give a password to a message that cites this notice.
 
 Sources: [CIO statement, November 30](https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html), [The Hacker News, December 1](https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html), [detailed guide](details/canada-nexcol.md).
+
+---
+
+## Linux kernel: five Critical fixes from December 16
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/linux-december-16.md):** [Detection](details/linux-december-16.md#detection) · [Remediation](details/linux-december-16.md#remediation) · [Verification](details/linux-december-16.md#verification) · [Timeline](details/linux-december-16.md#timeline)
+
+**CVEs:** [CVE-2026-146045](https://www.cve.org/CVERecord?id=CVE-2026-146045), [CVE-2026-146174](https://www.cve.org/CVERecord?id=CVE-2026-146174), [CVE-2026-145952](https://www.cve.org/CVERecord?id=CVE-2026-145952), [CVE-2026-145989](https://www.cve.org/CVERecord?id=CVE-2026-145989), [CVE-2026-146029](https://www.cve.org/CVERecord?id=CVE-2026-146029)
+
+**kernel.org rates all five CVSS 3.1 Critical.** [CVE-2026-146045](https://www.cve.org/CVERecord?id=CVE-2026-146045) is 9.8: an NVMe fabrics controller changes its type on reconnect and the client keeps the new one. [CVE-2026-146174](https://www.cve.org/CVERecord?id=CVE-2026-146174) is 9.4 and needs a USB/IP peer. [CVE-2026-145952](https://www.cve.org/CVERecord?id=CVE-2026-145952) is 9.1 and needs an NFS client using the flexfiles layout. [CVE-2026-145989](https://www.cve.org/CVERecord?id=CVE-2026-145989) is 9.1: an SMB client drops data it was writing back when the server stays unreachable. [CVE-2026-146029](https://www.cve.org/CVERecord?id=CVE-2026-146029) is 9.1: an IPv6 atomic fragment misses the IPsec policy that should match it. Red Hat scores them 7.5, 8.2, 5.9, 7.1, and 5.3, and has no erratum. NVD has not scored them. The CNA does not report exploitation. The same day's 66 High records are not in this item. This is not the [GRO and NFS callback item](#linux-kernel-gro-aggregation-and-an-nfs-callback-session).
+
+**CISA KEV:** Not listed (catalog 2026.12.18, checked 2026-12-19). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Public records** | **2026-12-16; time unknown** | kernel.org CNA. |
+| Debian | Tracker read 2026-12-19 | forky and sid 7.3.9-1 are fixed for all five. trixie security 6.12.122-1 is fixed for two. |
+| **Last updated** | **2026-12-19 (America/New_York)** | New item. |
+
+**Patch:** Reboot into a kernel that names the CVE. Debian forky and sid are `linux` 7.3.9-1. trixie security 6.12.122-1 covers the NVMe and USB/IP rows only, and bookworm security 6.1.195-1 leaves the flexfiles and IPsec rows vulnerable. Red Hat has no erratum and marks only RHEL 10 affected by the NVMe flaw. See the [per-CVE table](details/linux-december-16.md#what-each-flaw-needs).
+
+Sources: [CVE-2026-146045](https://www.cve.org/CVERecord?id=CVE-2026-146045), [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2026-146045), [detailed guide](details/linux-december-16.md).
 
 ---
 

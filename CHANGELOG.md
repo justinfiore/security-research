@@ -2,6 +2,10 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-19 — Linux kernel
+
+- **Linux kernel:** kernel.org rates [five flaws](black-october/details/linux-december-16.md#what-each-flaw-needs) CVSS 3.1 9.8, 9.4, and 9.1. An NVMe controller changes its type on reconnect, a USB/IP peer reports a transfer longer than the buffer, and an SMB client drops data it was writing back. The other two need an NFS flexfiles layout, or an IPv6 fragment that misses its IPsec policy. Debian forky and sid are fixed at `linux` 7.3.9-1. trixie security 6.12.122-1 covers two of the five. Red Hat has no erratum. None is in KEV. The same day's 66 High records are not in this item.
+
 ## 2026-12-18 05:09 EST (UTC−05:00) — Critical platform fixes and incident updates
 
 - **Critical fixes:** Added guidance for Node.js 26 JSON parsing, Dell System Update, SonicWall SMA 1000, VMware ESX, Govee Home, and KEV-listed PingAM. Upgrade the named affected builds, restrict exposed PingAM registration until Ping confirms its update path, and rotate/review Govee accounts and devices. [Main guide](black-october/black-october-2026.md#nodejs-jsonparse-corrupts-memory-after-rejecting-malformed-input)
