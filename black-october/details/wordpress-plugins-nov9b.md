@@ -1,12 +1,12 @@
 # WordPress plugins: Contact Form 7 file upload, Ecommerce Affiliate account takeover, and Turisbook stored XSS
 
-**Last updated:** 2026-11-19 (America/New_York)
+**Last updated:** 2026-12-20 (America/New_York)
 
 [Main plugin summary](../black-october-2026.md#wordpress-plugins-contact-form-7-file-upload-ecommerce-affiliate-account-takeover-and-turisbook-stored-xss) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
 Three plugins, three CVEs, published together on November 8. They are not [Frontend Admin](wordpress-plugins-frontend-admin.md), the [Userplace and Productive Commerce pair](wordpress-plugins-nov9.md), the [November 8 checkout set](wordpress-plugins-nov8.md), the [November 7 upload and role-deletion pair](wordpress-plugins-nov7.md), the [four plugins from November 6](wordpress-plugins-nov6.md), [LatePoint](wordpress-plugins-latepoint.md), or the [core upgrade-window](wordpress-upgrade-window.md) flaw. A site is affected only if that plugin is installed.
 
-**[CVE-2026-114432](https://www.cve.org/CVERecord?id=CVE-2026-114432): WPScan rates Contact Form 7 6.2 through 6.2.3 CVSS 3.1 9.8 Critical.** The vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`. WPScan is the CNA. The CVE.org record, published 2026-11-08, does not print a score; the score is on the WPScan page. A form with a file field accepts a file the validation should reject, and the temporary-file cleanup leaves it on disk. On a stock Debian or Ubuntu Apache configuration that lists directory contents and maps `.phar` to PHP, that file can be found and run. On nginx, and on Apache with `.htaccess` overrides on, WPScan says the result is a file in the uploads directory, which may still be served as HTML or SVG. The affected range is **6.2 before 6.2.4**, not every older release. The vendor's October 29 post says the vulnerability is only in 6.2 to 6.2.3, and recommends 6.2.4 for every install because the file-name check changed from a denylist to a safelist. The directory, read 2026-11-09, offers **6.2.4.1**, last updated 2026-10-29 11:49 GMT, with 10+ million active installs. 6.2.4.1 is later than 6.2.4. WPScan's page now prints the request. The invalid byte makes the file-type check pass without inspecting the extension. The directory offers **6.2.5**, updated 2026-11-10. The 6.2.5 post covers two different leaks and does not name this CVE. 6.2.4 remains the version WPScan calls the fix.
+**[CVE-2026-114432](https://www.cve.org/CVERecord?id=CVE-2026-114432): WPScan rates Contact Form 7 6.2 through 6.2.3 CVSS 3.1 9.8 Critical.** The vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`. WPScan is the CNA. The CVE.org record, published 2026-11-08, does not print a score; the score is on the WPScan page. A form with a file field accepts a file the validation should reject, and the temporary-file cleanup leaves it on disk. On a stock Debian or Ubuntu Apache configuration that lists directory contents and maps `.phar` to PHP, that file can be found and run. On nginx, and on Apache with `.htaccess` overrides on, WPScan says the result is a file in the uploads directory, which may still be served as HTML or SVG. The affected range is **6.2 before 6.2.4**, not every older release. The vendor's October 29 post says the vulnerability is only in 6.2 to 6.2.3, and recommends 6.2.4 for every install because the file-name check changed from a denylist to a safelist. The directory currently offers **6.2.6** (read 2026-12-20), with 10+ million active installs; **6.2.4** remains the CVE fix floor. WPScan's page now prints the request. The invalid byte makes the file-type check pass without inspecting the extension.
 
 **[CVE-2026-106015](https://www.cve.org/CVERecord?id=CVE-2026-106015): WPScan rates Ecommerce Affiliate through 1.0.0 CVSS 3.1 8.1 High.** The vector is `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H`. The one-time password can be issued and guessed for any account, including an administrator, with no login. Complexity is High, which is the 8.1. WPScan says there is **no known fix**. The plugin page still shows version **1.0.0**, the only release, with fewer than 10 active installs. The English directory API returned 404 on 2026-11-09; the plugin page on a regional WordPress.org mirror still lists 1.0.0. The proof of concept is withheld until 2027-02-04.
 
@@ -31,6 +31,7 @@ Three plugins, three CVEs, published together on November 8. They are not [Front
 | WPScan, Contact Form 7 | 2026-11-05; time/TZ unknown | Publicly published. Last updated 2026-11-07. [WPScan][wps-cf7] |
 | WPScan, the other two | 2026-11-06; time/TZ unknown | Both publicly published. [Ecommerce Affiliate][wps-ea], [Turisbook][wps-tb] |
 | **Public CVE records** | **2026-11-08 06:17 UTC** | WPScan CNA. None of the three records prints a CVSS score. [CVE-2026-114432][cve-cf7] |
+| Contact Form 7 6.2.6 | 2026-11-23; time/TZ unknown | Current directory release, read 2026-12-20. [WordPress.org][wp-cf7] |
 | CISA KEV | Not listed (catalog 2026.11.06, checked 2026-11-09) | [KEV][kev] |
 
 ## Detection
@@ -45,7 +46,7 @@ If WP-CLI is not available, read the `Version:` line in each plugin's main file.
 
 | Plugin | Slug | Affected | Fixed |
 |---|---|---|---|
-| Contact Form 7 | `contact-form-7` | 6.2 through 6.2.3, and only where a form has a file field | 6.2.4 or later. The directory offers 6.2.4.1 |
+| Contact Form 7 | `contact-form-7` | 6.2 through 6.2.3, and only where a form has a file field | 6.2.4 or later. The current directory release is 6.2.6 |
 | Ecommerce Affiliate | `ecommerce-affiliate` | through 1.0.0, which is the only release | No known fix |
 | Turisbook Booking System | `turisbook-booking-system` | through 1.3.8 | No known fix. The directory listing is closed |
 
@@ -53,7 +54,7 @@ A plugin that is installed and inactive can still be reachable if its code loads
 
 ## Remediation
 
-1. Update Contact Form 7 to **6.2.4 or later**. 6.2.4.1 is the directory version on 2026-11-09. The update does not delete a file already left in the uploads directory.
+1. Update Contact Form 7 to **6.2.4 or later**. The current directory release is 6.2.6 (read 2026-12-20). The update does not delete a file already left in the uploads directory.
 2. **Remove Ecommerce Affiliate.** WPScan says there is no known fix, and 1.0.0 is the only release. Removing it does not restore an account whose password was changed.
 3. **Remove Turisbook Booking System.** WPScan says there is no known fix, and the directory listing is closed. Removing it does not remove script already stored in a setting.
 4. None of the three pages lists a configuration workaround. Turning off directory listings does not make the Contact Form 7 upload safe: the file can still be served as HTML or SVG. Taking the site offline is a containment step, not a fix.
@@ -77,7 +78,7 @@ No source publishes an indicator or a confirmed compromise. WPScan withholds all
 - [WPScan, Contact Form 7][wps-cf7] — CVE-2026-114432, CVSS 3.1 9.8 Critical, 6.2 before 6.2.4, fixed in 6.2.4. Publicly published 2026-11-05, last updated 2026-11-07. Researchers Shinya Murakami and Jakub Herman. Proof of concept withheld until 2026-11-19.
 - [Contact Form 7 6.2.4][cf7] — Takayuki Miyoshi, 2026-10-29. The vulnerability is only in 6.2 to 6.2.3. The file-name check is now a safelist, and the vendor recommends 6.2.4 for every install.
 - [CVE-2026-114432][cve-cf7] — WPScan CNA, published 2026-11-08. The record does not print a CVSS score. Affected from 6.2 before 6.2.4. CWE-434.
-- [Contact Form 7 on WordPress.org](https://wordpress.org/plugins/contact-form-7/) — version 6.2.4.1, last updated 2026-10-29 11:49 GMT, 10+ million active installs. Read 2026-11-09.
+- [Contact Form 7 on WordPress.org][wp-cf7] — version 6.2.6, 10+ million active installs. Read 2026-12-20.
 - [WPScan, Ecommerce Affiliate][wps-ea] — CVE-2026-106015, CVSS 3.1 8.1 High, through 1.0.0, no known fix. Publicly published 2026-11-06. Proof of concept withheld until 2027-02-04.
 - [CVE-2026-106015][cve-ea] — WPScan CNA, published 2026-11-08. The record does not print a CVSS score. Affected from 0 through 1.0.0.
 - [Ecommerce Affiliate plugin page](https://cn.wordpress.org/plugins/ecommerce-affiliate/) — version 1.0.0, fewer than 10 active installs. The English directory API returned 404 on 2026-11-09.
@@ -94,3 +95,4 @@ No source publishes an indicator or a confirmed compromise. WPScan withholds all
 [cve-ea]: https://www.cve.org/CVERecord?id=CVE-2026-106015
 [cve-tb]: https://www.cve.org/CVERecord?id=CVE-2026-103303
 [kev]: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+[wp-cf7]: https://wordpress.org/plugins/contact-form-7/

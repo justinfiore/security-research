@@ -2,6 +2,13 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-20 05:06 EST (UTC−05:00) — Legal Aid NSW incident guidance and release corrections
+
+- **Legal Aid NSW:** Added evidence-limited response guidance for its disclosed data breach. Verify unexpected contacts through trusted channels and follow a direct notification; the public notice does not identify the affected system, actor, or full data scope. [Guide](black-october/details/legal-aid-nsw.md#remediation)
+- **Apache Traffic Server:** Corrected the CVE record update date to **2026-12-18**; ASF CNA containers remain dated 2026-12-17. [Guide](black-october/details/apache-traffic-server-december.md#timeline)
+- **VoAPI:** Corrected GitHub’s v1.0.8 release date to 2025-12-11; it preceded v1.2.0 and remains within the affected range, not a fix. [Guide](black-october/details/voapi.md#timeline)
+- **Productive Commerce and Contact Form 7:** WordPress.org now lists **1.1.58** and **6.2.6** as the current releases; **1.1.54** and **6.2.4** remain the respective CVE fix floors. [Productive Commerce](black-october/details/wordpress-plugins-nov9.md#remediation) · [Contact Form 7](black-october/details/wordpress-plugins-nov9b.md#remediation)
+
 ## 2026-12-19 05:05 EST (UTC−05:00) — Apache Traffic Server and KEV updates
 
 - **Apache Traffic Server:** Added remediation for the 9.2.15–9.2.16 and 10.1.4–10.2.1 request-smuggling and remap-ACL flaws. Upgrade to **9.2.17+** on 9.x or **10.2.2+** on affected 10.x, then replace running workers. [Guide](black-october/details/apache-traffic-server-december.md#remediation)

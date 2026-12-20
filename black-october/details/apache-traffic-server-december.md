@@ -30,7 +30,8 @@ The same release fixes 37 additional issues, including another request-smuggling
 | Private discovery/report | Unknown | The public advisory credits Masaori Koshiba for CVE-2026-150577 and Omkhar Arasaratnam, Abraxas Labs, and ASF for CVE-2026-150543, but gives no report dates. [Apache announcement][announcement] |
 | Fixed releases | 2026-12-15; time/TZ unknown | Apache's download page lists ATS 9.2.17 (LTS) and 10.2.2 as released that day. [Downloads][downloads] |
 | **Public announcement** | **2026-12-16 00:00; timezone not stated** | The ATS announce-list post says the 39 vulnerabilities are fixed in 9.2.17 and 10.2.2. Its displayed timestamp has no timezone, so it is not converted to UTC. [Apache announcement][announcement] |
-| CNA records updated | 2026-12-17 | The two CVE.org records list ASF as CNA and show this update date; they do not expose a publication time in the reviewed record. [CVE-2026-150577][cve-150577] [CVE-2026-150543][cve-150543] |
+| CVE records published | 2026-12-17 12:23 UTC | The two CVE.org records list ASF as CNA. [CVE-2026-150577][cve-150577] [CVE-2026-150543][cve-150543] |
+| CVE records updated | 2026-12-18 | CISA ADP enrichment updated both CVE records on this date; their ASF CNA containers remain dated 2026-12-17. [CVE-2026-150577][cve-150577] [CVE-2026-150543][cve-150543] |
 | CISA KEV check | 2026-12-19 | Neither CVE is in the live catalog version 2026.12.18. [KEV JSON][kev] |
 | **Last updated** | **2026-12-19 (America/New_York)** | Added from the Apache primary advisory, release announcement, CNA records, and live KEV feed. |
 
