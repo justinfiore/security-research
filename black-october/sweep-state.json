@@ -397,7 +397,7 @@
       "hold": "none"
     },
     "consumer-routers-nov29.md": {
-      "last_checked": "2026-12-11T14:48:11Z",
+      "last_checked": "2026-12-21T09:58:00Z",
       "hold": "awaiting-fix"
     },
     "control-web-panel.md": {
@@ -457,7 +457,7 @@
       "hold": "none"
     },
     "dcmtk.md": {
-      "last_checked": "2026-12-11T14:48:11Z",
+      "last_checked": "2026-12-21T09:58:00Z",
       "hold": "awaiting-distros"
     },
     "ddi-central.md": {
@@ -709,7 +709,7 @@
       "hold": "awaiting-distros"
     },
     "gimp.md": {
-      "last_checked": "2026-12-11T14:48:11Z",
+      "last_checked": "2026-12-21T09:58:00Z",
       "hold": "awaiting-fix"
     },
     "git-recursive-clone.md": {
@@ -769,7 +769,7 @@
       "hold": "none"
     },
     "gpgme.md": {
-      "last_checked": "2026-12-11T14:48:11Z",
+      "last_checked": "2026-12-21T09:58:00Z",
       "hold": "awaiting-distros"
     },
     "gpustack.md": {
@@ -968,6 +968,10 @@
       "last_checked": "2026-11-27T15:56:09Z",
       "hold": "none"
     },
+    "legal-aid-nsw.md": {
+      "last_checked": "2026-12-21T09:58:00Z",
+      "hold": "none"
+    },
     "lenovo-xcc.md": {
       "last_checked": "2026-12-12T05:28:36Z",
       "hold": "none"
@@ -1013,7 +1017,7 @@
       "hold": "awaiting-distros"
     },
     "linux-kvm-nested-init.md": {
-      "last_checked": "2026-12-11T14:48:11Z",
+      "last_checked": "2026-12-21T09:58:00Z",
       "hold": "awaiting-distros"
     },
     "linux-local-root-december.md": {
@@ -1021,11 +1025,11 @@
       "hold": "awaiting-distros"
     },
     "linux-nfs2root.md": {
-      "last_checked": "2026-12-11T14:48:11Z",
+      "last_checked": "2026-12-21T09:58:00Z",
       "hold": "awaiting-distros"
     },
     "linux-noisytcp.md": {
-      "last_checked": "2026-12-11T14:48:11Z",
+      "last_checked": "2026-12-21T09:58:00Z",
       "hold": "awaiting-distros"
     },
     "linux-november-20.md": {
@@ -1033,7 +1037,7 @@
       "hold": "awaiting-distros"
     },
     "linux-november-30.md": {
-      "last_checked": "2026-12-11T14:48:11Z",
+      "last_checked": "2026-12-21T09:58:00Z",
       "hold": "awaiting-distros"
     },
     "linux-november-batch.md": {
@@ -1053,7 +1057,7 @@
       "hold": "awaiting-distros"
     },
     "linux-usb2shell.md": {
-      "last_checked": "2026-12-11T14:48:11Z",
+      "last_checked": "2026-12-21T09:58:00Z",
       "hold": "awaiting-distros"
     },
     "linux-use-after-rebirth.md": {
@@ -1121,7 +1125,7 @@
       "hold": "none"
     },
     "mettler-toledo.md": {
-      "last_checked": "2026-12-11T14:48:11Z",
+      "last_checked": "2026-12-21T09:58:00Z",
       "hold": "awaiting-fix"
     },
     "micollab.md": {
@@ -1129,7 +1133,7 @@
       "hold": "awaiting-fix"
     },
     "mirth-connect.md": {
-      "last_checked": "2026-12-11T14:48:11Z",
+      "last_checked": "2026-12-21T09:58:00Z",
       "hold": "awaiting-fix"
     },
     "mistral-vibe.md": {
@@ -1165,7 +1169,7 @@
       "hold": "none"
     },
     "moxa-switches.md": {
-      "last_checked": "2026-12-11T15:33:11Z",
+      "last_checked": "2026-12-21T09:58:00Z",
       "hold": "awaiting-fix"
     },
     "msi-membership.md": {
@@ -1229,7 +1233,7 @@
       "hold": "awaiting-fix"
     },
     "nodepress.md": {
-      "last_checked": "2026-12-11T15:33:11Z",
+      "last_checked": "2026-12-21T09:58:00Z",
       "hold": "awaiting-fix"
     },
     "northflank.md": {
@@ -1285,7 +1289,7 @@
       "hold": "none"
     },
     "openshift-templates.md": {
-      "last_checked": "2026-12-11T15:33:11Z",
+      "last_checked": "2026-12-21T09:58:00Z",
       "hold": "awaiting-fix"
     },
     "openssh-musl.md": {

@@ -2,6 +2,13 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-21 05:15 EST (UTC−05:00) — Critical platform, industrial, and kernel guidance
+
+- **Critical platform fixes:** Added remediation for ConnectWise R1Soft/Continuity Backup, Canonical LXD, MIT krb5, Samba, and Python gRPC AsyncIO flaws. Upgrade the listed builds, restart affected services, and keep untrusted management access restricted until a released fix is running. [Main guide](black-october/black-october-2026.md#connectwise-r1soft-and-continuity-backup-agent-authentication-bypass)
+- **Industrial systems:** Added CISA guidance for Ignition, Lantronix EDS5000, DPS NetGuardian832-G5, and Crebri ERP. Update Ignition and EDS5000; the end-of-life DPS and unfixed Crebri products need exposure reduction, segmentation, and replacement or vendor escalation. [Main guide](black-october/black-october-2026.md#inductive-automation-ignition-vision-permission-bypass-permits-database-writes)
+- **Incident response and Linux:** Added fake GitHub-comment malware response guidance, corrected GIMP/GPGME and Linux distribution patch availability, and clarified that disabling MPTCP does not rule out the Linux TCP race. Install the vendor-fixed kernel and reboot. [GitHub comments](black-october/details/github-fake-fixes.md#remediation) · [Linux TCP](black-october/details/linux-tcp-options.md#remediation)
+- **OpenShift:** Red Hat published KB 7150651 mitigation and mapped fixed `openshift-apiserver` builds. Upgrade affected mapped releases and retain the generic OCP 4/5 operator-component rows as awaiting a mapped fix. [Guide](black-october/details/openshift-templates.md#remediation)
+
 ## 2026-12-20 05:06 EST (UTC−05:00) — Legal Aid NSW incident guidance and release corrections
 
 - **Legal Aid NSW:** Added evidence-limited response guidance for its disclosed data breach. Verify unexpected contacts through trusted channels and follow a direct notification; the public notice does not identify the affected system, actor, or full data scope. [Guide](black-october/details/legal-aid-nsw.md#remediation)

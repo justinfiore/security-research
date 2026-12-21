@@ -1,6 +1,6 @@
 # Linux kernel: a nested AMD guest reads the host
 
-**Last updated:** 2026-12-11 (America/New_York)
+**Last updated:** 2026-12-21 (America/New_York)
 
 [Main KVM summary](../black-october-2026.md#linux-kernel-a-nested-amd-guest-reads-the-host) · [Main TOC](../black-october-2026.md#table-of-contents) · [Changelog](../../CHANGELOG.md)
 
@@ -39,7 +39,9 @@ DigitalOcean, which reproduced the read on its own hosts, treated it as critical
 | Stable and longterm | 2026-11-17; time/TZ unknown | 7.3.5, 6.18.64, and 6.12.118. [Terra][terra] |
 | **Public announcement** | **2026-11-18 08:42:06 UTC** | CVE record published. Terra's write-up is the same day. [CVE][cve] |
 | DigitalOcean | 2026-11-19; time/TZ unknown | Says its Droplet fleet is live-patched. Customers of that fleet have nothing to install. [DigitalOcean][do] |
-| **Last updated** | **2026-12-11 (America/New_York)** | Ubuntu generic and the listed Debian security/rolling builds have fixes. SUSE now lists released packages, but also has affected and in-progress product entries. |
+| Amazon Linux 2 kernel-5.15 Extra | 2026-12-04; time/TZ unknown | Fixed in ALAS2KERNEL-5.15-2026-124. [ALAS][alas] |
+| Amazon Linux 2023 default and kernel6.18 | 2026-12-09; time/TZ unknown | Fixed in ALAS2023-2026-3613 and ALAS2023-2026-3593, respectively; kernel6.12 remains Pending Fix. [ALAS][alas] |
+| **Last updated** | **2026-12-21 (America/New_York)** | Ubuntu generic and the listed Debian security/rolling builds have fixes. SUSE now lists released packages, but also has affected and in-progress product entries. Amazon Linux 2023 kernel6.12 remains Pending Fix. |
 
 ## Detection
 
@@ -67,7 +69,7 @@ Reboot into a kernel that contains commit [`c7c288d178cb`](https://git.kernel.or
 | Ubuntu 22.04, 24.04, 26.04, 26.10 | The `linux` (generic) package is fixed in 5.15.0-208.218, 6.8.0-155.155, 7.0.0-48.48, and 7.3.0-15.15, respectively. These versions do not make a claim about HWE, cloud, real-time, or other Ubuntu kernel packages; check the matching package row. | [Ubuntu][ubuntu] |
 | Debian bookworm, trixie, forky, sid | `linux` is fixed in bookworm-security 6.1.194-1, trixie-security 6.12.121-1, forky 7.3.6-1, and sid 7.3.8-1. The base bookworm 6.1.176-1 and base trixie 6.12.117-1 rows remain vulnerable. Bookworm-security's separate `linux-6.12` package is fixed at 6.12.118-1~deb12u1. | [Debian][debian] |
 | SUSE | The CVE page now lists released packages, including SLES 15 SP7 `kernel-default` >= 6.4.0-150700.53.97.1 and SUSE Linux Micro 6.0/6.1 `kernel-default` >= 6.4.0-159998.56.1. It still lists affected and in-progress entries, including SLES 16.0 and 16.1; the overall state remains Pending. Check the exact product and package rather than treating this as a SUSE-wide fix. | [SUSE][suse] |
-| Amazon Linux | The ALAS page, modified 2026-11-27, lists Amazon Linux 2 kernel-5.15 Extra, Amazon Linux 2023, kernel6.12, and kernel6.18 as Pending Fix. Amazon Linux 2 Core and the 5.10 and 5.4 extras are Not Affected. No advisory and no package version. | [ALAS][alas] |
+| Amazon Linux | Amazon Linux 2 kernel-5.15 Extra is Fixed in ALAS2KERNEL-5.15-2026-124 (2026-12-04). Amazon Linux 2023's default `kernel` is Fixed in ALAS2023-2026-3613 and `kernel6.18` in ALAS2023-2026-3593 (both 2026-12-09); `kernel6.12` remains Pending Fix. Amazon Linux 2 Core and the 5.10 and 5.4 extras are Not Affected. | [ALAS][alas] |
 | Oracle Linux | UEK only. ELSA-2026-500643 (2026-11-19) is `kernel-uek-5.15.0-326.224.5.2.el8uek` and `kernel-uek-5.15.0-326.224.5.2.el9uek`. ELSA-2026-500644 (2026-11-19) is `kernel-uek-6.12.0-208.112.5.3.el9uek` and `kernel-uek-6.12.0-208.112.5.3.el10uek`. The RHEL-compatible kernel has no erratum. | [Oracle][oracle] |
 
 Red Hat's feed also lists OpenShift `ose-rhel-coreos-9` and the OpenShift 5 images as Affected, and `ose-rhel-coreos-8` as Not affected. AlmaLinux and Rocky Linux follow the RHEL kernel they rebuild, and neither had a named erratum in the sources read for this run. Oracle's UEK packages are in the table; its RHEL-compatible kernel is not among them. A live-patch vendor is relevant only when it names this commit. DigitalOcean says it shipped its own live patch and that Droplet customers have nothing to install. That claim is about DigitalOcean's hosts, not about a kernel you run yourself.
@@ -90,7 +92,7 @@ Terra and DigitalOcean publish no indicator: no address, no file, and no log lin
 - [Red Hat][rh] — CVSS 3.1 7.8 Important, preliminary, vector `CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H`. RHEL 9 and 10 affected, RHEL 7 and 8 not affected. The CSAF now lists RHEL 9 `kernel-rt` as affected. No erratum. The feed still marks the score a draft.
 - [Ubuntu][ubuntu] — priority High, CVSS 4.0 8.2, last updated December 10, 2026. The `linux` (generic) package is fixed in 26.10 7.3.0-15.15, 26.04 7.0.0-48.48, 24.04 6.8.0-155.155, and 22.04 5.15.0-208.218. Other package rows have their own statuses.
 - [Debian][debian] — read 2026-12-11. `linux` is fixed in bookworm-security 6.1.194-1, trixie-security 6.12.121-1, forky 7.3.6-1, and sid 7.3.8-1. Base bookworm and trixie remain vulnerable; bookworm-security's separate `linux-6.12` package is fixed at 6.12.118-1~deb12u1.
-- [ALAS][alas] — modified 2026-11-27. Amazon Linux 2 kernel-5.15 Extra, Amazon Linux 2023, kernel6.12, and kernel6.18 are Pending Fix. No released package.
+- [ALAS][alas] — CVE tracking page modified 2026-11-27 and reread 2026-12-21. Amazon Linux 2 kernel-5.15 Extra is Fixed in ALAS2KERNEL-5.15-2026-124 (2026-12-04); Amazon Linux 2023's default `kernel` is Fixed in ALAS2023-2026-3613 and `kernel6.18` in ALAS2023-2026-3593 (both 2026-12-09). Amazon Linux 2023 `kernel6.12` remains Pending Fix; Amazon Linux 2 Core and the 5.10 and 5.4 extras are Not Affected.
 - [SUSE][suse] — page last modified 2026-12-11. Overall state Pending. It now lists released packages, including SLES 15 SP7 `kernel-default` >= 6.4.0-150700.53.97.1 and SUSE Linux Micro 6.0/6.1 `kernel-default` >= 6.4.0-159998.56.1; SLES 16.0 and 16.1 still have in-progress entries. Important, CVSS 3.1 7.8.
 - [Oracle][oracle] — ELSA-2026-500643 and ELSA-2026-500644, both 2026-11-19, cover the UEK kernels only. The RHEL-compatible kernel has no erratum.
 - [CISA KEV JSON][kev] — catalog 2026.11.25, released 2026-11-25T19:48:12.4344Z, checked 2026-11-26. Not listed.
@@ -103,5 +105,5 @@ Terra and DigitalOcean publish no indicator: no address, no file, and no log lin
 [debian]: https://security-tracker.debian.org/tracker/CVE-2026-99312
 [suse]: https://www.suse.com/security/cve/CVE-2026-99312.html
 [oracle]: https://linux.oracle.com/cve/CVE-2026-99312.html
-[alas]: https://alas.aws.amazon.com/
+[alas]: https://explore.alas.aws.amazon.com/CVE-2026-99312.html
 [kev]: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json

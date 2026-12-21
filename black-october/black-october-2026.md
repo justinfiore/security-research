@@ -1,6 +1,6 @@
 # Black October: What Broke, What’s Exposed, and What to Patch
 
-**As of December 20, 2026**
+**As of December 21, 2026**
 
 [Security updates](../CHANGELOG.md) · [Maintenance process](MAINTENANCE.md)
 
@@ -11,6 +11,16 @@ The concern is justified: several flaws sit below application code, in runtimes,
 This report covers the major disclosures most relevant to developers and operators of personal infrastructure, plus related incidents that require credential rotation rather than a patch. It is not an exhaustive catalog of October CVEs. Some vulnerabilities were fixed earlier but received public technical disclosures or exploitation reports this month.
 
 ## Table of contents
+- [GitHub: fake-fix malware comments targeted Codex and Claude Code issues](#github-fake-fix-malware-comments-targeted-codex-and-claude-code-issues)
+- [ConnectWise R1Soft and Continuity Backup: agent authentication bypass](#connectwise-r1soft-and-continuity-backup-agent-authentication-bypass)
+- [LXD: nine Critical restricted-project and host-root flaws](#lxd-nine-critical-restricted-project-and-host-root-flaws)
+- [MIT krb5: kadmind password-change invalid free](#mit-krb5-kadmind-password-change-invalid-free)
+- [Samba: December fixes close anonymous memory disclosure and AD DC LDAP overflow](#samba-december-fixes-close-anonymous-memory-disclosure-and-ad-dc-ldap-overflow)
+- [Inductive Automation Ignition: Vision permission bypass permits database writes](#inductive-automation-ignition-vision-permission-bypass-permits-database-writes)
+- [Lantronix EDS5000: unauthenticated root file write](#lantronix-eds5000-unauthenticated-root-file-write)
+- [DPS Telecom NetGuardian832-G5: end-of-life device management vulnerabilities](#dps-telecom-netguardian832-g5-end-of-life-device-management-vulnerabilities)
+- [Crebri ERP: password-reset tokens allow unauthenticated account takeover](#crebri-erp-password-reset-tokens-allow-unauthenticated-account-takeover)
+- [gRPC Python: AsyncIO server invalid method names can corrupt memory or stop new RPCs](#grpc-python-asyncio-server-invalid-method-names-can-corrupt-memory-or-stop-new-rpcs)
 - [Legal Aid NSW: cyber security incident](#legal-aid-nsw-cyber-security-incident)
 - [ServiceNow AI Platform: admin sandbox escape and stored plaintext passwords](#servicenow-ai-platform-admin-sandbox-escape-and-stored-plaintext-passwords)
 - [Node.js: JSON.parse() corrupts memory after rejecting malformed input](#nodejs-jsonparse-corrupts-memory-after-rejecting-malformed-input)
@@ -947,6 +957,124 @@ Each item links to a detailed operational guide. **Last updated** changes only w
 The U.S. Cybersecurity and Infrastructure Security Agency’s [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) lists CVEs with reliable evidence of active exploitation. Each item states its KEV status. **Listed** means CISA has evidence of in-the-wild exploitation; the “added” date is when CISA listed it, not when attacks began, and the due date binds U.S. federal civilian agencies only, though it is a useful urgency signal for everyone. **Not listed** does not mean safe or unexploited: CISA may not have evidence yet, other sources may report exploitation, and issues without a CVE cannot be listed. Statuses reflect the catalog version noted on each item.
 
 ---
+
+## GitHub: fake-fix malware comments targeted Codex and Claude Code issues
+
+[Back to TOC](#table-of-contents) · [Detailed guide](details/github-fake-fixes.md) · [Detection](details/github-fake-fixes.md#detection) · [Remediation](details/github-fake-fixes.md#remediation) · [Verification](details/github-fake-fixes.md#verification) · [Timeline](details/github-fake-fixes.md#timeline)
+
+**CVEs:** No CVE is assigned. This is a malicious-comment social-engineering campaign, not a product vulnerability or vendor compromise.
+
+**CISA KEV:** Not applicable — no CVE is assigned, and KEV lists only CVEs.
+
+Malicious comments posed as tailored fixes in Codex and Claude Code issue threads. Reading, filing, or moderating an issue does not execute malware; host and credential compromise is possible only when a user executes the comment’s payload. If execution occurred, isolate the host, preserve evidence, and revoke reachable credentials from a separate trusted device. [Detailed guidance](details/github-fake-fixes.md#remediation)
+
+## ConnectWise R1Soft and Continuity Backup: agent authentication bypass
+
+[Back to TOC](#table-of-contents) · [Detailed guide](details/r1soft-continuity-backup.md) · [Detection](details/r1soft-continuity-backup.md#detection) · [Remediation](details/r1soft-continuity-backup.md#remediation) · [Verification](details/r1soft-continuity-backup.md#verification) · [Timeline](details/r1soft-continuity-backup.md#timeline)
+
+**CVEs:** [CVE-2026-155756](https://www.cve.org/CVERecord?id=CVE-2026-155756).
+
+**ConnectWise, the CNA, rates CVE-2026-155756 CVSS 3.1 9.8 Critical.** Predictable pseudorandom values may let an unauthenticated network party authenticate to an R1Soft Server Backup or Continuity Backup agent as a trusted Backup Manager and execute commands with the agent’s privileges. Linux agents before **6.18.8.275** and Windows agents before **6.18.8.274** are affected.
+
+**CISA KEV:** Not listed (catalog 2026.12.18, checked 2026-12-21). ConnectWise does not report in-the-wild exploitation. Absence from KEV is not evidence that exploitation has not occurred.
+
+**Patch:** Restrict inbound TCP 1167 to authorized Backup Manager systems while remediating. For R1Soft, upgrade the Manager to **6.18.8.275** then its Linux agents to **6.18.8.275+** and Windows agents to **6.18.8.274+**. For Continuity Backup, confirm ConnectWise deployed the updated agent. [Detailed guidance](details/r1soft-continuity-backup.md#remediation)
+
+## LXD: nine Critical restricted-project and host-root flaws
+
+[Back to TOC](#table-of-contents) · [Detailed guide](details/lxd-december.md) · [Detection](details/lxd-december.md#detection) · [Remediation](details/lxd-december.md#remediation) · [Verification](details/lxd-december.md#verification) · [Timeline](details/lxd-december.md#timeline)
+
+**CVEs:** [CVE-2026-153054](https://www.cve.org/CVERecord?id=CVE-2026-153054), [CVE-2026-153033](https://www.cve.org/CVERecord?id=CVE-2026-153033), [CVE-2026-153056](https://www.cve.org/CVERecord?id=CVE-2026-153056), [CVE-2026-153051](https://www.cve.org/CVERecord?id=CVE-2026-153051), [CVE-2026-127164](https://www.cve.org/CVERecord?id=CVE-2026-127164), [CVE-2026-153053](https://www.cve.org/CVERecord?id=CVE-2026-153053), [CVE-2026-153050](https://www.cve.org/CVERecord?id=CVE-2026-153050), [CVE-2026-153047](https://www.cve.org/CVERecord?id=CVE-2026-153047), and [CVE-2026-153034](https://www.cve.org/CVERecord?id=CVE-2026-153034).
+
+**Canonical rates all nine CVEs CVSS 3.1 9.9 Critical.** Restricted-project users or project operators can reach host-root execution, host files or block devices, cross-project storage, unrestricted LXD or cluster access, or other tenants’ network traffic.
+
+**CISA KEV:** Not listed (catalog 2026.12.18, checked 2026-12-21). Canonical does not report exploitation in the wild. Absence from KEV is not evidence that exploitation has not occurred.
+
+**Patch:** For LXD 6.10, upgrade every cluster member to **6.10.4** from `6/candidate`. The announced 4.0.18, 5.0.14, and 5.21.12 backports were still TBA; restrict untrusted project administration until a released fixed build is running. [Detailed guidance](details/lxd-december.md#remediation)
+
+## MIT krb5: kadmind password-change invalid free
+
+[Back to TOC](#table-of-contents) · [Detailed guide](details/mit-krb5.md) · [Detection](details/mit-krb5.md#detection) · [Remediation](details/mit-krb5.md#remediation) · [Verification](details/mit-krb5.md#verification) · [Timeline](details/mit-krb5.md#timeline)
+
+**CVEs:** [CVE-2026-155441](https://www.cve.org/CVERecord?id=CVE-2026-155441).
+
+**The CVE record rates it CVSS 3.1 9.9 Critical.** MIT krb5 **1.22.4 only** is affected: an authenticated password-change request can make `kadmind` free an invalid pointer.
+
+**CISA KEV:** Not listed (catalog 2026.12.18, checked 2026-12-21). No reviewed primary source reports exploitation in the wild. Absence from KEV is not evidence that exploitation has not occurred.
+
+**Patch:** Upgrade affected installations to **1.22.5 or later**, restart `kadmind`, and use distributor packages documented to carry the fix. [Detailed guidance](details/mit-krb5.md#remediation)
+
+## Samba: December fixes close anonymous memory disclosure and AD DC LDAP overflow
+
+[Back to TOC](#table-of-contents) · [Detailed guide](details/samba-december.md) · [Detection](details/samba-december.md#detection) · [Remediation](details/samba-december.md#remediation) · [Verification](details/samba-december.md#verification) · [Timeline](details/samba-december.md#timeline)
+
+**CVEs:** [CVE-2026-125632](https://www.cve.org/CVERecord?id=CVE-2026-125632), [CVE-2026-135113](https://www.cve.org/CVERecord?id=CVE-2026-135113).
+
+**Samba rates both CVEs CVSS 3.1 9.8 Critical.** The first exposes up to 8 KiB of process memory through anonymous `svcctl` access; the second is a pre-authentication LDAP heap overflow on 64-bit Samba AD DCs. Reviewed sources describe demonstrations or claims, not in-the-wild exploitation.
+
+**CISA KEV:** Not listed (catalog 2026.12.18, checked 2026-12-21) for either CVE. Absence from KEV is not evidence that exploitation has not occurred.
+
+**Patch:** Upgrade to **4.25.4**, **4.24.11**, or **4.23.15**, or a distributor package that explicitly backports both fixes, and restart Samba services. [Detailed guidance](details/samba-december.md#remediation)
+
+## Inductive Automation Ignition: Vision permission bypass permits database writes
+
+[Back to TOC](#table-of-contents) · [Detailed guide](details/inductive-automation-ignition.md) · [Detection](details/inductive-automation-ignition.md#detection) · [Remediation](details/inductive-automation-ignition.md#remediation) · [Verification](details/inductive-automation-ignition.md#verification) · [Timeline](details/inductive-automation-ignition.md#timeline)
+
+**CVEs:** [CVE-2026-146833](https://www.cve.org/CVERecord?id=CVE-2026-146833).
+
+**CISA rates it CVSS 4.0 7.1 High, while its CVSS 3.1 score is 6.5 Medium.** An authenticated Vision client user without Legacy Database Access can perform unauthorized database writes through project connections on affected Ignition Gateway 8.3.0–8.3.10.
+
+**CISA KEV:** Not listed (catalog 2026.12.18, checked 2026-12-21). Absence from KEV is not evidence that exploitation has not occurred.
+
+**Patch:** Upgrade confirmed affected 8.3 Gateways to **8.3.11 or later**. CISA’s 8.1 applicability statements conflict; obtain vendor confirmation rather than assuming an 8.3 release resolves it. [Detailed guidance](details/inductive-automation-ignition.md#remediation)
+
+## Lantronix EDS5000: unauthenticated root file write
+
+[Back to TOC](#table-of-contents) · [Detailed guide](details/lantronix-eds5000.md) · [Detection](details/lantronix-eds5000.md#detection) · [Remediation](details/lantronix-eds5000.md#remediation) · [Verification](details/lantronix-eds5000.md#verification) · [Timeline](details/lantronix-eds5000.md#timeline)
+
+**CVEs:** [CVE-2026-147700](https://www.cve.org/CVERecord?id=CVE-2026-147700).
+
+**CISA rates it High: CVSS 3.1 7.4 and CVSS 4.0 8.3.** EDS5000 firmware before **2.3.0.1R1** permits unauthenticated requests to make a root service create or overwrite a predictable file; CISA does not establish remote code execution.
+
+**CISA KEV:** Not listed (catalog 2026.12.18, checked 2026-12-21). CISA reports no known public exploitation specifically targeting this vulnerability. Absence from KEV is not evidence that exploitation has occurred.
+
+**Patch:** Upgrade to **2.3.0.1R1 or later** and restrict untrusted access to TCP 8887 until the fixed firmware is running. [Detailed guidance](details/lantronix-eds5000.md#remediation)
+
+## DPS Telecom NetGuardian832-G5: end-of-life device management vulnerabilities
+
+[Back to TOC](#table-of-contents) · [Detailed guide](details/dps-netguardian832-g5.md) · [Detection](details/dps-netguardian832-g5.md#detection) · [Remediation](details/dps-netguardian832-g5.md#remediation) · [Verification](details/dps-netguardian832-g5.md#verification) · [Timeline](details/dps-netguardian832-g5.md#timeline)
+
+**CVEs:** [CVE-2026-134590](https://www.cve.org/CVERecord?id=CVE-2026-134590), [CVE-2026-134906](https://www.cve.org/CVERecord?id=CVE-2026-134906), [CVE-2026-134911](https://www.cve.org/CVERecord?id=CVE-2026-134911), [CVE-2026-140328](https://www.cve.org/CVERecord?id=CVE-2026-140328), [CVE-2026-140438](https://www.cve.org/CVERecord?id=CVE-2026-140438), [CVE-2026-141678](https://www.cve.org/CVERecord?id=CVE-2026-141678), [CVE-2026-144494](https://www.cve.org/CVERecord?id=CVE-2026-144494), [CVE-2026-144495](https://www.cve.org/CVERecord?id=CVE-2026-144495), [CVE-2026-146742](https://www.cve.org/CVERecord?id=CVE-2026-146742), [CVE-2026-146745](https://www.cve.org/CVERecord?id=CVE-2026-146745), [CVE-2026-147469](https://www.cve.org/CVERecord?id=CVE-2026-147469), and [CVE-2026-149190](https://www.cve.org/CVERecord?id=CVE-2026-149190).
+
+**CISA rates the qualifying CVEs CVSS v4 7.0–9.3 High/Critical.** The end-of-life NetGuardian832-G5 v5.0B–v5.6I.0093 has no planned vendor update or remediation.
+
+**CISA KEV:** Not listed (catalog 2026.12.18, checked 2026-12-21). CISA reports no known public exploitation specifically targeting these vulnerabilities. Absence from KEV is not evidence that exploitation has occurred.
+
+**Patch:** No vendor update is planned. Remove internet exposure, isolate the device from business networks, restrict remote access, and plan replacement. [Detailed guidance](details/dps-netguardian832-g5.md#remediation)
+
+## Crebri ERP: password-reset tokens allow unauthenticated account takeover
+
+[Back to TOC](#table-of-contents) · [Detailed guide](details/crebri-erp.md) · [Detection](details/crebri-erp.md#detection) · [Remediation](details/crebri-erp.md#remediation) · [Verification](details/crebri-erp.md#verification) · [Timeline](details/crebri-erp.md#timeline)
+
+**CVEs:** [CVE-2026-147536](https://www.cve.org/CVERecord?id=CVE-2026-147536).
+
+**CISA rates it CVSS 3.1 9.8 and CVSS 4.0 9.3 Critical.** Every Crebri ERP version is affected: an unauthenticated attacker can obtain a password-reset token and take over an account. The CVE record remains Reserved; that does not invalidate CISA’s published advisory.
+
+**CISA KEV:** Not listed (catalog 2026.12.18, checked 2026-12-21). CISA reports no known public exploitation specifically targeting this vulnerability. Absence from KEV is not evidence that exploitation has occurred.
+
+**Patch:** No vendor fix is planned. Remove public exposure, segment associated control networks, and escalate through Crebri support for a supported mitigation. [Detailed guidance](details/crebri-erp.md#remediation)
+
+## gRPC Python: AsyncIO server invalid method names can corrupt memory or stop new RPCs
+
+[Back to TOC](#table-of-contents) · [Detailed guide](details/grpc-python-asyncio.md) · [Detection](details/grpc-python-asyncio.md#detection) · [Remediation](details/grpc-python-asyncio.md#remediation) · [Verification](details/grpc-python-asyncio.md#verification) · [Timeline](details/grpc-python-asyncio.md#timeline)
+
+**CVEs:** [CVE-2026-149818](https://www.cve.org/CVERecord?id=CVE-2026-149818).
+
+**GitHub rates it CVSS 4.0 9.2 Critical.** Only Python `grpcio` AsyncIO servers created with `grpc.aio` are affected; synchronous `grpc.server()` servers and clients are not. A malformed method name can stop new RPCs and, for servers with registered methods, may reach memory corruption.
+
+**CISA KEV:** Not listed (catalog 2026.12.18, checked 2026-12-21). The GHSA documents a demonstrated attack while CISA ADP records exploitation as none. Absence from KEV is not evidence that exploitation has occurred.
+
+**Patch:** Upgrade `grpcio` to **1.84.5**, **1.85.5**, or **1.86.1**, rebuild and restart affected servers; restrict access with mTLS or network controls until deployment. [Detailed guidance](details/grpc-python-asyncio.md#remediation)
 
 ## Legal Aid NSW: cyber security incident
 
