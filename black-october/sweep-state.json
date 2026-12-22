@@ -1048,6 +1048,10 @@
       "last_checked": "2026-12-12T07:19:32Z",
       "hold": "awaiting-distros"
     },
+    "linux-scored-december-19.md": {
+      "last_checked": "2026-12-22T07:01:00Z",
+      "hold": "awaiting-distros"
+    },
     "linux-tcp-options.md": {
       "last_checked": "2026-12-16T09:56:02Z",
       "hold": "awaiting-distros"

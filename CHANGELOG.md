@@ -2,6 +2,10 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-22 — Linux kernel
+
+- **Linux kernel:** kernel.org now rates [four older flaws](black-october/details/linux-scored-december-19.md#what-each-flaw-needs) CVSS 3.1 9.8. The records were published in August and September with no score, and the score arrived December 19. One uses an IPsec device after it was replaced, one walks an NFS client's lock list, one trusts an SCTP cookie when authentication is off, and one uses an SMB reply after freeing it. Debian trixie 6.12.117-1 fixes the first three. The SMB flaw is still open on trixie and bookworm. Red Hat has an erratum only for the SCTP flaw, which it scores 8.8. None is in KEV.
+
 ## 2026-12-21 05:15 EST (UTC−05:00) — Critical platform, industrial, and kernel guidance
 
 - **Critical platform fixes:** Added remediation for ConnectWise R1Soft/Continuity Backup, Canonical LXD, MIT krb5, Samba, and Python gRPC AsyncIO flaws. Upgrade the listed builds, restart affected services, and keep untrusted management access restricted until a released fix is running. [Main guide](black-october/black-october-2026.md#connectwise-r1soft-and-continuity-backup-agent-authentication-bypass)

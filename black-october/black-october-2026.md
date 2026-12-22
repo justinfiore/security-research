@@ -1,6 +1,6 @@
 # Black October: What Broke, What’s Exposed, and What to Patch
 
-**As of December 21, 2026**
+**As of December 22, 2026**
 
 [Security updates](../CHANGELOG.md) · [Maintenance process](MAINTENANCE.md)
 
@@ -145,6 +145,7 @@ This report covers the major disclosures most relevant to developers and operato
 - [Node.js: cross-spawn runs a command from a batch argument](#nodejs-cross-spawn-runs-a-command-from-a-batch-argument)
 - [WordPress: WP Remote Users Sync overwrites a password](#wordpress-wp-remote-users-sync-overwrites-a-password)
 - [Government of Canada: unauthorized activity, and the export-permit system](#government-of-canada-unauthorized-activity-and-the-export-permit-system)
+- [Linux kernel: four flaws scored on December 19](#linux-kernel-four-flaws-scored-on-december-19)
 - [Linux kernel: five Critical fixes from December 16](#linux-kernel-five-critical-fixes-from-december-16)
 - [Linux kernel: GRO aggregation, and an NFS callback session](#linux-kernel-gro-aggregation-and-an-nfs-callback-session)
 - [Linux kernel: three Critical fixes from December 7](#linux-kernel-three-critical-fixes-from-december-7)
@@ -2959,6 +2960,28 @@ Sources: [CVE-2026-124997](https://www.cve.org/CVERecord?id=CVE-2026-124997), [w
 **Patch:** Nothing to install. A NEXCOL user waits for the department's own contact. Do not give a password to a message that cites this notice.
 
 Sources: [CIO statement, November 30](https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html), [The Hacker News, December 1](https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html), [detailed guide](details/canada-nexcol.md).
+
+---
+
+## Linux kernel: four flaws scored on December 19
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/linux-scored-december-19.md):** [Detection](details/linux-scored-december-19.md#detection) · [Remediation](details/linux-scored-december-19.md#remediation) · [Verification](details/linux-scored-december-19.md#verification) · [Timeline](details/linux-scored-december-19.md#timeline)
+
+**CVEs:** [CVE-2026-72463](https://www.cve.org/CVERecord?id=CVE-2026-72463), [CVE-2026-72472](https://www.cve.org/CVERecord?id=CVE-2026-72472), [CVE-2026-74752](https://www.cve.org/CVERecord?id=CVE-2026-74752), [CVE-2026-89637](https://www.cve.org/CVERecord?id=CVE-2026-89637)
+
+**kernel.org rates all four CVSS 3.1 9.8 Critical.** The records were published in August and September with no score, and kernel.org added the 9.8 on December 19. [CVE-2026-72463](https://www.cve.org/CVERecord?id=CVE-2026-72463) uses an IPsec device after the async receive path has replaced it. [CVE-2026-72472](https://www.cve.org/CVERecord?id=CVE-2026-72472) walks an NFS client's file-lock list without the lock that protects it. [CVE-2026-74752](https://www.cve.org/CVERecord?id=CVE-2026-74752) restores SCTP authentication fields from a cookie the peer sent, when cookie authentication is off. [CVE-2026-89637](https://www.cve.org/CVERecord?id=CVE-2026-89637) uses an SMB reply after freeing it. Red Hat scores them 7.0, 5.5, 8.8, and 7.5, and has an erratum only for the SCTP flaw. NVD has not scored them. The CNA does not report exploitation. This is not the [December 16 set](#linux-kernel-five-critical-fixes-from-december-16).
+
+**CISA KEV:** Not listed (catalog 2026.12.18, checked 2026-12-22). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| Records published, unscored | 2026-08-15, 2026-08-26, and 2026-09-11 | kernel.org CNA. |
+| **Scored 9.8** | **2026-12-19; time unknown** | All four records updated. |
+| **Last updated** | **2026-12-22 (America/New_York)** | New item. Debian trixie is fixed for three of the four. |
+
+**Patch:** Reboot into a kernel that names the CVE. Debian trixie 6.12.117-1 fixes the IPsec, NFS, and SCTP rows, and trixie security 6.12.122-1 is still vulnerable for the SMB row. bookworm security 6.1.195-1 fixes only the NFS row. On RHEL the SCTP flaw is `kernel-5.14.0-741.22.1.el9_9` and `kernel-6.12.0-264.16.1.el10_3`, and Red Hat marks the IPsec flaw not present on RHEL 6 through 10. See the [per-CVE table](details/linux-scored-december-19.md#what-each-flaw-needs).
+
+Sources: [CVE-2026-74752](https://www.cve.org/CVERecord?id=CVE-2026-74752), [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2026-74752), [detailed guide](details/linux-scored-december-19.md).
 
 ---
 
