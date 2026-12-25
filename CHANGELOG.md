@@ -2,6 +2,10 @@
 
 [Main guide](black-october/black-october-2026.md#table-of-contents)
 
+## 2026-12-25 — Linux kernel
+
+- **Linux kernel:** kernel.org rates [CVE-2026-146269](black-october/details/linux-smbdirect.md#what-it-needs) CVSS 3.1 9.8. An SMB client that mounts a share over RDMA uses the connection after another path has freed it. The code is present from 7.1, and 7.3.10 is the first fixed release. Debian sid is fixed at `linux` 7.3.11-1. forky 7.3.9-1 is still vulnerable. bookworm and trixie do not contain the code. Red Hat scores it 7.5, marks RHEL 6 through 9 not affected, and has deferred RHEL 10. It is not in KEV.
+
 ## 2026-12-22 — Linux kernel
 
 - **Linux kernel:** kernel.org now rates [four older flaws](black-october/details/linux-scored-december-19.md#what-each-flaw-needs) CVSS 3.1 9.8. The records were published in August and September with no score, and the score arrived December 19. One uses an IPsec device after it was replaced, one walks an NFS client's lock list, one trusts an SCTP cookie when authentication is off, and one uses an SMB reply after freeing it. Debian trixie 6.12.117-1 fixes the first three. The SMB flaw is still open on trixie and bookworm. Red Hat has an erratum only for the SCTP flaw, which it scores 8.8. None is in KEV.

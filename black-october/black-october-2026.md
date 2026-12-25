@@ -1,6 +1,6 @@
 # Black October: What Broke, What’s Exposed, and What to Patch
 
-**As of December 22, 2026**
+**As of December 25, 2026**
 
 [Security updates](../CHANGELOG.md) · [Maintenance process](MAINTENANCE.md)
 
@@ -145,6 +145,7 @@ This report covers the major disclosures most relevant to developers and operato
 - [Node.js: cross-spawn runs a command from a batch argument](#nodejs-cross-spawn-runs-a-command-from-a-batch-argument)
 - [WordPress: WP Remote Users Sync overwrites a password](#wordpress-wp-remote-users-sync-overwrites-a-password)
 - [Government of Canada: unauthorized activity, and the export-permit system](#government-of-canada-unauthorized-activity-and-the-export-permit-system)
+- [Linux kernel: an SMB Direct connection is used after it is freed](#linux-kernel-an-smb-direct-connection-is-used-after-it-is-freed)
 - [Linux kernel: four flaws scored on December 19](#linux-kernel-four-flaws-scored-on-december-19)
 - [Linux kernel: five Critical fixes from December 16](#linux-kernel-five-critical-fixes-from-december-16)
 - [Linux kernel: GRO aggregation, and an NFS callback session](#linux-kernel-gro-aggregation-and-an-nfs-callback-session)
@@ -2960,6 +2961,28 @@ Sources: [CVE-2026-124997](https://www.cve.org/CVERecord?id=CVE-2026-124997), [w
 **Patch:** Nothing to install. A NEXCOL user waits for the department's own contact. Do not give a password to a message that cites this notice.
 
 Sources: [CIO statement, November 30](https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html), [The Hacker News, December 1](https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html), [detailed guide](details/canada-nexcol.md).
+
+---
+
+## Linux kernel: an SMB Direct connection is used after it is freed
+
+[Back to TOC](#table-of-contents) · **[Detailed guide](details/linux-smbdirect.md):** [Detection](details/linux-smbdirect.md#detection) · [Remediation](details/linux-smbdirect.md#remediation) · [Verification](details/linux-smbdirect.md#verification) · [Timeline](details/linux-smbdirect.md#timeline)
+
+**CVEs:** [CVE-2026-146269](https://www.cve.org/CVERecord?id=CVE-2026-146269)
+
+**kernel.org rates [CVE-2026-146269](https://www.cve.org/CVERecord?id=CVE-2026-146269) CVSS 3.1 9.8 Critical.** The vector is `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`. An SMB client that mounts a share over RDMA uses the connection after another path has freed it. The record says the code is present from 7.1, and the first fixed release is 7.3.10. A kernel older than 7.1 is outside it unless a vendor backported the code. Red Hat scores it 7.5, marks RHEL 6 through 9 not affected, and has deferred RHEL 10. NVD has not scored it. The CNA does not report exploitation. This is not the [SMB reply flaw scored on December 19](#linux-kernel-four-flaws-scored-on-december-19).
+
+**CISA KEV:** Not listed (catalog 2026.12.23, checked 2026-12-25). Absence from KEV is not evidence that exploitation has not occurred. [What KEV means](#what-cisa-kev-means)
+
+| Event | Date and time (timezone) | Notes |
+|---|---|---|
+| **Public record** | **2026-12-22 13:44:48 UTC** | kernel.org CNA. |
+| Debian | Tracker read 2026-12-25 | sid 7.3.11-1 is fixed. forky 7.3.9-1 is vulnerable. bookworm and trixie are marked not affected. |
+| **Last updated** | **2026-12-25 (America/New_York)** | New item. |
+
+**Patch:** Reboot into a kernel that names the CVE. Debian sid is `linux` 7.3.11-1. forky 7.3.9-1 has no fix yet. bookworm and trixie do not contain the code. Red Hat has no erratum. See the [detail page](details/linux-smbdirect.md#remediation).
+
+Sources: [CVE-2026-146269](https://www.cve.org/CVERecord?id=CVE-2026-146269), [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2026-146269), [detailed guide](details/linux-smbdirect.md).
 
 ---
 
